@@ -89,7 +89,7 @@ Components are named `c--name-variant--modifier`. They follow `terra.config.js` 
 <div class="f--background-a"><a class="c--pill-a c--pill-a--second" href="#">docs</a></div>
 ```
 
-**0.22.0** adds the card with art, `c--card-wrapper-a--fourth` with a `__artwork` child coloured by an `f--color-*` class, and the `artSize`, `artEdge` and `artMove` keys of the `card` option.
+**0.23.0** (not additive against 0.22.0): the card with art is its own box, `c--card-wrapper-c` with a `__artwork` child coloured by an `f--color-*` class; `c--card-wrapper-a--fourth` is gone. **0.22.0** added it, with the `artSize`, `artEdge` and `artMove` keys of the `card` option.
 
 **0.21.0** adds new components, an option block per component and a round of renames to Terra's reserved words. The full list, with where to read about each, is in the changelog of the docs (`/design-system/changelog`).
 

@@ -31,7 +31,7 @@ function rules(css) {
   return out
 }
 
-const frozen = rules(readFileSync(new URL('./frozen/style-0.22.0.css', import.meta.url), 'utf8'))
+const frozen = rules(readFileSync(new URL('./frozen/style-0.23.0.css', import.meta.url), 'utf8'))
 const now = rules(readFileSync(new URL('../dist/style.css', import.meta.url), 'utf8'))
 const missing = [...frozen].filter(r => !now.has(r))
 if (missing.length) { console.error(`${missing.length} frozen rules changed or missing:\n` + missing.slice(0, 10).join('\n')); process.exit(1) }
