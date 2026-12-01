@@ -98,6 +98,50 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
         color: pick($card-ink-on-dark, b);
     }
 
+    // --fourth: the card with art, as g--card-03 of terrahq.com turned to the left. The art is a colour that shows only as a thin crescent along the left edge:
+    // one circle in the paper colour, as tall as $card-art-size of the card, that leaves the colour in the corners. The colour is the one the `__artwork` child
+    // takes from an f--color-* class (f--color-h, f--color-k...). __artwork is out of the flow and behind everything, so put it as the LAST child in the HTML
+    // (the space between the others reads `> * + *`; margin 0 beats that rule). On a card that is a link or a button the circle moves $card-art-move to the right
+    // on hover and on focus; on any other card it stays still. The text sits in the padding of the card plus $card-art-edge steps, away from the crescent.
+    // It combines with --second. Not with --third (Noche), whose paper is not the paper of the circle.
+    &--fourth {
+        @extend .u--overflow-hidden;
+
+        // the colour: the box of the card, painted with currentColor; the circle and the fill to its right are the paper
+        .c--card-wrapper-a__artwork,
+        .c--card-wrapper-b__artwork {
+            @extend .u--position-absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 0;
+            margin: 0;
+            container-type: size;
+            background: currentColor;
+            pointer-events: none;
+            overflow: hidden;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: $measure * $card-art-edge;
+                width: 400cqw;
+                height: $card-art-size * 1cqh;
+                border-radius: math.div($card-art-size, 2) * 1cqh;
+                background: pick($card-paper, b);
+                transform: translateY(-50%);
+                transition: transform $time-b $ease-standard-a;
+            }
+        }
+        // the content stays above the art
+        > :not(.c--card-wrapper-a__artwork):not(.c--card-wrapper-b__artwork) {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
     // A card on <a href> or <button> is clickable as a whole.
     @include on-tag("a[href]", "button") {
         cursor: pointer;
@@ -109,6 +153,10 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
             outline: 2px solid pick($card-focus, f);
             outline-offset: 2px;
         }
+        &--fourth:focus-visible .c--card-wrapper-a__artwork::before,
+        &--fourth:focus-visible .c--card-wrapper-b__artwork::before {
+            transform: translate($measure * $card-art-move, -50%);
+        }
         @media (hover: hover) {
             &:hover {
                 border-color: pick($card-hover-edge);
@@ -116,15 +164,29 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
             &--third:hover {
                 border-color: pick($card-ink-on-dark, b);
             }
+            // the circle of --fourth: a small move, only when the card is clickable
+            &--fourth:hover .c--card-wrapper-a__artwork::before,
+            &--fourth:hover .c--card-wrapper-b__artwork::before {
+                transform: translate($measure * $card-art-move, -50%);
+            }
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
+        &--fourth .c--card-wrapper-a__artwork::before,
+        &--fourth .c--card-wrapper-b__artwork::before {
+            transition: none;
+        }
     }
 }
 .c--card-wrapper-a {
     padding: $measure * $card-padding;
+
+    // --fourth: the text keeps away from the crescent of the art (written here so it comes after the padding above)
+    &--fourth {
+        padding-left: $measure * ($card-padding + 2.5);
+    }
 
     // the space between the children: see SPACE INSIDE c--card-wrapper-a above
     :where(& > * + *) {

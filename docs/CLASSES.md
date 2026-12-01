@@ -294,9 +294,9 @@ a primary, b secondary, c tertiary. Sizes are modifiers: --small, --medium, --la
 
 ### Card
 
-The box of a card: put anything inside. b has no padding.
+The box of a card: put anything inside. b has no padding. --second: 20px corners; --third: the Noche card; --fourth: the card with art (a on `<a>`, `<button>` or `<article>`): a colour that shows as a thin crescent on the left edge, put as the last child in `__artwork` with an `f--color-*` class (`f--color-h`); on a link or a button the circle moves a little on hover.
 
-`c--card-wrapper-a` `c--card-wrapper-b`
+`c--card-wrapper-a` `c--card-wrapper-b` `c--card-wrapper-a--fourth` `c--card-wrapper-a__artwork`
 
 ### Form
 

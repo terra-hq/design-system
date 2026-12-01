@@ -89,7 +89,9 @@ Components are named `c--name-variant--modifier`. They follow `terra.config.js` 
 <div class="f--background-a"><a class="c--pill-a c--pill-a--second" href="#">docs</a></div>
 ```
 
-**0.21.0** (in preparation) adds new components, an option block per component and a round of renames to Terra's reserved words. The full list, with where to read about each, is in the changelog of the docs (`/design-system/changelog`).
+**0.22.0** adds the card with art, `c--card-wrapper-a--fourth` with a `__artwork` child coloured by an `f--color-*` class, and the `artSize`, `artEdge` and `artMove` keys of the `card` option.
+
+**0.21.0** adds new components, an option block per component and a round of renames to Terra's reserved words. The full list, with where to read about each, is in the changelog of the docs (`/design-system/changelog`).
 
 - **Not additive against 0.20.0:** the pill is `c--pill-` (it was `c--tag-`: replace it in your HTML); every element and modifier is now a reserved word of Terra (`c--tabs-a__count` is `c--tabs-a__hd__list-group__list-item__link__badge`, `c--tabs-a--dropdown` is `c--tabs-a--second`, the `--external` of the links is an `__icon`, the diff lines are `__item` with `--second`, `--third` and `--fourth`); the Noche versions are letters (`c--segment-b`, and the tabs take the colour of the surface); a `<th scope="row">` in a table is no longer grey; a pill is no longer a content of a segment option (use `c--segment-a__item__badge`). `scripts/check-names.mjs` fails if a class uses a word that is not on the list of `scripts/reserved-names.mjs`.
 - **New components:** `c--input-picker-a` (a field that picks a colour: swatches of the palette, a free colour and its hex) and `c--wizard-a` and `b` (the steps of a flow as numbered circles joined by a line), `c--sidebar-a`, `c--alert-a` to `d`, `c--code-a`, `c--header-a` and `b` (the bar at the top; its height follows what is inside, and below 810px the links go into a burger), `c--menu-a` and `b` (a native popover opened by a button, or always visible; `--second` is flat) and `c--tooltip-a` (dark) and `b` (white).

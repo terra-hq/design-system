@@ -207,7 +207,7 @@ const components = {
   table: { ink: ['table-ink', 'letter'], paper: ['table-paper', 'letter'], header: ['table-header', 'letter'], hover: ['table-hover', 'letter'], hoverWash: ['table-hover-wash', 'wash'], focus: ['table-focus', 'letter'], radius: ['table-radius', 'radius'] },
   menu: { ink: ['menu-ink', 'letter'], paper: ['menu-paper', 'letter'], hover: ['menu-hover', 'letter'], focus: ['menu-focus', 'letter'], radius: ['menu-radius', 'radius'], itemRadius: ['menu-item-radius', 'radius'] },
   avatar: { ink: ['avatar-ink', 'letter'], paper: ['avatar-paper', 'letter'], inkOnDark: ['avatar-ink-on-dark', 'letter'], paperOnDark: ['avatar-paper-on-dark', 'letter'], ring: ['avatar-ring', 'letter'], ringOnDark: ['avatar-ring-on-dark', 'letter'], stackEdge: ['avatar-stack-edge', 'letter'], stackEdgeOnDark: ['avatar-stack-edge-on-dark', 'letter'] },
-  card: { radius: ['card-radius', 'radius'], radiusSecond: ['card-radius-second', 'radius'], padding: ['card-padding', 'steps'], edgeInk: ['card-edge-ink', 'letter'], edge: ['card-edge', 'wash'], hoverEdge: ['card-hover-edge', 'letter'], paper: ['card-paper', 'letter'], focus: ['card-focus', 'letter'], paperOnDark: ['card-paper-on-dark', 'letter'], inkOnDark: ['card-ink-on-dark', 'letter'] },
+  card: { radius: ['card-radius', 'radius'], radiusSecond: ['card-radius-second', 'radius'], padding: ['card-padding', 'steps'], edgeInk: ['card-edge-ink', 'letter'], edge: ['card-edge', 'wash'], hoverEdge: ['card-hover-edge', 'letter'], paper: ['card-paper', 'letter'], focus: ['card-focus', 'letter'], paperOnDark: ['card-paper-on-dark', 'letter'], inkOnDark: ['card-ink-on-dark', 'letter'], artSize: ['card-art-size', 'percent'], artEdge: ['card-art-edge', 'steps'], artMove: ['card-art-move', 'steps'] },
   tooltip: { ink: ['tooltip-ink', 'letter'], paper: ['tooltip-paper', 'letter'], radius: ['tooltip-radius', 'radius'], delay: ['tooltip-delay', 'time'] },
   modal: { ink: ['modal-ink', 'letter'], paper: ['modal-paper', 'letter'], scrim: ['modal-scrim', 'letter'], scrimWash: ['modal-scrim-wash', 'wash'], radius: ['modal-radius', 'radius'] },
 }
@@ -218,6 +218,7 @@ for (const [name, keys] of Object.entries(components)) {
   for (const [k, v] of Object.entries(cfg[name])) {
     const [variable, kind] = keys[k]
     if (kind === 'time') { if (typeof v !== 'string' || !/^\d*\.?\d+m?s$/.test(v)) fail(`${name}.${k} is a time such as '0.3s' or '300ms'. Got ${JSON.stringify(v)}`) }
+    else if (kind === 'percent') { if (!(typeof v === 'number' && v >= 100 && v <= 300)) fail(`${name}.${k} is a percentage of the height of the card, from 100 to 300, for example 154. Got ${JSON.stringify(v)}`) }
     else if (kind === 'steps') { if (!(typeof v === 'number' && v >= 0 && v <= 12)) fail(`${name}.${k} is a number of steps of 8px, from 0 to 12, for example 3 (24px). Got ${JSON.stringify(v)}`) }
     else if (kind === 'wash') { if (!(typeof v === 'number' && v >= 0 && v <= 1)) fail(`${name}.${k} is an opacity from 0 to 1, for example 0.1. Got ${JSON.stringify(v)}`) }
     else if (kind === 'radius') { if (typeof v !== 'string' || !/^[a-z]+$/.test(v)) fail(`${name}.${k} is a key of your radius, for example 'c' or 'full'. Got ${JSON.stringify(v)}`) }
