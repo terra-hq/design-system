@@ -294,7 +294,7 @@ a primary, b secondary, c tertiary. Sizes are modifiers: --small, --medium, --la
 
 ### Card
 
-The box of a card: put anything inside. b has no padding. --second: 20px corners; --third: the Noche card; c--card-wrapper-c is the card with art: the box of a plus a colour that shows as a thin crescent on the left edge, the last child `c--card-wrapper-c__artwork` with an `f--color-*` class of the six accents (`f--color-h`); on a link or a button the circle moves a little on hover. On a and b `__artwork` is the Terraform trio.
+The box of a card: put anything inside. b has no padding. --second: 20px corners; --third: the Noche card; c--card-wrapper-c is the card with art: the box of a plus a colour that shows as a thin crescent on the right edge, the last child `c--card-wrapper-c__artwork` with an `f--color-*` class of the six accents (`f--color-h`); on a link or a button the circle moves a little on hover (the only hover: the edge does not change) and a `c--link-b` or `c--link-d` inside fades with it. On a and b `__artwork` is the Terraform trio.
 
 `c--card-wrapper-a` `c--card-wrapper-b` `c--card-wrapper-c` `c--card-wrapper-c__artwork`
 

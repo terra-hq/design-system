@@ -152,15 +152,16 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
     padding: 0;
 }
 
-// c--card-wrapper-c: the card with art, as g--card-03 of terrahq.com turned to the left. It is the box of c--card-wrapper-a (the same padding, space between children,
-// edge, corners and hover) plus the art: a colour that shows only as a thin crescent along the left edge. The colour is the `__artwork` child, which takes it from an
-// f--color-* class (the six accents, f--color-d to i); inside it a circle in the paper colour, $card-art-size of the height of the card, leaves the colour in the
-// corners. __artwork is out of the flow and behind everything, so put it as the LAST child in the HTML (the space between the others reads `> * + *`; margin 0 beats
-// that rule). On a card that is a link or a button the circle moves $card-art-move to the right on hover and focus; on any other card it stays still. The text sits
-// $card-art-edge steps more to the right, clear of the crescent. It combines with --second, not with --third. Here __artwork is the colour, not the Terraform trio.
+// c--card-wrapper-c: the card with art, as c--card-c of terrahq.com. It is the box of c--card-wrapper-a (the same padding, space between children, edge, corners)
+// plus the art: a colour that shows only as a thin crescent along the RIGHT edge. The colour is the `__artwork` child, which takes it from an f--color-* class (the
+// six accents, f--color-d to i); inside it a circle in the paper colour, $card-art-size of the height of the card, leaves the colour in the corners. __artwork is out
+// of the flow and behind everything, so put it as the LAST child in the HTML (the space between the others reads `> * + *`; margin 0 beats that rule). On a card that
+// is a link or a button the circle moves $card-art-move to the left on hover and focus: that is the ONLY hover (the edge does not change) and a link of the card
+// (c--link-b or c--link-d, as a span: the card is the link) fades with it. On any other card everything stays still. The text keeps the left; there is more padding
+// on the right, clear of the crescent. It combines with --second, not with --third. Here __artwork is the colour, not the Terraform trio.
 .c--card-wrapper-c {
     @extend .u--overflow-hidden;
-    padding-left: $measure * ($card-padding + 2.5);
+    padding-right: $measure * ($card-padding + 2.5);
 
     &__artwork {
         top: 0;
@@ -177,7 +178,7 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
             content: "";
             position: absolute;
             top: 50%;
-            left: $measure * $card-art-edge;
+            right: $measure * $card-art-edge;
             width: 400cqw;
             height: $card-art-size * 1cqh;
             border-radius: math.div($card-art-size, 2) * 1cqh;
@@ -194,11 +195,24 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
 
     @include on-tag("a[href]", "button") {
         &:focus-visible .c--card-wrapper-c__artwork::before {
-            transform: translate($measure * $card-art-move, -50%);
+            transform: translate($measure * -$card-art-move, -50%);
         }
         @media (hover: hover) {
+            // after the shared hover above: the edge keeps its colour, the circle moving is the only hover
+            &:hover {
+                border-color: rgba(pick($card-edge-ink), $card-edge);
+            }
             &:hover .c--card-wrapper-c__artwork::before {
-                transform: translate($measure * $card-art-move, -50%);
+                transform: translate($measure * -$card-art-move, -50%);
+            }
+        }
+        // a link of the card (a span: the card is the link) fades with the card, as it does on its own hover
+        &:focus-visible :is(.c--link-b, .c--link-d) {
+            opacity: $link-hover-fade;
+        }
+        @media (hover: hover) {
+            &:hover :is(.c--link-b, .c--link-d) {
+                opacity: $link-hover-fade;
             }
         }
     }

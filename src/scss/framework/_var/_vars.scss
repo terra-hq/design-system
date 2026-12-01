@@ -253,8 +253,8 @@ $card-focus: f !default; // the focus ring of a card that is a link or a button
 $card-paper-on-dark: a !default; // the fill of --third, the highlighted card
 $card-ink-on-dark: b !default; // the text of --third; its edge is this colour at 18% and on hover
 $card-art-size: 154 !default; // c--card-wrapper-c: the circle of the art, as a percentage of the height of the card (154 leaves the colour thin in the middle and wider in the corners)
-$card-art-edge: 1 !default; // c--card-wrapper-c: how far the circle starts from the left edge, in steps of $measure (1 is 8px)
-$card-art-move: 0.625 !default; // c--card-wrapper-c: how far the circle moves to the right on hover and focus, in steps of $measure (0.625 is 5px)
+$card-art-edge: 1 !default; // c--card-wrapper-c: how far the circle starts from the right edge, in steps of $measure (1 is 8px)
+$card-art-move: 0.625 !default; // c--card-wrapper-c: how far the circle moves to the left on hover and focus, in steps of $measure (0.625 is 5px)
 
 // What a design decision can change in the menu (c--menu-a, c--menu-b). Set it from terra.config.js with `menu`.
 $menu-ink: a !default; // text and icons; on c--menu-b the Noche panel
