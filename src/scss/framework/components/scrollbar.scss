@@ -1,0 +1,58 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+
+// c--scrollbar-a: the look of @andresclua/scrollbar (its default class). The package only paints it: the project installs the library and
+// starts it with `width: null` (the size comes from here), and does not load the library's style.css. Kept simple: a thin bar that is
+// faint and turns to full ink on hover and while dragging. The colours are the ones of the surface (currentColor).
+//
+//   <div class="c--scrollbar-a" style="max-height: 20rem">   it needs a height (or a width for axis: 'x')
+//     <div class="c--scrollbar-a__content">…</div>
+//   </div>
+//
+// The library draws c--scrollbar-a__track--y / --x and c--scrollbar-a__thumb inside the block, and sets --is-active and --is-dragging on it.
+// Its layout rules are in :where(), so these win without a fight.
+
+$scrollbar-size: $measure * 0.5; // 4px
+
+.c--scrollbar-a {
+    --scrollbar-width: #{$scrollbar-size};
+
+    // the content scrolls with the keyboard too: show where the focus is
+    &__content:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+    &__track--y,
+    &__track--x {
+        border-radius: 999px;
+        background: color-mix(in srgb, currentColor 6%, transparent);
+        transition: opacity $time-b $ease-standard-a;
+    }
+    &__track--y {
+        width: $scrollbar-size;
+    }
+    &__track--x {
+        height: $scrollbar-size;
+    }
+    &__thumb {
+        border-radius: 999px;
+        background: color-mix(in srgb, currentColor 30%, transparent);
+        cursor: grab;
+        transition: background-color $time-b $ease-standard-a;
+
+        &:hover {
+            background: currentColor;
+        }
+    }
+    &--is-dragging &__thumb {
+        background: currentColor;
+        cursor: grabbing;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__track--y,
+        &__track--x,
+        &__thumb {
+            transition: none;
+        }
+    }
+}

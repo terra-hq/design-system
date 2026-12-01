@@ -31,5 +31,11 @@ export const PACKAGE_MODIFIERS = new Set([
 export const ICON_TYPES = new Set(['archive', 'arrow-left', 'arrow-right', 'calendar', 'check', 'chevron-down', 'chevron-left', 'chevron-right', 'close', 'copy', 'download', 'duplicate', 'external', 'info', 'mail', 'menu', 'more', 'pencil', 'plus', 'search', 'share', 'trash'])
 export const TERRAFORM_SHAPES = new Set(['boba', 'diana', 'ebb', 'forma', 'gollum', 'infinito', 'melos', 'mendia', 'mistyk', 'prismo', 'punky', 'stanley'])
 
+// Elements a library generates, accepted only in the component that dresses it (0.26.0): @andresclua/scrollbar draws
+// c--scrollbar-a__track--y, __track--x, __thumb and --is-dragging itself, and the names cannot change without forking it.
+export const LIBRARY_ELEMENTS = { scrollbar: new Set(['track', 'thumb']) }
+// and the modifier it sets while the thumb is dragged (its draggingClass); --is-active is already a reserved word
+export const LIBRARY_MODIFIERS = { scrollbar: new Set(['is-dragging']) }
+
 // Terra's stylelint: the nesting of a selector is at most five names.
 export const MAX_DEPTH = 5

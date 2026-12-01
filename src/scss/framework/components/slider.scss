@@ -1,0 +1,263 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "./helpers" as *;
+
+// c--slider-a, b and c: the look of a SliderKit slider (@andresclua/sliderkit and @andresclua/sliderkit-plugins). The package only dresses it: the
+// project installs SliderKit and starts it. The HTML is the same for the three letters; the letter only places the arrows and the dots:
+//   a  the dots on the left and the arrows on the right, under the slides.
+//   b  centred under the slides: the previous arrow, the dots, the next arrow.
+//   c  the arrows on the sides of the slides, centred in height; the dots centred under them.
+//
+//   <div class="c--slider-a">
+//     <div class="c--slider-a__wrapper">                  what SliderKit moves; the slides go straight inside
+//       <div class="c--slider-a__item">…</div>
+//     </div>
+//     <div class="c--slider-a__ft">
+//       <div class="c--slider-a__ft__list-group"></div>   the dots: pagination({ container: this })
+//       <div class="c--slider-a__ft__wrapper"></div>      the arrows: arrows({ container: this })
+//     </div>
+//   </div>
+//
+// Only arrows or only dots: load one plugin and leave the other slot out (or empty: an empty slot takes no room).
+// SliderKit wraps __wrapper in .sliderkit__outer and draws .sliderkit__pagination-bullet and .sliderkit__arrow buttons: they are dressed here,
+// inside the block, so nothing leaks to another SliderKit on the page. The colours are the ones of the surface (currentColor), as in the stepper.
+// Plain properties, no @extend: an @extend of a utility would add this block to a frozen rule.
+
+$slider-arrow-size: $measure * 5; // 40px, the icon button of the system
+$slider-dot-size: $measure; // 8px
+$slider-dot-active: $measure * 3; // 24px
+
+@function slider-ink($percent) {
+    @return color-mix(in srgb, currentColor #{$percent}, transparent);
+}
+
+// written with & so every rule weighs one class: the letter overrides it below, in order
+@mixin slider-base($b) {
+    // what SliderKit needs to work (its own SCSS, here so the project does not import it)
+    .sliderkit__outer {
+        position: relative;
+        min-width: 0;
+    }
+    .sliderkit__overflow {
+        position: relative;
+        overflow: hidden;
+    }
+    .sliderkit--horizontal {
+        display: flex;
+        touch-action: pan-y;
+    }
+    .sliderkit {
+        user-select: none;
+        will-change: transform;
+    }
+    .sliderkit__item {
+        flex-shrink: 0;
+    }
+    .sliderkit__live,
+    .sliderkit__visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    // the slides: a <ul> or a <div> (a list resets its bullets), and a slide never forces the slider wider
+    &__wrapper {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    &__item {
+        min-width: 0;
+    }
+
+    // the bar under the slides
+    &__ft {
+        display: flex;
+        align-items: center;
+        gap: $measure * 2;
+        min-width: 0;
+    }
+    &__ft__list-group:empty,
+    &__ft__wrapper:empty {
+        display: none;
+    }
+
+    // the dots
+    .sliderkit__pagination {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $measure;
+    }
+    .sliderkit__pagination-bullet {
+        width: $slider-dot-size;
+        height: $slider-dot-size;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: slider-ink(25%);
+        color: inherit; // a button does not inherit the colour of the surface
+        cursor: pointer;
+        transition:
+            width $time-b $ease-standard-a,
+            background-color $time-b $ease-standard-a;
+
+        &:hover {
+            background: slider-ink(50%);
+        }
+        &--active,
+        &--active:hover {
+            width: $slider-dot-active;
+            background: currentColor;
+        }
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+    }
+
+    // the arrows: the icon button of the system, drawn by SliderKit
+    .sliderkit__arrows {
+        display: flex;
+        gap: $measure;
+    }
+    .sliderkit__arrow {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: $slider-arrow-size;
+        height: $slider-arrow-size;
+        margin: 0;
+        padding: 0;
+        border: 1px solid slider-ink(20%);
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        transition:
+            border-color $time-b $ease-standard-a,
+            opacity $time-b $ease-standard-a;
+
+        svg {
+            width: $measure * 2.5;
+            height: $measure * 2.5;
+        }
+        &:hover {
+            border-color: currentColor;
+        }
+        &:active {
+            transform: scale(0.98);
+        }
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+        &:disabled,
+        &.sliderkit__arrow--disabled {
+            opacity: 0.4;
+            border-color: slider-ink(20%);
+            cursor: default;
+            transform: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sliderkit__pagination-bullet,
+        .sliderkit__arrow {
+            transition: none;
+        }
+    }
+}
+
+// a: the dots on the left, the arrows on the right
+.c--slider-a {
+    display: flex;
+    flex-direction: column;
+    gap: $measure * 2;
+    min-width: 0;
+    @include slider-base(".c--slider-a");
+
+    &__ft {
+        justify-content: space-between;
+    }
+    &__ft__wrapper {
+        margin-left: auto;
+    }
+}
+
+// b: centred, the previous arrow before the dots and the next one after them
+.c--slider-b {
+    display: flex;
+    flex-direction: column;
+    gap: $measure * 2;
+    min-width: 0;
+    @include slider-base(".c--slider-b");
+
+    &__ft {
+        justify-content: center;
+    }
+    // the arrows slot lets its two buttons sit on each side of the dots
+    &__ft__wrapper,
+    &__ft__wrapper .sliderkit__arrows {
+        display: contents;
+    }
+    .sliderkit__arrow--prev {
+        order: -1;
+    }
+}
+
+// c: the arrows on the sides of the slides. The block is a grid of two rows; the bar lets its slots out (display: contents), the arrows slot
+// goes up to the row of the slides and the dots stay centred under it.
+.c--slider-c {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: $measure * 2;
+    min-width: 0;
+    @include slider-base(".c--slider-c");
+
+    > .sliderkit__outer,
+    &__wrapper {
+        grid-row: 1;
+        grid-column: 1;
+    }
+    &__ft {
+        display: contents;
+    }
+    &__ft__list-group {
+        display: flex;
+        grid-row: 2;
+        grid-column: 1;
+        justify-content: center;
+    }
+    &__ft__wrapper {
+        z-index: 1;
+        grid-row: 1;
+        grid-column: 1;
+        align-self: center;
+        pointer-events: none;
+    }
+    .sliderkit__arrows {
+        justify-content: space-between;
+        padding: 0 $measure * 1.5;
+    }
+    .sliderkit__arrow {
+        border-color: transparent;
+        background: pick(b);
+        color: pick(a);
+        box-shadow: 0 2px 8px color-mix(in srgb, #{pick(a)} 12%, transparent);
+        pointer-events: auto;
+
+        &:hover {
+            border-color: pick(a);
+        }
+        &:disabled,
+        &.sliderkit__arrow--disabled {
+            border-color: transparent;
+        }
+    }
+}

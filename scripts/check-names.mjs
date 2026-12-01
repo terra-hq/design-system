@@ -2,7 +2,7 @@
 // It reads the compiled CSS and not the SCSS on purpose: the SCSS builds names with interpolation (`.c--alert-#{$letter}__content`), which a
 // linter of the source cannot see.
 import { readFileSync } from 'node:fs'
-import { ELEMENTS, MODIFIERS, PACKAGE_MODIFIERS, ICON_TYPES, TERRAFORM_SHAPES, MAX_DEPTH } from './reserved-names.mjs'
+import { ELEMENTS, MODIFIERS, PACKAGE_MODIFIERS, ICON_TYPES, TERRAFORM_SHAPES, LIBRARY_ELEMENTS, LIBRARY_MODIFIERS, MAX_DEPTH } from './reserved-names.mjs'
 
 const read = f => readFileSync(new URL(`../dist/${f}`, import.meta.url), 'utf8')
 const css = ['style.css', 'icons.css', 'terraforms.css'].map(read).join('\n')
@@ -19,10 +19,10 @@ for (const n of names) {
   for (const [, sep, word] of parts) {
     if (sep === '__') {
       depth++
-      if (!ELEMENTS.has(word)) problems.push(`${n}: __${word} is not a reserved element`)
+      if (!ELEMENTS.has(word) && !LIBRARY_ELEMENTS[comp]?.has(word)) problems.push(`${n}: __${word} is not a reserved element`)
     } else {
       const ok = MODIFIERS.has(word) || PACKAGE_MODIFIERS.has(word) || /^[a-z]$/.test(word) // a single letter is a variant: c--pill-a--d
-        || (comp === 'icon' && ICON_TYPES.has(word)) || (comp === 'terraform' && TERRAFORM_SHAPES.has(word))
+        || LIBRARY_MODIFIERS[comp]?.has(word) || (comp === 'icon' && ICON_TYPES.has(word)) || (comp === 'terraform' && TERRAFORM_SHAPES.has(word))
       if (!ok) problems.push(`${n}: --${word} is not on the list of modifiers`)
     }
   }
