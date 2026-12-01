@@ -1,0 +1,244 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities";
+@use "@scss/framework/foundation/foundation";
+@use "./helpers" as *;
+
+// c--stepper-a, b and c: the steps of a flow (1, 2, 3) as circles joined by a line. It only shows where you are: moving between steps is the
+// page's script (Next and Back are buttons of the page, not of the stepper). It replaced c--wizard-a and b in 0.25.0.
+// THE COLOURS ARE THE ONES OF THE SURFACE (currentColor), as in the tabs: on a Noche surface, with f--color-b on it, the circles, the line and the text
+// are white. There is no version for dark. A project can fix one colour with `stepper.ink`.
+// The letter is the direction:
+//   a  horizontal: every step takes the same width, the circle on top and the text under it.
+//   b  vertical: the circle on the left, the text on its right, the line goes down to the next circle.
+//   c  changes with its container: vertical when the container is narrower than 560px, horizontal from 560px. It is a <div> (the container, since
+//      a container cannot measure itself) with the <ol> inside as __list-group.
+//
+//   <ol class="c--stepper-a">                      (or c--stepper-b)
+//     <li class="c--stepper-a__item">
+//       <span class="c--stepper-a__icon" aria-hidden="true">1</span>
+//       <span class="c--stepper-a__title">Account</span>
+//       <span class="c--stepper-a__content">Your name and email</span>
+//     </li>
+//     <li class="c--stepper-a__item" aria-current="step">…</li>
+//     <li class="c--stepper-a__item">…</li>
+//   </ol>
+//
+//   <div class="c--stepper-c">
+//     <ol class="c--stepper-c__list-group">
+//       <li class="c--stepper-c__item">…the same three spans, with c--stepper-c__…</li>
+//     </ol>
+//   </div>
+// Only the current step is marked, with aria-current="step"; the ones before it are done (a tinted circle and a solid line, with `:has()`), the ones after
+// it are to do (an outlined circle and a faint line).
+// The layouts are written with plain properties, not @extend: c uses them inside @container, where @extend of an outer selector is not allowed.
+// the diameter of the circle is a number of steps of $measure (4 is 32px); `stepper.circle` sets it
+$stepper-circle-size: $measure * $stepper-circle;
+$stepper-ink-color: if($stepper-ink, pick($stepper-ink), currentColor);
+@function ink($percent) {
+    @return color-mix(in srgb, #{$stepper-ink-color} #{$percent}, transparent);
+}
+
+// the circle, the same in all: to do is outlined, done is tinted, current is outlined with a ring
+@mixin stepper-icon {
+    @extend .f--font-e;
+    @extend .u--display-flex;
+    @extend .u--flex-none;
+    @extend .u--align-items-center;
+    @extend .u--justify-content-center;
+    @extend .u--font-medium;
+    box-sizing: border-box;
+    width: $stepper-circle-size;
+    height: $stepper-circle-size;
+    border: 2px solid ink(45%);
+    border-radius: 50%;
+    background: transparent;
+    color: ink(70%);
+    transition:
+        background-color $time-b $ease-standard-a,
+        border-color $time-b $ease-standard-a,
+        color $time-b $ease-standard-a;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// the list itself
+@mixin stepper-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: $stepper-ink-color;
+}
+
+// a step: position for the line, and the states read from the order. $b is the block ('.c--stepper-a').
+@mixin stepper-item($b) {
+    @extend .u--position-relative;
+    @extend .u--min-width-0;
+
+    &:has(~ [aria-current="step"]) #{$b}__icon {
+        border-color: $stepper-ink-color;
+        background: ink(14%);
+        color: $stepper-ink-color;
+    }
+    &[aria-current="step"] #{$b}__icon {
+        border-color: $stepper-ink-color;
+        color: $stepper-ink-color;
+        font-weight: 700;
+        box-shadow: 0 0 0 $measure * 0.5 ink(14%);
+    }
+    &[aria-current="step"] #{$b}__title,
+    &:has(~ [aria-current="step"]) #{$b}__title {
+        color: $stepper-ink-color;
+    }
+}
+
+// the text of a step
+@mixin stepper-text($b) {
+    #{$b}__icon {
+        @include stepper-icon;
+    }
+    #{$b}__title {
+        @extend .f--font-e;
+        @extend .u--font-medium;
+        color: ink(70%);
+    }
+    #{$b}__content {
+        @extend .f--font-f;
+        color: ink(70%);
+    }
+}
+
+// HORIZONTAL: on the list and on a step
+@mixin stepper-horizontal-list {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+@mixin stepper-horizontal-item($b) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: $measure * 0.5;
+    padding: 0 $measure;
+    text-align: center;
+
+    #{$b}__title {
+        display: block;
+        min-height: 0;
+    }
+    // the line that arrives from the step before, between the two circles
+    & + &::before {
+        content: "";
+        position: absolute;
+        top: calc(#{$stepper-circle-size} / 2 - #{$stepper-line} / 2);
+        right: calc(50% + #{$stepper-circle-size} / 2 + #{$measure});
+        left: calc(-50% + #{$stepper-circle-size} / 2 + #{$measure});
+        height: $stepper-line;
+        background: ink(20%);
+    }
+    // reached: the current step and the ones before it
+    &[aria-current="step"]::before,
+    &:has(~ [aria-current="step"])::before {
+        background: $stepper-ink-color;
+    }
+    // c: the line of the vertical layout is off when it turns horizontal
+    &:not(:last-child)::after {
+        content: none;
+    }
+}
+
+// VERTICAL: the circle in the first column, the title beside it (centred on the circle), the description under the title
+@mixin stepper-vertical-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+@mixin stepper-vertical-item($b) {
+    display: grid;
+    grid-template-columns: $stepper-circle-size minmax(0, 1fr);
+    column-gap: $measure * 1.5;
+    align-items: start;
+    padding: 0 0 $measure * 3;
+    text-align: left;
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+    #{$b}__icon {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    #{$b}__title {
+        display: flex;
+        grid-column: 2;
+        align-items: center;
+        min-height: $stepper-circle-size;
+    }
+    #{$b}__content {
+        grid-column: 2;
+    }
+    // the line that leaves the circle down to the next one: it grows with the text of the step
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: calc(#{$stepper-circle-size} + #{$measure * 0.5});
+        bottom: $measure * 0.5;
+        left: calc(#{$stepper-circle-size} / 2 - #{$stepper-line} / 2);
+        width: $stepper-line;
+        background: ink(20%);
+    }
+    &:has(~ [aria-current="step"])::after {
+        background: $stepper-ink-color;
+    }
+}
+
+// a: horizontal
+.c--stepper-a {
+    @include stepper-list;
+    @include stepper-horizontal-list;
+    @include stepper-text(".c--stepper-a");
+
+    &__item {
+        @include stepper-item(".c--stepper-a");
+        @include stepper-horizontal-item(".c--stepper-a");
+    }
+}
+
+// b: vertical
+.c--stepper-b {
+    @include stepper-list;
+    @include stepper-vertical-list;
+    @include stepper-text(".c--stepper-b");
+
+    &__item {
+        @include stepper-item(".c--stepper-b");
+        @include stepper-vertical-item(".c--stepper-b");
+    }
+}
+
+// c: vertical below 560px of its container, horizontal from 560px
+.c--stepper-c {
+    // no colour here: `color: currentColor` on the element that is the container makes Chrome resolve the color-mix() of the circles as solid ink.
+    // The list sets it.
+    container-type: inline-size;
+    @include stepper-text(".c--stepper-c");
+
+    &__list-group {
+        @include stepper-list;
+        @include stepper-vertical-list;
+    }
+    &__item {
+        @include stepper-item(".c--stepper-c");
+        @include stepper-vertical-item(".c--stepper-c");
+    }
+    @container (min-width: 560px) {
+        &__list-group {
+            @include stepper-horizontal-list;
+        }
+        &__item {
+            @include stepper-horizontal-item(".c--stepper-c");
+        }
+    }
+}

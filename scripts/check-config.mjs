@@ -23,7 +23,8 @@ const refused = (name, cfg) => { if (build(name, cfg).ok) fails.push(`${name} mu
 refused('colour-on-radius', { menu: { radius: 'colors.a' } })
 refused('radius-on-colour', { menu: { ink: 'radius.c' } })
 refused('key-not-in-palette', { colors: { a: '#000', b: '#fff' }, menu: { ink: 'colors.z' } })
-refused('wizard-circle-in-pixels', { wizard: { circle: 40 } }) // the circle is a number of steps of 8px (measure), 3 to 8
-if (!build('wizard-circle-steps', { wizard: { circle: 5 } }).css.includes('width:2.5rem')) fails.push('wizard.circle: 5 must be 5 steps of measure (2.5rem)')
+refused('stepper-circle-in-pixels', { stepper: { circle: 40 } }) // the circle is a number of steps of 8px (measure), 3 to 8
+if (!/\.c--stepper-a__icon[^{]*\{[^}]*width:2\.5rem/.test(build('stepper-circle-steps', { stepper: { circle: 5 } }).css)) fails.push('stepper.circle: 5 must be 5 steps of measure (2.5rem)')
+refused('wizard-key-renamed', { wizard: { circle: 4 } }) // 0.25.0: the key is stepper
 if (fails.length) { console.error('check-config failed:\n- ' + fails.join('\n- ')); process.exit(1) }
-console.log("ok: 'colors.a' and 'a' build the same CSS, 3 wrong prefixes refused, wizard.circle in steps of measure")
+console.log("ok: 'colors.a' and 'a' build the same CSS, 3 wrong prefixes refused, stepper.circle in steps of measure, the wizard key refused")

@@ -108,11 +108,11 @@ $segment-ink: a !default; // the label of the options that are not chosen, at 70
 $segment-ink-on-dark: b !default; // the same on a dark surface (and the translucent track). Set it with `segment.inkOnDark`
 $segment-radius: full !default; // the corners of the track and of the options: a key of `radius`. Set it with `segment.radius`
 
-// * WIZARD
-// What a design decision can change in the wizard (c--wizard-a and b). Set it from terra.config.js with `wizard`: { ink, circle, line }.
-$wizard-ink: null !default; // a letter of the palette that fixes the colour of the circles, the line and the text; null = the colour of the surface (currentColor). Set it with `wizard.ink`
-$wizard-circle: 4 !default; // the diameter of the circle in steps of $measure (4 is 32px). Set it with `wizard.circle`, a whole number from 3 to 8
-$wizard-line: 2px !default; // the thickness of the line between the circles. Set it with `wizard.line`, a number of pixels from 1 to 4
+// * STEPPER
+// What a design decision can change in the stepper (c--stepper-a, b and c). Set it from terra.config.js with `stepper`: { ink, circle, line }.
+$stepper-ink: null !default; // a letter of the palette that fixes the colour of the circles, the line and the text; null = the colour of the surface (currentColor). Set it with `stepper.ink`
+$stepper-circle: 4 !default; // the diameter of the circle in steps of $measure (4 is 32px). Set it with `stepper.circle`, a whole number from 3 to 8
+$stepper-line: 2px !default; // the thickness of the line between the circles. Set it with `stepper.line`, a number of pixels from 1 to 4
 
 // * SIDEBAR
 // What a design decision can change in the sidebar (c--sidebar-a). Set it from terra.config.js with `sidebar`: { dot, ink, paper, inkOnDark, paperOnDark, radius }.

@@ -110,14 +110,15 @@ if (cfg.segment) {
   for (const [k, v] of Object.entries(cfg.segment)) if (!(k === 'radius' ? /^[a-z]+$/ : /^[a-z]$/).test(v)) fail(`segment.${k} is ${k === 'radius' ? 'a key of your radius, for example \'c\' or \'full\'' : 'a letter of your palette, for example \'n\''}. Got ${v}`)
   for (const [k, v] of Object.entries(cfg.segment)) vars.push(`$${keys[k]}: ${v}`)
 }
-if (cfg.wizard) {
-  const keys = { ink: 'wizard-ink', circle: 'wizard-circle', line: 'wizard-line' }
-  const bad = Object.keys(cfg.wizard).filter(k => !keys[k])
-  if (bad.length) fail(`wizard takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
-  for (const k of ['ink']) if (k in cfg.wizard && !/^[a-z]$/.test(cfg.wizard[k])) fail(`wizard.${k} is a letter of your palette, for example 'a'. Got ${JSON.stringify(cfg.wizard[k])}`)
+if (cfg.wizard) fail('wizard is now stepper (c--stepper-a, b and c replaced c--wizard-a and b in 0.25.0). Rename the key to stepper.')
+if (cfg.stepper) {
+  const keys = { ink: 'stepper-ink', circle: 'stepper-circle', line: 'stepper-line' }
+  const bad = Object.keys(cfg.stepper).filter(k => !keys[k])
+  if (bad.length) fail(`stepper takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
+  for (const k of ['ink']) if (k in cfg.stepper && !/^[a-z]$/.test(cfg.stepper[k])) fail(`stepper.${k} is a letter of your palette, for example 'a'. Got ${JSON.stringify(cfg.stepper[k])}`)
   const range = { circle: [3, 8], line: [1, 4] }
-  for (const [k, [lo, hi]] of Object.entries(range)) if (k in cfg.wizard && !(Number.isInteger(cfg.wizard[k]) && cfg.wizard[k] >= lo && cfg.wizard[k] <= hi)) fail(`wizard.${k} is ${k === 'circle' ? 'a number of steps of 8px (4 is 32px)' : 'a number of pixels'} from ${lo} to ${hi}. Got ${JSON.stringify(cfg.wizard[k])}`)
-  for (const [k, v] of Object.entries(cfg.wizard)) vars.push(`$${keys[k]}: ${typeof v === 'number' && k !== 'circle' ? v + 'px' : v}`)
+  for (const [k, [lo, hi]] of Object.entries(range)) if (k in cfg.stepper && !(Number.isInteger(cfg.stepper[k]) && cfg.stepper[k] >= lo && cfg.stepper[k] <= hi)) fail(`stepper.${k} is ${k === 'circle' ? 'a number of steps of 8px (4 is 32px)' : 'a number of pixels'} from ${lo} to ${hi}. Got ${JSON.stringify(cfg.stepper[k])}`)
+  for (const [k, v] of Object.entries(cfg.stepper)) vars.push(`$${keys[k]}: ${typeof v === 'number' && k !== 'circle' ? v + 'px' : v}`)
 }
 if (cfg.sidebar) {
   const keys = { dot: 'sidebar-dot', ink: 'sidebar-ink', paper: 'sidebar-paper', inkOnDark: 'sidebar-ink-on-dark', paperOnDark: 'sidebar-paper-on-dark', radius: 'sidebar-radius' }
