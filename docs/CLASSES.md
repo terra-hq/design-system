@@ -72,6 +72,8 @@ Only a (Noche) and b (white) are text colors for brand work.
 
 Only a, b and c (Noche, white, Morning Haze) are backgrounds for brand work.
 
+On a card (`c--card-wrapper-a`, `b`, `c`) the only two backgrounds are `c` (Morning Haze) and `m` (the light yellow, the sol tint). The card is white without one, and the utility wins because the card's fill has no weight (0.27.0).
+
 `f--background-a` `f--background-b` `f--background-c` `f--background-d` `f--background-e` `f--background-j` `f--background-k` `f--background-l` `f--background-m` `f--background-n` `f--background-o` `f--background-p`
 
 ### Typography

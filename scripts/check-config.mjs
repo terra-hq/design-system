@@ -25,6 +25,6 @@ refused('radius-on-colour', { menu: { ink: 'radius.c' } })
 refused('key-not-in-palette', { colors: { a: '#000', b: '#fff' }, menu: { ink: 'colors.z' } })
 refused('stepper-circle-in-pixels', { stepper: { circle: 40 } }) // the circle is a number of steps of 8px (measure), 3 to 8
 if (!/\.c--stepper-a__icon[^{]*\{[^}]*width:2\.5rem/.test(build('stepper-circle-steps', { stepper: { circle: 5 } }).css)) fails.push('stepper.circle: 5 must be 5 steps of measure (2.5rem)')
-refused('wizard-key-renamed', { wizard: { circle: 4 } }) // 0.25.0: the key is stepper
+refused('wizard-circle-in-pixels', { wizard: { circle: 40 } }) // the wizard key is kept next to stepper (0.27.0)
 if (fails.length) { console.error('check-config failed:\n- ' + fails.join('\n- ')); process.exit(1) }
-console.log("ok: 'colors.a' and 'a' build the same CSS, 3 wrong prefixes refused, stepper.circle in steps of measure, the wizard key refused")
+console.log("ok: 'colors.a' and 'a' build the same CSS, 3 wrong prefixes refused, stepper.circle and wizard.circle in steps of measure")
