@@ -108,6 +108,26 @@ $segment-ink: a !default; // the label of the options that are not chosen, at 70
 $segment-ink-on-dark: b !default; // the same on a dark surface (and the translucent track). Set it with `segment.inkOnDark`
 $segment-radius: full !default; // the corners of the track and of the options: a key of `radius`. Set it with `segment.radius`
 
+// * WIZARD
+// What a design decision can change in the wizard (c--wizard-a and b). Kept next to the stepper (0.27.0) so no app breaks; new work uses c--stepper-*. Set it with `wizard`: { ink, circle, line }.
+$wizard-ink: null !default; // a letter of the palette that fixes the colour of the circles, the line and the text; null = the colour of the surface (currentColor). Set it with `wizard.ink`
+$wizard-circle: 4 !default; // the diameter of the circle in steps of $measure (4 is 32px). Set it with `wizard.circle`, a whole number from 3 to 8
+$wizard-line: 2px !default; // the thickness of the line between the circles. Set it with `wizard.line`, a number of pixels from 1 to 4
+
+// * SCROLLBAR
+// What a design decision can change in the scrollbar (c--scrollbar-a). Set it from terra.config.js with `scrollbar`: { ink, size }.
+$scrollbar-ink: null !default; // a letter of the palette that fixes the colour of the bar and its track; null = the colour of the surface (currentColor). Set it with `scrollbar.ink`
+$scrollbar-size-px: 4 !default; // the thickness of the bar in pixels, without the unit. Set it with `scrollbar.size`, a number from 2 to 12
+$scrollbar-thumb: 30 !default; // % of the ink the bar shows; 100 is the full colour (`scrollbar.thumb` in terra.config.js)
+
+// * SLIDER
+// What a design decision can change in the slider (c--slider-a, b and c). Set it from terra.config.js with `slider`: { ink, arrow, dot, arrowPaper, arrowInk }.
+$slider-ink: null !default; // a letter of the palette that fixes the colour of the dots and of the arrows of a and b; null = the colour of the surface (currentColor). Set it with `slider.ink`
+$slider-arrow: 5 !default; // the diameter of an arrow in steps of $measure (5 is 40px). Set it with `slider.arrow`, a whole number from 4 to 8
+$slider-dot: 8 !default; // the diameter of a dot in pixels, without the unit (the active one is three times as long). Set it with `slider.dot`, a number from 4 to 16
+$slider-arrow-paper: b !default; // c--slider-c: the fill of the arrows, a letter of the palette. Set it with `slider.arrowPaper`
+$slider-arrow-ink: a !default; // c--slider-c: the colour of the arrow and of its shadow, a letter of the palette. Set it with `slider.arrowInk`
+
 // * STEPPER
 // What a design decision can change in the stepper (c--stepper-a, b and c). Set it from terra.config.js with `stepper`: { ink, circle, line }.
 $stepper-ink: null !default; // a letter of the palette that fixes the colour of the circles, the line and the text; null = the colour of the surface (currentColor). Set it with `stepper.ink`

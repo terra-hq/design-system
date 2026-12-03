@@ -16,8 +16,8 @@ const want = [
   [forms, ['forma', 'diana', 'stanley', 'mistyk', 'melos', 'prismo', 'mendia', 'boba', 'ebb', 'gollum', 'punky', 'infinito'].map(n => `c--terraform-a--${n}`)],
 ]
 const missing = want.flatMap(([css, names]) => names.filter(n => !css.includes(`.${n}{`) && !css.includes(`.${n},`) && !css.includes(`.${n}:`) && !css.includes(`.${n}-`) && !css.includes(`.${n}>`) && !css.includes(`.${n} .`)))
-// the stepper replaced the wizard in 0.25.0, and c changes layout with the width of its container
-if (style.includes('c--wizard')) missing.push('c--wizard-* must be gone (the stepper replaced it)')
+// 0.27.0 keeps the wizard next to the stepper; c changes layout with the width of its container
+if (!style.includes('.c--wizard-a')) missing.push('c--wizard-a must stay (kept next to the stepper)')
 if (!/@container\s*\(min-width:\s*560px\)/.test(style)) missing.push('c--stepper-c needs @container (min-width: 560px)')
 // 0.26.0: the slider dresses what SliderKit generates, inside the block
 for (const l of ['a', 'b', 'c']) for (const g of ['sliderkit__arrow', 'sliderkit__pagination-bullet']) if (!style.includes(`.c--slider-${l} .${g}`)) missing.push(`.c--slider-${l} .${g}`)

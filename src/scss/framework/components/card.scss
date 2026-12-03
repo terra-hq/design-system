@@ -73,7 +73,6 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
     box-sizing: border-box;
     border: 1px solid rgba(pick($card-edge-ink), $card-edge);
     border-radius: radius($card-radius, $measure * 2);
-    background: pick($card-paper, b);
     transition: border-color $time-b $ease-standard-a;
 
     // --second: the marketing card, with the rounder corners (20px). Interface cards keep 16px.
@@ -123,6 +122,13 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
+}
+// THE FILL OF A CARD. Written inside :where(), so it weighs nothing: a utility on the card (f--background-c, f--background-m) wins wherever it sits in
+// the file, with no style attribute. Without one, the card is white, as it always was. Only two other fills are brand: Morning Haze (f--background-c) and
+// the light yellow, the sol tint (f--background-m). A card on a Morning Haze page does not stand out in Morning Haze: put it on a white surface. --third
+// keeps its own Noche fill, and the art of c--card-wrapper-c keeps its own colour.
+:where(.c--card-wrapper-a, .c--card-wrapper-b, .c--card-wrapper-c) {
+    background: pick($card-paper, b);
 }
 .c--card-wrapper-a,
 .c--card-wrapper-c {
