@@ -1,4 +1,5 @@
 @use "@scss/framework/_var/_vars.scss" as *;
+@use "./helpers" as *;
 
 // c--scrollbar-a: the look of @andresclua/scrollbar (its default class). The package only paints it: the project installs the library and
 // starts it with `width: null` (the size comes from here), and does not load the library's style.css. Kept simple: a thin bar that is
@@ -11,7 +12,8 @@
 // The library draws c--scrollbar-a__track--y / --x and c--scrollbar-a__thumb inside the block, and sets --is-active and --is-dragging on it.
 // Its layout rules are in :where(), so these win without a fight.
 
-$scrollbar-size: $measure * 0.5; // 4px
+$scrollbar-size: $scrollbar-size-px * 0.0625rem; // 4px
+$scrollbar-color: if($scrollbar-ink, pick($scrollbar-ink), currentColor); // the surface unless `scrollbar.ink` fixes it
 
 .c--scrollbar-a {
     --scrollbar-width: #{$scrollbar-size};
@@ -24,7 +26,7 @@ $scrollbar-size: $measure * 0.5; // 4px
     &__track--y,
     &__track--x {
         border-radius: 999px;
-        background: color-mix(in srgb, currentColor 6%, transparent);
+        background: color-mix(in srgb, #{$scrollbar-color} 6%, transparent);
         transition: opacity $time-b $ease-standard-a;
     }
     &__track--y {
@@ -35,16 +37,16 @@ $scrollbar-size: $measure * 0.5; // 4px
     }
     &__thumb {
         border-radius: 999px;
-        background: color-mix(in srgb, currentColor 30%, transparent);
+        background: color-mix(in srgb, #{$scrollbar-color} 30%, transparent);
         cursor: grab;
         transition: background-color $time-b $ease-standard-a;
 
         &:hover {
-            background: currentColor;
+            background: $scrollbar-color;
         }
     }
     &--is-dragging &__thumb {
-        background: currentColor;
+        background: $scrollbar-color;
         cursor: grabbing;
     }
 

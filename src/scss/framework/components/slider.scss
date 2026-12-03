@@ -22,12 +22,13 @@
 // inside the block, so nothing leaks to another SliderKit on the page. The colours are the ones of the surface (currentColor), as in the stepper.
 // Plain properties, no @extend: an @extend of a utility would add this block to a frozen rule.
 
-$slider-arrow-size: $measure * 5; // 40px, the icon button of the system
-$slider-dot-size: $measure; // 8px
-$slider-dot-active: $measure * 3; // 24px
+$slider-arrow-size: $measure * $slider-arrow; // 40px, the icon button of the system
+$slider-dot-size: $slider-dot * 0.0625rem; // 8px
+$slider-dot-active: $slider-dot * 0.1875rem; // 24px
+$slider-color: if($slider-ink, pick($slider-ink), currentColor); // the surface unless `slider.ink` fixes it
 
 @function slider-ink($percent) {
-    @return color-mix(in srgb, currentColor #{$percent}, transparent);
+    @return color-mix(in srgb, #{$slider-color} #{$percent}, transparent);
 }
 
 // written with & so every rule weighs one class: the letter overrides it below, in order
@@ -111,7 +112,7 @@ $slider-dot-active: $measure * 3; // 24px
         &--active,
         &--active:hover {
             width: $slider-dot-active;
-            background: currentColor;
+            background: $slider-color;
         }
         &:focus-visible {
             outline: 2px solid currentColor;
@@ -148,7 +149,7 @@ $slider-dot-active: $measure * 3; // 24px
             height: $measure * 2.5;
         }
         &:hover {
-            border-color: currentColor;
+            border-color: $slider-color;
         }
         &:active {
             transform: scale(0.98);
@@ -247,13 +248,13 @@ $slider-dot-active: $measure * 3; // 24px
     }
     .sliderkit__arrow {
         border-color: transparent;
-        background: pick(b);
-        color: pick(a);
-        box-shadow: 0 2px 8px color-mix(in srgb, #{pick(a)} 12%, transparent);
+        background: pick($slider-arrow-paper);
+        color: pick($slider-arrow-ink);
+        box-shadow: 0 2px 8px color-mix(in srgb, #{pick($slider-arrow-ink)} 12%, transparent);
         pointer-events: auto;
 
         &:hover {
-            border-color: pick(a);
+            border-color: pick($slider-arrow-ink);
         }
         &:disabled,
         &.sliderkit__arrow--disabled {

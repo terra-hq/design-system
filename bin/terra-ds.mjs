@@ -128,6 +128,23 @@ if (cfg.stepper) {
   for (const [k, [lo, hi]] of Object.entries(range)) if (k in cfg.stepper && !(Number.isInteger(cfg.stepper[k]) && cfg.stepper[k] >= lo && cfg.stepper[k] <= hi)) fail(`stepper.${k} is ${k === 'circle' ? 'a number of steps of 8px (4 is 32px)' : 'a number of pixels'} from ${lo} to ${hi}. Got ${JSON.stringify(cfg.stepper[k])}`)
   for (const [k, v] of Object.entries(cfg.stepper)) vars.push(`$${keys[k]}: ${typeof v === 'number' && k !== 'circle' ? v + 'px' : v}`)
 }
+if (cfg.scrollbar) {
+  const keys = { ink: 'scrollbar-ink', size: 'scrollbar-size-px' }
+  const bad = Object.keys(cfg.scrollbar).filter(k => !keys[k])
+  if (bad.length) fail(`scrollbar takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
+  if ('ink' in cfg.scrollbar && !/^[a-z]$/.test(cfg.scrollbar.ink)) fail(`scrollbar.ink is a letter of your palette, for example 'a'. Got ${JSON.stringify(cfg.scrollbar.ink)}`)
+  if ('size' in cfg.scrollbar && !(Number.isInteger(cfg.scrollbar.size) && cfg.scrollbar.size >= 2 && cfg.scrollbar.size <= 12)) fail(`scrollbar.size is a number of pixels from 2 to 12. Got ${JSON.stringify(cfg.scrollbar.size)}`)
+  for (const [k, v] of Object.entries(cfg.scrollbar)) vars.push(`$${keys[k]}: ${v}`)
+}
+if (cfg.slider) {
+  const keys = { ink: 'slider-ink', arrow: 'slider-arrow', dot: 'slider-dot', arrowPaper: 'slider-arrow-paper', arrowInk: 'slider-arrow-ink' }
+  const bad = Object.keys(cfg.slider).filter(k => !keys[k])
+  if (bad.length) fail(`slider takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
+  for (const k of ['ink', 'arrowPaper', 'arrowInk']) if (k in cfg.slider && !/^[a-z]$/.test(cfg.slider[k])) fail(`slider.${k} is a letter of your palette, for example 'a'. Got ${JSON.stringify(cfg.slider[k])}`)
+  const range = { arrow: [4, 8], dot: [4, 16] }
+  for (const [k, [lo, hi]] of Object.entries(range)) if (k in cfg.slider && !(Number.isInteger(cfg.slider[k]) && cfg.slider[k] >= lo && cfg.slider[k] <= hi)) fail(`slider.${k} is ${k === 'arrow' ? 'a number of steps of 8px (5 is 40px)' : 'a number of pixels'} from ${lo} to ${hi}. Got ${JSON.stringify(cfg.slider[k])}`)
+  for (const [k, v] of Object.entries(cfg.slider)) vars.push(`$${keys[k]}: ${v}`)
+}
 if (cfg.sidebar) {
   const keys = { dot: 'sidebar-dot', ink: 'sidebar-ink', paper: 'sidebar-paper', inkOnDark: 'sidebar-ink-on-dark', paperOnDark: 'sidebar-paper-on-dark', radius: 'sidebar-radius' }
   const bad = Object.keys(cfg.sidebar).filter(k => !keys[k])
