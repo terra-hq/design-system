@@ -129,11 +129,12 @@ if (cfg.stepper) {
   for (const [k, v] of Object.entries(cfg.stepper)) vars.push(`$${keys[k]}: ${typeof v === 'number' && k !== 'circle' ? v + 'px' : v}`)
 }
 if (cfg.scrollbar) {
-  const keys = { ink: 'scrollbar-ink', size: 'scrollbar-size-px' }
+  const keys = { ink: 'scrollbar-ink', size: 'scrollbar-size-px', thumb: 'scrollbar-thumb' }
   const bad = Object.keys(cfg.scrollbar).filter(k => !keys[k])
   if (bad.length) fail(`scrollbar takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
   if ('ink' in cfg.scrollbar && !/^[a-z]$/.test(cfg.scrollbar.ink)) fail(`scrollbar.ink is a letter of your palette, for example 'a'. Got ${JSON.stringify(cfg.scrollbar.ink)}`)
   if ('size' in cfg.scrollbar && !(Number.isInteger(cfg.scrollbar.size) && cfg.scrollbar.size >= 2 && cfg.scrollbar.size <= 12)) fail(`scrollbar.size is a number of pixels from 2 to 12. Got ${JSON.stringify(cfg.scrollbar.size)}`)
+  if ('thumb' in cfg.scrollbar && !(Number.isInteger(cfg.scrollbar.thumb) && cfg.scrollbar.thumb >= 10 && cfg.scrollbar.thumb <= 100)) fail(`scrollbar.thumb is a percentage from 10 to 100 (100 is the full colour). Got ${JSON.stringify(cfg.scrollbar.thumb)}`)
   for (const [k, v] of Object.entries(cfg.scrollbar)) vars.push(`$${keys[k]}: ${v}`)
 }
 if (cfg.slider) {

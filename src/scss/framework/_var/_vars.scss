@@ -118,6 +118,7 @@ $wizard-line: 2px !default; // the thickness of the line between the circles. Se
 // What a design decision can change in the scrollbar (c--scrollbar-a). Set it from terra.config.js with `scrollbar`: { ink, size }.
 $scrollbar-ink: null !default; // a letter of the palette that fixes the colour of the bar and its track; null = the colour of the surface (currentColor). Set it with `scrollbar.ink`
 $scrollbar-size-px: 4 !default; // the thickness of the bar in pixels, without the unit. Set it with `scrollbar.size`, a number from 2 to 12
+$scrollbar-thumb: 30 !default; // % of the ink the bar shows; 100 is the full colour (`scrollbar.thumb` in terra.config.js)
 
 // * SLIDER
 // What a design decision can change in the slider (c--slider-a, b and c). Set it from terra.config.js with `slider`: { ink, arrow, dot, arrowPaper, arrowInk }.

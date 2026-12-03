@@ -37,7 +37,7 @@ $scrollbar-color: if($scrollbar-ink, pick($scrollbar-ink), currentColor); // the
     }
     &__thumb {
         border-radius: 999px;
-        background: color-mix(in srgb, #{$scrollbar-color} 30%, transparent);
+        background: color-mix(in srgb, #{$scrollbar-color} #{$scrollbar-thumb * 1%}, transparent);
         cursor: grab;
         transition: background-color $time-b $ease-standard-a;
 
