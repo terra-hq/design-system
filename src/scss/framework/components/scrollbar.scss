@@ -5,7 +5,7 @@
 // starts it with `width: null` (the size comes from here), and does not load the library's style.css. Kept simple: a thin bar that is
 // faint and turns to full ink on hover and while dragging. The colours are the ones of the surface (currentColor).
 //
-//   <div class="c--scrollbar-a" style="max-height: 20rem">   it needs a height (or a width for axis: 'x')
+//   <div class="c--scrollbar-a scrollbar" style="max-height: 20rem">   (3.x; with 2.x it is only c--scrollbar-a)   it needs a height (or a width for axis: 'x')
 //     <div class="c--scrollbar-a__content">…</div>
 //   </div>
 //
@@ -50,10 +50,51 @@ $scrollbar-color: if($scrollbar-ink, pick($scrollbar-ink), currentColor); // the
         cursor: grabbing;
     }
 
+    // @andresclua/scrollbar 3.x draws other names inside the block (the 2.x names above stay for projects that still run it):
+    // `.scrollbar__wrapper--y|--x` is the track, `.scrollbar__item` the thumb, and `.scrollbar--is-active` is set while it is dragged.
+    // Put `c--scrollbar-a` next to the library's own `scrollbar` class on the box.
+    > .scrollbar__wrapper--y,
+    > .scrollbar__wrapper--x {
+        border-radius: 999px;
+        background: color-mix(in srgb, #{$scrollbar-color} 6%, transparent);
+        transition: opacity $time-b $ease-standard-a;
+    }
+    > .scrollbar__wrapper--y {
+        width: $scrollbar-size;
+    }
+    > .scrollbar__wrapper--x {
+        height: $scrollbar-size;
+    }
+    .scrollbar__item {
+        border-radius: 999px;
+        background: color-mix(in srgb, #{$scrollbar-color} #{$scrollbar-thumb * 1%}, transparent);
+        cursor: grab;
+        transition: background-color $time-b $ease-standard-a;
+
+        &:hover {
+            background: $scrollbar-color;
+        }
+    }
+    &.scrollbar--is-active .scrollbar__item {
+        background: $scrollbar-color;
+        cursor: grabbing;
+    }
+    > .scrollbar__content:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         &__track--y,
         &__track--x,
         &__thumb {
+            transition: none;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        > .scrollbar__wrapper--y,
+        > .scrollbar__wrapper--x,
+        .scrollbar__item {
             transition: none;
         }
     }
