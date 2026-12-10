@@ -14,7 +14,7 @@ export default {
   spacing: [0, 1, 2, 4, 8],                        // u--padding-*, u--margin-*, u--gap-* (x 8px; default 0 to 10, 12 and 15)
   sizes: [2, 4, 5, 6, 8],                          // u--height-*, u--width-* (x 8px; default 2, 3, 4, 5, 6, 8, 10, 12)
   minWidth: [10, 20, 30, 40],                      // u--min-width-* (x 8px; this is the default)
-  opacity: { 100: 1, 85: 0.85, 70: 0.7, 50: 0.5 }, // u--opacity-* (this is the default)
+  opacity: { 100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25 }, // u--opacity-* (this is the default)
   zIndex: [0, 10, 20, 40],                         // u--z-index-* (this is the default)
   offsets: { 0: '0', 100: '100%' },                // u--top-*, u--right-*, u--bottom-*, u--left-* (this is the default)
 
