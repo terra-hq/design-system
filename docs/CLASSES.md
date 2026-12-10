@@ -254,7 +254,7 @@ A 1px rule (Noche at 14%) between the children, not before the first.
 
 Strength of the element. Use it for secondary text.
 
-`u--opacity-100` `u--opacity-85` `u--opacity-70` `u--opacity-50`
+`u--opacity-100` `u--opacity-85` `u--opacity-70` `u--opacity-50` `u--opacity-25`
 
 ### Transition
 

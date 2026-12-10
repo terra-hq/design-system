@@ -216,7 +216,7 @@ $shadow-options: (
 ) !default;
 
 // Opacity steps for u--opacity-* (the number is the class, the value is the opacity)
-$opacity-values: (100: 1, 85: 0.85, 70: 0.7, 50: 0.5) !default;
+$opacity-values: (100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25) !default;
 // Stacking levels for u--z-index-*
 $z-index-values: (0, 10, 20, 40) !default;
 // Offsets for u--top-*, u--right-*, u--bottom-* and u--left-*
