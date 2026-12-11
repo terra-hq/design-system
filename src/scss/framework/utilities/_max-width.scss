@@ -1,0 +1,9 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+
+// u--max-width-{n}: ceiling of n x $measure (n = 90 is 45rem, 720px), to keep a block of text or a card readable.
+// The steps live in _vars.scss and come from `maxWidth` in terra.config.js.
+@each $n in $max-width-steps {
+    .u--max-width-#{$n} {
+        max-width: $n * $measure;
+    }
+}

@@ -54,6 +54,7 @@ $space-values: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15) !default;
 
 // Steps for u--min-width-* (x $measure). Set it from terra.config.js with `minWidth`.
 $min-width-steps: (10, 20, 30, 40) !default;
+$max-width-steps: (40, 50, 60, 70, 80, 90, 100, 120) !default; // u--max-width-{n}: a ceiling of n x $measure (40 is 320px, 90 is 720px, 120 is 960px). Set them with `maxWidth`
 
 // Steps for u--h-* and u--w-* (x $measure): a fixed height or width, 4 = 2rem. Set it from terra.config.js with `sizes`.
 $size-steps: (2, 3, 4, 5, 6, 8, 10, 12) !default;
@@ -85,7 +86,7 @@ $btn-second-hover-text: null !default; // c--btn-a--second label on hover: no co
 $pill-rest-wash: 0.1 !default; // the fill at rest: the accent of the dot at this opacity (0 to 1)
 $pill-hover-wash: 0.2 !default; // the fill on hover and when selected: the same accent at this opacity (0 to 1)
 $pill-hover-radius: null !default; // the corners on hover and when selected: the capsule becomes this radius (default radius-a, 8px)
-$pill-kinds: (f, e, g, h, d, i) !default; // the colours of the pills, a letter of the palette each: the first one is c--pill-a, the second c--pill-b… (default: a cielo, b emerald, c sol, d rojizo, e neon, f blushed). Set them with `pills.kinds`
+$pill-kinds: (f, e, g, h, d, i) !default; // the colours of the pills, a letter of the palette each: the first one is c--pill-a, the second c--pill-b… (default: a cielo, b emerald, c sol, d rojizo, e neon, f blushed). Add 'a' at the end for c--pill-g, Noche, a pill with no colour. Set them with `pills.kinds`
 $pill-radius: full !default; // the corners of a pill that does nothing (a <span>): a key of `radius`, the capsule by default. Set it with `pills.radius`
 $pill-ink-on-dark: b !default; // the label and the focus ring of c--pill-a--second (a pill on a Noche surface): a letter of the palette. Set it with `pills.inkOnDark`
 

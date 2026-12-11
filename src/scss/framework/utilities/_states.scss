@@ -51,6 +51,16 @@
 // u--group on a parent, u--color-group-hover-{letter} (and border, background) on its children
 @include hover-rules(all, 0, true);
 
+// u--background-hover-row: the hover of a row of c--table-a (the colour of `table.hover` at `table.hoverWash`) on anything else that is a row:
+// a list item, a row that is a button, the <summary> of a details.
+.u--background-hover-row {
+    @media (hover: hover) {
+        &:hover {
+            background-color: rgba(map.get($color-options, $table-hover), $table-hover-wash);
+        }
+    }
+}
+
 // u--group is a marker: it sets only a custom property so the class exists in the CSS.
 .u--group {
     --u-group: 1;

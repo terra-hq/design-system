@@ -14,6 +14,7 @@ export default {
   spacing: [0, 1, 2, 4, 8],                        // u--padding-*, u--margin-*, u--gap-* (x 8px; default 0 to 10, 12 and 15)
   sizes: [2, 4, 5, 6, 8],                          // u--height-*, u--width-* (x 8px; default 2, 3, 4, 5, 6, 8, 10, 12)
   minWidth: [10, 20, 30, 40],                      // u--min-width-* (x 8px; this is the default)
+  maxWidth: [40, 50, 60, 70, 80, 90, 100, 120],    // u--max-width-* (x 8px; this is the default: 320px to 960px)
   opacity: { 100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25 }, // u--opacity-* (this is the default)
   zIndex: [0, 10, 20, 40],                         // u--z-index-* (this is the default)
   offsets: { 0: '0', 100: '100%' },                // u--top-*, u--right-*, u--bottom-*, u--left-* (this is the default)
@@ -22,7 +23,7 @@ export default {
   buttons: { hoverRadius: '8px', secondRest: '#fff', secondBorder: '#0f0f0f', ink: 'colors.a', paper: 'colors.b', radius: 'radius.full', danger: 'colors.h', warning: 'colors.g', info: 'colors.f', success: 'colors.d' }, // ink, paper and the four intents are letters of the palette, radius a key of radius; these are the defaults; primaryHover, secondHover and secondHoverText (a color) are off by default: only the shape changes on hover
 
   // Pills: a clickable pill (c--pill-a on an <a> or <button>). All optional.
-  pills: { restWash: 0.1, hoverWash: 0.2, hoverRadius: '8px', kinds: ['colors.f', 'colors.e', 'colors.g', 'colors.h', 'colors.d', 'colors.i'], radius: 'radius.full', inkOnDark: 'colors.b' }, // the fill at rest, the fill on hover and when selected (0 to 1), the corners on hover, and the colour of each pill (a letter of the palette; the first is c--pill-a, the second c--pill-b…); these are the defaults (a cielo, b emerald, c sol, d rojizo, e neon, f blushed)
+  pills: { restWash: 0.1, hoverWash: 0.2, hoverRadius: '8px', kinds: ['colors.f', 'colors.e', 'colors.g', 'colors.h', 'colors.d', 'colors.i'], /* add 'colors.a' at the end for c--pill-g, a pill with no colour */ radius: 'radius.full', inkOnDark: 'colors.b' }, // the fill at rest, the fill on hover and when selected (0 to 1), the corners on hover, and the colour of each pill (a letter of the palette; the first is c--pill-a, the second c--pill-b…); these are the defaults (a cielo, b emerald, c sol, d rojizo, e neon, f blushed)
 
   // Tabs: the underline of the open and hovered tab (c--tabs-a). Optional.
   tabs: { accent: 'colors.g', dropdownBelow: 'tabletm', radius: 'radius.a', dropdownPaper: 'colors.b', dropdownInk: 'colors.a' }, // accent: a letter of your palette (default g, sol). dropdownBelow: below this breakpoint the dropdown replaces the row (default tabletm, 810px)
