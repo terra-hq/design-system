@@ -91,7 +91,7 @@ To check a change: build, compare the CSS declaration by declaration (same selec
 2. Create `foundation/<topic>/_<topic>.scss` (or `utilities/_<topic>.scss`) and forward it from `_foundation.scss` / `_utilities.scss`.
 3. If it is configurable from `terra.config.js`, add the key in `bin/terra-ds.mjs`.
 4. `npm run build && npm run check`.
-5. Document it: add the classes to `docs/CLASSES.md`. The full documentation site lives in Terra Docs, outside this repo.
+5. Document it: add the classes to `docs/CLASSES.md` and to their page in `apps/docs/src/docs-md/design-system/` (same PR), then `node apps/docs/scripts/ds-check.mjs --write` to refresh the class catalog.
 
 ## Adding or changing a component
 
@@ -101,12 +101,12 @@ Every time a component is added or changed, go through this list. The configurat
 2. **Design decisions get a block.** If a project could reasonably want to change one thing in one state (an opacity, a hover shape, a fill), give the component its own option, like `buttons` and `pills`: a variable with `!default` in `_vars.scss` (`null` when the default is "do nothing"), the key in `bin/terra-ds.mjs` with a check on the value, and the example in `terra.config.example.js`.
 2b. **Name it with reserved words.** After `__` only Terra's reserved elements (`hd`, `bd`, `item`, `list-group`, `title`, `content`, `link`, `icon`, `badge`, `dash`…), and the class follows the HTML (`c--tabs-a__hd__list-group__list-item__link`, at most five names). After `--` only the reserved modifiers (`second`, `third`…, `is-active`, `valid`, `error`…) and the few the package accepts. The list is `scripts/reserved-names.mjs` and `npm run check` runs `scripts/check-names.mjs` against it: a new word is a decision, added there with its reason.
 3. **Try it with a config of your own.** Build with a small `terra.config.mjs` (another palette, another radius, another time, and your new option) and read the CSS. Also try a palette with only `a` and `b`: it must build, and every missing letter falls back to `a`.
-4. **Say what it reads, in the same release.** In Terra Docs: the list "What each component reads from `terra.config.js`" in `components/naming`, the option itself in `configure` (the listing and its section, with what it changes, where you see it and the default), and `design.md`.
-5. **Release.** Bump the version, freeze the baseline (`scripts/frozen`), `npm run build && npm run check`, publish, and only then bump the version Terra Docs pins and describe it.
+4. **Say what it reads, in the same PR.** In `apps/docs/src/docs-md/design-system/`: the list "What each component reads from `terra.config.js`" in `components/naming`, the option itself in `configure` (the listing and its section, with what it changes, where you see it and the default), and `design.md`.
+5. **Release.** Bump the version, freeze the baseline (`scripts/frozen`), `npm run build && npm run check`, publish. The docs need no pin: they read the package of the same commit, and the site is published by the `v*` tag.
 
 ## Documentation
 
-This repo only holds the code and `docs/CLASSES.md`. The documentation site (guides, examples, the design reference) lives in Terra Docs, so there is no docs app to build or deploy here.
+The documentation site (`/system`: guides, examples, the design reference) is `apps/docs` in this monorepo. Each page is a `.md` in `apps/docs/src/docs-md/design-system/`, and a change to a class, an option or a component updates its page **in the same PR**. `npm run check` at the root fails if a page names a class or a `{{ds:Name}}` demo that does not exist. See `AGENTS.md` at the root.
 
 ## Versioning
 

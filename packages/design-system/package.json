@@ -37,7 +37,7 @@
     "type": "git",
     "url": "git+https://github.com/terra-hq/design-system.git"
   },
-  "homepage": "https://dev.terrahq.com/design-system",
+  "homepage": "https://dev.terrahq.com/system",
   "bugs": {
     "url": "https://github.com/terra-hq/design-system/issues"
   },

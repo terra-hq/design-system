@@ -60,7 +60,7 @@ Para la organización del monorepo:
         ├── astro.config.mjs     base '/system'
         ├── package.json         "@terrahq/design-system": "*" (lo resuelve el workspace)
         └── src/
-            ├── content/system/  las 56 páginas .md, con el mismo frontmatter (title, description, group, order)
+            ├── docs-md/design-system/  las 56 páginas .md, con el mismo frontmatter (la misma ruta que en terra-docs)
             ├── components/      DsDemo, DsExample, DsTiles, TerraformTrio, Toc, la navegación
             ├── layouts/         un layout, armado con componentes c-- del paquete
             ├── lib/             el renderer de markdown, system-md, design-system-docs (DEMOS), ds-catalog
