@@ -1,4 +1,5 @@
 ---
+import { downloadHref } from '../lib/download'
 // A page of /system that is a document (overview, guides, foundation, utilities), not a component: markdown with `{{ds:Name}}` demos,
 // `html example` and `html tiles` blocks. With `tabs: true` (design.md) every `##` is a tab, shareable as #section.
 // The text is a .md file of src/docs-md/design-system, edited in this repo.
@@ -58,7 +59,7 @@ const section = shown?.nav_group[0] ?? ''
           <h1 class="f--font-b">{shown.title}</h1>
           <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1">
             {path === 'overview' && <span class="u--display-none u--display-tablets-block"><TerraformTrio shapes={TRIOS.hero} size={52} colors={['forest', 'sky', 'pink']} /></span>}
-            <a class="c--btn-a c--btn-a--second c--btn-a--small" href={`/system/download?page=${path}`} download>Download .md</a>
+            <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({ page: path })} download>Download .md</a>
           </div>
         </div>
         <div class="f--font-f u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-2 u--mb-3">

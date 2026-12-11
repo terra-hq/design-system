@@ -1,5 +1,5 @@
 // What the download of /system contains. Pure: the endpoint (src/pages/system/download.ts) only zips it.
-import { pathFromSlug, renderSystemMd, withVersion, type SystemRow } from './system-md'
+import { pathFromSlug, renderSystemMd, withVersion, type SystemRow } from './system-md.ts'
 
 /** path → text, at the paths the mirror uses. A category (Forms, Foundation, …): only its pages. The CDN version is the installed one. */
 export function systemFiles(rows: SystemRow[], version: string, category: string | null): Record<string, string> {

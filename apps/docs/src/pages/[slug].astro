@@ -1,4 +1,5 @@
 ---
+import { downloadHref } from '../lib/download'
 import DocsLayout from '../layouts/DocsLayout.astro'
 import DsDemo from '../components/DsDemo.astro'
 import DsExample from '../components/DsExample.astro'
@@ -42,7 +43,7 @@ const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', titl
         <h1 class="f--font-b">{c.title}</h1>
         <div class="u--display-flex u--flex-wrap-wrap u--gap-1">
           {scss && <a class="c--btn-a c--btn-a--second c--btn-a--small" href={scss} target="_blank" rel="noopener">scss ↗</a>}
-          <a class="c--btn-a c--btn-a--second c--btn-a--small" href={`/system/download?page=${slug}`} download>Download .md</a>
+          <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({ page: slug })} download>Download .md</a>
         </div>
       </div>
       <p class="f--font-e u--opacity-70 u--mb-1">{c.intro}</p>

@@ -1,4 +1,5 @@
 ---
+import { downloadHref } from '../lib/download'
 import DocsLayout from '../layouts/DocsLayout.astro'
 import { CATEGORIES, pagePath, repoRows, systemComponentFrom } from '../lib/system'
 import { SECTIONS, isComponentRow, isUnlisted } from '../lib/system-md'
@@ -21,8 +22,8 @@ const groups = [{ name: 'Components', items: shown }]
   <h1 class="f--font-b u--mb-1">System</h1>
   <p class="f--font-e u--opacity-70 u--mb-2">{comps.length} components. Each component page has its examples, the Designer note (Do and Don't) and the reference for developers.</p>
   <div class="u--display-flex u--flex-wrap-wrap u--gap-1 u--mb-3">
-    <a class="c--btn-a c--btn-a--second c--btn-a--small" href="/system/download" download>Download all the .md (.zip)</a>
-    {[...sections.map((g) => g.name), ...CATEGORIES].map((name) => <a class="c--btn-a c--btn-a--second c--btn-a--small" href={`/system/download?category=${name}`} download>{name}</a>)}
+    <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({})} download>Download all the .md (.zip)</a>
+    {[...sections.map((g) => g.name), ...CATEGORIES].map((name) => <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({ category: name })} download>{name}</a>)}
   </div>
   <div class="u--display-flex u--flex-wrap-wrap u--gap-1 u--mb-2" role="group" aria-label="Category">
     {['', ...CATEGORIES].map((c) => <a class:list={['c--btn-a c--btn-a--small', c !== category && 'c--btn-a--second']} href={filterHref(c)} data-category-filter={c} aria-current={c === category ? 'true' : undefined}>{c || 'All'}</a>)}

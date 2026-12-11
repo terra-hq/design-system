@@ -14,6 +14,8 @@
 export const SYSTEM_PREFIX = 'system/'
 /** The sections that are not components. */
 export const SECTIONS = ['Guides', 'Foundation', 'Utilities'] as const
+/** The categories of the components (a filter of the /system index, and a download each). */
+export const CATEGORIES = ['Actions', 'Forms', 'Navigation', 'Feedback', 'Data', 'Content'] as const
 const GUIDES = ['configure', 'classes', 'naming', 'design', 'changelog']
 /** The only page with `tabs: true` (every `##` is a tab) and `nav: false` (open by link, not in the sidebar). Flags, not columns. */
 const TABBED = new Set(['system/guides/design'])

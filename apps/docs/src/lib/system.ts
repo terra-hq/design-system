@@ -7,7 +7,7 @@ import type { NavRow } from './nav'
 import { DS_VERSION } from './design-system-version'
 import { SECTIONS, SYSTEM_PREFIX, componentOf, isComponentRow, isUnlisted, rowFromMd, withVersion, type SystemRow } from './system-md'
 
-export const CATEGORIES = ['Actions', 'Forms', 'Navigation', 'Feedback', 'Data', 'Content'] as const
+export { CATEGORIES } from './system-md'
 
 /** The file of the package that builds each component, under src/scss/framework/components/ of terra-hq/design-system. */
 const SCSS: Record<string, string> = {

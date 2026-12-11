@@ -1,0 +1,66 @@
+# The old download links (?page=, ?category=) of terra-docs, onto the static files of /system/download.
+# Here and not in public/_redirects: public/ ends up in dist/system/, and Netlify reads _redirects only at the root of dist/.
+[[redirects]]
+  from = "/system/download"
+  query = { page = ":p" }
+  to = "/system/download/page/:p.md"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Guides" }
+  to = "/system/download/terra-system-guides.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Foundation" }
+  to = "/system/download/terra-system-foundation.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Utilities" }
+  to = "/system/download/terra-system-utilities.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Actions" }
+  to = "/system/download/terra-system-actions.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Forms" }
+  to = "/system/download/terra-system-forms.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Navigation" }
+  to = "/system/download/terra-system-navigation.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Feedback" }
+  to = "/system/download/terra-system-feedback.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Data" }
+  to = "/system/download/terra-system-data.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Content" }
+  to = "/system/download/terra-system-content.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  to = "/system/download/terra-system-docs.zip"
+  status = 200
