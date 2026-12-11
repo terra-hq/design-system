@@ -64,6 +64,10 @@
   @include make-spaces($space-values, $space-prefixes,$space-breakpoints);
 
 
+.u--ml-auto { margin-left: auto; }
+.u--mr-auto { margin-right: auto; }
+.u--mt-auto { margin-top: auto; }
+.u--mb-auto { margin-bottom: auto; }
 .u--mx-auto { margin-left: auto; margin-right: auto; }
 .u--my-auto { margin-top: auto; margin-bottom: auto; }
 .u--m-auto { margin: auto; }

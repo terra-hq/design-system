@@ -1,0 +1,6 @@
+// u--truncate: one line of text that ends in "…" when it does not fit. It needs a width to fit in (a block with a limit, or a flex child with u--min-width-0).
+.u--truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

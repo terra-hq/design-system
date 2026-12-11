@@ -269,6 +269,11 @@ if (cfg.minWidth) {
   if (bad.length) { console.error(`minWidth steps must be whole numbers, 1 or higher (got ${bad.join(', ')}). Each step is that number x 8px.`); process.exit(1) }
   vars.push(`$min-width-steps: ${list(cfg.minWidth)}`)
 }
+if (cfg.maxWidth) {
+  const bad = cfg.maxWidth.filter(n => !Number.isInteger(n) || n < 1)
+  if (bad.length) { console.error(`maxWidth steps must be whole numbers, 1 or higher (got ${bad.join(', ')}). Each step is that number x 8px.`); process.exit(1) }
+  vars.push(`$max-width-steps: ${list(cfg.maxWidth)}`)
+}
 
 const { css } = sass.compileString(
   `@use "@scss/index"${vars.length ? ` with (${vars.join(', ')})` : ''};`,

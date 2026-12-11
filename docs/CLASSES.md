@@ -134,6 +134,10 @@ A grid of equal columns: u--display-grid with u--grid-cols-1 to 12 (u--grid-cols
 
 `u--align-items-baseline` `u--align-items-stretch` `u--align-items-flex-start` `u--align-items-flex-end` `u--align-items-center`
 
+### Align self
+
+`u--align-self-baseline` `u--align-self-stretch` `u--align-self-flex-start` `u--align-self-flex-end` `u--align-self-center`, and the same with a breakpoint (`u--align-self-tablets-center`).
+
 ### Justify content
 
 `u--justify-content-space-between` `u--justify-content-space-around` `u--justify-content-space-evenly` `u--justify-content-flex-start` `u--justify-content-flex-end` `u--justify-content-center`
@@ -164,6 +168,12 @@ The hand cursor for a clickable row that is not a link or a button.
 
 `u--overflow-hidden` `u--overflow-visible` `u--overflow-auto` `u--overflow-clip`
 
+`u--truncate` (one line that ends in "…") `u--overflow-wrap-anywhere` `u--overflow-wrap-normal`
+
+### Text flow
+
+`u--white-space-nowrap` `u--white-space-normal` `u--font-variant-numeric-tabular-nums` `u--font-variant-numeric-normal` `u--visually-hidden`
+
 ### Order
 
 `u--order-first` `u--order-last` `u--order-none` `u--order-1` `u--order-2` `u--order-3` `u--order-4` `u--order-5` `u--order-6` `u--order-7` `u--order-8` `u--order-9` `u--order-10` `u--order-11` `u--order-12`
@@ -172,7 +182,7 @@ The hand cursor for a clickable row that is not a link or a button.
 
 u--min-width-0 lets a flex child shrink below its content; u--min-width-10 to 40 set a floor of n x 0.5rem.
 
-`u--width-100` `u--width-75` `u--width-50` `u--width-25` `u--width-auto` `u--min-width-0` `u--min-width-10` `u--min-width-20` `u--min-width-30` `u--min-width-40` `u--width-2` `u--width-3` `u--width-4` `u--width-5` `u--width-6` `u--width-8` `u--width-10` `u--width-12`
+`u--width-100` `u--width-75` `u--width-50` `u--width-25` `u--width-auto` `u--min-width-0` `u--min-width-10` `u--min-width-20` `u--min-width-30` `u--min-width-40` `u--max-width-40` `u--max-width-50` `u--max-width-60` `u--max-width-70` `u--max-width-80` `u--max-width-90` `u--max-width-100` `u--max-width-120` `u--width-2` `u--width-3` `u--width-4` `u--width-5` `u--width-6` `u--width-8` `u--width-10` `u--width-12`
 
 ### Height
 
@@ -238,6 +248,10 @@ On :disabled and [aria-disabled="true"].
 
 `u--opacity-disabled-25` `u--opacity-disabled-50` `u--opacity-disabled-75`
 
+### Hover of a row
+
+`u--background-hover-row`: the hover of a row of `c--table-a` for a list item, a row that is a button or a `<summary>`.
+
 ### Border
 
 A 1px solid border in a palette color.
@@ -284,7 +298,7 @@ All of them respect prefers-reduced-motion.
 
 Steps are multiplied by 8px: u--p-4 is 32px. Mobile-first, like Punky: add a breakpoint for a variant, u--p-tablets-4 applies from 580px up.
 
-`u--p-0` `u--p-1` `u--p-2` `u--p-3` `u--p-4` `u--p-5` `u--p-6` `u--p-7` `u--p-8` `u--p-9` `u--p-10` `u--p-12` `u--p-15` `u--pt-0` `u--pt-1` `u--pt-2` `u--pt-3` `u--pt-4` `u--pt-5` `u--pt-6` `u--pt-7` `u--pt-8` `u--pt-9` `u--pt-10` `u--pt-12` `u--pt-15` `u--pr-0` `u--pr-1` `u--pr-2` `u--pr-3` `u--pr-4` `u--pr-5` `u--pr-6` `u--pr-7` `u--pr-8` `u--pr-9` `u--pr-10` `u--pr-12` `u--pr-15` `u--pb-0` `u--pb-1` `u--pb-2` `u--pb-3` `u--pb-4` `u--pb-5` `u--pb-6` `u--pb-7` `u--pb-8` `u--pb-9` `u--pb-10` `u--pb-12` `u--pb-15` `u--pl-0` `u--pl-1` `u--pl-2` `u--pl-3` `u--pl-4` `u--pl-5` `u--pl-6` `u--pl-7` `u--pl-8` `u--pl-9` `u--pl-10` `u--pl-12` `u--pl-15` `u--px-0` `u--px-1` `u--px-2` `u--px-3` `u--px-4` `u--px-5` `u--px-6` `u--px-7` `u--px-8` `u--px-9` `u--px-10` `u--px-12` `u--px-15` `u--py-0` `u--py-1` `u--py-2` `u--py-3` `u--py-4` `u--py-5` `u--py-6` `u--py-7` `u--py-8` `u--py-9` `u--py-10` `u--py-12` `u--py-15` `u--m-0` `u--m-1` `u--m-2` `u--m-3` `u--m-4` `u--m-5` `u--m-6` `u--m-7` `u--m-8` `u--m-9` `u--m-10` `u--m-12` `u--m-15` `u--mt-0` `u--mt-1` `u--mt-2` `u--mt-3` `u--mt-4` `u--mt-5` `u--mt-6` `u--mt-7` `u--mt-8` `u--mt-9` `u--mt-10` `u--mt-12` `u--mt-15` `u--mr-0` `u--mr-1` `u--mr-2` `u--mr-3` `u--mr-4` `u--mr-5` `u--mr-6` `u--mr-7` `u--mr-8` `u--mr-9` `u--mr-10` `u--mr-12` `u--mr-15` `u--mb-0` `u--mb-1` `u--mb-2` `u--mb-3` `u--mb-4` `u--mb-5` `u--mb-6` `u--mb-7` `u--mb-8` `u--mb-9` `u--mb-10` `u--mb-12` `u--mb-15` `u--ml-0` `u--ml-1` `u--ml-2` `u--ml-3` `u--ml-4` `u--ml-5` `u--ml-6` `u--ml-7` `u--ml-8` `u--ml-9` `u--ml-10` `u--ml-12` `u--ml-15` `u--mx-0` `u--mx-1` `u--mx-2` `u--mx-3` `u--mx-4` `u--mx-5` `u--mx-6` `u--mx-7` `u--mx-8` `u--mx-9` `u--mx-10` `u--mx-12` `u--mx-15` `u--my-0` `u--my-1` `u--my-2` `u--my-3` `u--my-4` `u--my-5` `u--my-6` `u--my-7` `u--my-8` `u--my-9` `u--my-10` `u--my-12` `u--my-15` `u--gap-0` `u--gap-1` `u--gap-2` `u--gap-3` `u--gap-4` `u--gap-5` `u--gap-6` `u--gap-7` `u--gap-8` `u--gap-9` `u--gap-10` `u--gap-12` `u--gap-15` `u--row-gap-0` `u--row-gap-1` `u--row-gap-2` `u--row-gap-3` `u--row-gap-4` `u--row-gap-5` `u--row-gap-6` `u--row-gap-7` `u--row-gap-8` `u--row-gap-9` `u--row-gap-10` `u--row-gap-12` `u--row-gap-15` `u--column-gap-0` `u--column-gap-1` `u--column-gap-2` `u--column-gap-3` `u--column-gap-4` `u--column-gap-5` `u--column-gap-6` `u--column-gap-7` `u--column-gap-8` `u--column-gap-9` `u--column-gap-10` `u--column-gap-12` `u--column-gap-15` `u--mx-auto` `u--my-auto` `u--m-auto`
+`u--ml-auto` `u--mr-auto` `u--mt-auto` `u--mb-auto` `u--p-0` `u--p-1` `u--p-2` `u--p-3` `u--p-4` `u--p-5` `u--p-6` `u--p-7` `u--p-8` `u--p-9` `u--p-10` `u--p-12` `u--p-15` `u--pt-0` `u--pt-1` `u--pt-2` `u--pt-3` `u--pt-4` `u--pt-5` `u--pt-6` `u--pt-7` `u--pt-8` `u--pt-9` `u--pt-10` `u--pt-12` `u--pt-15` `u--pr-0` `u--pr-1` `u--pr-2` `u--pr-3` `u--pr-4` `u--pr-5` `u--pr-6` `u--pr-7` `u--pr-8` `u--pr-9` `u--pr-10` `u--pr-12` `u--pr-15` `u--pb-0` `u--pb-1` `u--pb-2` `u--pb-3` `u--pb-4` `u--pb-5` `u--pb-6` `u--pb-7` `u--pb-8` `u--pb-9` `u--pb-10` `u--pb-12` `u--pb-15` `u--pl-0` `u--pl-1` `u--pl-2` `u--pl-3` `u--pl-4` `u--pl-5` `u--pl-6` `u--pl-7` `u--pl-8` `u--pl-9` `u--pl-10` `u--pl-12` `u--pl-15` `u--px-0` `u--px-1` `u--px-2` `u--px-3` `u--px-4` `u--px-5` `u--px-6` `u--px-7` `u--px-8` `u--px-9` `u--px-10` `u--px-12` `u--px-15` `u--py-0` `u--py-1` `u--py-2` `u--py-3` `u--py-4` `u--py-5` `u--py-6` `u--py-7` `u--py-8` `u--py-9` `u--py-10` `u--py-12` `u--py-15` `u--m-0` `u--m-1` `u--m-2` `u--m-3` `u--m-4` `u--m-5` `u--m-6` `u--m-7` `u--m-8` `u--m-9` `u--m-10` `u--m-12` `u--m-15` `u--mt-0` `u--mt-1` `u--mt-2` `u--mt-3` `u--mt-4` `u--mt-5` `u--mt-6` `u--mt-7` `u--mt-8` `u--mt-9` `u--mt-10` `u--mt-12` `u--mt-15` `u--mr-0` `u--mr-1` `u--mr-2` `u--mr-3` `u--mr-4` `u--mr-5` `u--mr-6` `u--mr-7` `u--mr-8` `u--mr-9` `u--mr-10` `u--mr-12` `u--mr-15` `u--mb-0` `u--mb-1` `u--mb-2` `u--mb-3` `u--mb-4` `u--mb-5` `u--mb-6` `u--mb-7` `u--mb-8` `u--mb-9` `u--mb-10` `u--mb-12` `u--mb-15` `u--ml-0` `u--ml-1` `u--ml-2` `u--ml-3` `u--ml-4` `u--ml-5` `u--ml-6` `u--ml-7` `u--ml-8` `u--ml-9` `u--ml-10` `u--ml-12` `u--ml-15` `u--mx-0` `u--mx-1` `u--mx-2` `u--mx-3` `u--mx-4` `u--mx-5` `u--mx-6` `u--mx-7` `u--mx-8` `u--mx-9` `u--mx-10` `u--mx-12` `u--mx-15` `u--my-0` `u--my-1` `u--my-2` `u--my-3` `u--my-4` `u--my-5` `u--my-6` `u--my-7` `u--my-8` `u--my-9` `u--my-10` `u--my-12` `u--my-15` `u--gap-0` `u--gap-1` `u--gap-2` `u--gap-3` `u--gap-4` `u--gap-5` `u--gap-6` `u--gap-7` `u--gap-8` `u--gap-9` `u--gap-10` `u--gap-12` `u--gap-15` `u--row-gap-0` `u--row-gap-1` `u--row-gap-2` `u--row-gap-3` `u--row-gap-4` `u--row-gap-5` `u--row-gap-6` `u--row-gap-7` `u--row-gap-8` `u--row-gap-9` `u--row-gap-10` `u--row-gap-12` `u--row-gap-15` `u--column-gap-0` `u--column-gap-1` `u--column-gap-2` `u--column-gap-3` `u--column-gap-4` `u--column-gap-5` `u--column-gap-6` `u--column-gap-7` `u--column-gap-8` `u--column-gap-9` `u--column-gap-10` `u--column-gap-12` `u--column-gap-15` `u--mx-auto` `u--my-auto` `u--m-auto`
 
 ## Components
 
