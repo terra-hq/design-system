@@ -33,5 +33,9 @@ for (const n of names) {
 // 1.0: every u-- and f-- name follows capa--propiedad-valor[:estado][@breakpoint]
 const utilityNames = [...knownFromCss(css)].filter(n => !n.startsWith('c--'))
 for (const n of utilityNames) { const p = grammarProblem(n); if (p) problems.push(p) }
+// docs/CLASSES.md lists only classes the build has
+const known = new Set(utilityNames)
+const listed = readFileSync(new URL('../docs/CLASSES.md', import.meta.url), 'utf8').matchAll(/`([uf]--[a-z0-9.%:@-]+)`/g)
+for (const [, n] of listed) if (!known.has(n)) problems.push(`docs/CLASSES.md lists ${n}, which the build does not have`)
 if (problems.length) { console.error(`names that break the list (${problems.length}):\n` + problems.join('\n')); process.exit(1) }
 console.log(`ok: ${names.length} component class names use reserved words, up to ${MAX_DEPTH} deep; ${utilityNames.length} u--/f-- names follow the grammar`)

@@ -34,8 +34,8 @@ A white card with a 1px border, an outlined pill and a title at weight 500:
 
 ```html
 <article class="f--background-b f--radius-c u--border-a u--p-4 u--display-flex u--flex-direction-column u--gap-2">
-  <span class="f--font-f u--font-medium u--px-2 f--radius-full u--border-f" style="align-self:flex-start">new</span>
-  <h3 class="f--font-c u--font-medium">project atlas</h3>
+  <span class="f--font-f u--font-weight-500 u--px-2 f--radius-full u--border-f u--align-self-flex-start">new</span>
+  <h3 class="f--font-c u--font-weight-500">project atlas</h3>
   <p class="f--font-e">Built only with classes.</p>
 </article>
 ```
@@ -45,14 +45,18 @@ A white card with a 1px border, an outlined pill and a title at weight 500:
 | Layer | What it is | Examples |
 |---|---|---|
 | `f--` **foundation** | Terra's design decisions. Several properties per class, responsive included. They don't change between versions. | `f--font-c`, `f--color-a`, `f--background-b`, `f--radius-c`, `f--shadow-a`, `f--row`, `f--col-6` |
-| `u--` **utilities** | One property per class, with a variant per breakpoint. | `u--p-4`, `u--p-mobile-2`, `u--display-flex`, `u--border-a` |
+| `u--` **utilities** | One property per class, with its states and a variant per breakpoint. | `u--p-4`, `u--p-2@tablets`, `u--display-flex`, `f--background-c:hover` |
 | `c--` **components** | Ready-made pieces with several properties and states. Variants are letters; sizes, icon types and Terraform shapes are modifiers. | `c--btn-a`, `c--card-wrapper-a`, `c--icon-a--check` |
 
-If a foundation class already covers something, there is no utility for it. To tweak one detail of a foundation class, add a utility: `f--font-c u--font-medium`. Utilities load after foundation, so they win.
+If a foundation class already covers something, there is no utility for it. To tweak one detail of a foundation class, add a utility: `f--font-c u--font-weight-500`. Utilities load after foundation, so they win.
 
-**Breakpoints** (`max-width`): `desktop` 1700 · `laptop` 1570 · `tabletl` 1300 · `tabletm` 1024 · `tablets` 810 · `mobile` 580. Utilities take the name in the middle: `u--p-mobile-2`.
+**The grammar** (1.0): `capa--propiedad-valor[:estado][@breakpoint]`. The property is its CSS name (`u--justify-content-center`, `u--font-weight-500`); only the spacing is short (`u--p-4`, `u--mx-auto`). Then a state and a breakpoint, in that order: `f--background-c:hover@tablets`. The full list is [docs/CLASSES.md](docs/CLASSES.md).
 
-**Typography.** `f--font-a` to `f--font-f` use Uncut Sans, then `system-ui`. The package does **not** ship the font files; load Uncut Sans yourself or the browser falls back to `system-ui`. Titles use weight 500: add `u--font-medium`.
+**Breakpoints** (`min-width`, mobile-first): `@tablets` 580 · `@tabletm` 810 · `@tabletl` 1024 · `@laptop` 1300 · `@desktop` 1570 · `@wide` 1700. `u--display-none u--display-block@tabletl` is hidden on a phone and shown from 1024px.
+
+**Coming from 0.x?** `npx terra-ds migrate "src/**/*.{html,astro,vue,php,js,scss}"` renames every class in place (and escapes the names inside SCSS `@extend`s). Then `npx terra-ds check "src/**/*.html"` lists any class that does not exist.
+
+**Typography.** `f--font-a` to `f--font-f` use Uncut Sans, then `system-ui`. The package does **not** ship the font files; load Uncut Sans yourself or the browser falls back to `system-ui`. Titles use weight 500: add `u--font-weight-500`.
 
 ## Components
 
@@ -66,7 +70,7 @@ Components are named `c--name-variant--modifier`. They follow `terra.config.js` 
 <!-- card: the wrapper is the box, put anything inside. Variant b has no padding, for an image at the edge. The element decides the hover: <a href> and <button> cards react (border turns Noche, pointer, focus ring); <div>, <article>, <aside> and <section> cards do nothing -->
 <article class="c--card-wrapper-a">
   <span class="c--pill-a">new</span>
-  <h3 class="f--font-c u--font-medium">project atlas</h3>
+  <h3 class="f--font-c u--font-weight-500">project atlas</h3>
   <p class="f--font-e">Anything goes inside the wrapper.</p>
 </article>
 ```
@@ -88,6 +92,8 @@ Components are named `c--name-variant--modifier`. They follow `terra.config.js` 
 <button class="c--pill-a" aria-pressed="true">review</button>
 <div class="f--background-a"><a class="c--pill-a c--pill-a--second" href="#">docs</a></div>
 ```
+
+**1.0.0** (not additive): the class grammar. Every `u--` and `f--` class follows `capa--propiedad-valor[:estado][@breakpoint]`: `u--p-tablets-2` is `u--p-2@tablets`, `u--align-items-tablets-center` is `u--align-items-center@tablets`, `u--background-hover-c` is `f--background-c:hover`, `u--gap-05` is `u--gap-0.5`, `u--width-50` is `u--width-50%`, `u--duration-a` is `u--transition-duration-a`, `u--font-medium` is `u--font-weight-500`. `npx terra-ds migrate "<glob>"` renames a project; every rule of 0.32.0 is in 1.0 under its new name (`scripts/check-migration.mjs`). The utilities come from one registry and an engine, so a project adds or changes one in `terra.config.js` (`utilities`, `animations`), with one `scale` and `measure`, configurable `breakpoints`, and `controls` (button, field and segment share one height, and grow with a big font). New: `npx terra-ds check`, the classes of a project that do not exist; `scss` in the config, a Sass file to `@extend` the classes of your build. Out: the 0.x keys `spacing`, `sizes`, `minWidth`, `maxWidth`, `opacity`, `zIndex`, `offsets`.
 
 **0.32.0** (additive): the half step of spacing, 4px. `spacing` in `terra.config.js` accepts `0.5` as well as whole numbers, and it is in the default scale: `u--gap-05`, `u--p-05`, `u--px-05`, `u--py-05`, `u--pt-05`, `u--m-05`, `u--mx-05` and the rest of the spacing classes, each with its breakpoint variants. The class ends in `05`, so it is not mistaken for `5` (40px). The steps that existed are unchanged. **0.31.0** (additive): ten utilities that a front built without Tailwind kept asking for. `u--ml-auto`, `u--mr-auto`, `u--mt-auto`, `u--mb-auto` (the auto margin of one side). `u--align-self-*` (the same values and breakpoints as `u--align-items-*`). `u--max-width-{n}` (n x 8px; the steps are the new `maxWidth` option of `terra.config.js`, default 40, 50, 60, 70, 80, 90, 100 and 120). `u--truncate` (one line that ends in "…"). `u--white-space-nowrap|normal`. `u--font-variant-numeric-tabular-nums|normal`. `u--overflow-wrap-anywhere|normal`. `u--visually-hidden` (text only for screen readers). `u--background-hover-row` (the hover of a `c--table-a` row, from `table.hover` and `table.hoverWash`, for any other row). `c--pill-g`, a pill with no colour, is not in the default: add `colors.a` at the end of `pills.kinds`. The CSS that existed before is unchanged. **0.30.0** (additive): `u--opacity-25`, one more step of `u--opacity-*` (default `{ 100, 85, 70, 50, 25 }`; the `opacity` key of `terra.config.js` still replaces the list). Used to dim a state that must almost disappear, such as the pencil of a component without a Designer note. The CSS of 0.29.0 is unchanged. **0.29.0** (additive): `scrollbar.thumb` in `terra.config.js`, the share of the ink the bar shows, from 10 to 100 (default `30`; `100` is the full colour). Without the key the CSS is identical to 0.28.0. `c--scrollbar-a` also dresses `@andresclua/scrollbar` 3.x (`scrollbar__wrapper--y`, `scrollbar__item`, `scrollbar--is-active`): put `c--scrollbar-a` next to the library's own `scrollbar` class; the 2.x names stay styled. **0.28.0** (additive): the scrollbar and the slider have options in `terra.config.js`, so they are no longer fixed. `scrollbar`: `{ ink, size }` (a letter of the palette for the bar and its track, and the thickness in pixels, 2 to 12; `thumb` since 0.29.0). `slider`: `{ ink, arrow, dot, arrowPaper, arrowInk }` (a letter for the dots and the arrows of `a` and `b`; the arrow in steps of 8px, 4 to 8; the dot in pixels, 4 to 16; the fill and the colour of the arrows of `c`). Without a key nothing changes: the colours are still the surface's (`currentColor`) and the CSS is identical to 0.27.0.
 
@@ -148,21 +154,21 @@ colors: {
 
 ## States and motion
 
-State lives in the class name, with no colons. Hover only applies on devices that can hover, and states have no breakpoint variants.
+A state is written after the value, with a colon, like in CSS: `:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled` (which also covers `aria-disabled="true"`). Hover only applies on devices that can hover. The colour hovers also have breakpoints: `f--background-c:hover@tablets`.
 
 ```html
-<button class="u--transition-colors u--duration-a u--hover-background-a u--hover-color-b u--focus-ring u--active-scale-95 u--disabled-opacity-50 f--radius-full u--border-a u--px-3 u--py-1">
+<button class="u--transition-colors u--transition-duration-a f--background-a:hover f--color-b:hover u--outline-f:focus-visible u--scale-95:active u--opacity-50:disabled f--radius-full u--border-a u--px-3 u--py-1">
   save
 </button>
 ```
 
 | What | Classes |
 |---|---|
-| Hover | `u--hover-background-*`, `u--hover-color-*`, `u--hover-border-*` |
-| Group | `u--group` on the parent, `u--group-hover-*` on its children |
-| Focus, press, disabled | `u--focus-ring`, `u--active-scale-90\|95\|98`, `u--disabled-opacity-25\|50\|75` |
-| Transitions | `u--transition-all\|colors\|opacity\|transform`, `u--duration-a\|b\|c` (0.1s, 0.3s, 0.6s), `u--ease-standard\|entrance\|exit-a\|b` |
-| Animations | `u--animation-fade-in`, `fade-up`, `scale-in`, `slide-left`, `shake`, `shimmer`, `spin`, `pulse` (all respect `prefers-reduced-motion`) |
+| Hover | `f--background-*:hover`, `f--color-*:hover`, `u--border-color-*:hover` |
+| Group | `u--group` on the parent, `f--color-*:group-hover` (and background, border) on its children |
+| Focus, press, disabled | `u--outline-*:focus-visible`, `u--scale-90\|95\|98:active`, `u--opacity-25\|50\|75:disabled` |
+| Transitions | `u--transition-all\|colors\|opacity\|transform`, `u--transition-duration-a\|b\|c` (0.1s, 0.3s, 0.6s), `u--transition-timing-function-standard-a\|…\|exit-b` |
+| Animations | `u--animation-fade-in`, `fade-up`, `scale-in`, `slide-left`, `shake`, `shimmer`, `spin`, `pulse`, and the ones of your config (all stop with `prefers-reduced-motion`) |
 
 ## Configure your own build
 
@@ -174,37 +180,27 @@ cp node_modules/@terrahq/design-system/terra.config.example.js terra.config.js
 npx terra-ds build
 ```
 
+The keys of 1.0, each with its default, are in [`terra.config.example.js`](terra.config.example.js). The ones for the classes:
+
 ```js
 // terra.config.js
-// Every key is optional: what you leave out keeps the value Terra ships with, shown here as a comment.
 export default {
-  // Palette and type
-  colors: { a: '#0f0f0f', b: '#ffffff' },        // replaces the palette; "a" and "b" are required
-  backgrounds: ['a', 'b'],                         // which colors also get f--background-* (default a to e)
-  font: "'Uncut Sans', system-ui, sans-serif",    // font-family of f--font-* (this is the default)
-
-  // Shape and depth
-  radius: { a: '4px', full: '999px' },             // replaces f--radius-* (default a 8px, b 12px, c 16px, d 20px, full, round)
-  shadows: { a: '0 1px 2px rgb(15 15 15 / .06), 0 4px 16px rgb(15 15 15 / .08)' }, // f--shadow-* (default a, b, c)
-
-  // Scales of the utilities (each step is a class)
-  spacing: [0, 0.5, 1, 2, 4, 8],                   // u--padding-*, u--margin-*, u--gap-* (x 8px; default 0, 0.5 (class 05, 4px), 1 to 10, 12 and 15)
-  sizes: [2, 4, 5, 6, 8],                          // u--height-*, u--width-* (x 8px; default 2, 3, 4, 5, 6, 8, 10, 12)
-  minWidth: [10, 20, 30, 40],                      // u--min-width-* (x 8px; this is the default)
-  maxWidth: [40, 50, 60, 70, 80, 90, 100, 120],    // u--max-width-* (x 8px; this is the default: 320px to 960px)
-  opacity: { 100: 1, 85: 0.85, 70: 0.7, 50: 0.5 }, // u--opacity-* (this is the default)
-  zIndex: [0, 10, 20, 40],                         // u--z-index-* (this is the default)
-  offsets: { 0: '0', 100: '100%' },                // u--top-*, u--right-*, u--bottom-*, u--left-* (this is the default)
-
-  // Motion
-  time: { a: '0.1s', b: '0.3s', c: '0.6s' },       // micro-interactions, expansion, background dimming (this is the default)
-  ease: { 'standard-a': 'cubic-bezier(0.2, 0, 0.38, 0.9)' }, // also standard-b, entrance-a/b, exit-a/b
-
-  output: 'public/terra.css',                      // where the CSS is written
+  measure: '0.5rem',                                   // one step of the scale
+  scale: [0, 0.5, 1, 2, 4, 8],                         // the steps of u--p-*, u--m-*, u--gap-*, u--width-*, u--height-* (u--p-4 = 4 x measure)
+  breakpoints: { tablets: '600px' },                   // moves @tablets
+  controls: { medium: 6 },                             // the height of button, field and segment, in steps of measure
+  utilities: {
+    'letter-spacing': { type: { tight: '-0.02em' }, states: ['hover'] }, // a new utility, with its CSS name
+    'text-transform': false,                           // removes one
+  },
+  animations: { wiggle: { keyframes: { '50%': { rotate: '3deg' } }, duration: 'c', ease: 'standard-a' } },
+  content: ['src/**/*.{html,astro,vue}'],              // where `npx terra-ds check` looks for classes that do not exist
+  output: 'public/terra.css',                          // where the CSS is written
+  // scss: 'src/scss/_terra.scss',                     // or a Sass file your own SCSS uses, to @extend the classes of this config
 }
 ```
 
-Every key is optional. "Replaces" means what you don't list is not generated, which also makes the file smaller (about 80 kB with this config, against 113 kB by default). Breakpoints and the grid are not configurable yet.
+Every key is optional. The 0.x keys `spacing`, `sizes`, `minWidth`, `maxWidth`, `opacity`, `zIndex` and `offsets` are refused with where each one moved: `scale` and `utilities`. The grid is not configurable yet.
 
 ## What's new
 

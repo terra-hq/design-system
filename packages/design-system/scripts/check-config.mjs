@@ -73,5 +73,13 @@ has('breakpoints', { breakpoints: { tablets: '600px' } }, /@media screen and \(m
   refused('controls-not-number', { controls: { small: 'big' } })
   refused('controls-unknown', { controls: { huge: 8 } })
 }
+// terra.config.example.js documents every key: it must build, as it is
+{
+  const example = (await import(new URL('../terra.config.example.js', import.meta.url))).default
+  const { output, ...rest } = example
+  const r = build('example', rest)
+  if (!r.ok) fails.push(`terra.config.example.js must build: ${r.err.split('\n').find((l) => l && !l.startsWith('WARN')) ?? r.err}`)
+  else if (!/u--letter-spacing-tight/.test(r.css) || /\.u--animation-shake\{/.test(r.css)) fails.push('terra.config.example.js: its utilities and animations must take effect')
+}
 if (fails.length) { console.error('check-config failed:\n- ' + fails.join('\n- ')); process.exit(1) }
 console.log("ok: 'colors.a' and 'a' build the same CSS, wrong prefixes refused, circles in steps of measure; 1.0: the 0.x keys refused with where they moved, utilities, scale, measure, breakpoints, animations and scss")
