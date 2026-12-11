@@ -33,6 +33,12 @@
     wide: $wide,
   );
 
+  // The half step is 0.5 (4px) and its class ends in 05: u--gap-05, so it is not mistaken for 5 (40px).
+  @function space-name($value) {
+    @if $value == 0.5 { @return "05"; }
+    @return $value;
+  }
+
   @mixin make-spaces($values, $prefixes, $breakpoints) {
 
     @each $breakpoint-name, $breakpoint-value in $breakpoints {
@@ -40,7 +46,7 @@
       @if($breakpoint-value == 0) {
         @each $attr-short, $attr-long in $prefixes {
           @each $value in $values {
-            .u--#{$attr-short}-#{$value} {
+            .u--#{$attr-short}-#{space-name($value)} {
               @each $prop in $attr-long { #{$prop}: calc(#{$measure} * #{$value}); }
             }
           }
@@ -51,7 +57,7 @@
         @media screen and ($viewport-type: $breakpoint-value) {
           @each $attr-short, $attr-long in $prefixes {
             @each $value in $values {
-              .u--#{$attr-short}-#{$breakpoint-name}-#{$value} {
+              .u--#{$attr-short}-#{$breakpoint-name}-#{space-name($value)} {
                 @each $prop in $attr-long { #{$prop}: calc(#{$measure} * #{$value}); }
               }
             }
