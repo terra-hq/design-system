@@ -17,9 +17,6 @@ export const SECTIONS = ['Guides', 'Foundation', 'Utilities'] as const
 /** The categories of the components (a filter of the /system index, and a download each). */
 export const CATEGORIES = ['Actions', 'Forms', 'Navigation', 'Feedback', 'Data', 'Content'] as const
 const GUIDES = ['configure', 'classes', 'naming', 'design', 'changelog']
-/** The only page with `tabs: true` (every `##` is a tab) and `nav: false` (open by link, not in the sidebar). Flags, not columns. */
-const TABBED = new Set(['system/guides/design'])
-const UNLISTED = new Set(['system/guides/design'])
 
 export type SystemRow = {
   slug: string
@@ -28,10 +25,14 @@ export type SystemRow = {
   body_md: string
   nav_group: string[]
   nav_order: number
+  /** `tabs: true` in the frontmatter: every `##` is a tab. */
+  tabs?: boolean
+  /** `nav: false` in the frontmatter: open by link, not in the sidebar. */
+  unlisted?: boolean
 }
 
-export const isTabbed = (slug: string): boolean => TABBED.has(slug)
-export const isUnlisted = (slug: string): boolean => UNLISTED.has(slug)
+export const isTabbed = (row: Pick<SystemRow, 'tabs'>): boolean => !!row.tabs
+export const isUnlisted = (row: Pick<SystemRow, 'unlisted'>): boolean => !!row.unlisted
 export const isSection = (row: Pick<SystemRow, 'nav_group'>): boolean => (SECTIONS as readonly string[]).includes(row.nav_group[0] ?? '')
 export const isComponentRow = (row: Pick<SystemRow, 'nav_group'>): boolean => !isSection(row)
 
@@ -75,7 +76,7 @@ export function rowFromMd(rel: string, raw: string): SystemRow {
   // `Design System` alone (the root files) is the Guides section; `Design System/Foundation` and `/Utilities` keep their name.
   const category = group.length <= 1 ? 'Guides' : group[group.length - 1]
   if (!category) throw new Error(`${rel}: missing group`)
-  return { slug, title: fm.title, description: fm.description || null, body_md: body, nav_group: [category], nav_order: Number(fm.order ?? 50) }
+  return { slug, title: fm.title, description: fm.description || null, body_md: body, nav_group: [category], nav_order: Number(fm.order ?? 50), tabs: fm.tabs === 'true', unlisted: fm.nav === 'false' }
 }
 
 
@@ -91,8 +92,8 @@ export function renderSystemMd(row: SystemRow): string {
   const lines = ['---', `title: ${row.title}`]
   if (row.description) lines.push(`description: ${row.description}`)
   lines.push(`group: ${groupOf(row)}`, `order: ${row.nav_order}`)
-  if (isTabbed(row.slug)) lines.push('tabs: true')
-  if (isUnlisted(row.slug)) lines.push('nav: false')
+  if (isTabbed(row)) lines.push('tabs: true')
+  if (isUnlisted(row)) lines.push('nav: false')
   lines.push('---', '')
   return lines.join('\n') + '\n' + row.body_md.replace(/\s+$/, '') + '\n'
 }

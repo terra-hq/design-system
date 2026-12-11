@@ -31,7 +31,7 @@ async function toBlocks(segs: Segment[]): Promise<Block[]> {
 
 const examples = await Promise.all(c.examples.map(async (e) => ({ id: `ex-${e.id}`, title: e.title, blocks: await toBlocks(e.segments) })))
 const reference = await toBlocks(c.reference)
-const scss = c.scss ? `https://github.com/terra-hq/design-system/blob/main/src/scss/framework/components/${c.scss}.scss` : null
+const scss = c.scss
 const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', title: 'Designer note' }, { id: 'reference', title: 'Reference' }]
 ---
 

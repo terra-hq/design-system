@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
 import { CATEGORIES, systemComponent, systemNavRows, systemSlugs } from '@/lib/system'
 
 describe('/system', () => {
@@ -13,7 +14,7 @@ describe('/system', () => {
     const c = systemComponent('buttons')!
     expect(c.title).toBe('Buttons')
     expect(c.category).toBe('Actions')
-    expect(c.scss).toBe('btn')
+    expect(c.scss).toMatch(/\/btn\.scss$/)
     expect(c.examples.length).toBeGreaterThan(1)
     expect(c.examples.every((e) => e.segments.every((s) => s.kind === 'example' || s.kind === 'tiles'))).toBe(true)
     expect(c.note?.dos.length).toBeGreaterThan(1)
@@ -26,13 +27,13 @@ describe('/system', () => {
     const c = systemComponent('stepper')!
     expect(c).not.toBeNull()
     expect(c.title).toBe('Stepper')
-    expect(c.scss).toBe('stepper')
+    expect(c.scss).toMatch(/\/stepper\.scss$/)
     expect(c.examples.length).toBeGreaterThanOrEqual(3)
-    expect(systemComponent('wizard')!.scss).toBe('wizard')
+    expect(systemComponent('wizard')!.scss).toMatch(/\/wizard\.scss$/)
   })
   it('the slider and the scrollbar (0.26.0) have their pages and scss files', () => {
-    expect(systemComponent('slider')!.scss).toBe('slider')
-    expect(systemComponent('scrollbar')!.scss).toBe('scrollbar')
+    expect(systemComponent('slider')!.scss).toMatch(/\/slider\.scss$/)
+    expect(systemComponent('scrollbar')!.scss).toMatch(/\/scrollbar\.scss$/)
     expect(systemComponent('slider')!.examples.length).toBeGreaterThanOrEqual(4)
   })
   it('every component sits in exactly one known category and has a scss file', () => {
@@ -61,5 +62,18 @@ describe('/system', () => {
     expect(c.examples.length).toBeGreaterThan(0)
     const live = c.examples.flatMap((e) => e.segments).filter((x) => x.kind === 'example' && x.code.includes('<dialog') && x.code.includes(' open'))
     expect(live.length).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('the scss link of a component', () => {
+  it('points at a file that exists in this repo, at the same path GitHub serves', () => {
+    const root = new URL('../../../', import.meta.url).pathname
+    const prefix = 'https://github.com/terra-hq/design-system/blob/main/'
+    for (const slug of systemSlugs()) {
+      const url = systemComponent(slug)?.scss
+      if (!url) continue
+      expect(url.startsWith(prefix)).toBe(true)
+      expect(existsSync(root + url.slice(prefix.length)), url).toBe(true)
+    }
   })
 })

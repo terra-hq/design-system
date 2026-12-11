@@ -9,4 +9,4 @@ Este repo es el design system de Terra: el paquete (`packages/design-system`) y 
 - Si cambian las clases del paquete: `node apps/docs/scripts/ds-check.mjs --write` regenera el catálogo de clases.
 - El sitio de docs se viste con el propio design system. CSS propio solo con un comentario que diga por qué; si hace falta en dos lugares, falta en el paquete.
 - `apps/docs/src/pages/playground.astro` es para probar a mano: no lo uses como documentación.
-- El paquete se publica con `npm publish -w @terrahq/design-system`; el sitio se publica con el tag `v*`.
+- El paquete se publica con `npm publish -w @terrahq/design-system`; el sitio se publica al pushear el tag `vX.Y.Z` (después del publish).

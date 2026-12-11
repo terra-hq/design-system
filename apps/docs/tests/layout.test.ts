@@ -16,13 +16,13 @@ describe('the /system site', () => {
   })
   it('unlisted pages stay out of the nav', () => {
     const inNav = slugs(buildNav(systemNavRowsFrom(repoRows())))
-    const unlisted = repoRows().filter((r) => isUnlisted(r.slug))
+    const unlisted = repoRows().filter((r) => isUnlisted(r))
     expect(unlisted.length).toBeGreaterThan(0)
     for (const r of unlisted) expect(inNav).not.toContain(r.slug.replace(/^system\//, ''))
   })
   it('tabbed pages render tabs', () => {
     const design = repoRows().find((r) => r.slug === 'system/guides/design')!
-    expect(isTabbed(design.slug)).toBe(true)
+    expect(isTabbed(design)).toBe(true)
     expect(groupByH2(splitDemos(design.body_md)).groups.length).toBeGreaterThan(1)
   })
   it('app-owned element ids in templates all use the terra- prefix', () => {

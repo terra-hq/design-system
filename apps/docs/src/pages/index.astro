@@ -8,7 +8,7 @@ import { SECTIONS, isComponentRow, isUnlisted } from '../lib/system-md'
 // The site is static: ?category=Forms filters the grid in the browser (the script below); without JavaScript every component shows.
 const rows = repoRows()
 const comps = rows.filter(isComponentRow).map((r) => systemComponentFrom(r))
-const docs = rows.filter((r) => !isComponentRow(r) && !isUnlisted(r.slug))
+const docs = rows.filter((r) => !isComponentRow(r) && !isUnlisted(r))
 const sections = SECTIONS.map((name) => ({ name, items: docs.filter((r) => r.nav_group[0] === name).sort((a, b) => a.nav_order - b.nav_order).map((r) => ({ href: `/system/${pagePath(r)}`, title: r.title, intro: r.description ?? '' })) })).filter((g) => g.items.length)
 const category = ''
 const shown = comps

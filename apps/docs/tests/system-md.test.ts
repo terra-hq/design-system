@@ -42,8 +42,8 @@ describe('system-md', () => {
   })
   it('only design.md is tabbed and out of the sidebar, and the file keeps both flags', () => {
     const rows = files.map((f) => rowFromMd(f, readFileSync(new URL(f, dir), 'utf8')))
-    expect(rows.filter((r) => isTabbed(r.slug)).map((r) => r.slug)).toEqual(['system/guides/design'])
-    expect(rows.filter((r) => isUnlisted(r.slug)).map((r) => r.slug)).toEqual(['system/guides/design'])
+    expect(rows.filter((r) => isTabbed(r)).map((r) => r.slug)).toEqual(['system/guides/design'])
+    expect(rows.filter((r) => isUnlisted(r)).map((r) => r.slug)).toEqual(['system/guides/design'])
     const design = rows.find((r) => r.slug === 'system/guides/design')!
     expect(renderSystemMd(design)).toMatch(/^tabs: true$/m)
     expect(renderSystemMd(design)).toMatch(/^nav: false$/m)
@@ -78,5 +78,19 @@ describe('system-md', () => {
       expect(md, v).not.toMatch(new RegExp(`^## ${v.replace(/\./g, '\\.')}$`, 'm'))
     }
     expect(splitFrontmatter(md).body.length).toBeLessThan(18000)
+  })
+})
+
+describe('nav and tabs come from the frontmatter', () => {
+  const md = (extra: string) => `---\ntitle: X\ngroup: Design System\n${extra}---\nbody\n`
+  it('nav: false keeps a page out of the sidebar, tabs: true gives it tabs', () => {
+    const row = rowFromMd('components/x.md', md('nav: false\ntabs: true\n'))
+    expect(isUnlisted(row)).toBe(true)
+    expect(isTabbed(row)).toBe(true)
+  })
+  it('without the keys a page is listed and has no tabs', () => {
+    const row = rowFromMd('components/x.md', md(''))
+    expect(isUnlisted(row)).toBe(false)
+    expect(isTabbed(row)).toBe(false)
   })
 })

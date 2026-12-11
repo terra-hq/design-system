@@ -9,7 +9,8 @@ import { SECTIONS, SYSTEM_PREFIX, componentOf, isComponentRow, isUnlisted, rowFr
 
 export { CATEGORIES } from './system-md'
 
-/** The file of the package that builds each component, under src/scss/framework/components/ of terra-hq/design-system. */
+/** The file of the package that builds each component, under packages/design-system/src/scss/framework/components/. */
+const SCSS_URL = 'https://github.com/terra-hq/design-system/blob/main/packages/design-system/src/scss/framework/components/'
 const SCSS: Record<string, string> = {
   buttons: 'btn', links: 'link', menu: 'menu', input: 'form', textarea: 'form', select: 'form', checkbox: 'form', radio: 'form', toggle: 'form',
   'input-picker': 'form', 'form-group': 'form', tabs: 'tabs', segment: 'segment', stepper: 'stepper', wizard: 'wizard', slider: 'slider', scrollbar: 'scrollbar', header: 'header', sidebar: 'sidebar',
@@ -24,6 +25,7 @@ export type SystemComponent = {
   title: string
   category: string
   intro: string
+  /** The component's scss on GitHub. */
   scss: string | null
   /** the slug of the row: system/<component> */
   md: string
@@ -94,7 +96,7 @@ export function systemComponentFrom(row: SystemRow): SystemComponent {
     if (rest.length) reference.push({ kind: 'md', md: `## ${g.title}\n` }, ...rest)
   }
   const category = page.nav_group[0] ?? ''
-  return { slug, title: page.title, category, intro: page.description ?? '', scss: SCSS[slug] ?? null, md: row.slug, order: row.nav_order, examples, note, reference }
+  return { slug, title: page.title, category, intro: page.description ?? '', scss: SCSS[slug] ? `${SCSS_URL}${SCSS[slug]}.scss` : null, md: row.slug, order: row.nav_order, examples, note, reference }
 }
 
 /**
@@ -107,7 +109,7 @@ export function systemNavRowsFrom(rows: SystemRow[]): NavRow[] {
   const sec = (r: SystemRow) => (SECTIONS as readonly string[]).indexOf(r.nav_group[0] ?? '')
   const rank = (r: SystemRow): [number, number, string] => (sec(r) >= 0 ? [sec(r), r.nav_order, r.title] : [SECTIONS.length, 0, r.title])
   return rows
-    .filter((r) => !isUnlisted(r.slug))
+    .filter((r) => !isUnlisted(r))
     .sort((a, b) => { const x = rank(a), y = rank(b); return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2]) })
     .map((r, i): NavRow => ({ slug: pagePath(r), nav_label: null, title: r.title, nav_group: [sec(r) >= 0 ? r.nav_group[0] ?? '' : COMPONENTS_GROUP], nav_order: i }))
 }

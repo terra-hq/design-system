@@ -4,7 +4,7 @@
 
 Terra CSS classes for building demos and prototypes outside our regular ecosystem: the same colors, type scale, radius and spacing as Terra's sites, as plain classes you can write straight in your HTML.
 
-**Documentation:** guides, live examples and the design reference are in [Terra Docs](https://dev.terrahq.com/system). It is internal, so you need a Terra account to open it; without one, this README and the [class reference](https://github.com/terra-hq/design-system/blob/HEAD/docs/CLASSES.md) cover everything the package does.
+**Documentation:** guides, live examples and the design reference are in [Terra Docs](https://dev.terrahq.com/system). It is internal, so you need a Terra account to open it; without one, this README and the [class reference](https://github.com/terra-hq/design-system/blob/HEAD/packages/design-system/docs/CLASSES.md) cover everything the package does.
 
 > **Experimental.** This project is a work in progress: class names, options and docs may still change. Not intended for production projects. For those, use Terra's own setup.
 
@@ -245,5 +245,5 @@ Every key is optional. "Replaces" means what you don't list is not generated, wh
 ## More
 
 - [Documentation in Terra Docs](https://dev.terrahq.com/system) (Terra account needed)
-- [Class reference](https://github.com/terra-hq/design-system/blob/HEAD/docs/CLASSES.md)
-- [Contributing](https://github.com/terra-hq/design-system/blob/HEAD/CONTRIBUTING.md)
+- [Class reference](https://github.com/terra-hq/design-system/blob/HEAD/packages/design-system/docs/CLASSES.md)
+- [Contributing](https://github.com/terra-hq/design-system/blob/HEAD/packages/design-system/CONTRIBUTING.md)

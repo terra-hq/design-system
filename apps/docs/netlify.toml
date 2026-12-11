@@ -1,8 +1,10 @@
-# The /system site. In Netlify: base directory apps/docs, production builds only from the build hook (deploy-docs.yml, on a v* tag),
-# deploy previews on PRs, and the site password on while the docs stay private.
+# The /system site. In Netlify: base directory apps/docs; production branch deploys off (production comes from
+# .github/workflows/deploy-docs.yml, built from the v* tag); deploy previews on PRs; the site password on while the docs stay private.
 [build]
   command = "cd ../.. && npm run build && npm run build -w @terrahq/docs"
   publish = "dist"
+  # A preview is rebuilt when the docs, the package they render or the root install change; otherwise skipped.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../../packages/design-system ../../package.json ../../package-lock.json"
 
 [build.environment]
   NODE_VERSION = "22.18"

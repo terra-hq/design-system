@@ -39,7 +39,7 @@ async function toBlocks(segs: Segment[]): Promise<Block[]> {
 const segments = shown ? splitDemos(withVersion(shown.body_md, DS_VERSION)) : []
 let blocks: Block[] = []
 const tabs: { id: string; title: string; blocks: Block[] }[] = []
-if (shown && isTabbed(shown.slug)) {
+if (shown && isTabbed(shown)) {
   const { intro, groups } = groupByH2(segments)
   blocks = await toBlocks(intro)
   for (const g of groups) {
