@@ -26,6 +26,7 @@
         box-sizing: border-box;
         width: fit-content;
         max-width: 100%;
+        --control-h: #{map.get($controls, medium) * $measure};
         padding: 0.2143em;
         border-radius: radius($segment-radius, 999px);
         @if $dark {
@@ -44,7 +45,7 @@
             @extend .u--cursor-pointer;
             gap: 0.5em;
             box-sizing: border-box;
-            min-height: 2em;
+            min-height: calc(max(var(--control-h), 2em) - 0.4286em); // the track's padding: the whole segment is a control high
             margin: 0;
             padding: 0.2143em 0.8571em;
             border: 0;

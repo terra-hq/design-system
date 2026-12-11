@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "@scss/framework/_var/_vars.scss" as *;
 @use "@scss/framework/utilities/utilities";
 @use "@scss/framework/foundation/foundation";
@@ -56,6 +57,7 @@ $chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 .c--input-a,
 .c--textarea-a,
 .c--select-a {
+    --control-h: #{map.get($controls, medium) * $measure};
     @extend .u--position-relative;
     @extend .u--display-flex;
     @extend .u--width-100\%;
@@ -80,7 +82,7 @@ $chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
         @extend .u--min-width-0;
         flex: 1;
         box-sizing: border-box;
-        min-height: $measure * 5 - 0.125rem; // the border makes it 40px: the height of the default button
+        min-height: calc(max(var(--control-h), 2em) - 0.125rem); // the border makes it the height of a control, like the button
         padding: 0 $measure * 1.5;
         border: 0;
         outline: 0;

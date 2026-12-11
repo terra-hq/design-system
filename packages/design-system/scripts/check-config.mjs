@@ -63,5 +63,15 @@ has('breakpoints', { breakpoints: { tablets: '600px' } }, /@media screen and \(m
   if (r.status !== 0) fails.push(`scss without output must build: ${r.stderr}`)
   else if (!/@forward ".*src\/scss\/index" with \(\$tablets: 600px\)/.test(readFileSync(scss, 'utf8'))) fails.push('scss: must write a file that forwards the package with the variables of the config')
 }
+// The controls share one height (controls, x measure): button, field and segment, and grow with a big font (2em)
+{
+  const def = build('controls-default', {}).css
+  for (const [what, re] of [['button', /\.c--btn-e\{[^}]*--control-h: ?2\.5rem/], ['field', /\.c--select-a\{[^}]*--control-h: ?2\.5rem/], ['segment', /\.c--segment-a\{[^}]*--control-h: ?2\.5rem/]])
+    if (!re.test(def)) fails.push(`the ${what} must set --control-h from controls.medium (2.5rem)`)
+  if (!/min-height:max\(var\(--control-h\), ?2em\)/.test(def)) fails.push('a control measures max(var(--control-h), 2em)')
+  if (!/\.c--btn-e\{[^}]*--control-h: ?3rem/.test(build('controls-medium', { controls: { medium: 6 } }).css)) fails.push('controls.medium: 6 must make the controls 3rem')
+  refused('controls-not-number', { controls: { small: 'big' } })
+  refused('controls-unknown', { controls: { huge: 8 } })
+}
 if (fails.length) { console.error('check-config failed:\n- ' + fails.join('\n- ')); process.exit(1) }
 console.log("ok: 'colors.a' and 'a' build the same CSS, wrong prefixes refused, circles in steps of measure; 1.0: the 0.x keys refused with where they moved, utilities, scale, measure, breakpoints, animations and scss")

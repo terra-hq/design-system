@@ -308,6 +308,13 @@ if (cfg.animations !== undefined) {
   }
   vars.push(`$animations: ${sassValue(animationsToSass(all))}`)
 }
+if (cfg.controls !== undefined) {
+  for (const [k, v] of Object.entries(cfg.controls)) {
+    if (!['small', 'medium', 'large'].includes(k)) fail(`controls takes small, medium and large. Got ${k}`)
+    if (typeof v !== 'number' || v < 3 || v > 10) fail(`controls.${k} is a number of steps of measure, 3 to 10 (5 is 40px). Got ${JSON.stringify(v)}`)
+  }
+  vars.push(`$controls: ${map({ small: 4, medium: 5, large: 6, ...cfg.controls })}`)
+}
 if (cfg.content !== undefined && (!Array.isArray(cfg.content) || cfg.content.some(g => typeof g !== 'string'))) fail(`content is a list of globs, for example ['src/**/*.{html,astro,vue}']`)
 
 // scss: a file the project's own Sass uses (@use "terra" as *), so its components can @extend the classes of this build.

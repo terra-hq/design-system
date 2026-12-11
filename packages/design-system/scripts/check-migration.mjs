@@ -19,10 +19,14 @@ const ALLOWED = [
 ]
 
 const unescape = (s) => s.replace(/\\([.%:@])/g, '$1')
+// The controls (button, field, segment) share one height in 1.0: min-height: max(var(--control-h), 2em) instead of a fixed height.
+// In their rules the height declarations are left out of the comparison, and everything else must still match.
+const CONTROLS = /^[^|]*\|[^{]*\.c--(btn|input|textarea|select|segment)-/
+const noHeight = (r) => (CONTROLS.test(r) ? r.replace(/(?<=[{;])(min-height|height|--control-h|--c-btn-h|--c-btn-r):[^;}]*;?/g, '').replace(/;}/, '}') : r)
 const renamed = (rule) => rule.replace(/\.([uf]--[a-z0-9-]+)/g, (_, n) => '.' + translate(n))
-const frozen = [...rules(readFileSync(new URL('./frozen/style-0.32.0.css', import.meta.url), 'utf8'))].map(renamed)
+const frozen = [...rules(readFileSync(new URL('./frozen/style-0.32.0.css', import.meta.url), 'utf8'))].map(renamed).map(noHeight)
 const css = readFileSync(new URL('../dist/style.css', import.meta.url), 'utf8')
-const now = new Set([...rules(css)].map(unescape))
+const now = new Set([...rules(css)].map(unescape).map(noHeight))
 const must = [
   /\|\.u--animation-shimmer\{background:linear-gradient\([^}]*background-size:200% 100%\}/,
   /\|\.u--animation-shimmer\{animation:u-shimmer 1\.6s linear infinite\}/,
