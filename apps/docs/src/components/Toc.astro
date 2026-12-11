@@ -1,0 +1,27 @@
+---
+type Heading = { depth: 2 | 3; text: string; id: string; change?: 'changed' | 'new' | null }
+/** `rail`: something is slotted in the right column (the versions list), so the column shows even without headings. */
+const { headings = [], rail = false } = Astro.props as { headings?: Heading[]; rail?: boolean }
+---
+
+{
+  (headings.length > 0 || rail) && (
+    <aside id="terra-toc" class="f--col-12 f--col-laptop-3 u--display-none u--display-laptop-block u--py-3" aria-label="Page versions and contents">
+      {rail && <slot name="rail" />}
+      {
+        headings.length > 0 && (
+          <nav aria-label="On this page">
+            <h2 class="f--font-f u--opacity-70 u--mb-1">On this page</h2>
+            <ul class="u--display-flex u--flex-direction-column">
+              {headings.map((h) => (
+                <li class:list={[h.depth === 3 && 'u--pl-2']}>
+                  <a class="c--link-b u--display-block u--py-1" href={`#${h.id}`} data-change={h.change ?? undefined}>{h.change && <span class={h.change === 'new' ? 'f--color-d' : 'f--color-g'} aria-hidden="true">● </span>}{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+    </aside>
+  )
+}

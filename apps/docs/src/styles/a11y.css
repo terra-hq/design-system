@@ -1,0 +1,6 @@
+/* The one accessibility helper the design system has no utility for: text that screen readers announce but nobody sees
+   (live regions). Everything else about how the site looks comes from the package. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

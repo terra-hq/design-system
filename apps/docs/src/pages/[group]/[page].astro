@@ -1,0 +1,14 @@
+---
+import SystemDocPage from '../../components/SystemDocPage.astro'
+import { pagePath, repoRows } from '../../lib/system'
+import { isComponentRow } from '../../lib/system-md'
+// /system/guides/<x>, /system/foundation/<x>, /system/utilities/<x>: one .md each.
+export function getStaticPaths() {
+  return repoRows()
+    .filter((r) => !isComponentRow(r) && pagePath(r).includes('/'))
+    .map((row) => { const [group, page] = pagePath(row).split('/'); return { params: { group, page }, props: { row } } })
+}
+const { row } = Astro.props
+---
+
+<SystemDocPage row={row} path={pagePath(row)} />

@@ -1,0 +1,153 @@
+---
+// A page of /system that is a document (overview, guides, foundation, utilities), not a component: markdown with `{{ds:Name}}` demos,
+// `html example` and `html tiles` blocks. With `tabs: true` (design.md) every `##` is a tab, shareable as #section.
+// The text is a .md file of src/docs-md/design-system, edited in this repo.
+import DocsLayout from '../layouts/DocsLayout.astro'
+import DsDemo from './DsDemo.astro'
+import DsExample from './DsExample.astro'
+import DsTiles from './DsTiles.astro'
+import TerraformTrio from './TerraformTrio.astro'
+import '@terrahq/design-system/terraforms.css'
+import { renderMarkdown, renderMarkdownBare, type Heading } from '../lib/markdown'
+import { DEMOS, groupByH2, splitDemos, type Segment } from '../lib/design-system-docs'
+import { DS_VERSION } from '../lib/design-system-version'
+import { TRIOS } from '../lib/terraform'
+import { isTabbed, withVersion, type SystemRow } from '../lib/system-md'
+
+interface Props { row: SystemRow; path: string }
+const { row, path } = Astro.props
+const shown = row
+
+type Block = { html: string } | { demo: string } | { code: string; html: string } | { tiles: { label: string; code: string }[] }
+const headings: Heading[] = []
+async function toBlocks(segs: Segment[]): Promise<Block[]> {
+  const blocks: Block[] = []
+  for (const seg of segs) {
+    if (seg.kind === 'tiles') blocks.push({ tiles: seg.items })
+    else if (seg.kind === 'example') blocks.push({ code: seg.code, html: (await renderMarkdownBare('```html\n' + seg.code + '\n```')).html })
+    else if (seg.kind === 'demo') { if ((DEMOS as readonly string[]).includes(seg.name)) blocks.push({ demo: seg.name }) }
+    else {
+      const r = await renderMarkdown(seg.md)
+      blocks.push({ html: r.html })
+      headings.push(...r.headings)
+    }
+  }
+  return blocks
+}
+
+const segments = shown ? splitDemos(withVersion(shown.body_md, DS_VERSION)) : []
+let blocks: Block[] = []
+const tabs: { id: string; title: string; blocks: Block[] }[] = []
+if (shown && isTabbed(shown.slug)) {
+  const { intro, groups } = groupByH2(segments)
+  blocks = await toBlocks(intro)
+  for (const g of groups) {
+    const id = (await renderMarkdown('## ' + g.title)).headings[0]?.id ?? g.title.toLowerCase().replace(/\W+/g, '-')
+    headings.push({ depth: 2, text: g.title, id })
+    tabs.push({ id, title: g.title, blocks: await toBlocks(g.segments) })
+  }
+} else blocks = await toBlocks(segments)
+const section = shown?.nav_group[0] ?? ''
+---
+
+
+    <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={headings} current={path}>
+      <div id="terra-doc-view">
+        <p class="f--font-f u--opacity-70 u--mb-1">System · {section}</p>
+        <div class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--justify-content-between u--gap-2 u--mb-1">
+          <h1 class="f--font-b">{shown.title}</h1>
+          <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1">
+            {path === 'overview' && <span class="u--display-none u--display-tablets-block"><TerraformTrio shapes={TRIOS.hero} size={52} colors={['forest', 'sky', 'pink']} /></span>}
+            <a class="c--btn-a c--btn-a--second c--btn-a--small" href={`/system/download?page=${path}`} download>Download .md</a>
+          </div>
+        </div>
+        <div class="f--font-f u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-2 u--mb-3">
+          <span class="u--opacity-70">Documents @terrahq/design-system {DS_VERSION}</span>
+        </div>
+        <article>
+          {blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+          {
+            tabs.length > 0 && (
+              <div class="c--tabs-a f--font-e u--mt-3" data-ds-tabs>
+                <div class="c--tabs-a__hd">
+                  <ul class="c--tabs-a__hd__list-group" role="tablist">
+                    {tabs.map((t, i) => (
+                      <li class="c--tabs-a__hd__list-group__list-item">
+                        <button class="c--tabs-a__hd__list-group__list-item__link" type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-expanded={i === 0 ? 'true' : 'false'} data-tab-control={t.id}>{t.title}</button>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="c--tabs-a__hd__wrapper">
+                    <select class="c--tabs-a__hd__wrapper__item" aria-label="Section">
+                      {tabs.map((t) => <option value={t.id}>{t.title}</option>)}
+                    </select>
+                  </div>
+                </div>
+                {tabs.map((t, i) => (
+                  <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id={t.id} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
+                    {t.blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+                  </div>
+                ))}
+                <noscript><style is:inline set:html=".ds-tab-panel[hidden]{display:block!important}"></style></noscript>
+              </div>
+            )
+          }
+        </article>
+      </div>
+    </DocsLayout>
+
+<script>
+  // Copy buttons: examples carry their own (data-copy); every other code block gets one here.
+  for (const pre of document.querySelectorAll<HTMLPreElement>('article pre')) {
+    if (pre.closest('.code')) continue
+    const wrap = document.createElement('div')
+    wrap.className = 'code u--position-relative'
+    pre.replaceWith(wrap)
+    wrap.append(pre)
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'copy c--btn-a c--btn-a--second c--btn-a--small u--position-absolute u--top-0 u--right-0 u--mt-1 u--mr-1 u--z-index-10'
+    b.textContent = 'copy'
+    b.setAttribute('aria-label', 'Copy the code')
+    wrap.prepend(b)
+  }
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button.copy, button.copy-cls')
+    if (!b) return
+    const text = b.dataset.copy ?? b.parentElement?.querySelector('pre')?.textContent ?? ''
+    const was = b.textContent
+    try { await navigator.clipboard.writeText(text); b.textContent = 'copied' } catch { b.textContent = 'press ⌘C' }
+    setTimeout(() => (b.textContent = was), 1600)
+  })
+</script>
+
+<script>
+  // Tabs of a page: the tab is the #section of the URL, so a link opens that tab. A link to anything inside a hidden tab opens it first.
+  const root = document.querySelector<HTMLElement>('[data-ds-tabs]')
+  if (root) {
+    // only the controls of this tabs row: a demo inside a panel may have tabs of its own
+    const panels = [...root.querySelectorAll<HTMLElement>(':scope > .ds-tab-panel')]
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>(':scope > .c--tabs-a__hd [data-tab-control]')]
+    const select = root.querySelector<HTMLSelectElement>(':scope > .c--tabs-a__hd select')
+    const open = (id: string, hash = true) => {
+      for (const p of panels) p.hidden = p.id !== id
+      for (const b of buttons) b.setAttribute('aria-expanded', String(b.dataset.tabControl === id))
+      if (select) select.value = id
+      if (hash) history.replaceState(null, '', '#' + id)
+    }
+    const tabOf = (hash: string) => {
+      const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+      return el ? { el, panel: el.closest<HTMLElement>('.ds-tab-panel') } : null
+    }
+    const follow = () => {
+      const t = tabOf(location.hash)
+      if (!t?.panel) return
+      open(t.panel.id, false)
+      if (t.el !== t.panel) t.el.scrollIntoView()
+    }
+    for (const b of buttons) b.addEventListener('click', () => open(b.dataset.tabControl!))
+    select?.addEventListener('change', () => open(select.value))
+    addEventListener('hashchange', follow)
+    follow()
+  }
+</script>

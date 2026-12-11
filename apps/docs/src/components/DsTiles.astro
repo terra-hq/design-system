@@ -1,0 +1,29 @@
+---
+// A visual grid for a group of classes: one live preview per class (real package CSS, in its own shadow root) with the class
+// name under it. Clicking the name copies it. Placed by a "```html tiles" fence, one `class names :: html` line per tile.
+import { DS_CSS } from '../lib/design-system-css'
+const { items } = Astro.props as { items: { label: string; code: string }[] }
+const css = DS_CSS
+---
+
+<div class="f--row u--mb-3">
+  {items.map((it) => (
+    <div class="f--col-6 f--col-tablets-4 f--col-laptop-3 u--mb-2">
+      <div class="c--card-wrapper-b u--divide-edge u--height-100">
+        <div class="u--flex-1">
+          <template shadowrootmode="open">
+            {css.map((href) => <link rel="stylesheet" href={href} />)}
+            <style is:inline>
+              :host { display: block; height: 100%; }
+              .s { box-sizing: border-box; height: 100%; padding: 14px; min-height: 96px; background: #fff; font: 400 14px/1.4 'Uncut Sans', system-ui, sans-serif; color: #0f0f0f; overflow: hidden; }
+              .bx { display: inline-block; width: 22px; height: 22px; border-radius: 4px; background: #0f0f0f; vertical-align: top; }
+              .bx.o { background: #fff; border: 1px solid #0f0f0f; }
+            </style>
+            <div class="s" set:html={it.code} />
+          </template>
+        </div>
+        <button type="button" class="copy-cls u--p-1 f--font-f f--color-a u--text-left u--cursor-pointer u--background-hover-c" data-copy={it.label} title="Copy the class" aria-label={`Copy ${it.label}`} style="overflow-wrap:anywhere">{it.label}</button>
+      </div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,176 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro'
+import DsDemo from '../components/DsDemo.astro'
+import DsExample from '../components/DsExample.astro'
+import DsTiles from '../components/DsTiles.astro'
+import { renderMarkdown, renderMarkdownBare } from '../lib/markdown'
+import { DEMOS, type Segment } from '../lib/design-system-docs'
+import { repoRows, systemComponentFrom } from '../lib/system'
+import { componentOf, isComponentRow } from '../lib/system-md'
+
+// /system/<component>: the page of one component, from components/<component>.md. Tabs: Examples (inner tabs) · Designer note · Reference.
+export function getStaticPaths() {
+  return repoRows().filter(isComponentRow).map((row) => ({ params: { slug: componentOf(row.slug) }, props: { row } }))
+}
+const { row } = Astro.props
+const slug = componentOf(row.slug)
+const c = systemComponentFrom(row)
+
+type Block = { html: string } | { demo: string } | { code: string; html: string } | { tiles: { label: string; code: string }[] }
+async function toBlocks(segs: Segment[]): Promise<Block[]> {
+  const out: Block[] = []
+  for (const seg of segs) {
+    if (seg.kind === 'tiles') out.push({ tiles: seg.items })
+    else if (seg.kind === 'example') out.push({ code: seg.code, html: (await renderMarkdownBare('```html\n' + seg.code + '\n```')).html })
+    else if (seg.kind === 'demo') { if ((DEMOS as readonly string[]).includes(seg.name)) out.push({ demo: seg.name }) }
+    else out.push({ html: (await renderMarkdown(seg.md)).html })
+  }
+  return out
+}
+
+const examples = await Promise.all(c.examples.map(async (e) => ({ id: `ex-${e.id}`, title: e.title, blocks: await toBlocks(e.segments) })))
+const reference = await toBlocks(c.reference)
+const scss = c.scss ? `https://github.com/terra-hq/design-system/blob/main/src/scss/framework/components/${c.scss}.scss` : null
+const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', title: 'Designer note' }, { id: 'reference', title: 'Reference' }]
+---
+
+
+    <DocsLayout title={`${c.title} · System`} description={c.intro} current={slug}>
+      <div id="terra-doc-view">
+      <p class="f--font-f u--opacity-70 u--mb-1">System · {c.category}</p>
+      <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--justify-content-between u--gap-2 u--mb-1">
+        <h1 class="f--font-b">{c.title}</h1>
+        <div class="u--display-flex u--flex-wrap-wrap u--gap-1">
+          {scss && <a class="c--btn-a c--btn-a--second c--btn-a--small" href={scss} target="_blank" rel="noopener">scss ↗</a>}
+          <a class="c--btn-a c--btn-a--second c--btn-a--small" href={`/system/download?page=${slug}`} download>Download .md</a>
+        </div>
+      </div>
+      <p class="f--font-e u--opacity-70 u--mb-1">{c.intro}</p>
+      <p class="f--font-f u--mb-1">{c.note?.reviewed ? '✓ Seen by design' : '○ Not seen by design yet'}</p>
+
+      <div class="c--tabs-a f--font-e" data-ds-tabs>
+        <div class="c--tabs-a__hd">
+          <ul class="c--tabs-a__hd__list-group" role="tablist">
+            {tabs.map((t, i) => (
+              <li class="c--tabs-a__hd__list-group__list-item">
+                <button class="c--tabs-a__hd__list-group__list-item__link" type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-expanded={i === 0 ? 'true' : 'false'} data-tab-control={t.id}>{t.title}</button>
+              </li>
+            ))}
+          </ul>
+          <div class="c--tabs-a__hd__wrapper">
+            <select class="c--tabs-a__hd__wrapper__item" aria-label="Section">
+              {tabs.map((t) => <option value={t.id}>{t.title}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id="examples" aria-labelledby="tab-examples">
+          {examples.length === 0 && <p class="f--font-e u--opacity-70">This component has no examples in its .md yet.</p>}
+          {
+            examples.length === 1 && examples[0].blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))
+          }
+          {
+            examples.length > 1 && (
+              <div class="c--tabs-a f--font-e" data-ds-tabs>
+                <div class="c--tabs-a__hd">
+                  <ul class="c--tabs-a__hd__list-group" role="tablist">
+                    {examples.map((t, i) => (
+                      <li class="c--tabs-a__hd__list-group__list-item">
+                        <button class="c--tabs-a__hd__list-group__list-item__link" type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-expanded={i === 0 ? 'true' : 'false'} data-tab-control={t.id}>{t.title}</button>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="c--tabs-a__hd__wrapper">
+                    <select class="c--tabs-a__hd__wrapper__item" aria-label="Example">
+                      {examples.map((t) => <option value={t.id}>{t.title}</option>)}
+                    </select>
+                  </div>
+                </div>
+                {examples.map((t, i) => (
+                  <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id={t.id} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
+                    {t.blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+                  </div>
+                ))}
+              </div>
+            )
+          }
+        </div>
+
+        <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id="designer-note" aria-labelledby="tab-designer-note" hidden>
+          {
+            c.note && (c.note.dos.length > 0 || c.note.donts.length > 0) ? (
+              <div class="u--display-flex u--flex-direction-column u--gap-3" style="max-width:48rem">
+                <ul class="u--display-flex u--flex-direction-column u--gap-1 f--font-e">{c.note.dos.map((d) => <li>✓ {d}</li>)}</ul>
+                <ul class="u--display-flex u--flex-direction-column u--gap-1 f--font-e">{c.note.donts.map((d) => <li>✕ {d}</li>)}</ul>
+              </div>
+            ) : (
+              <div class="c--alert-a" role="note"><p class="f--font-e">Empty. Add a <code>## Designer note</code> section with Do and Don't items.</p></div>
+            )
+          }
+        </div>
+
+        <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id="reference" aria-labelledby="tab-reference" hidden>
+          <article>
+            {reference.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+          </article>
+        </div>
+        <noscript><style is:inline set:html=".ds-tab-panel[hidden]{display:block!important}"></style></noscript>
+      </div>
+      </div>
+    </DocsLayout>
+
+<script>
+  // Copy buttons: examples carry their own (data-copy); every other code block of the Reference gets one here.
+  for (const pre of document.querySelectorAll<HTMLPreElement>('article pre')) {
+    if (pre.closest('.code')) continue
+    const wrap = document.createElement('div')
+    wrap.className = 'code u--position-relative'
+    pre.replaceWith(wrap)
+    wrap.append(pre)
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'copy c--btn-a c--btn-a--second c--btn-a--small u--position-absolute u--top-0 u--right-0 u--mt-1 u--mr-1 u--z-index-10'
+    b.textContent = 'copy'
+    b.setAttribute('aria-label', 'Copy the code')
+    wrap.prepend(b)
+  }
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button.copy, button.copy-cls')
+    if (!b) return
+    const text = b.dataset.copy ?? b.parentElement?.querySelector('pre')?.textContent ?? ''
+    const was = b.textContent
+    try { await navigator.clipboard.writeText(text); b.textContent = 'copied' } catch { b.textContent = 'press ⌘C' }
+    setTimeout(() => (b.textContent = was), 1600)
+  })
+</script>
+
+<script>
+  // Tabs: the tab is the #section of the URL, so a link opens that tab. Two levels: the page tabs, and the example tabs inside Examples.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-ds-tabs]')) {
+    const panels = [...root.querySelectorAll<HTMLElement>(':scope > .ds-tab-panel')]
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>(':scope > .c--tabs-a__hd [data-tab-control]')]
+    const select = root.querySelector<HTMLSelectElement>(':scope > .c--tabs-a__hd select')
+    const open = (id: string, hash = true) => {
+      for (const p of panels) p.hidden = p.id !== id
+      for (const b of buttons) b.setAttribute('aria-expanded', String(b.dataset.tabControl === id))
+      if (select) select.value = id
+      if (hash) history.replaceState(null, '', '#' + id)
+    }
+    for (const b of buttons) b.addEventListener('click', () => open(b.dataset.tabControl!))
+    select?.addEventListener('change', () => open(select.value))
+    ;(root as HTMLElement & { _open?: typeof open })._open = open
+  }
+  // A hash opens every tab that holds its target, outermost first.
+  const follow = () => {
+    const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null
+    if (!el) return
+    const chain: HTMLElement[] = []
+    for (let p = el.closest<HTMLElement>('.ds-tab-panel'); p; p = p.parentElement?.closest<HTMLElement>('.ds-tab-panel') ?? null) chain.unshift(p)
+    if (el.classList.contains('ds-tab-panel') && !chain.includes(el)) chain.push(el)
+    for (const p of chain) (p.parentElement as HTMLElement & { _open?: (id: string, hash?: boolean) => void })._open?.(p.id, false)
+    if (!el.classList.contains('ds-tab-panel')) el.scrollIntoView()
+  }
+  addEventListener('hashchange', follow)
+  follow()
+</script>
+
