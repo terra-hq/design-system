@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "check": "node scripts/check-foundation.mjs && node scripts/check-components.mjs && node scripts/check-names.mjs && node scripts/check-config.mjs",
     "prepublishOnly": "npm run build && npm run check",
-    "watch": "node --watch-path=src/scss --watch-preserve-output scripts/watch.mjs"
+    "watch": "node --watch-path=src/scss --watch-preserve-output scripts/watch.mjs",
+    "test": "node --test 'test/*.test.mjs'"
   },
   "devDependencies": {
     "@types/node": "^20.8.5",
@@ -27,6 +28,7 @@
   "files": [
     "dist",
     "src/scss",
+    "src/*.mjs",
     "bin",
     "terra.config.example.js"
   ],

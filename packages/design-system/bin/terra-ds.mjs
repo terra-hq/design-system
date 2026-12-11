@@ -1,13 +1,29 @@
 #!/usr/bin/env node
 // Usage: npx terra-ds build [terra.config.js]   -> writes the CSS to config.output
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+//        npx terra-ds migrate "<glob>"         -> renames the 0.x classes of those files to the 1.0 grammar
+import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as sass from 'sass'
 
 const scssRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../src/scss')
 const [cmd, file = 'terra.config.js'] = process.argv.slice(2)
-if (cmd !== 'build') { console.error('Usage: terra-ds build [terra.config.js]'); process.exit(1) }
+const USAGE = 'Usage: terra-ds build [terra.config.js] | terra-ds migrate "<glob>"'
+
+// terra-ds migrate "<glob>": the 0.x class names of a project to the 1.0 grammar, once (src/migrate.mjs has the table).
+if (cmd === 'migrate') {
+  if (!process.argv[3]) { console.error(USAGE); process.exit(1) }
+  const { migrateText } = await import('../src/migrate.mjs')
+  for (const f of globSync(process.argv[3])) {
+    let n = 0
+    const after = migrateText(readFileSync(f, 'utf8'), () => n++)
+    if (!n) continue
+    writeFileSync(f, after)
+    console.log(`${f}: ${n} class(es) renamed`)
+  }
+  process.exit(0)
+}
+if (cmd !== 'build') { console.error(USAGE); process.exit(1) }
 
 const path = resolve(process.cwd(), file)
 if (!existsSync(path)) { console.error(`Config not found: ${path}`); process.exit(1) }
