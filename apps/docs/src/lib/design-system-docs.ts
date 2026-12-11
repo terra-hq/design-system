@@ -38,7 +38,8 @@ const bySlug = new Map(docs.map((d) => [d.slug, d]))
 export const designSystemPage = (slug: string): Doc | null => bySlug.get(slug) ?? null
 
 /** Visual demos a page can place with a line of its own: `{{ds:Palette}}`. Each name is a branch of src/components/DsDemo.astro. */
-export const DEMOS = ['Layers', 'CardExample', 'Next', 'Palette', 'ColorRules', 'ColorDiffs', 'TypeSpecimens', 'TypeScale', 'Weights', 'Case', 'Radius', 'Shadow', 'Spacing', 'Grid', 'Anatomy', 'Breakpoints', 'ClassIndex', 'States', 'Motion', 'Routes', 'BuildFlow', 'AstroTree', 'SizeBars', 'Options', 'CfgSizes', 'CfgShadows', 'CfgOpacity', 'CfgZIndex', 'CfgOffsets', 'CfgTime', 'CfgButtons', 'CfgAlerts', 'CmpPills', 'CmpTabs', 'CmpSegment', 'CmpSidebar', 'CmpHeader', 'CmpForms', 'CmpTable', 'CmpMenu', 'CmpModal', 'CmpTooltip', 'CmpAvatar', 'CmpLinks', 'CmpCode', 'CmpCards'] as const
+export { DEMOS } from './demo-check.ts'
+import { DEMOS } from './demo-check.ts'
 export type DemoName = (typeof DEMOS)[number]
 
 export type Segment = { kind: 'md'; md: string } | { kind: 'demo'; name: string } | { kind: 'example'; code: string } | { kind: 'tiles'; items: { label: string; code: string }[] }
