@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest'
+import { DEMOS, designSystemPage, docs, parseMd, splitDemos, parseTiles } from '../src/lib/design-system-docs'
+import { buildNav } from '../src/lib/nav'
+import { systemNavRows } from '../src/lib/system'
+import { renderMarkdown } from '../src/lib/markdown'
+import { CLASS_GROUPS } from '../src/lib/design-system-classes'
+import { DS_VERSION } from '../src/lib/design-system-version'
+
+describe('design system docs (markdown in the repo)', () => {
+  it('has the migrated pages with unique, valid slugs', () => {
+    expect(docs.length).toBeGreaterThanOrEqual(15)
+    const slugs = docs.map((d) => d.slug)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9-]*(\/[a-z0-9-]+)*$/)
+    expect(slugs).toContain('')
+    expect(slugs).toContain('foundation/color')
+  })
+  it('every internal /design-system link points at an existing page', () => {
+    const slugs = new Set(docs.map((d) => d.slug))
+    for (const d of docs) {
+      for (const m of d.body_md.matchAll(/\]\(\/design-system([^)#\s]*)\)/g)) expect(slugs.has(m[1].replace(/^\//, '')), `${d.slug} -> ${m[1]}`).toBe(true)
+    }
+  })
+  it('stays under the page size limit and has no MDX leftovers', () => {
+    for (const d of docs) {
+      expect(d.body_md.length, d.slug).toBeLessThan(200_000)
+      expect(d.body_md.replace(/^```[\s\S]*?^```/gm, ''), d.slug).not.toMatch(/^import .* from /m) // an import inside a code block is an example, not MDX
+      expect(d.body_md, d.slug).not.toMatch(/<(Playground|Finder|ClassTable|Swatches|FontScale)/)
+    }
+  })
+  it('serves a page by slug and builds the /system sidebar with Guides, Foundation and Utilities groups', () => {
+    expect(designSystemPage('configure')?.title).toBe('Configure')
+    expect(designSystemPage('')?.title).toBe('Terra design system')
+    expect(designSystemPage('nope')).toBeNull()
+    const labels = buildNav(systemNavRows()).map((n) => n.label)
+    expect(labels).toEqual(expect.arrayContaining(['Guides', 'Foundation', 'Utilities', 'Components']))
+    expect(labels).not.toContain('Design System')
+  })
+  it('parseMd reads the frontmatter and rejects a missing title', () => {
+    const d = parseMd('---\ntitle: T\ngroup: A/B\norder: 3\n---\n\nbody', '../docs-md/design-system/x.md')
+    expect([d.slug, d.title, d.group, d.order]).toEqual(['x', 'T', ['A', 'B'], 3])
+    expect(() => parseMd('---\ngroup: A\n---\nx', 'f.md')).toThrow(/title/)
+  })
+  it('renders every page with the docs markdown pipeline', async () => {
+    for (const d of docs) {
+      const md = splitDemos(d.body_md).filter((x) => x.kind === 'md').map((x) => (x as { md: string }).md).join('\n')
+      const { html, headings } = await renderMarkdown(md)
+      expect(html.length, d.slug).toBeGreaterThan(100)
+      expect(html, `${d.slug}: a table lost its separator row`).not.toMatch(/<p>\|/)
+      if (d.slug === 'design') expect(headings.length).toBeGreaterThan(8)
+    }
+    const home = splitDemos(docs.find((d) => d.slug === '')!.body_md).filter((x) => x.kind === 'md').map((x) => (x as { md: string }).md).join('\n')
+    expect((await renderMarkdown(home)).html).toContain('aside')
+  })
+  it('every {{ds:Name}} marker is a known demo and none is left inside the text', () => {
+    for (const d of docs) {
+      for (const seg of splitDemos(d.body_md)) {
+        if (seg.kind === 'demo') expect(DEMOS as readonly string[], `${d.slug}: ${seg.name}`).toContain(seg.name)
+        else if (seg.kind === 'md') expect(seg.md, d.slug).not.toMatch(/\{\{ds:/)
+      }
+    }
+    expect(splitDemos('a\n\n{{ds:Palette}}\n\nb')).toEqual([{ kind: 'md', md: 'a\n\n' }, { kind: 'demo', name: 'Palette' }, { kind: 'md', md: '\n\nb' }])
+  })
+  it('splitDemos separates markdown, demos and live examples in order', () => {
+    const segs = splitDemos('intro\n\n{{ds:Palette}}\n\n```html example\n<b class="u--p-1">x</b>\n```\n\n```html\n<i></i>\n```\n')
+    expect(segs.map((x) => x.kind)).toEqual(['md', 'demo', 'example', 'md'])
+    expect(segs[2]).toEqual({ kind: 'example', code: '<b class="u--p-1">x</b>' })
+    expect((segs[3] as { md: string }).md).toContain('```html\n<i></i>')
+  })
+  it('every class used in a live example exists in the package (breakpoint variants allowed)', () => {
+    const known = new Set(CLASS_GROUPS.flatMap((g) => g.classes.map(([n]) => n)))
+    const bps = ['mobile', 'tablets', 'tabletm', 'tabletl', 'laptop', 'desktop']
+    const base = (c: string) => c.replace(new RegExp(`-(${bps.join('|')})(?=-)`), '').replace(/^(.*?)-(?:mobile|tablets|tabletm|tabletl|laptop|desktop)$/, '$1')
+    const missing: string[] = []
+    let examples = 0
+    for (const d of docs) {
+      for (const seg of splitDemos(d.body_md)) {
+        const codes = seg.kind === 'example' ? [seg.code] : seg.kind === 'tiles' ? seg.items.flatMap((i) => [i.code, `class="${i.label}"`]) : []
+        if (seg.kind === 'example' || seg.kind === 'tiles') examples++
+        for (const code of codes) {
+          for (const m of code.matchAll(/class="([^"]*)"/g)) {
+            for (const c of m[1].split(/\s+/).filter((x) => /^[fu]--/.test(x))) if (!known.has(c) && !known.has(base(c))) missing.push(`${d.slug}: ${c}`)
+          }
+        }
+      }
+    }
+    expect(examples).toBeGreaterThan(30)
+    expect(missing).toEqual([])
+  })
+  it('parseTiles reads one tile per line and rejects a line without the separator', () => {
+    expect(parseTiles('u--p-1 :: <b class="u--p-1"></b>\n\nu--p-2 :: <i></i>')).toEqual([{ label: 'u--p-1', code: '<b class="u--p-1"></b>' }, { label: 'u--p-2', code: '<i></i>' }])
+    expect(() => parseTiles('no separator')).toThrow(/::/)
+  })
+  it('every utilities page has at least one live example', () => {
+    for (const d of docs.filter((x) => x.slug.startsWith('utilities/'))) expect(splitDemos(d.body_md).some((x) => x.kind === 'example'), d.slug).toBe(true)
+  })
+  it('the configure page pins the documented version and covers Astro and the no-bundler case', () => {
+    const c = designSystemPage('configure')!.body_md
+    expect(c).toContain(`@terrahq/design-system@${DS_VERSION}/dist/style.css`)
+    expect(c).toMatch(/#### Astro/)
+    expect(c).toMatch(/### without a bundler/)
+  })
+})

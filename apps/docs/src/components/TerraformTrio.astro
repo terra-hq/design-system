@@ -1,0 +1,20 @@
+---
+import { validTrio, type TerraformColor, type TerraformName, type Trio } from '../lib/terraform'
+
+// Terraforms always come as a trio in three different brand colours. Use it to highlight a section or a card, not as decoration everywhere.
+// Drawn with the package component (c--terraform-a, from terraforms.css) painted with the text color; the page that uses it loads that file.
+interface Props {
+  shapes: Trio<TerraformName>
+  /** px per shape (default 48) */
+  size?: number
+  colors?: Trio<TerraformColor>
+}
+const { shapes, size = 48, colors = ['forest', 'sky', 'pink'] } = Astro.props
+if (!validTrio(shapes, colors)) throw new Error('TerraformTrio needs 3 different shapes in 3 different colours')
+// brand color name -> the letter of the palette
+const LETTER: Record<TerraformColor, string> = { lime: 'd', forest: 'e', sky: 'f', amber: 'g', coral: 'h', pink: 'i' }
+---
+
+<span class="c--terraform-trio-a" style={`gap:${Math.round(size / 3.5)}px`} aria-hidden="true">
+  {shapes.map((n, i) => <i class={`c--terraform-a c--terraform-a--${n} f--color-${LETTER[colors[i]]}`} style={`width:${size}px;height:${size}px`}></i>)}
+</span>

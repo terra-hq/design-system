@@ -1,0 +1,599 @@
+---
+// Visual demos for the Design System pages (src/docs-md/design-system), placed with a `{{ds:Name}}` line in the markdown.
+// Brand rules apply here too: Noche, white and Morning Haze for backgrounds and text; accents only as rings, dots and outlines.
+import { CLASS_GROUPS } from '../lib/design-system-classes'
+import { DS_STYLE_CSS } from '../lib/design-system-css'
+const { name } = Astro.props as { name: string }
+const CAP_N = 24
+// The package CSS the type samples are drawn with (the installed package, same source as DsExample).
+const dsCss = DS_STYLE_CSS
+const bps = [['tablets', 580], ['tabletm', 810], ['tabletl', 1024], ['laptop', 1300], ['desktop', 1570], ['wide', 1700]] as const
+
+const accents = [
+  { l: 'd', name: 'Neon green', hex: '#7ce55e' }, { l: 'e', name: 'Emerald green', hex: '#189b5c' }, { l: 'f', name: 'Blue cielo', hex: '#3d9dd8' },
+  { l: 'g', name: 'Sol yellow', hex: '#ffb41d' }, { l: 'h', name: 'Rojizo', hex: '#f96e43' }, { l: 'i', name: 'Blushed', hex: '#f78bd8' },
+]
+const diffs = [
+  { l: 'b', old: '#fefefe', now: '#ffffff' }, { l: 'e', old: '#2d9f66', now: '#189b5c' }, { l: 'f', old: '#429ed6', now: '#3d9dd8' },
+  { l: 'g', old: '#fdb335', now: '#ffb41d' }, { l: 'h', old: '#f76e4a', now: '#f96e43' }, { l: 'i', old: '#f58dd7', now: '#f78bd8' },
+]
+const styles = [
+  { cls: 'f--font-a', size: '80px → 64px', px: 80, lh: 1.1, track: '-0.03em', sample: 'welcome back' },
+  { cls: 'f--font-b', size: '56px → 40px', px: 56, lh: 1.3, track: '-0.02em', sample: 'ways we help' },
+  { cls: 'f--font-c', size: '32px → 26px', px: 32, lh: 1.3, track: '-0.02em', sample: 'new things you should take a look at' },
+  { cls: 'f--font-d', size: '24px → 20px', px: 24, lh: 1.4, track: '-0.01em', sample: 'Everything the Terra team needs to build and ship.' },
+  { cls: 'f--font-e', size: '16px, no change', px: 16, lh: 1.4, track: '0', sample: 'Body text. Notes, guides and learnings from our day-to-day work, in plain sentences.' },
+  { cls: 'f--font-f', size: '12px, no change', px: 12, lh: 1.4, track: '0', sample: 'Caption or meta line · Nov 3, 2026 · 4 min read' },
+]
+const steps = [{ cls: 'f--font-a', d: 80, m: 64 }, { cls: 'f--font-b', d: 56, m: 40 }, { cls: 'f--font-c', d: 32, m: 26 }, { cls: 'f--font-d', d: 24, m: 20 }]
+const radius = [
+  { cls: 'f--radius-a', v: '8px', use: 'menu items' }, { cls: 'f--radius-b', v: '12px', use: 'inputs, code' }, { cls: 'f--radius-c', v: '16px', use: 'cards, menus' },
+  { cls: 'f--radius-d', v: '20px', use: 'modals' }, { cls: 'f--radius-full', v: '999px', use: 'buttons, pills' }, { cls: 'f--radius-round', v: '50%', use: 'avatars' },
+]
+const spacing = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => ({ n, px: n * 8 }))
+const next = [
+  { href: '/system/foundation/color', t: 'Color', d: 'The palette and its rules.', v: 'rings' },
+  { href: '/system/foundation/font', t: 'Typography', d: 'Uncut Sans, six sizes.', v: 'aa' },
+  { href: '/system/foundation/grid', t: 'Grid and offset', d: '12 columns, 32px gutter.', v: 'grid' },
+  { href: '/system/foundation/radius', t: 'Radius', d: 'Corner sizes.', v: 'radius' },
+  { href: '/system/foundation/shadow', t: 'Shadow', d: 'Elevation.', v: 'radius' },
+]
+
+// Design system classes shared by the demos. Data-driven values of a specimen (a width, a radius, a hex) stay as inline styles:
+// they are the example, not the look of the page.
+const tag = (c = '') => (c ? `c--pill-a c--pill-a--${c} u--flex-none` : 'c--pill-a u--flex-none')
+const CODE = 'f--font-f f--background-b f--radius-a u--px-1'
+const MUTE = 'f--font-e u--opacity-70'
+const CAP = 'f--font-f u--opacity-70'
+const T = 'f--font-e u--font-medium'
+const BOX = 'c--card-wrapper-a u--height-100'
+const WELL = 'u--p-2 f--background-c f--radius-b u--display-flex u--flex-direction-column u--gap-1'
+const CHIPS = 'u--display-flex u--flex-wrap-wrap u--gap-1'
+const COL2 = 'f--col-12 f--col-tablets-6 u--mb-2'
+// The article column is about half the page next to the sidebar and the contents: two columns at most.
+const COL3 = 'f--col-12 f--col-tablets-6 u--mb-2'
+const COL4 = 'f--col-12 f--col-tablets-6 u--mb-2'
+const SW = 'f--radius-round u--border-a u--display-inline-block'
+const BAR = 'u--display-block f--background-a f--radius-a'
+---
+
+<div class="u--display-flex u--flex-direction-column u--gap-2 u--my-3">
+  {name === 'Layers' && (
+    <div class="f--row">
+      <div class={COL3}>
+        <div class={BOX}>
+          <div class="u--display-flex u--align-items-center u--gap-1"><span class={tag('f')}>f--</span><span class={T}>foundation</span></div>
+          <span class={MUTE}>Terra's design decisions: several properties per class, responsive included. They don't change between versions.</span>
+          <div class={WELL}><span class="f--font-c">f--font-c</span><span class={CAP}>family, size 32px → 26px, line height 1.3</span></div>
+          <div class={CHIPS}><code class={CODE}>f--font-c</code><code class={CODE}>f--color-a</code><code class={CODE}>f--radius-c</code><code class={CODE}>f--col-6</code></div>
+        </div>
+      </div>
+      <div class={COL3}>
+        <div class={BOX}>
+          <div class="u--display-flex u--align-items-center u--gap-1"><span class={tag('i')}>u--</span><span class={T}>utilities</span></div>
+          <span class={MUTE}>One property per class, with a variant per breakpoint. To tweak a detail of a foundation class: <code class={CODE}>f--font-c u--font-regular</code>.</span>
+          <div class={WELL}>
+            {[1, 2, 4].map((n) => <div class="u--display-flex u--align-items-center u--gap-2"><i class={BAR} style={`width:${n * 8}px;height:14px`}></i><span class={CAP}>{`u--padding-${n} · ${n * 8}px`}</span></div>)}
+          </div>
+          <div class={CHIPS}><code class={CODE}>u--p-4</code><code class={CODE}>u--p-tablets-2</code><code class={CODE}>u--display-flex</code></div>
+        </div>
+      </div>
+      <div class={COL3}>
+        <div class={BOX}>
+          <div class="u--display-flex u--align-items-center u--gap-1"><span class={tag('i')}>c--</span><span class={T}>components</span></div>
+          <span class={MUTE}>Ready-made pieces with several properties and states. Sizes, icon types and Terraform shapes are modifiers.</span>
+          <div class={WELL}><span class="f--font-c">c--btn-a--large</span><span class={CAP}>component · variant · modifier</span></div>
+          <div class={CHIPS}><code class={CODE}>c--btn-a</code><code class={CODE}>c--card-wrapper-a</code><code class={CODE}>c--icon-a--check</code></div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {name === 'CardExample' && (
+    <div class="f--background-c f--radius-c u--p-4 u--display-flex u--justify-content-center">
+      <div class="c--card-wrapper-a" style="width:100%;max-width:17.5rem">
+        <span class={tag('f')}>new</span>
+        <span class="f--font-c">project atlas</span>
+        <span class="f--font-e">Built only with Terra classes.</span>
+      </div>
+    </div>
+  )}
+
+  {name === 'Next' && (
+    <div class="f--row">
+      {next.map((n) => (
+        <div class={COL4}>
+          <a class="c--card-wrapper-a u--height-100 f--color-a u--text-decoration-none" href={n.href}>
+            <span class="u--display-flex u--align-items-end u--gap-1" style="height:2.25rem" aria-hidden="true">
+              {n.v === 'rings' && <><i class={`${SW} f--background-a`} style="width:22px;height:22px"></i><i class={`${SW} u--border-d`} style="width:22px;height:22px;border-width:2px"></i><i class={`${SW} u--border-f`} style="width:22px;height:22px;border-width:2px"></i><i class={`${SW} u--border-i`} style="width:22px;height:22px;border-width:2px"></i></>}
+              {n.v === 'aa' && <span class="f--font-b" style="line-height:1">Aa</span>}
+              {n.v === 'grid' && <span class="u--display-flex u--gap-1 u--width-100">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i > 2 && i < 9 ? '' : 'u--opacity-50'}`} style="height:22px"></i>)}</span>}
+              {n.v === 'radius' && <><i class="u--border-a" style="width:36px;height:22px;border-radius:8px"></i><i class="u--border-a" style="width:36px;height:22px;border-radius:16px"></i><i class="u--border-a" style="width:36px;height:22px;border-radius:999px"></i></>}
+            </span>
+            <span class={`${T} u--mt-1`}>{n.t}</span><span class={MUTE}>{n.d}</span>
+          </a>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {name === 'Palette' && (
+    <>
+      <div class="f--row">
+        {[['f--background-a', 'a · Noche', '#0f0f0f'], ['f--background-b', 'b · White', '#ffffff'], ['f--background-c', 'c · Morning Haze', '#f7f8f4']].map(([cls, label, hex]) => (
+          <div class="f--col-12 f--col-tablets-4 u--mb-2">
+            <i class={`u--display-block f--radius-c u--border-a ${cls}`} style="height:6.5rem"></i>
+            <span class={`${T} u--display-block u--mt-1`}>{label}</span><code class={CODE}>{hex}</code>
+          </div>
+        ))}
+      </div>
+      <div class="u--display-flex u--flex-wrap-wrap u--gap-3">
+        {accents.map((a) => (
+          <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:7rem">
+            <i class={`${SW} u--border-${a.l}`} style="width:84px;height:84px;border-width:9px"></i>
+            <span class={T}>{a.l} · {a.name}</span><code class={CODE}>{a.hex}</code>
+          </div>
+        ))}
+      </div>
+      <span class={CAP}>Accents are shown as rings: that is how they live in the brand, as outlines.</span>
+      <div class="u--display-flex u--flex-wrap-wrap u--gap-3 u--mt-3">
+        {[['k', 'Emerald 70%', '#bae1ce'], ['l', 'Neon 70%', '#d8f7cf'], ['m', 'Sol 70%', '#ffe9bb'], ['n', 'Cielo 70%', '#c5e2f3'], ['o', 'Rojizo 70%', '#fdd4c7'], ['p', 'Blushed 70%', '#fddcf3']].map(([l, name, hex]) => (
+          <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:7rem">
+            <i class={`${SW} u--border-a f--background-${l}`} style="width:84px;height:84px"></i>
+            <span class={T}>{l} · {name}</span><code class={CODE}>{hex}</code>
+          </div>
+        ))}
+      </div>
+      <span class={CAP}>Tints from design, the accents 70% lighter. No use defined yet.</span>
+    </>
+  )}
+
+  {name === 'ColorRules' && (
+    <div class="f--row">
+      <div class={COL3}>
+        <div class={BOX}>
+          <span class={T}>Backgrounds</span><span class={MUTE}>Only a, b or c.</span>
+          <div class="u--display-flex u--gap-1">
+            <span class="f--background-a f--color-b f--radius-b u--flex-1 u--display-flex u--align-items-center u--justify-content-center f--font-f" style="height:4.5rem">Noche</span>
+            <span class="f--background-b f--color-a f--radius-b u--border-a u--flex-1 u--display-flex u--align-items-center u--justify-content-center f--font-f" style="height:4.5rem">White</span>
+            <span class="f--background-c f--color-a f--radius-b u--border-a u--flex-1 u--display-flex u--align-items-center u--justify-content-center f--font-f" style="height:4.5rem">Haze</span>
+          </div>
+        </div>
+      </div>
+      <div class={COL3}>
+        <div class={BOX}>
+          <span class={T}>Text</span><span class={MUTE}>Only a or b. Never colored.</span>
+          <span class="f--background-c f--color-a f--radius-b u--border-a u--p-2 f--font-d">Noche on Haze</span>
+          <span class="f--background-a f--color-b f--radius-b u--p-2 f--font-d">White on Noche</span>
+        </div>
+      </div>
+      <div class={COL3}>
+        <div class={BOX}>
+          <span class={T}>Accents</span><span class={MUTE}>1px outline, 8px dot, Terraform trio.</span>
+          <div class={CHIPS}><span class={tag('d')}>docs</span><span class={tag()}>blog</span><span class={tag('i')}>ai</span><span class={tag('g')}>new</span></div>
+          <div class={CHIPS}>
+            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--background-d f--radius-round" style="width:8px;height:8px"></i>live</span>
+            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-round" style="width:8px;height:8px;background:#ffb41d"></i>in progress</span>
+            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-round" style="width:8px;height:8px;background:#f96e43"></i>failed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {name === 'ColorDiffs' && (
+    <div class="c--card-wrapper-b u--overflow-auto">
+      <table class="c--table-a">
+        <thead><tr><th scope="col">Letter</th><th scope="col">Package default</th><th scope="col">Brand value</th></tr></thead>
+        <tbody>
+          {diffs.map((d) => (
+            <tr>
+              <th scope="row">{d.l}</th>
+              <td><span class="u--display-inline-flex u--align-items-center u--gap-1"><i class={SW} style={`width:18px;height:18px;background:${d.old}`}></i><code class={CODE}>{d.old}</code></span></td>
+              <td><span class="u--display-inline-flex u--align-items-center u--gap-1"><i class={SW} style={`width:18px;height:18px;background:${d.now}`}></i><code class={CODE}>{d.now}</code></span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {name === 'TypeSpecimens' && (
+    <div class="c--card-wrapper-b u--divide-edge">
+      {styles.map((s) => (
+        <div class="u--p-3 u--display-flex u--flex-wrap-wrap u--gap-2 u--align-items-baseline">
+          <div class="u--display-flex u--flex-direction-column" style="flex:0 0 11rem"><code class={CODE}>{s.cls}</code><span class={CAP}>{s.size} · line {s.lh}</span></div>
+          <div class={`${s.cls} u--flex-1 u--min-width-0`} style={`letter-spacing:${s.track};overflow-wrap:anywhere`}>{s.sample}</div>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {name === 'TypeScale' && (
+    <div class="f--row">
+      {[{ k: 'from 810px up (tabletm)', f: 'd' }, { k: 'below 810px', f: 'm' }].map((col) => (
+        <div class={COL2}>
+          <div class={BOX}>
+            <span class={tag()}>{col.k}</span>
+            {steps.map((t) => (
+              <div class="u--display-flex u--align-items-baseline u--gap-2">
+                <code class={CODE} style="flex:0 0 5.5rem">{t.cls}</code>
+                <span class={t.cls} style={`font-size:${col.f === 'd' ? t.d : t.m}px;letter-spacing:-0.02em;line-height:1.1`}>Aa</span>
+                <span class={CAP}>{col.f === 'd' ? t.d : t.m}px</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {name === 'Weights' && (
+    <div class="f--row">
+      <div class={COL2}><div class="c--card-wrapper-a u--height-100 u--border-a"><div class="u--display-flex u--align-items-center u--gap-1"><code class={CODE}>f--font-c</code><span class={tag('d')}>default</span></div><span class="f--font-c">Welcome Back</span><span class={CAP}>weight 700 (a, b and c)</span></div></div>
+      <div class={COL2}><div class={BOX}><code class={CODE}>f--font-c u--font-regular</code><span class="f--font-c u--font-regular">Welcome Back</span><span class={CAP}>weight 400</span></div></div>
+    </div>
+  )}
+
+  {name === 'Case' && (
+    <div class="f--row">
+      <div class={COL3}><div class={BOX}><span class={tag()}>lowercase</span><span class="f--font-c u--font-medium">new things you should take a look at</span><span class={CAP}>Headlines, titles, navigation, buttons, tabs, pills, captions.</span></div></div>
+      <div class={COL3}><div class={BOX}><span class={tag('i')}>sentence case</span><span class="f--font-e">Everything the Terra team needs to build, ship and maintain our projects.</span><span class={CAP}>Body text, labels, help text, messages, table headers.</span></div></div>
+      <div class={COL3}><div class={BOX}><span class={tag('g')}>names keep their casing</span><span class="f--font-e u--font-medium">NY Bone &amp; Joint · Weekly SEO report</span><span class={CAP}>No all-caps and no letter-spaced labels, ever.</span></div></div>
+    </div>
+  )}
+
+  {name === 'Radius' && (
+    <div class="f--row">
+      {radius.map((r) => (
+        <div class="f--col-6 f--col-tablets-4 f--col-laptop-2 u--mb-2">
+          <div class={`${r.cls} f--background-b u--border-a`} style="height:6rem"></div>
+          <code class={`${CODE} u--display-block u--mt-1`}>{r.cls}</code><span class={CAP}>{r.v} · {r.use}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {name === 'Shadow' && (
+    <div class="f--background-c f--radius-c u--p-4">
+      <div class="f--row">
+        <div class="f--col-12 f--col-tablets-4 u--mb-2"><div class="f--shadow-a f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-a</code><span class={T}>float-sm</span><span class={CAP}>Toasts, tooltips</span></div></div>
+        <div class="f--col-12 f--col-tablets-4 u--mb-2"><div class="f--shadow-b f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-b</code><span class={T}>float-md</span><span class={CAP}>Menus</span></div></div>
+        <div class="f--col-12 f--col-tablets-4 u--mb-2"><div class="f--shadow-c f--background-b f--radius-d u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-c</code><span class={T}>float-lg</span><span class={CAP}>Modals</span></div></div>
+      </div>
+    </div>
+  )}
+
+  {name === 'Spacing' && (
+    <div class="c--card-wrapper-a">
+      {spacing.map((s) => <div class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 5rem">u--p-{s.n}</code><i class={BAR} style={`width:${s.px}px;height:14px;max-width:60%`}></i><span class={CAP}>{s.px}px</span></div>)}
+    </div>
+  )}
+
+  {name === 'Grid' && (
+    <div class="u--display-flex u--flex-direction-column u--gap-2">
+      {[
+        { c: 'f--col-12', cells: ['f--col-12'] }, { c: 'f--col-6 + f--col-6', cells: ['f--col-6', 'f--col-6'] },
+        { c: 'f--col-6 f--offset-3', cells: ['f--col-6 f--offset-3'] }, { c: 'f--col-4 × 3', cells: ['f--col-4', 'f--col-4', 'f--col-4'] },
+      ].map((g) => (
+        <div><code class={CODE}>{g.c}</code><div class="f--row u--mt-1">{g.cells.map((cls) => <div class={cls}><i class={BAR} style="height:40px"></i></div>)}</div></div>
+      ))}
+    </div>
+  )}
+
+  {name === 'States' && (
+    <div class="f--row">
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--background-hover-a</code><span class="u--display-inline-block u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-colors u--background-hover-a u--color-hover-b" tabindex="0">hover me</span><span class={CAP}>Fill turns Noche on hover.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--outline-focus-a</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--outline-focus-a" type="button" style="align-self:flex-start">focus me (Tab)</button><span class={CAP}>2px ring for keyboard focus.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--transform-active-scale-95</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-transform u--transform-active-scale-95" type="button" style="align-self:flex-start">press me</button><span class={CAP}>Scales to 95% while pressed.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--opacity-disabled-50</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--opacity-disabled-50" type="button" disabled style="align-self:flex-start">disabled</button><span class={CAP}>Half opacity when disabled.</span></div></div>
+    </div>
+  )}
+
+  {name === 'Motion' && (
+    <div class="f--row">
+      <div class={COL2}>
+        <div class={BOX}>
+          <span class={T}>Duration</span>
+          {[['a', '0.1s'], ['b', '0.3s'], ['c', '0.6s']].map(([k, t]) => (
+            <div class="u--display-flex u--align-items-center u--gap-2">
+              <code class={CODE} style="flex:0 0 8.5rem">u--duration-{k}</code>
+              <span class={`u--flex-1 u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a f--font-f u--transition-colors u--duration-${k} u--background-hover-a u--color-hover-b`} tabindex="0">hover</span>
+              <span class={CAP}>{t}</span>
+            </div>
+          ))}
+          <span class={CAP}>Hover a pill: the fill changes at that speed.</span>
+        </div>
+      </div>
+      <div class={COL2}>
+        <div class={BOX}>
+          <span class={T}>Animation</span>
+          <div class="u--display-flex u--flex-wrap-wrap u--gap-3">
+            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="c--terraform-a c--terraform-a--small c--terraform-a--boba u--animation-spin"></i><code class={CODE}>u--animation-spin</code></span>
+            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-round u--animation-pulse" style="width:32px;height:32px"></i><code class={CODE}>u--animation-pulse</code></span>
+            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-round u--animation-fade-up" style="width:32px;height:32px"></i><code class={CODE}>u--animation-fade-up</code></span>
+          </div>
+          <span class={CAP}>All animations stop when the reader prefers reduced motion.</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {name === 'Anatomy' && (
+    <div class="c--card-wrapper-a">
+      <div class={CHIPS} aria-label="u--p-tablets-4">
+        {[['u--', 'layer'], ['p', 'property: padding'], ['-tablets', 'breakpoint (optional)'], ['-4', 'value: 4 × 8px']].map(([b, i]) => <span class={WELL}><code class="f--font-d">{b}</code><span class={CAP}>{i}</span></span>)}
+      </div>
+      <span class={CAP}>f-- classes work the same way, with a letter instead of a number: f--font-c, f--radius-c.</span>
+    </div>
+  )}
+
+  {name === 'Breakpoints' && (
+    <div class="c--card-wrapper-a">
+      {bps.map(([n, w]) => <div class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 5rem">{n}</code><span class="u--flex-1 u--min-width-0"><i class={BAR} style={`height:14px;width:${(w / 1700) * 100}%`}></i></span><span class={CAP} style="flex:0 0 3.5rem">{w}px</span></div>)}
+      <span class={CAP}>min-width, as in Punky: a class with a breakpoint applies from that width up, for example u--display-tablets-none hides from 580px.</span>
+    </div>
+  )}
+
+  {name === 'Routes' && (
+    <div class="f--row">
+      {[
+        ['A', 'A link', 'One line in the head of your HTML.', '<link rel="stylesheet" href=".../style.css">', 'no Node', 'Plain HTML, WordPress, PHP, Laravel'],
+        ['B', 'An import', 'One line in the entry file of your bundler.', "import '@terrahq/design-system'", 'bundler', 'Astro, Vite, Next.js, webpack 5'],
+        ['C', 'A file', 'Save the CSS in your repo and link it.', 'curl -o public/terra.css https://unpkg.com/…', 'no Node', 'Any static site'],
+      ].map(([k, t, d, c, n, w]) => (
+        <div class={COL3}>
+          <div class={BOX}>
+            <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1"><span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-medium" style="width:28px;height:28px">{k}</span><span class={tag('d')}>{n}</span></div>
+            <span class={T}>{t}</span>
+            <span class={MUTE}>{d}</span>
+            <code class={CODE} style="overflow-wrap:anywhere">{c}</code>
+            <span class={CAP}>{w}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {name === 'BuildFlow' && (
+    <ol class="f--row u--align-items-stretch">
+      {[
+        ['terra.config.mjs', 'Your choices: colors, spacing, radius, font.'],
+        ['terra-ds build', 'Reads the config and compiles the package SCSS.'],
+        ['src/styles/terra.css', 'Your own CSS. Only the classes you kept.'],
+        ["import '../styles/terra.css'", 'In the layout, instead of the package.'],
+      ].map(([c, d], i) => (
+        <li class={COL4}>
+          <div class={BOX}>
+            <span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-medium" style="width:28px;height:28px">{i + 1}</span>
+            <code class={CODE} style="overflow-wrap:anywhere">{c}</code><span class={CAP}>{d}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )}
+
+  {name === 'AstroTree' && (
+    <div class="c--card-wrapper-a">
+      {[
+        [0, 'my-astro-site/', '', ''],
+        [1, 'terra.config.mjs', 'new', 'Your choices.'],
+        [1, 'package.json', 'edit', 'Add the css, dev and build scripts.'],
+        [1, 'src/', '', ''],
+        [2, 'styles/terra.css', 'gen', 'Generated. Don\'t edit, rebuild.'],
+        [2, 'layouts/Layout.astro', 'edit', "import '../styles/terra.css'"],
+      ].map(([d, n, k, note]) => (
+        <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1" style={`padding-left:${Number(d) * 1.25}rem`}>
+          <code class={CODE}>{n}</code>
+          {k && <span class={tag(k === 'new' ? 'd' : k === 'edit' ? '' : 'g')}>{k === 'gen' ? 'generated' : k}</span>}
+          {note && <span class={CAP}>{note}</span>}
+        </div>
+      ))}
+    </div>
+  )}
+
+  {name === 'SizeBars' && (
+    <div class="c--card-wrapper-a">
+      {[['default CSS', 108, 'all classes'], ['two colors + 5 spacing steps', 77, 'same file, smaller config']].map(([l, kb]) => (
+        <div class="u--display-flex u--align-items-center u--gap-2"><span class="f--font-e" style="flex:0 0 11rem">{l}</span><i class={BAR} style={`height:14px;width:${(Number(kb) / 108) * 60}%`}></i><span class={CAP}>{kb} kB</span></div>
+      ))}
+      <span class={CAP}>Each spacing step alone adds 105 classes (15 per step × 7 with the breakpoints), so the spacing list is what changes the size most.</span>
+    </div>
+  )}
+
+  {(name === 'Options' || name.startsWith('Cfg') || name.startsWith('Cmp')) && (() => {
+    // One place for the "default / yours" pair of every option that can be drawn. The Options grid and the sections of configure.md share it.
+    // "yours" is drawn with the compiled classes plus a few overrides (the <style> at the end), because a project's build changes the CSS, not the HTML.
+    const flex = 'u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-2'
+    const col = 'u--display-flex u--flex-direction-column u--align-items-center u--gap-1'
+    const bar = (w, h, st = '') => <i class={BAR} style={`width:${w}px;height:${h}px;${st}`}></i>
+    const sizes = (l) => <span class="u--display-flex u--flex-wrap-wrap u--align-items-end u--gap-2">{l.map((n) => <span class={col}>{bar(n * 8, n * 8)}<code class={CODE}>{n}</code></span>)}</span>
+    const shadow = (c, st = '') => <i class={`${c} f--background-b f--radius-b u--display-block`} style={`width:72px;height:72px;${st}`}></i>
+    const stack = (rows, off) => <span class="u--display-block" style={`position:relative;width:${off * (rows.length - 1) + 72}px;height:${12 * (rows.length - 1) + 56}px`}>{rows.map((z, i) => <i class="u--display-block f--background-b u--border-a f--radius-a f--font-f u--p-1" style={`position:absolute;left:${i * off}px;top:${i * 12}px;width:72px;height:56px;z-index:${i + 1}`}>{z}</i>)}</span>
+    const dots = (pos) => <span class="u--display-block u--border-a f--radius-b" style="position:relative;width:120px;height:80px">{pos.map(([t, l]) => <i class="f--background-a f--radius-round u--display-block" style={`position:absolute;top:${t};left:${l};width:12px;height:12px;transform:translate(-50%,-50%)`}></i>)}</span>
+    const times = (l) => <span class="u--display-flex u--flex-direction-column u--gap-1">{l.map(([k, t, w]) => <span class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 6rem">u--duration-{k}</code><i class={BAR} style={`height:12px;width:${w}%`}></i><span class={CAP}>{t}</span></span>)}</span>
+    const tabs = <div class="c--tabs-a f--font-e"><div class="c--tabs-a__hd"><ul class="c--tabs-a__hd__list-group">{['Clients', 'Projects', 'Teammates'].map((t, i) => <li class="c--tabs-a__hd__list-group__list-item"><button class="c--tabs-a__hd__list-group__list-item__link" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{t}</button></li>)}</ul></div></div>
+    const seg = <div class="c--segment-a f--font-e" role="group" aria-label="View">{['List', 'Grid', 'Board'].map((t, i) => <button class="c--segment-a__item" type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+    const side = <nav class="c--sidebar-a f--font-e" aria-label="Pages" style="max-width:15rem"><a class="c--sidebar-a__link" href="#" aria-current="page">Overview</a><a class="c--sidebar-a__link" href="#">Components</a><a class="c--sidebar-a__link" href="#">Changelog</a></nav>
+    const head = <header class="c--header-a" style="position:static"><a class="c--header-a__logo" href="#">terra</a><div class="c--header-a__item-right"><a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Docs</a><span class="c--avatar-a c--avatar-a--small">AL</span></div></header>
+    const form = <div class="c--group-a" style="max-width:20rem"><label class="c--label-a" for="terra-cfg-email">Email</label><div class="c--input-a c--input-a--error"><input class="c--input-a__item" id="terra-cfg-email" type="email" value="andres@" /></div><span class="c--error-a">Add the part after the @.</span></div>
+    const table = <div class="c--table-a__wrapper"><table class="c--table-a"><thead><tr><th scope="col">Page</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">guides/deploy</th><td><span class="c--pill-e">published</span></td></tr><tr class="cfg-hov"><th scope="row">frontend/accessibility</th><td><span class="c--pill-c">waiting</span></td></tr></tbody></table></div>
+    const menu = <div class="c--menu-a" role="menu" style="position:static;display:flex;max-width:14rem"><button class="c--menu-a__item" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--pencil" aria-hidden="true"></i>Edit</button><button class="c--menu-a__item" role="menuitem" style="background:#0f0f0f0f"><i class="c--icon-a c--icon-a--small c--icon-a--duplicate" aria-hidden="true"></i>Duplicate</button><button class="c--menu-a__item c--menu-a__item--danger" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--trash" aria-hidden="true"></i>Delete</button></div>
+    const modal = (wash, r) => <div class="f--radius-b u--p-3 u--display-flex u--justify-content-center" style={`background:rgb(15 15 15 / ${wash})`}><div class="f--background-b u--p-3 u--display-flex u--flex-direction-column u--gap-2" style={`border-radius:${r};max-width:16rem`}><span class="f--font-d u--font-medium">Delete this page?</span><span class="f--font-e u--opacity-70">It leaves the site right away.</span><span class="u--display-flex u--gap-1"><button class="c--btn-a c--btn-a--small" type="button">Delete</button><button class="c--btn-a c--btn-a--second c--btn-a--small" type="button">Cancel</button></span></div></div>
+    const tip = (r, d) => <span class={flex}><span class="f--background-a f--color-b f--font-f u--p-1" style={`border-radius:${r};padding-inline:12px`}>Copy the link</span><span class={CAP}>shows after {d}</span></span>
+    const avatars = <span class={flex}><span class="c--avatar-a">AL</span><span class="c--avatar-a c--avatar-a--small">AL</span></span>
+    const links = <span class="f--font-d"><a class="c--link-a" href="#">hello@terrahq.com</a></span>
+    const code = <p class="f--font-e">Write the base <code class="c--code-a">c--btn-a</code> first, then one look.</p>
+    const pills = <span class={flex}><button class="c--pill-a" type="button">at rest</button><button class="c--pill-a" type="button" aria-pressed="true">selected</button><span class="c--pill-a">does nothing</span></span>
+    const cards = <span class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--gap-2">{[['', 'c--card-wrapper-a'], ['--second', 'c--card-wrapper-a c--card-wrapper-a--second'], ['--third', 'c--card-wrapper-a c--card-wrapper-a--third']].map(([l, c]) => <a class={c} href="#" style="width:9rem"><span class="f--font-e u--font-medium">{l || 'card'}</span></a>)}</span>
+    const W = (cls, el) => <div class={cls}>{el}</div>
+
+    const V = {
+      sizes: { cfg: 'sizes: [4, 6]', d: sizes([2, 3, 4, 5, 6, 8, 10, 12]), y: sizes([4, 6]) },
+      shadows: { cfg: "shadows: { a: '0 2px 8px rgb(0 0 0 / .1)' }", d: <span class="u--display-flex u--flex-wrap-wrap u--gap-3 u--p-2">{['a', 'b', 'c'].map((l) => <span class={col}>{shadow(`f--shadow-${l}`)}<code class={CODE}>f--shadow-{l}</code></span>)}</span>, y: <span class="u--p-2">{shadow('', 'box-shadow:0 2px 8px rgb(0 0 0 / .1)')}</span> },
+      opacity: { cfg: 'opacity: { 90: 0.9, 40: 0.4 }', d: <span class={flex}>{[100, 85, 70, 50].map((n) => <span class={col}><i class={`${BAR} u--opacity-${n}`} style="width:56px;height:56px"></i><code class={CODE}>u--opacity-{n}</code></span>)}</span>, y: <span class={flex}>{[0.9, 0.4].map((n) => <i class={BAR} style={`width:56px;height:56px;opacity:${n}`}></i>)}</span> },
+      zindex: { cfg: 'zIndex: [5, 50]', d: <span class={flex}>{stack([0, 10, 20, 40], 32)}<span class={CAP}>a higher number sits on top</span></span>, y: stack([5, 50], 40) },
+      offsets: { cfg: "offsets: { 0: '0', 50: '50%' }", d: <span class={flex}>{dots([['0', '0'], ['100%', '100%']])}<span class={CAP}><code class={CODE}>u--top-0</code> <code class={CODE}>u--left-100</code></span></span>, y: <span class={flex}>{dots([['0', '0'], ['50%', '50%']])}<span class={CAP}><code class={CODE}>u--top-50</code> <code class={CODE}>u--left-50</code></span></span> },
+      time: { cfg: "time: { a: '150ms' }", d: times([['a', '0.1s', 10], ['b', '0.3s', 30], ['c', '0.6s', 60]]), y: times([['a', '0.15s', 15]]) },
+      buttons: { cfg: "buttons: { hoverRadius: '4px', primaryHover: '#333', radius: 'c' }", d: <span class={flex}><button class="c--btn-a" type="button">at rest</button><button class="c--btn-a" type="button" style="border-radius:8px">on hover</button><button class="c--btn-a c--btn-a--second" type="button">at rest</button><button class="c--btn-a c--btn-a--second" type="button" style="border-radius:8px">on hover</button></span>, y: <span class={flex}><button class="c--btn-a" type="button" style="border-radius:16px">at rest</button><button class="c--btn-a" type="button" style="border-radius:4px;background:#333">on hover</button></span> },
+      alerts: { cfg: 'alerts: { wash: 0.15 }', d: <span class="u--display-flex u--flex-direction-column u--gap-1">{['a', 'b', 'c', 'd'].map((l) => <div class={`c--alert-${l}`}>c--alert-{l}</div>)}</span>, y: <span class="u--display-flex u--flex-direction-column u--gap-1">{['#3d9dd8', '#189b5c', '#ffb41d', '#f96e43'].map((c, i) => <div class={`c--alert-${'abcd'[i]}`} style={`background:color-mix(in srgb, ${c} 15%, transparent)`}>c--alert-{'abcd'[i]}</div>)}</span> },
+      pills: { cfg: "pills: { restWash: 0.15, hoverWash: 0.35, hoverRadius: '4px', radius: 'a' }", d: pills, y: W('cfg-y-pills', pills) },
+      tabs: { cfg: "tabs: { accent: 'd' }", d: tabs, y: W('cfg-y-tabs', tabs) },
+      segment: { cfg: "segment: { chosen: 'n', track: 'c', radius: 'c' }", d: seg, y: W('cfg-y-seg', seg) },
+      sidebar: { cfg: "sidebar: { dot: 'g', radius: 'c' }", d: side, y: W('cfg-y-sb', side) },
+      header: { cfg: "header: { ink: 'e' }", d: head, y: W('cfg-y-hd', head) },
+      forms: { cfg: "forms: { error: 'i' }", d: form, y: W('cfg-y-fm', form) },
+      table: { cfg: "table: { hover: 'f', hoverWash: 0.12 }", d: W('cfg-d-tb', table), y: W('cfg-y-tb', table) },
+      menu: { cfg: "menu: { itemRadius: 'a' }", d: menu, y: W('cfg-y-menu', menu) },
+      modal: { cfg: "modal: { scrimWash: 0.7, radius: 'c' }", d: modal(0.5, '20px'), y: modal(0.7, '16px') },
+      tooltip: { cfg: "tooltip: { radius: 'c', delay: '500ms' }", d: tip('8px', '0.3s'), y: tip('16px', '500ms') },
+      avatar: { cfg: "avatar: { ink: 'e' }", d: avatars, y: W('cfg-y-av', avatars) },
+      links: { cfg: "links: { line: 0.08 }", d: links, y: <span class="f--font-d"><a class="c--link-a" href="#" style="text-decoration-thickness:0.08em">hello@terrahq.com</a></span> },
+      cards: { cfg: "card: { radius: 'a', radiusSecond: 'c', hoverEdge: 'f', paperOnDark: 'e' }", d: cards, y: W('cfg-y-card', cards) },
+      code: { cfg: "code: { tint: 'f', wash: 0.2 }", d: code, y: W('cfg-y-code', code) },
+    }
+    const CSS = [
+      '.cfg-y-pills button.c--pill-a{background:color-mix(in srgb,#3d9dd8 15%,transparent)}',
+      '.cfg-y-pills button.c--pill-a[aria-pressed=true]{background:color-mix(in srgb,#3d9dd8 35%,transparent);border-radius:4px}',
+      '.cfg-y-pills span.c--pill-a{border-radius:8px}',
+      '.cfg-y-tabs .c--tabs-a__hd__list-group__list-item__link:after{background:#7ce55e}',
+      '.cfg-y-seg .c--segment-a{background:#f7f8f4;border-radius:16px}.cfg-y-seg .c--segment-a__item{border-radius:16px}.cfg-y-seg .c--segment-a__item[aria-pressed=true]{background:#c5e2f3}',
+      '.cfg-y-sb .c--sidebar-a__link{border-radius:16px}.cfg-y-sb .c--sidebar-a__link[aria-current=page]:before{background:#ffb41d}',
+      '.cfg-y-hd .c--header-a__logo{color:#189b5c}',
+      '.cfg-y-fm .c--input-a--error{border-color:#f78bd8;box-shadow:inset 0 0 0 1px #f78bd8}.cfg-y-fm .c--error-a{color:#f78bd8}',
+      '.cfg-d-tb .cfg-hov th,.cfg-d-tb .cfg-hov td{background:#ffb41d14}.cfg-y-tb .cfg-hov th,.cfg-y-tb .cfg-hov td{background:#3d9dd81f}',
+      '.cfg-y-menu .c--menu-a__item{border-radius:8px}',
+      '.cfg-y-av .c--avatar-a{background:#189b5c}',
+      '.cfg-y-card .c--card-wrapper-a{border-radius:8px}.cfg-y-card .c--card-wrapper-a--second{border-radius:16px}.cfg-y-card .c--card-wrapper-a--third{background:#189b5c}.cfg-y-card a.c--card-wrapper-a:hover{border-color:#3d9dd8}',
+      '.cfg-y-code .c--code-a{background:color-mix(in srgb,#3d9dd8 20%,transparent)}',
+    ].join('')
+    const pair = (k) => (
+      <>
+        <div class={WELL}><span class={CAP}>default</span>{V[k].d}</div>
+        <div class="u--p-2 u--border-a f--background-b f--radius-b u--display-flex u--flex-direction-column u--gap-1"><span class={CAP}>yours · <code class={CODE}>{V[k].cfg}</code></span>{V[k].y}</div>
+      </>
+    )
+    const style = <style is:inline set:html={CSS}></style>
+
+    if (name === 'Options') {
+      return (
+        <div class="f--row">
+          {style}
+          {[
+            { k: 'colors', d: 'replaces the palette', cfg: "{ a, b, j: '#ff00aa' }", kind: 'sw' },
+            { k: 'backgrounds', d: 'replaces which colors get a background class', cfg: "['a', 'b', 'j']", kind: 'bg' },
+            { k: 'spacing', d: 'replaces the steps (each × 8px)', cfg: '[0, 1, 2, 4, 8]', kind: 'sp' },
+            { k: 'font', d: 'replaces the font family', cfg: "\"'Inter', system-ui, sans-serif\"", kind: 'ft' },
+            { k: 'radius', d: 'replaces the corner sizes', cfg: "{ a: '4px', full: '999px' }", kind: 'rd' },
+            { k: 'minWidth', d: 'replaces the u--min-width steps (each × 8px)', cfg: '[10, 30]', kind: 'chips', dflt: ['10', '20', '30', '40'], yours: ['10', '30'] },
+            { k: 'sizes', d: 'replaces the u--height and u--width steps (each × 8px)', kind: 'v', v: 'sizes' },
+            { k: 'shadows', d: 'replaces the f--shadow sizes', kind: 'v', v: 'shadows' },
+            { k: 'opacity', d: 'replaces the u--opacity steps', kind: 'v', v: 'opacity' },
+            { k: 'zIndex', d: 'replaces the u--z-index levels', kind: 'v', v: 'zindex' },
+            { k: 'offsets', d: 'replaces the top, right, bottom and left steps', kind: 'v', v: 'offsets' },
+            { k: 'time', d: 'replaces the three durations', kind: 'v', v: 'time' },
+            { k: 'output', d: 'where the CSS is written', cfg: "'src/styles/terra.css'", kind: 'out' },
+          ].map((o) => (
+            <div class="f--col-12 f--col-laptop-6 u--mb-2">
+              <div class={BOX}>
+                <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1"><code class={CODE}>{o.k}</code><span class={tag()}>{o.d}</span></div>
+                {o.kind === 'v' ? pair(o.v) : (
+                  <>
+                    <div class={WELL}><span class={CAP}>default</span>
+                      {o.kind === 'sw' && <span class={CHIPS}>{['#0f0f0f', '#fefefe', '#f7f8f4', '#7ce55e', '#2d9f66', '#429ed6', '#fdb335', '#f76e4a', '#f58dd7'].map((c) => <i class={SW} style={`width:22px;height:22px;background:${c}`}></i>)}</span>}
+                      {o.kind === 'bg' && <span class={CHIPS}>{['a', 'b', 'c', 'd', 'e'].map((l) => <code class={CODE}>f--background-{l}</code>)}</span>}
+                      {o.kind === 'sp' && <span class={CHIPS}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => <code class={CODE}>{n}</code>)}</span>}
+                      {o.kind === 'ft' && <span class="f--font-d">Aa Welcome <span class={CAP}>Uncut Sans</span></span>}
+                      {o.kind === 'rd' && <span class={CHIPS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
+                      {o.kind === 'chips' && <span class={CHIPS}>{o.dflt.map((c) => <code class={CODE}>{c}</code>)}</span>}
+                      {o.kind === 'out' && <code class={CODE}>terra.css</code>}
+                    </div>
+                    <div class="u--p-2 u--border-a f--background-b f--radius-b u--display-flex u--flex-direction-column u--gap-1"><span class={CAP}>yours · <code class={CODE}>{o.cfg}</code></span>
+                      {o.kind === 'sw' && <span class={CHIPS}>{['#0f0f0f', '#ffffff', '#ff00aa'].map((c) => <i class={SW} style={`width:22px;height:22px;background:${c}`}></i>)}</span>}
+                      {o.kind === 'bg' && <span class={CHIPS}>{['a', 'b', 'j'].map((l) => <code class={CODE}>f--background-{l}</code>)}</span>}
+                      {o.kind === 'sp' && <span class={CHIPS}>{[0, 1, 2, 4, 8].map((n) => <code class={CODE}>{n}</code>)}</span>}
+                      {o.kind === 'ft' && <span class="f--font-d" style="font-family:Georgia,serif">Aa Welcome <span class={CAP}>another family</span></span>}
+                      {o.kind === 'rd' && <span class={CHIPS}>{['4px', '999px'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
+                      {o.kind === 'chips' && <span class={CHIPS}>{o.yours.map((c) => <code class={CODE}>{c}</code>)}</span>}
+                      {o.kind === 'out' && <code class={CODE}>src/styles/terra.css</code>}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )
+    }
+    const k = name.slice(3).toLowerCase()
+    if (!V[k]) return null
+    return (
+      <div class="f--row">
+        {style}
+        <div class="f--col-12 u--mb-2"><div class={BOX}>{pair(k)}</div></div>
+      </div>
+    )
+  })()}
+
+  {name === 'ClassIndex' && (
+    <div class="u--display-flex u--flex-direction-column u--gap-2">
+      <div class="c--group-a" style="max-width:28rem">
+        <label class="c--label-a" for="terra-ds-filter">Find a class or a CSS property</label>
+        <div class="c--input-a"><input class="c--input-a__item" id="terra-ds-filter" type="search" placeholder="f--font, padding, flex, 16px…" autocomplete="off" /></div>
+      </div>
+      {['Foundation', 'Utilities', 'Components'].map((sec) => (
+        <>
+          <span class="f--font-c u--mt-2">{sec}</span>
+          <div class="f--row">
+            {CLASS_GROUPS.filter((g) => g.section === sec).map((g) => (
+              <div class="f--col-12 f--col-tablets-6 u--mb-2" data-group>
+                <div class="c--card-wrapper-a u--height-100">
+                  <div class="u--display-flex u--justify-content-space-between u--align-items-baseline u--gap-1"><span class={T}>{g.title}</span><span class={CAP}>{g.classes.length} classes</span></div>
+                  {g.note && <span class={MUTE}>{g.note}</span>}
+                  {g.visual === 'cols' && <span class="u--display-flex u--gap-1 u--width-100">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i < 6 ? '' : 'u--opacity-50'}`} style="height:20px"></i>)}</span>}
+                  {g.visual === 'type' && <span class={WELL}><span class="u--display-flex u--align-items-end u--gap-2">{[34, 26, 20, 16, 12].map((px) => <span style={`font-size:${px}px;line-height:1`}>Aa</span>)}</span></span>}
+                  {g.visual === 'radius' && <span class={CHIPS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
+                  {g.visual === 'ar' && <span class="u--display-flex u--align-items-end u--gap-1">{[[16, 9], [4, 3], [3, 2], [1, 1], [3, 4], [1, 3]].map(([w, h]) => <i class="u--border-a f--radius-a" style={`aspect-ratio:${w}/${h};height:${Math.min(40, 40 * (h / w) * 1.2)}px`}></i>)}</span>}
+                  {g.visual === 'weights' && <span class={WELL}><span class="u--display-flex u--align-items-end u--gap-2">{[300, 400, 500, 700].map((w) => <span style={`font-size:22px;font-weight:${w};line-height:1`}>Aa</span>)}</span></span>}
+                  <div class={CHIPS} data-chips>
+                    {g.classes.map(([c, css], i) => <code class={CODE} data-name={c} data-css={css} title={css} data-more={i >= CAP_N ? '' : undefined} hidden={i >= CAP_N}>{c}</code>)}
+                    {g.classes.length > CAP_N && <span class={CAP} data-morelabel>+{g.classes.length - CAP_N} more: search to see them</span>}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      ))}
+      <span class={CAP} data-empty hidden>No class matches.</span>
+    </div>
+  )}
+</div>
+
+<script>
+  // Class finder: filters the chips by class name or CSS declaration; groups with no match disappear.
+  const input = document.getElementById('terra-ds-filter') as HTMLInputElement | null
+  if (input) {
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')]
+    const empty = document.querySelector<HTMLElement>('[data-empty]')
+    const run = () => {
+      const q = input.value.trim().toLowerCase()
+      let any = false
+      for (const g of groups) {
+        let hits = 0
+        for (const c of g.querySelectorAll<HTMLElement>('code[data-name]')) {
+          const match = !q || (c.dataset.name ?? '').toLowerCase().includes(q) || (c.dataset.css ?? '').toLowerCase().includes(q)
+          const capped = c.hasAttribute('data-more') && !q
+          c.hidden = !match || capped
+          if (match && !capped) hits++
+        }
+        const label = g.querySelector<HTMLElement>('[data-morelabel]')
+        if (label) label.hidden = !!q
+        g.hidden = !!q && hits === 0
+        if (!g.hidden) any = true
+      }
+      if (empty) empty.hidden = any
+    }
+    input.addEventListener('input', run)
+  }
+</script>

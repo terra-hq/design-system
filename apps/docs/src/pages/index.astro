@@ -1,0 +1,74 @@
+---
+import { downloadHref } from '../lib/download'
+import DocsLayout from '../layouts/DocsLayout.astro'
+import { CATEGORIES, pagePath, repoRows, systemComponentFrom } from '../lib/system'
+import { SECTIONS, isComponentRow, isUnlisted } from '../lib/system-md'
+
+// /system: every page, by section (Guides, Foundation, Utilities) and by component category.
+// The site is static: ?category=Forms filters the grid in the browser (the script below); without JavaScript every component shows.
+const rows = repoRows()
+const comps = rows.filter(isComponentRow).map((r) => systemComponentFrom(r))
+const docs = rows.filter((r) => !isComponentRow(r) && !isUnlisted(r))
+const sections = SECTIONS.map((name) => ({ name, items: docs.filter((r) => r.nav_group[0] === name).sort((a, b) => a.nav_order - b.nav_order).map((r) => ({ href: `/system/${pagePath(r)}`, title: r.title, intro: r.description ?? '' })) })).filter((g) => g.items.length)
+const category = ''
+const shown = comps
+  .sort((a, b) => a.title.localeCompare(b.title))
+  .map((i) => ({ href: `/system/${i.slug}`, title: i.title, intro: i.intro, note: !!i.note, category: i.category }))
+const filterHref = (c: string) => (c ? `/system?category=${c}` : '/system')
+const groups = [{ name: 'Components', items: shown }]
+---
+
+<DocsLayout title="System" description="Every page of the Terra design system: guides, foundation, utilities and components.">
+  <h1 class="f--font-b u--mb-1">System</h1>
+  <p class="f--font-e u--opacity-70 u--mb-2">{comps.length} components. Each component page has its examples, the Designer note (Do and Don't) and the reference for developers.</p>
+  <div class="u--display-flex u--flex-wrap-wrap u--gap-1 u--mb-3">
+    <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({})} download>Download all the .md (.zip)</a>
+    {[...sections.map((g) => g.name), ...CATEGORIES].map((name) => <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({ category: name })} download>{name}</a>)}
+  </div>
+  <div class="u--display-flex u--flex-wrap-wrap u--gap-1 u--mb-2" role="group" aria-label="Category">
+    {['', ...CATEGORIES].map((c) => <a class:list={['c--btn-a c--btn-a--small', c !== category && 'c--btn-a--second']} href={filterHref(c)} data-category-filter={c} aria-current={c === category ? 'true' : undefined}>{c || 'All'}</a>)}
+  </div>
+  <p class="f--font-f u--opacity-70 u--mb-2" aria-live="polite" data-category-count>{shown.length} of {comps.length} components</p>
+  {
+    [...sections, ...groups].map((g) => (
+      <section class="u--mb-4">
+        <h2 class="f--font-c u--mb-2">{g.name}</h2>
+        <ul class="u--display-grid u--gap-2" style="grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))">
+          {g.items.map((i) => (
+            <li class="c--card-a u--display-flex u--flex-direction-column u--gap-1" data-category={'category' in i ? i.category : undefined}>
+              <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1">
+                <a class="c--link-a f--font-e" href={i.href}>{i.title}</a>
+                {'note' in i && (
+                  <span class="c--tooltip-a c--tooltip-a--second">
+                    <span class:list={['u--display-inline-flex u--align-items-center u--justify-content-center u--flex-none u--width-4 u--height-4 f--radius-full', i.note ? 'u--border-a' : 'u--opacity-25']} tabindex="0" role="img" aria-label={i.note ? 'Has a designer note' : 'Missing designer note'} aria-describedby={`tt-note-${i.href.split('/').pop()}`}>
+                      <i class="c--icon-a c--icon-a--small c--icon-a--pencil" aria-hidden="true" />
+                    </span>
+                    <span class="c--tooltip-a__bd" id={`tt-note-${i.href.split('/').pop()}`} role="tooltip">{i.note ? 'Has a designer note' : 'Missing designer note'}</span>
+                  </span>
+                )}
+              </div>
+              {'category' in i && <p class="f--font-f u--opacity-50">{i.category}</p>}
+              <p class="f--font-f u--opacity-70">{i.intro}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</DocsLayout>
+
+<script>
+  // ?category=Forms: show only that category's components, mark its button, update the count.
+  const c = new URLSearchParams(location.search).get('category') ?? ''
+  const cards = [...document.querySelectorAll<HTMLElement>('li[data-category]')]
+  if (c && cards.some((li) => li.dataset.category === c)) {
+    for (const li of cards) li.hidden = li.dataset.category !== c
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-category-filter]')) {
+      const on = a.dataset.categoryFilter === c
+      a.classList.toggle('c--btn-a--second', !on)
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current')
+    }
+    const count = document.querySelector('[data-category-count]')
+    if (count) count.textContent = `${cards.filter((li) => !li.hidden).length} of ${cards.length} components`
+  }
+</script>

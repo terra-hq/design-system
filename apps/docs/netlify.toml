@@ -1,0 +1,96 @@
+# The /system site, public. In Netlify: base directory apps/docs, production branch main, deploy previews on PRs.
+# Each merge to main is a release of the package (the commits are "feat: ✨ 0.x.0"), so building main is building the release.
+[build]
+  command = "cd ../.. && npm run build && npm run build -w @terrahq/docs"
+  publish = "dist"
+  # A preview is rebuilt when the docs, the package they render or the root install change; otherwise skipped.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../../packages/design-system ../../package.json ../../package-lock.json"
+
+[build.environment]
+  NODE_VERSION = "22.18"
+
+# The old download links (?page=, ?category=) of terra-docs, onto the static files of /system/download.
+# Here and not in public/_redirects: public/ ends up in dist/system/, and Netlify reads _redirects only at the root of dist/.
+[[redirects]]
+  from = "/system/download"
+  query = { page = ":p" }
+  to = "/system/download/page/:p.md"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Guides" }
+  to = "/system/download/terra-system-guides.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Foundation" }
+  to = "/system/download/terra-system-foundation.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Utilities" }
+  to = "/system/download/terra-system-utilities.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Actions" }
+  to = "/system/download/terra-system-actions.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Forms" }
+  to = "/system/download/terra-system-forms.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Navigation" }
+  to = "/system/download/terra-system-navigation.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Feedback" }
+  to = "/system/download/terra-system-feedback.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Data" }
+  to = "/system/download/terra-system-data.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Content" }
+  to = "/system/download/terra-system-content.zip"
+  status = 200
+
+# Any other category is not a download.
+[[redirects]]
+  from = "/system/download"
+  query = { category = ":c" }
+  to = "/system/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/system/download"
+  to = "/system/download/terra-system-docs.zip"
+  status = 200
+
+# The site lives under /system: the bare domain of the Netlify site (and of its deploy previews) goes there.
+[[redirects]]
+  from = "/"
+  to = "/system"
+  status = 302
+
+# A /system URL with no file gets the 404 page of the site (a redirect without force only applies when no file matches).
+[[redirects]]
+  from = "/system/*"
+  to = "/system/404.html"
+  status = 404

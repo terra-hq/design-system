@@ -1,0 +1,31 @@
+---
+// A live example in the Design System docs: the HTML is rendered with the real package CSS (the installed package, in a shadow root so it
+// cannot touch the page), followed by its code and a copy button. Placed by a "```html example" fence in the markdown.
+import { DS_CSS } from '../lib/design-system-css'
+const { code, html } = Astro.props as { code: string; html: string }
+const css = DS_CSS
+---
+
+<figure class="c--card-wrapper-b u--divide-edge u--mb-3">
+  <div data-ds-example>
+    <template shadowrootmode="open">
+      {css.map((href) => <link rel="stylesheet" href={href} />)}
+      <style is:inline>
+        :host { display: block; }
+        .stage { padding: 24px; font: 400 16px/1.4 'Uncut Sans', system-ui, sans-serif; color: #0f0f0f; background: #fff; overflow-x: auto; }
+      </style>
+      <div class="stage" set:html={code} />
+    </template>
+  </div>
+  <div class="code u--position-relative">
+    <button type="button" class="copy c--btn-a c--btn-a--second c--btn-a--small u--position-absolute u--top-0 u--right-0 u--mt-1 u--mr-1 u--z-index-10" data-copy={code} aria-label="Copy the code">copy</button>
+    <Fragment set:html={html.replace('<pre class="', '<pre class="f--font-f u--p-2 u--overflow-auto ')} />
+  </div>
+</figure>
+
+<script>
+  // the slider and scrollbar examples run their library (see src/lib/ds-live.ts); the others have nothing to start
+  import { startLive } from '../lib/ds-live'
+  const roots = [...document.querySelectorAll<HTMLElement>('[data-ds-example]')].map((h) => h.shadowRoot).filter((r): r is ShadowRoot => !!r)
+  if (roots.some((r) => r.querySelector('.c--slider-a, .c--slider-b, .c--slider-c, .c--scrollbar-a'))) startLive(roots)
+</script>

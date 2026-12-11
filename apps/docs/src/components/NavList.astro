@@ -1,0 +1,35 @@
+---
+import type { NavNode } from '../lib/nav'
+const { nav = [], current = '', base = '/docs', openAll = false } = Astro.props as { nav?: NavNode[]; current?: string; base?: string; openAll?: boolean }
+
+// The sidebar of the docs is the package's own c--sidebar-a: links, groups that open and close (a <details> with the chevron of the system)
+// and the current page as a capsule with a dot. Reserved names only (a group is an __item with its __hd and __bd). A page whose label ends in "(deprecated)" shows a tag and a muted colour.
+const DEPRECATED = /\s*\(deprecated\)\s*$/i
+const containsCurrent = (n: NavNode): boolean => n.slug === current || n.children.some(containsCurrent)
+---
+
+{
+  nav.map((n) =>
+    n.slug === undefined ? (
+      <details class="c--sidebar-a__item" open={openAll || containsCurrent(n)}>
+        <summary class="c--sidebar-a__item__hd">
+          {n.label}
+          <i class="c--icon-a c--icon-a--small c--icon-a--chevron-down c--sidebar-a__item__hd__icon" aria-hidden="true" />
+        </summary>
+        {/* the body of a group is a c--sidebar-a too: one level in, so the class chain never gets longer */}
+        <div class="c--sidebar-a c--sidebar-a__item__bd">
+          <Astro.self nav={n.children} current={current} base={base} openAll={openAll} />
+        </div>
+      </details>
+    ) : (
+      <a
+        class:list={['c--sidebar-a__link', DEPRECATED.test(n.label) && n.slug !== current && 'u--opacity-50']}
+        href={`${base}/${n.slug.split('/').map(encodeURIComponent).join('/')}`}
+        aria-current={n.slug === current ? 'page' : undefined}
+      >
+        {DEPRECATED.test(n.label) ? n.label.replace(DEPRECATED, '') : n.label}
+        {DEPRECATED.test(n.label) && <span class="c--pill-a c--pill-a--g">Deprecated</span>}
+      </a>
+    )
+  )
+}

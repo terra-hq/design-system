@@ -1,56 +1,16 @@
 {
-  "name": "@terrahq/design-system",
-  "private": false,
-  "version": "0.32.0",
-  "type": "module",
-  "exports": {
-    ".": "./dist/style.css",
-    "./icons.css": "./dist/icons.css",
-    "./terraforms.css": "./dist/terraforms.css"
-  },
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build && node scripts/build-masks.mjs",
-    "preview": "vite preview",
-    "check": "node scripts/check-foundation.mjs && node scripts/check-components.mjs && node scripts/check-names.mjs && node scripts/check-config.mjs",
-    "prepublishOnly": "npm run build && npm run check",
-    "watch": "node --watch-path=src/scss --watch-preserve-output scripts/watch.mjs"
-  },
-  "devDependencies": {
-    "@types/node": "^20.8.5",
-    "typescript": "^5.0.2",
-    "vite": "^6.4.5"
-  },
-  "bin": {
-    "terra-ds": "bin/terra-ds.mjs"
-  },
-  "files": [
-    "dist",
-    "src/scss",
-    "bin",
-    "terra.config.example.js"
-  ],
-  "dependencies": {
-    "sass": "^1.69.3"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/terra-hq/design-system.git"
-  },
-  "homepage": "https://dev.terrahq.com/design-system",
-  "bugs": {
-    "url": "https://github.com/terra-hq/design-system/issues"
-  },
-  "keywords": [
-    "terra",
-    "design-system",
-    "css",
-    "utility-classes",
-    "sass",
-    "components",
-    "icons"
+  "name": "terra-design-system-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "npm run build && (npm run watch -w @terrahq/design-system & npm run dev -w @terrahq/docs)",
+    "build": "npm run build -w @terrahq/design-system",
+    "check": "npm run build && npm run check -w @terrahq/design-system && npm test -w @terrahq/docs && node apps/docs/scripts/ds-check.mjs && npm run build -w @terrahq/docs && node apps/docs/scripts/check-routes.mjs"
   }
 }

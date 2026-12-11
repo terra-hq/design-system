@@ -1,0 +1,52 @@
+---
+// Página para probar. Editala a gusto: no está en el menú, el check no la valida y no se publica
+// (en el build de producción redirige a /system). Con `npm run dev` en la raíz, un cambio en este archivo
+// o en un .scss de packages/design-system se ve al instante en http://localhost:4455/system/playground
+import '@terrahq/design-system'
+import '@terrahq/design-system/icons.css'
+import '../styles/fonts.css'
+if (import.meta.env.PROD) return Astro.redirect('/system')
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Playground · Terra Design System</title>
+  </head>
+  <body class="f--background-c f--color-a">
+    <main class="f--container u--py-5">
+      <h1 class="f--font-b u--mb-1">Playground</h1>
+      <p class="f--font-e u--opacity-70 u--mb-4">La grilla de foundation y algunos componentes, para probar.</p>
+
+      <h2 class="f--font-d u--mb-2">Grilla</h2>
+      <div class="f--row u--mb-2">
+        <div class="f--col-12 f--col-tabletm-6"><div class="f--background-b f--radius-c u--p-3">f--col-12 f--col-tabletm-6</div></div>
+        <div class="f--col-12 f--col-tabletm-6"><div class="f--background-b f--radius-c u--p-3">f--col-12 f--col-tabletm-6</div></div>
+      </div>
+      <div class="f--row u--mb-4">
+        <div class="f--col-12 f--col-tabletm-3"><div class="f--background-a f--color-b f--radius-c u--p-3">tabletm-3</div></div>
+        <div class="f--col-12 f--col-tabletm-3"><div class="f--background-a f--color-b f--radius-c u--p-3">tabletm-3</div></div>
+        <div class="f--col-12 f--col-tabletm-3"><div class="f--background-a f--color-b f--radius-c u--p-3">tabletm-3</div></div>
+        <div class="f--col-12 f--col-tabletm-3"><div class="f--background-a f--color-b f--radius-c u--p-3">tabletm-3</div></div>
+      </div>
+
+      <h2 class="f--font-d u--mb-2">Componentes</h2>
+      <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-2 u--mb-3">
+        <button class="c--btn-a" type="button">Primary</button>
+        <button class="c--btn-a c--btn-a--second" type="button">Secondary</button>
+        <span class="c--pill-a">pill</span>
+        <div class="c--segment-a f--font-e" role="group" aria-label="View">
+          <button class="c--segment-a__item" type="button" aria-pressed="true">List</button>
+          <button class="c--segment-a__item" type="button" aria-pressed="false">Grid</button>
+        </div>
+      </div>
+      <div class="c--group-a" style="max-width:360px">
+        <label class="c--label-a" for="pg-name">Name</label>
+        <div class="c--input-a"><input class="c--input-a__item" id="pg-name" type="text" placeholder="Your name" /></div>
+      </div>
+    </main>
+  </body>
+</html>

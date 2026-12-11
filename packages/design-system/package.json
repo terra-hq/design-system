@@ -1,0 +1,57 @@
+{
+  "name": "@terrahq/design-system",
+  "private": false,
+  "version": "0.32.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/style.css",
+    "./icons.css": "./dist/icons.css",
+    "./terraforms.css": "./dist/terraforms.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && node scripts/build-masks.mjs",
+    "preview": "vite preview",
+    "check": "node scripts/check-foundation.mjs && node scripts/check-components.mjs && node scripts/check-names.mjs && node scripts/check-config.mjs",
+    "prepublishOnly": "npm run build && npm run check",
+    "watch": "node --watch-path=src/scss --watch-preserve-output scripts/watch.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.5",
+    "typescript": "^5.0.2",
+    "vite": "^6.4.5"
+  },
+  "bin": {
+    "terra-ds": "bin/terra-ds.mjs"
+  },
+  "files": [
+    "dist",
+    "src/scss",
+    "bin",
+    "terra.config.example.js"
+  ],
+  "dependencies": {
+    "sass": "^1.69.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/terra-hq/design-system.git",
+    "directory": "packages/design-system"
+  },
+  "homepage": "https://dev.terrahq.com/system",
+  "bugs": {
+    "url": "https://github.com/terra-hq/design-system/issues"
+  },
+  "keywords": [
+    "terra",
+    "design-system",
+    "css",
+    "utility-classes",
+    "sass",
+    "components",
+    "icons"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

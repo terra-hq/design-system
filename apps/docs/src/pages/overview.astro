@@ -1,0 +1,8 @@
+---
+import SystemDocPage from '../components/SystemDocPage.astro'
+import { repoRows } from '../lib/system'
+// /system/overview: index.md.
+const row = repoRows().find((r) => r.slug === 'system/overview')!
+---
+
+<SystemDocPage row={row} path="overview" />

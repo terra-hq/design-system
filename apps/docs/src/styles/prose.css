@@ -1,0 +1,8 @@
+/* The two things the design system cannot do for running text. Everything else about an article (headings, paragraphs, links,
+   tables, code, quotes, asides) is design system classes added by src/lib/rehype-terra.ts.
+   1. The package reset removes list markers, and it has no list-style utility.
+   2. Heading links (#anchor) would land under the sticky top bar. */
+article ul { list-style: disc; }
+article ol { list-style: decimal; }
+article ul ul { list-style: circle; }
+html { scroll-padding-top: 5rem; }
