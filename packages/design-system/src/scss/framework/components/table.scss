@@ -9,8 +9,8 @@
 // The last column can hold a c--btn-a--icon that opens a c--menu-a (the "more" menu of the row).
 .c--table-a {
     @extend .f--font-e;
-    @extend .u--width-100;
-    @extend .u--text-left;
+    @extend .u--width-100\%;
+    @extend .u--text-align-left;
     border-collapse: collapse;
 
     th,
@@ -22,13 +22,13 @@
     // Only the header row sits on Morning Haze. A <th scope="row"> in the body is the identifier of its row: Noche, 500, no fill.
     thead th {
         @extend .f--font-f;
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         background: pick($table-header, b);
         color: rgba(pick($table-ink), 0.7);
         white-space: nowrap;
     }
     tbody th {
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
     }
     tr {
         min-height: $measure * 5.5;
@@ -60,7 +60,7 @@
     }
 
     // Rows are at least 44px (a cell's height is its minimum) and the numbers use tabular figures, so a column of figures lines up.
-    // Right-align a column of numbers with u--text-right on its cells.
+    // Right-align a column of numbers with u--text-align-right on its cells.
     tr > * {
         height: $measure * 5.5;
     }
@@ -128,8 +128,8 @@
 // card is Noche with a white-18% edge. The hover is still Sol yellow at 8%. Use it with c--table-b__wrapper and c--table-b__btn.
 .c--table-b {
     @extend .f--font-e;
-    @extend .u--width-100;
-    @extend .u--text-left;
+    @extend .u--width-100\%;
+    @extend .u--text-align-left;
     border-collapse: collapse;
     color: inherit;
 
@@ -142,13 +142,13 @@
     }
     thead th {
         @extend .f--font-f;
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         background: rgba(pick($table-paper), 0.08);
         color: rgba(pick($table-paper), 0.7);
         white-space: nowrap;
     }
     tbody th {
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
     }
     tbody {
         font-variant-numeric: tabular-nums;

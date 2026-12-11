@@ -44,3 +44,10 @@ test('a component can extend a class with a state or a breakpoint', () => {
   assert.ok(css.lastIndexOf('@media (hover: hover)', css.indexOf('.c--x:hover')) > -1, 'the extend sits in the hover media')
   assert.ok(css.includes('.u--p-4\\@tablets, .c--y {'), 'extend of a breakpoint')
 })
+
+test('base: false writes the variants of a class but not the class itself (f--color-* lives in foundation)', () => {
+  const css = compile({ color: { layer: 'f', type: 'color', states: ['hover'], base: false } })
+  assert.ok(!/\.f--color-a \{/.test(css), 'no base class')
+  assert.ok(css.includes('.f--color-a\\:hover:hover {'), 'the hover')
+  assert.ok(css.includes('.f--color-a\\@tablets {'), 'the breakpoint')
+})

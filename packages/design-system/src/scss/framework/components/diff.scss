@@ -37,7 +37,7 @@
         }
         &__badge {
             @extend .u--display-inline-block;
-            @extend .u--font-medium;
+            @extend .u--font-weight-500;
             width: 1.5ch;
             user-select: none;
         }

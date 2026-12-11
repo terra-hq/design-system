@@ -119,11 +119,11 @@
 .c--link-c,
 .c--link-d {
     &--strong {
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         --c-link-line: max(1px, #{$link-line * 1.2}em);
     }
     &--bold {
-        @extend .u--font-bold;
+        @extend .u--font-weight-700;
         --c-link-line: max(1px, #{$link-line * 1.6}em);
     }
     &--icon {

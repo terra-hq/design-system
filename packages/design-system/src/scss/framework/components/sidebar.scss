@@ -42,8 +42,8 @@
         &__item__hd {
             @extend .u--display-flex;
             @extend .u--align-items-center;
-            @extend .u--width-100;
-            @extend .u--text-left;
+            @extend .u--width-100\%;
+            @extend .u--text-align-left;
             @extend .u--text-decoration-none;
             @extend .u--cursor-pointer;
             gap: 0.5714em;

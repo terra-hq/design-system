@@ -32,7 +32,7 @@ $alert-letters: "abcdefghijklmnopqrstuvwxyz";
 @mixin alert-box($letter, $colour) {
     @extend .u--display-flex;
     @extend .u--flex-direction-column;
-    @extend .u--width-100;
+    @extend .u--width-100\%;
     gap: 0.8em;
     box-sizing: border-box;
     padding: 1.2em;

@@ -34,7 +34,7 @@
 }
 
 // The head, with the title on the left and a close icon button on the right (the same one the alerts use):
-//   <div class="c--modal-a__hd"><h3 class="f--font-d u--font-medium">Delete question</h3>
+//   <div class="c--modal-a__hd"><h3 class="f--font-d u--font-weight-500">Delete question</h3>
 //     <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--small" aria-label="Close"><i class="c--icon-a c--icon-a--close"></i></button></div>
 // The footer is a row with the buttons at the right, no band and no fill: the secondary first, the main action last.
 //   <div class="c--modal-a__ft"><button class="c--btn-a c--btn-a--second">cancel</button><button class="c--btn-a">delete question</button></div>

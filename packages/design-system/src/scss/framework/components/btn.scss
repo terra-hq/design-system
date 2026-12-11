@@ -55,7 +55,7 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
     @extend .u--align-items-center;
     @extend .u--justify-content-center;
     @extend .f--font-e;
-    @extend .u--font-medium;
+    @extend .u--font-weight-500;
     @extend .u--text-decoration-none;
     @extend .u--cursor-pointer;
     gap: $measure;

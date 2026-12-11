@@ -17,7 +17,7 @@
     @extend .u--justify-content-center;
     @extend .u--overflow-hidden;
     @extend .f--font-f;
-    @extend .u--font-medium;
+    @extend .u--font-weight-500;
     box-sizing: border-box;
     width: $measure * 4;
     height: $measure * 4;
@@ -48,7 +48,7 @@
     // A photo inside a button or a link fills the circle.
     > img {
         @extend .u--display-block;
-        @extend .u--width-100;
+        @extend .u--width-100\%;
         height: 100%;
         object-fit: cover;
     }
@@ -149,7 +149,7 @@
     }
     > img {
         @extend .u--display-block;
-        @extend .u--width-100;
+        @extend .u--width-100\%;
         height: 100%;
         object-fit: cover;
     }

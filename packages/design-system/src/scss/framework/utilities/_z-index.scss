@@ -1,9 +1,0 @@
-@use "@scss/framework/_var/_vars.scss" as *;
-
-// u--z-index-{n}: stacking order. 20 = sticky bars, 40 = dropdowns and popovers over them.
-
-@each $value in $z-index-values {
-    .u--z-index-#{$value} {
-        z-index: $value;
-    }
-}

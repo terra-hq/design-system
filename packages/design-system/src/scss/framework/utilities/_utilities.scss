@@ -1,37 +1,40 @@
-@forward './align-items.scss';
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/_var/_registry.scss" as *;
+@use "./engine" as *;
+
+// Every utility of the registry (src/registry.mjs) comes from the engine: capa--propiedad-valor[:estado][@breakpoint].
+// The files below are the classes written by hand, because they set more than one property or something the engine
+// does not write. Their place matters:
+// - before the engine: u--border-{letter} (the whole border), so u--border-color-*:hover wins over its colour;
+// - after the engine: u--truncate and u--visually-hidden, so they win over u--overflow-* and u--position-*.
 @forward './aspect-ratio.scss';
 @forward './border.scss';
-@forward './display.scss';
-@forward './flex-direction.scss';
-@forward './flex-wrap.scss';
-@forward './font-style.scss';
-@forward './font-weight.scss';
-@forward './height.scss';
 @forward './min-height.scss';
-@forward './justify-content.scss';
 @forward './motion.scss';
-@forward './order.scss';
-@forward './overflow.scss';
-@forward './position.scss';
-@forward './spacing.scss';
-@forward './states.scss';
-@forward './text-align.scss';
 @forward './text-decoration.scss';
-@forward './width.scss';
 @forward './divide.scss';
-@forward './flex.scss';
 @forward './grid.scss';
-@forward './opacity.scss';
-@forward './offsets.scss';
-@forward './z-index.scss';
-@forward './min-width.scss';
-@forward './cursor.scss';
-@forward './size.scss';
-@forward './text-transform.scss';
-@forward './align-self.scss';
-@forward './max-width.scss';
-@forward './truncate.scss';
-@forward './white-space.scss';
-@forward './font-variant-numeric.scss';
-@forward './overflow-wrap.scss';
-@forward './visually-hidden.scss';
+@forward './states.scss';
+
+@include utilities($utilities);
+
+// u--truncate: one line of text that ends in "…" when it does not fit. It needs a width to fit in (a block with a limit, or a flex child with u--min-width-0).
+.u--truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+// u--visually-hidden: text that only a screen reader reads. It leaves the layout and the eye, but stays in the page.
+.u--visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

@@ -14,7 +14,7 @@ $pill-hover-r: if($pill-hover-radius, $pill-hover-radius, radius(a, $measure));
     @extend .f--font-f;
     @extend .u--display-inline-flex;
     @extend .u--align-items-center;
-    @extend .u--font-medium;
+    @extend .u--font-weight-500;
     align-self: flex-start;
     gap: $measure * 0.75;
     box-sizing: border-box;

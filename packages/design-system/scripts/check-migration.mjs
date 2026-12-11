@@ -7,7 +7,12 @@ import { translate } from '../src/migrate.mjs'
 
 const SIZE_026 = 264923
 // Rules that change on purpose in 1.0, each with its reason. Empty unless a ruling of the 1.0 plan adds one.
-const ALLOWED = []
+const ALLOWED = [
+  // f--order-*@bp (0.x) was written in @media all and (...); its 1.0 name u--order-* uses the @media screen and (...) of every utility.
+  [/^@media \(min-width:\d+px\)\|\.u--order-\d+@[a-z]+\{order:\d+\}$/, 'same media, written screen and'],
+  // The spec writes the pressed state with the scale property (u--scale-95:active), which composes with a transform; 0.x used transform.
+  [/^\|\.u--scale-\d+:active:active\{transform:scale\([.\d]+\)\}$/, 'scale property instead of transform: scale()'],
+]
 
 const unescape = (s) => s.replace(/\\([.%:@])/g, '$1')
 const renamed = (rule) => rule.replace(/\.([uf]--[a-z0-9-]+)/g, (_, n) => '.' + translate(n))

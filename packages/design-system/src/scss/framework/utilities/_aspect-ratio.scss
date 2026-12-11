@@ -32,18 +32,18 @@ $ar-breakpoints: (
 @mixin ar-sizes($ar, $breakpoints) {
     @each $breakpoint-name, $breakpoint-value in $breakpoints {
         @if ($breakpoint-value == 0) {
-            .u--ar {
+            .f--ar {
                 @include make-ar();
             }
             @each $name, $size in $ar {
-                .u--ar-#{$name} {
+                .f--ar-#{$name} {
                     @include make-ar($size);
                 }
             }
         } @else {
             @media screen and ($viewport-type: $breakpoint-value) {
                 @each $name, $size in $ar {
-                    .u--ar-#{$breakpoint-name}-#{$name} {
+                    .f--ar-#{$name}\@#{$breakpoint-name} {
                         @include make-ar($size);
                     }
                 }

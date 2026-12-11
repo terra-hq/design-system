@@ -29,7 +29,7 @@
         @extend .u--position-relative;
         @extend .u--display-flex;
         @extend .u--align-items-center;
-        @extend .u--width-100;
+        @extend .u--width-100\%;
         @if $dark {
             --header-ink: #{pick($header-ink-on-dark)};
             --header-line: #{rgba(pick($header-ink-on-dark), 0.18)};
@@ -50,7 +50,7 @@
             @extend .u--display-inline-flex;
             @extend .u--flex-none;
             @extend .u--align-items-center;
-            @extend .u--font-medium;
+            @extend .u--font-weight-500;
             @extend .u--text-decoration-none;
             gap: 0.5em;
             color: var(--header-ink);

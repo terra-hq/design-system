@@ -37,7 +37,7 @@
         &__bd {
             @extend .u--position-absolute;
             @extend .f--font-f;
-            @extend .u--text-left;
+            @extend .u--text-align-left;
             @extend .u--text-decoration-none;
             bottom: calc(100% + #{$measure});
             left: 50%;

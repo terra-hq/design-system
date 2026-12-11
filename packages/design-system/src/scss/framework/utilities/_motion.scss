@@ -25,28 +25,7 @@
     transition-timing-function: $ease-standard-a;
 }
 
-// u--duration-a (0.1s) / b (0.3s) / c (0.6s)
-$durations: (a: $time-a, b: $time-b, c: $time-c);
-@each $name, $time in $durations {
-    .u--duration-#{$name} {
-        transition-duration: $time;
-    }
-}
-
-// u--ease-{standard|entrance|exit}-{a|b}: a = productive (interfaces), b = expressive (marketing)
-$eases: (
-    standard-a: $ease-standard-a,
-    standard-b: $ease-standard-b,
-    entrance-a: $ease-entrance-a,
-    entrance-b: $ease-entrance-b,
-    exit-a: $ease-exit-a,
-    exit-b: $ease-exit-b,
-);
-@each $name, $curve in $eases {
-    .u--ease-#{$name} {
-        transition-timing-function: $curve;
-    }
-}
+// u--transition-duration-{a|b|c} and u--transition-timing-function-{curve} come from the engine (registry.mjs).
 
 // Animations are utilities, not foundations.
 @keyframes u-fade-in {

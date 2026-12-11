@@ -99,7 +99,7 @@
 }
 
 .c--tabs-a {
-    @extend .u--font-medium;
+    @extend .u--font-weight-500;
     color: inherit;
     line-height: 1;
 
@@ -132,7 +132,7 @@
 
                     // the number after the label: plain, in mute
                     &__badge {
-                        @extend .u--font-regular;
+                        @extend .u--font-weight-400;
                         opacity: 0.6;
                     }
                 }
@@ -145,7 +145,7 @@
             padding-bottom: 0.75em;
 
             &__item {
-                @extend .u--width-100;
+                @extend .u--width-100\%;
                 box-sizing: border-box;
                 padding: 0.75em 1em;
                 border: 1px solid color-mix(in srgb, currentColor 45%, transparent);

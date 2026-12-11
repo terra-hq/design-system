@@ -93,7 +93,7 @@ $states: (hover, group-hover, focus-visible, active, disabled);
     @each $bp-name, $bp-value in $breakpoints-grid {
         @include at-bp($bp-value) {
             @each $key, $entry in $utilities {
-                @if $bp-value == 0 or map.get($entry, "bp") { @include entry-rules($entry, null, $bp-name); }
+                @if ($bp-value == 0 and map.get($entry, "base") != false) or ($bp-value != 0 and map.get($entry, "bp")) { @include entry-rules($entry, null, $bp-name); }
             }
         }
         @each $state in $states {

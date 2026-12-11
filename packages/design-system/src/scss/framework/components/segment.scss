@@ -20,7 +20,7 @@
 @each $letter, $dark in (a: false, b: true) {
     .c--segment-#{$letter} {
         @extend .u--display-inline-flex;
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         align-self: flex-start;
         gap: 0.1429em;
         box-sizing: border-box;
@@ -93,7 +93,7 @@
 
             // a count after the label: a plain number in mute, as in the tabs (never a pill: the option is already the control)
             &__badge {
-                @extend .u--font-regular;
+                @extend .u--font-weight-400;
                 opacity: 0.6;
             }
 

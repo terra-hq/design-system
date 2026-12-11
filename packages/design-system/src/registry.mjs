@@ -13,7 +13,7 @@ const COLOR_STATES = { hover: { bp: true }, 'group-hover': {} } // the hover of 
 const ALIGN = ['baseline', 'stretch', 'center', 'flex-start', 'flex-end']
 const side = (short, props, type = 'scale') => ({ short, props, type })
 
-/** Entry: { type, short?, props?, layer?, bp?, states?, percent?, steps? }. `type` is one of TYPES, a list of keywords,
+/** Entry: { type, short?, props?, layer?, bp?, states?, percent?, steps?, base? } (base: false = no class without a variant). `type` is one of TYPES, a list of keywords,
  * a map name → value, or a list of those (a union). */
 export const UTILITIES = {
   'align-items': { type: ALIGN },
@@ -46,11 +46,13 @@ export const UTILITIES = {
   gap: { type: 'scale' },
   'row-gap': { type: 'scale' },
   'column-gap': { type: 'scale' },
-  color: { layer: 'f', type: 'color', states: COLOR_STATES },
-  background: { layer: 'f', props: ['background-color'], type: 'background', states: COLOR_STATES },
+  // f--color-* and f--background-* themselves are written by foundation/color and foundation/background (the reset extends them);
+  // the engine adds their states and breakpoints.
+  color: { layer: 'f', type: 'color', states: COLOR_STATES, base: false },
+  background: { layer: 'f', props: ['background-color'], type: 'background', states: COLOR_STATES, base: false },
   'border-color': { type: 'color', states: COLOR_STATES },
   scale: { type: { 90: 0.9, 95: 0.95, 98: 0.98 }, states: ['active'], bp: false },
-  opacity: { type: { 100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25 }, states: ['disabled'] },
+  opacity: { type: { 100: 1, 85: 0.85, 75: 0.75, 70: 0.7, 50: 0.5, 25: 0.25 }, states: ['disabled'] }, // 75: 0.x had it only as :disabled
   'text-align': { type: ['left', 'center', 'right', 'justify'] },
   width: { type: ['scale', 'percent', ['auto']] },
   flex: { type: { 1: '1 1 0%', none: 'none' } },
@@ -60,7 +62,7 @@ export const UTILITIES = {
   bottom: { type: [[0], 'percent'], percent: [100] },
   left: { type: [[0], 'percent'], percent: [100] },
   'z-index': { type: [0, 10, 20, 40] },
-  'min-width': { type: 'scale', steps: [0, 10, 20, 30, 40] },
+  'min-width': { type: [[0], 'scale'], steps: [10, 20, 30, 40] }, // 0 as a keyword: min-width: 0, not 0rem
   cursor: { type: ['pointer'], bp: false },
   'text-transform': { type: ['uppercase'] },
   'align-self': { type: ALIGN },
@@ -114,7 +116,7 @@ const sass = (v) => {
 /** The registry as the Sass map the engine reads, normalized so Sass never has to guess what a list means. */
 export function toSass(utilities, defaults = { bp: true }) {
   const lines = Object.entries(utilities).map(([k, e]) => {
-    const n = { name: e.short ?? k, props: e.props ?? [k], layer: e.layer ?? 'u', bp: e.bp ?? defaults.bp, states: states(e.states ?? defaults.states), sources: sources(e) }
+    const n = { name: e.short ?? k, props: e.props ?? [k], layer: e.layer ?? 'u', ...(e.base === false && { base: false }), bp: e.bp ?? defaults.bp, states: states(e.states ?? defaults.states), sources: sources(e) }
     return `  ${JSON.stringify(k)}: ${sass(n)},`
   })
   return `$utilities: (\n${lines.join('\n')}\n) !default;`

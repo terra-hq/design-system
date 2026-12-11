@@ -16,7 +16,7 @@
 }
 
 .c--code-a {
-    @extend .u--font-regular;
+    @extend .u--font-weight-400;
     padding: 0.1em 0.4em;
     border-radius: radius(a, $measure);
     background: rgba(code-tint($code-tint), $code-wash);

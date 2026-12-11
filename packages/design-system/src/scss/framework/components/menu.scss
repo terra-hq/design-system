@@ -50,8 +50,8 @@
     &__item {
         @extend .u--display-flex;
         @extend .u--align-items-center;
-        @extend .u--width-100;
-        @extend .u--text-left;
+        @extend .u--width-100\%;
+        @extend .u--text-align-left;
         @extend .u--text-decoration-none;
         @extend .u--cursor-pointer;
         gap: $measure * 1.5;

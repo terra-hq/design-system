@@ -1,9 +1,0 @@
-@use "@scss/framework/_var/_vars.scss" as *;
-
-// u--opacity-{n}: opacity of the element. Used for secondary text (Noche at lower strength).
-
-@each $name, $value in $opacity-values {
-    .u--opacity-#{$name} {
-        opacity: $value;
-    }
-}
