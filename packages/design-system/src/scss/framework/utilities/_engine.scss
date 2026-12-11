@@ -1,0 +1,117 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "sass:string";
+@use "@scss/framework/_var/_vars.scss" as *;
+
+// The engine of the utilities. `@include utilities($utilities)` writes every class of the registry
+// (src/registry.mjs → _var/_registry.scss): capa--propiedad-valor[:estado][@breakpoint].
+// Order, so the cascade is predictable: breakpoint by breakpoint (the base, then tablets… wide); in each, the bases of every
+// property and then the states in the order hover, group-hover, focus-visible, active, disabled. A bigger breakpoint beats a
+// smaller one, and disabled beats hover.
+
+$states: (hover, group-hover, focus-visible, active, disabled);
+
+// `.`, `%`, `@` and `:` are part of the name (u--p-0.5, u--width-50%, f--col-6@tabletl, f--background-c:hover): escaped in the selector.
+@function esc($name) {
+    $out: "";
+    @for $i from 1 through string.length($name) {
+        $c: string.slice($name, $i, $i);
+        $out: $out + if(list.index((".", "%", "@", ":"), $c), "\\" + $c, $c);
+    }
+    @return string.unquote($out);
+}
+
+// The values of one source of an entry, as a map class-name → CSS value. The types read the tokens, so changing a token
+// changes the classes.
+@function source-values($src) {
+    $kind: map.get($src, "kind");
+    $out: ();
+    @if $kind == "scale" {
+        $steps: map.get($src, "steps");
+        @each $n in if($steps, $steps, $scale) { $out: map.set($out, "#{$n}", calc(#{$measure} * #{$n})); }
+    } @else if $kind == "percent" {
+        @each $n in map.get($src, "list") { $out: map.set($out, "#{$n}%", string.unquote("#{$n}%")); }
+    } @else if $kind == "color" {
+        @each $k, $v in $color-options { $out: map.set($out, "#{$k}", $v); }
+    } @else if $kind == "background" {
+        @each $k in $colorbg-keys { @if map.has-key($color-options, $k) { $out: map.set($out, "#{$k}", map.get($color-options, $k)); } }
+    } @else if $kind == "time" {
+        @each $k, $v in $time-options { $out: map.set($out, "#{$k}", $v); }
+    } @else if $kind == "ease" {
+        @each $k, $v in $ease-options { $out: map.set($out, "#{$k}", $v); }
+    } @else if $kind == "keywords" {
+        @each $v in map.get($src, "list") { $out: map.set($out, "#{$v}", string.unquote("#{$v}")); }
+    } @else if $kind == "map" {
+        @each $k, $v in map.get($src, "map") { $out: map.set($out, "#{$k}", if(meta.type-of($v) == string, string.unquote($v), $v)); }
+    }
+    @return $out;
+}
+@function entry-values($entry) {
+    $out: ();
+    @each $src in map.get($entry, "sources") { $out: map.merge($out, source-values($src)); }
+    @return $out;
+}
+
+@mixin at-bp($bp-value) {
+    @if $bp-value == 0 { @content; } @else { @media screen and ($viewport-type: $bp-value) { @content; } }
+}
+
+// The selector of a state; hover and group-hover only on devices that can hover (the @media is opened by the caller).
+@mixin at-state($sel, $state) {
+    @if $state == null { #{$sel} { @content; } }
+    @else if $state == hover { #{$sel}:hover { @content; } }
+    @else if $state == group-hover { .u--group:hover #{$sel} { @content; } }
+    @else if $state == focus-visible { #{$sel}:focus-visible { @content; } }
+    @else if $state == active { #{$sel}:active { @content; } }
+    @else if $state == disabled { #{$sel}:disabled, #{$sel}[aria-disabled="true"] { @content; } }
+}
+
+@function class-name($entry, $value-name, $state, $bp-name) {
+    $name: "#{map.get($entry, 'layer')}--#{map.get($entry, 'name')}-#{$value-name}";
+    @if $state { $name: "#{$name}:#{$state}"; }
+    @if $bp-name != all { $name: "#{$name}@#{$bp-name}"; }
+    @return $name;
+}
+
+@mixin entry-rules($entry, $state, $bp-name) {
+    @each $value-name, $value in entry-values($entry) {
+        @include at-state(".#{esc(class-name($entry, $value-name, $state, $bp-name))}", $state) {
+            @each $prop in map.get($entry, "props") { #{$prop}: $value; }
+        }
+    }
+}
+
+// Has this entry this state at this breakpoint? At the base, every state it lists; at a breakpoint, only those with bp: true.
+@function has-state($entry, $state, $bp-value) {
+    $s: map.get($entry, "states");
+    @if not map.has-key($s, "#{$state}") { @return false; }
+    @return $bp-value == 0 or map.get($s, "#{$state}", "bp") == true;
+}
+
+@mixin utilities($utilities) {
+    @each $bp-name, $bp-value in $breakpoints-grid {
+        @include at-bp($bp-value) {
+            @each $key, $entry in $utilities {
+                @if $bp-value == 0 or map.get($entry, "bp") { @include entry-rules($entry, null, $bp-name); }
+            }
+        }
+        @each $state in $states {
+            @if $state == hover or $state == group-hover {
+                @media (hover: hover) {
+                    @include at-bp($bp-value) {
+                        @each $key, $entry in $utilities {
+                            @if has-state($entry, $state, $bp-value) { @include entry-rules($entry, $state, $bp-name); }
+                        }
+                    }
+                }
+            } @else {
+                @include at-bp($bp-value) {
+                    @each $key, $entry in $utilities {
+                        @if has-state($entry, $state, $bp-value) { @include entry-rules($entry, $state, $bp-name); }
+                    }
+                }
+            }
+        }
+    }
+}

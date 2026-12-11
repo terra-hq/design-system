@@ -1,0 +1,46 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import * as sass from 'sass'
+import { pathToFileURL } from 'node:url'
+import { toSass } from '../src/registry.mjs'
+
+const ROOT = new URL('../src/scss/', import.meta.url)
+const importer = { findFileUrl: (u) => (u.startsWith('@scss/') ? new URL(u.slice(6), ROOT) : null) }
+const compile = (utilities, extra = '') =>
+  sass.compileString(`@use "@scss/framework/utilities/engine" as *;\n${toSass(utilities).replace(' !default', '')}\n@include utilities($utilities);\n${extra}`, { importers: [importer], style: 'expanded' }).css
+
+const SAMPLE = {
+  padding: { short: 'p', props: ['padding'], type: 'scale' },
+  background: { layer: 'f', props: ['background-color'], type: 'background', states: { hover: { bp: true }, 'group-hover': {} } },
+  opacity: { type: { 50: 0.5 }, states: ['hover', 'disabled'], bp: false },
+  width: { type: ['scale', 'percent', ['auto']], percent: [50] },
+}
+
+test('the base, @breakpoint and :state of a class, escaped', () => {
+  const css = compile(SAMPLE)
+  const has = (t) => assert.ok(css.includes(t), `missing: ${t}`)
+  has('.u--p-0\\.5 {\n  padding: calc(0.5rem * 0.5);')
+  assert.ok(css.slice(css.indexOf('@media screen and (min-width: 580px) {')).includes('.u--p-4\\@tablets {'), 'u--p-4@tablets inside the 580px media')
+  has('@media (hover: hover) {\n  .f--background-a\\:hover:hover {\n    background-color: #0f0f0f;')
+  has('.f--background-c\\:hover\\@tablets:hover {')
+  has('.u--group:hover .f--background-c\\:group-hover {')
+  has('.u--opacity-50\\:disabled:disabled, .u--opacity-50\\:disabled[aria-disabled=true] {\n  opacity: 0.5;')
+  has('.u--width-50\\% {\n  width: 50%;')
+  has('.u--width-auto {\n  width: auto;')
+  assert.ok(!css.includes('u--opacity-50\\@'), 'bp: false has no breakpoints')
+  assert.ok(!css.includes('f--background-f'), 'f is not a background letter')
+})
+
+test('order: disabled after hover, a bigger breakpoint after a smaller one, the bases of a breakpoint before its states', () => {
+  const css = compile(SAMPLE)
+  assert.ok(css.indexOf('u--opacity-50\\:disabled:disabled') > css.indexOf('u--opacity-50\\:hover:hover'))
+  assert.ok(css.indexOf('u--p-4\\@tabletm') > css.indexOf('u--p-4\\@tablets'))
+  assert.ok(css.indexOf('u--p-4\\@tablets') > css.indexOf('f--background-c\\:hover:hover'))
+})
+
+test('a component can extend a class with a state or a breakpoint', () => {
+  const css = compile(SAMPLE, '.c--x { @extend .f--background-c\\:hover; }\n.c--y { @extend .u--p-4\\@tablets; }')
+  assert.ok(css.includes('.f--background-c\\:hover:hover, .c--x:hover {'), 'extend of a state')
+  assert.ok(css.lastIndexOf('@media (hover: hover)', css.indexOf('.c--x:hover')) > -1, 'the extend sits in the hover media')
+  assert.ok(css.includes('.u--p-4\\@tablets, .c--y {'), 'extend of a breakpoint')
+})

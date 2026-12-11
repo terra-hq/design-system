@@ -235,6 +235,13 @@ $ease-entrance-a: cubic-bezier(0, 0, 0.38, 0.9) !default; // * productive
 $ease-entrance-b: cubic-bezier(0.4, 0.14, 0.3, 1) !default; // * expresive
 $ease-exit-a: cubic-bezier(0.2, 0, 1, 0.9) !default; // * productive
 $ease-exit-b: cubic-bezier(0.4, 0.14, 1, 1) !default; // * expresive
+
+// The time and ease tokens as maps: the `time` and `ease` types of the utilities read them (u--transition-duration-b).
+$time-options: (a: $time-a, b: $time-b, c: $time-c);
+$ease-options: (standard-a: $ease-standard-a, standard-b: $ease-standard-b, entrance-a: $ease-entrance-a, entrance-b: $ease-entrance-b, exit-a: $ease-exit-a, exit-b: $ease-exit-b);
+
+// The steps of the scale, x $measure: u--p-0.5 is 4px, u--p-4 is 32px. Set them with `scale`.
+$scale: (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15) !default;
 // What a design decision can change in the form fields (input, textarea, select, checkbox, radio, toggle, label, error).
 // Set it from terra.config.js with `forms`. Each one is a letter of the palette (the two radius ones, a key of `radius`).
 // The defaults are the ones of the design, so without `forms` nothing changes; changing one does not touch the other pieces.
