@@ -1,0 +1,38 @@
+// Which classes of a project do not exist. Used by `terra-ds check "<glob>"` and by the docs site of this repo.
+
+// A class of the system: u--, f-- or c--, with the characters of the grammar (u--p-0.5, u--width-50%, f--col-6@tabletl,
+// f--background-c:hover, c--btn-a--second). A trailing . or : is punctuation, not part of the name.
+const CLASS = /(?<![\w-])([ucf]--[a-z0-9][a-z0-9_.%:@-]*)/g
+const tidy = (n) => n.replace(/[.:]+$/, '')
+
+/** The class names a compiled CSS defines, unescaped (u--p-0\.5 → u--p-0.5); a pseudo-class after the name is not part of it. */
+export function knownFromCss(css) {
+  const out = new Set()
+  for (const m of css.matchAll(/\.((?:[ucf]--)(?:\\.|[a-z0-9_-])+)/g)) out.add(m[1].replace(/\\(.)/g, '$1'))
+  return out
+}
+
+/** The u--, f-- and c-- classes of a text that are not in `known`, in the order they first appear. */
+export function unknownClasses(text, known) {
+  const out = []
+  for (const m of text.matchAll(CLASS)) {
+    const n = tidy(m[1])
+    if (!known.has(n) && !out.includes(n)) out.push(n)
+  }
+  return out
+}
+
+const STATES = ['hover', 'group-hover', 'focus-visible', 'active', 'disabled']
+const BPS = ['tablets', 'tabletm', 'tabletl', 'laptop', 'desktop', 'wide']
+/** Why a u-- or f-- name breaks capa--propiedad-valor[:estado][@breakpoint], or null when it follows it. */
+export function grammarProblem(name) {
+  const at = name.indexOf('@'), colon = name.indexOf(':')
+  if (at >= 0 && colon > at) return `${name}: the state goes before the breakpoint (x:hover@tablets)`
+  const m = /^([uf])--([a-z0-9.%-]+?)(?::([a-z-]+))?(?:@([a-z]+))?$/.exec(name)
+  if (!m) return `${name}: not capa--propiedad-valor[:estado][@breakpoint]`
+  const [, , body, state, bp] = m
+  if (state && !STATES.includes(state)) return `${name}: "${state}" is not a state (${STATES.join(', ')})`
+  if (bp && !BPS.includes(bp)) return `${name}: "${bp}" is not a breakpoint (${BPS.join(', ')})`
+  if (new RegExp(`-(${BPS.join('|')})(-|$)`).test(body)) return `${name}: a breakpoint in the middle of the name (0.x); write it at the end: @${body.match(new RegExp(BPS.join('|')))[0]}`
+  return null
+}

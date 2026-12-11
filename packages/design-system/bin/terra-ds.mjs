@@ -9,8 +9,10 @@ import { ANIMATIONS, BREAKPOINTS, STATES, UTILITIES, animationsToSass, mergeUtil
 import { CSS_PROPERTIES } from '../src/css-properties.mjs'
 
 const scssRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../src/scss')
-const [cmd, file = 'terra.config.js'] = process.argv.slice(2)
-const USAGE = 'Usage: terra-ds build [terra.config.js] | terra-ds migrate "<glob>"'
+const [cmd] = process.argv.slice(2)
+// build [config] · check ["<glob>"] [config] · migrate "<glob>"
+const file = (cmd === 'check' ? process.argv[4] : process.argv[3]) ?? 'terra.config.js'
+const USAGE = 'Usage: terra-ds build [terra.config.js] | terra-ds check ["<glob>"] [terra.config.js] | terra-ds migrate "<glob>"'
 
 // terra-ds migrate "<glob>": the 0.x class names of a project to the 1.0 grammar, once (src/migrate.mjs has the table).
 if (cmd === 'migrate') {
@@ -25,11 +27,12 @@ if (cmd === 'migrate') {
   }
   process.exit(0)
 }
-if (cmd !== 'build') { console.error(USAGE); process.exit(1) }
+if (cmd !== 'build' && cmd !== 'check') { console.error(USAGE); process.exit(1) }
 
 const path = resolve(process.cwd(), file)
-if (!existsSync(path)) { console.error(`Config not found: ${path}`); process.exit(1) }
-const cfg = (await import(pathToFileURL(path))).default
+// check works without a config too: it then checks against the default build
+if (!existsSync(path) && !(cmd === 'check' && !process.argv[4])) { console.error(`Config not found: ${path}`); process.exit(1) }
+const cfg = existsSync(path) ? (await import(pathToFileURL(path))).default : {}
 
 // A value of a component option may name the table it points to: ink: 'colors.a', radius: 'radius.c'. The prefix is dropped before
 // the options are checked, so 'a' and 'colors.a' mean the same. Only a prefix that does not fit the option is refused.
@@ -317,6 +320,30 @@ if (cfg.controls !== undefined) {
 }
 if (cfg.content !== undefined && (!Array.isArray(cfg.content) || cfg.content.some(g => typeof g !== 'string'))) fail(`content is a list of globs, for example ['src/**/*.{html,astro,vue}']`)
 
+// terra-ds check ["<glob>"]: the u--, f-- and c-- classes of those files (or of `content`) that this build does not have.
+// The CSS is compiled in memory with this config; the icons and the terraforms of the package count as known.
+const compile = () => sass.compileString(`@use "@scss/index"${vars.length ? ` with (${vars.join(', ')})` : ''};`, {
+  style: 'compressed',
+  silenceDeprecations: ['if-function'],
+  importers: [{ findFileUrl: u => u.startsWith('@scss/') ? pathToFileURL(resolve(scssRoot, u.slice(6))) : null }],
+}).css
+if (cmd === 'check') {
+  const { knownFromCss, unknownClasses } = await import('../src/check.mjs')
+  const globs = process.argv[3] ? [process.argv[3]] : cfg.content ?? []
+  if (!globs.length) fail('terra-ds check needs a glob ("src/**/*.html") or `content` in terra.config.js')
+  const dist = resolve(scssRoot, '../../dist')
+  const extra = ['icons.css', 'terraforms.css'].map(f => existsSync(resolve(dist, f)) ? readFileSync(resolve(dist, f), 'utf8') : '').join('\n')
+  const known = knownFromCss(compile() + extra)
+  let files = 0, bad = 0
+  for (const f of globs.flatMap(g => globSync(g))) {
+    files++
+    const u = unknownClasses(readFileSync(f, 'utf8'), known)
+    if (u.length) { bad++; console.log(`${f}: ${u.join(', ')}`) }
+  }
+  console.log(bad ? `\n${bad} of ${files} file(s) use classes that do not exist.` : `ok: ${files} file(s), every class exists.`)
+  process.exit(bad ? 1 : 0)
+}
+
 // scss: a file the project's own Sass uses (@use "terra" as *), so its components can @extend the classes of this build.
 // It forwards the Sass of the package with the variables of this config; the project's Sass needs the @scss alias of the package.
 if (cfg.scss) {
@@ -328,15 +355,8 @@ if (cfg.scss) {
   if (!cfg.output) process.exit(0)
 }
 
-const { css } = sass.compileString(
-  `@use "@scss/index"${vars.length ? ` with (${vars.join(', ')})` : ''};`,
-  {
-    style: 'compressed',
-    // Newer Sass flags the if() calls in the existing utilities; the output is correct, so keep the CLI quiet.
-    silenceDeprecations: ['if-function'],
-    importers: [{ findFileUrl: u => u.startsWith('@scss/') ? pathToFileURL(resolve(scssRoot, u.slice(6))) : null }],
-  },
-)
+// Newer Sass flags the if() calls in the existing utilities; the output is correct, so compile() keeps the CLI quiet.
+const css = compile()
 
 const out = resolve(process.cwd(), cfg.output ?? 'terra.css')
 mkdirSync(dirname(out), { recursive: true })
