@@ -71,7 +71,26 @@
   to = "/system/download/terra-system-content.zip"
   status = 200
 
+# Any other category is not a download.
+[[redirects]]
+  from = "/system/download"
+  query = { category = ":c" }
+  to = "/system/404.html"
+  status = 404
+
 [[redirects]]
   from = "/system/download"
   to = "/system/download/terra-system-docs.zip"
   status = 200
+
+# The site lives under /system: the bare domain of the Netlify site (and of its deploy previews) goes there.
+[[redirects]]
+  from = "/"
+  to = "/system"
+  status = 302
+
+# A /system URL with no file gets the 404 page of the site (a redirect without force only applies when no file matches).
+[[redirects]]
+  from = "/system/*"
+  to = "/system/404.html"
+  status = 404

@@ -17,6 +17,7 @@ const downloads = Object.keys(downloadFiles(rows, '0.0.0')).map((f) => `download
 const missing = [
   ...routes.filter((r) => !existsSync(path.join(DIST, r.slice('/system'.length), 'index.html'))),
   ...downloads.filter((f) => !existsSync(path.join(DIST, f))),
+  ...['404.html'].filter((f) => !existsSync(path.join(DIST, f))), // served by netlify.toml for any /system URL that has no page
 ]
 if (missing.length) { console.error(`missing in dist/system:\n  ${missing.join('\n  ')}`); process.exit(1) }
 console.log(`ok: ${routes.length} routes, ${downloads.length} downloads`)
