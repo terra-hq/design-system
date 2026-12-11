@@ -9,6 +9,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "dev": "npm run watch -w @terrahq/design-system & npm run dev -w @terrahq/docs",
     "build": "npm run build -w @terrahq/design-system",
     "check": "npm run build && npm run check -w @terrahq/design-system && npm test -w @terrahq/docs && node apps/docs/scripts/ds-check.mjs && npm run build -w @terrahq/docs && node apps/docs/scripts/check-routes.mjs"
   }

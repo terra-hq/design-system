@@ -7,7 +7,7 @@ export default defineConfig({
   base: '/system',
   outDir: './dist/system',
   trailingSlash: 'ignore',
-  server: { port: 4444 },
+  server: { port: 4455 }, // not 4444: that one is terra-docs, often running next to it
   markdown: {
     rehypePlugins: [rehypeTerra],
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
