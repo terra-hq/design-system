@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest'
+import { CATEGORIES, systemComponent, systemNavRows, systemSlugs } from '@/lib/system'
+
+describe('/system', () => {
+  it('has a page for each of the 30 components, and naming is not one of them', () => {
+    const s = systemSlugs()
+    expect(s).toHaveLength(30)
+    expect(s).not.toContain('naming')
+    for (const slug of s) expect(systemComponent(slug)).not.toBeNull()
+    expect(systemComponent('naming')).toBeNull()
+  })
+  it('reads the examples, the Designer note and the reference of Buttons from its .md', () => {
+    const c = systemComponent('buttons')!
+    expect(c.title).toBe('Buttons')
+    expect(c.category).toBe('Actions')
+    expect(c.scss).toBe('btn')
+    expect(c.examples.length).toBeGreaterThan(1)
+    expect(c.examples.every((e) => e.segments.every((s) => s.kind === 'example' || s.kind === 'tiles'))).toBe(true)
+    expect(c.note?.dos.length).toBeGreaterThan(1)
+    expect(c.note?.donts.length).toBeGreaterThan(1)
+    expect(c.reference.some((s) => s.kind === 'example')).toBe(false)
+    expect(c.reference.some((s) => s.kind === 'md' && s.md.includes('## Configure it'))).toBe(true)
+    expect(c.reference.some((s) => s.kind === 'md' && s.md.includes('Designer note'))).toBe(false)
+  })
+  it('the stepper (0.25.0) and the wizard that came back (0.27.0): the stepper page reads stepper.scss and has an example per letter', () => {
+    const c = systemComponent('stepper')!
+    expect(c).not.toBeNull()
+    expect(c.title).toBe('Stepper')
+    expect(c.scss).toBe('stepper')
+    expect(c.examples.length).toBeGreaterThanOrEqual(3)
+    expect(systemComponent('wizard')!.scss).toBe('wizard')
+  })
+  it('the slider and the scrollbar (0.26.0) have their pages and scss files', () => {
+    expect(systemComponent('slider')!.scss).toBe('slider')
+    expect(systemComponent('scrollbar')!.scss).toBe('scrollbar')
+    expect(systemComponent('slider')!.examples.length).toBeGreaterThanOrEqual(4)
+  })
+  it('every component sits in exactly one known category and has a scss file', () => {
+    for (const slug of systemSlugs()) {
+      const c = systemComponent(slug)!
+      expect(CATEGORIES as readonly string[]).toContain(c.category)
+      expect(c.scss, slug).toBeTruthy()
+    }
+  })
+  it('the sidebar: Guides, Foundation and Utilities first, then Components A-Z; design.md is not listed', () => {
+    const rows = systemNavRows()
+    expect(rows).toHaveLength(55)
+    expect(rows[0]).toMatchObject({ slug: 'overview', nav_group: ['Guides'] })
+    expect(rows.map((r) => r.nav_group[0]).filter((g, i, a) => a.indexOf(g) === i)).toEqual(['Guides', 'Foundation', 'Utilities', 'Components'])
+    expect(new Set(rows.map((r) => r.slug)).size).toBe(55)
+    expect(rows.map((r) => r.slug)).not.toContain('guides/design')
+    const comps = rows.filter((r) => r.nav_group[0] === 'Components').map((r) => r.title)
+    expect(comps).toEqual([...comps].sort((a, b) => a.localeCompare(b)))
+  })
+  it('a component without a Designer note has none (the page shows Empty)', () => {
+    expect(systemComponent('alert')!.note).toBeNull()
+  })
+
+  it('modal has live examples', () => {
+    const c = systemComponent('modal')!
+    expect(c.examples.length).toBeGreaterThan(0)
+    const live = c.examples.flatMap((e) => e.segments).filter((x) => x.kind === 'example' && x.code.includes('<dialog') && x.code.includes(' open'))
+    expect(live.length).toBeGreaterThanOrEqual(3)
+  })
+})
