@@ -1,0 +1,15 @@
+{
+  "name": "terra-design-system-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build -w @terrahq/design-system",
+    "check": "npm run build && npm run check -w @terrahq/design-system"
+  }
+}
