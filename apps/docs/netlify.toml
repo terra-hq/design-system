@@ -1,3 +1,12 @@
+# The /system site. In Netlify: base directory apps/docs, production builds only from the build hook (deploy-docs.yml, on a v* tag),
+# deploy previews on PRs, and the site password on while the docs stay private.
+[build]
+  command = "cd ../.. && npm run build && npm run build -w @terrahq/docs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.18"
+
 # The old download links (?page=, ?category=) of terra-docs, onto the static files of /system/download.
 # Here and not in public/_redirects: public/ ends up in dist/system/, and Netlify reads _redirects only at the root of dist/.
 [[redirects]]

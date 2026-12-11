@@ -1,0 +1,13 @@
+# Publishes the /system site when a version of the package is tagged (v*), so the site never shows classes that are not on npm yet.
+# NETLIFY_BUILD_HOOK: the build hook of the Netlify site of apps/docs (a secret of this repo).
+name: deploy-docs
+on:
+  push:
+    tags: ['v*']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
