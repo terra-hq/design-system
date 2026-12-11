@@ -1,5 +1,5 @@
-# The /system site. In Netlify: base directory apps/docs; production branch deploys off (production comes from
-# .github/workflows/deploy-docs.yml, built from the v* tag); deploy previews on PRs; the site password on while the docs stay private.
+# The /system site, public. In Netlify: base directory apps/docs, production branch main, deploy previews on PRs.
+# Each merge to main is a release of the package (the commits are "feat: ✨ 0.x.0"), so building main is building the release.
 [build]
   command = "cd ../.. && npm run build && npm run build -w @terrahq/docs"
   publish = "dist"

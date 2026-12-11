@@ -89,7 +89,7 @@ Para la organización del monorepo:
 ## Las URLs y el deploy
 
 - `apps/docs` se publica como un sitio estático nuevo en Netlify, con `base: '/system'`, y reproduce **exactamente** las rutas de hoy: `/system`, `/system/overview`, `/system/<componente>` (p. ej. `/system/buttons`), `/system/guides/<página>` (incluidos `changelog` y `classes`) y `/system/download`. `?version=N` deja de existir (el historial es git): se ignora y se muestra la versión actual.
-- **Cuándo se publica:** en cada publicación del paquete en npm (un tag `v*`), no en cada merge a `main`. Así el sitio nunca muestra clases ni versiones del CDN que todavía no existen en npm. Los PRs tienen deploy preview. *Mi decisión.*
+- **Cuándo se publica:** en cada merge a `main`, que en este repo es cada release del paquete (decidido con Andrés: sin tags ni secrets de GitHub).
 - En terra-docs se agrega un rewrite de proxy: `/system/*` va al sitio nuevo con estado 200. `dev.terrahq.com/system/…` sigue mostrando las docs y nadie pierde un link. *Mi decisión.*
 - Cuando el sitio nuevo esté publicado y el proxy funcionando, terra-docs borra sus páginas `/system`, sus componentes `Ds*`, `ds-sync`, el pin de `@terrahq/design-system` que solo usaban las docs (su layout lo sigue usando: ese pin queda) y las filas del design system en la tabla `pages`.
 
@@ -121,9 +121,9 @@ El origen hoy es la tabla `pages` de Supabase; los `.md` son un espejo. Para no 
 7. Deploy en Netlify y el rewrite en terra-docs.
 8. Limpieza en terra-docs (en su repo, en otro PR).
 
-## Pendiente de Andrés
-- **Mientras no se decida, el sitio nuevo queda protegido con la contraseña de sitio de Netlify** y el proxy de terra-docs no se activa. *Mi decisión: no exponer nada que hoy es privado.*
-- **¿Las docs son públicas o siguen solo para @terrahq.com?** Hoy todo `/system` pide una sesión @terrahq.com (`middleware.ts`, `lib/gate.ts`). Un sitio estático en Netlify es público en su URL `*.netlify.app`, y el proxy 200 probablemente salte el control de terra-docs. Si tienen que seguir privadas, hace falta protección en el sitio nuevo (contraseña de Netlify o auth en el edge) o que terra-docs sirva `/system` a través de su propio middleware.
+## Decidido con Andrés
+- **Las docs son 100% públicas.** Sin contraseña de Netlify, sin `noindex` (salvo el playground).
+- **Nadie edita terra-docs por ahora**, así que los `.md` de `apps/docs` son la copia vigente: no hace falta el pull final.
 
 ## Lo que queda para quien lo construya
 - Cómo se adaptan `DsDemo` y el renderer al content collection de Astro.
