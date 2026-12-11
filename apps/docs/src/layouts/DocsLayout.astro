@@ -41,13 +41,13 @@ const hasToc = headings.length > 0
       <div class="c--header-a__item-right">
         <a class="c--pill-a" href="/system/guides/changelog">v{DS_VERSION}</a>
         <a class="c--btn-a c--btn-a--third c--btn-a--small" href="https://www.npmjs.com/package/@terrahq/design-system" rel="noopener">npm ↗</a>
-        <button class="c--btn-a c--btn-a--third c--btn-a--icon u--display-tabletm-none" id="terra-menu-btn" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
+        <button class="c--btn-a c--btn-a--third c--btn-a--icon u--display-none@tabletm" id="terra-menu-btn" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
       </div>
     </header>
     <div class="u--px-3 u--mx-auto" style="max-width:120rem">
       <div class="f--row">
         <Sidebar nav={nav} current={current} />
-        <main id="terra-main" class:list={['f--col-12 u--py-3', hasToc ? 'f--col-tabletm-9 f--col-laptop-6 f--col-desktop-7' : 'f--col-tabletm-9 f--col-desktop-10']}>
+        <main id="terra-main" class:list={['f--col-12 u--py-3', hasToc ? 'f--col-9@tabletm f--col-6@laptop f--col-7@desktop' : 'f--col-9@tabletm f--col-10@desktop']}>
           <slot />
         </main>
         <Toc headings={headings} />

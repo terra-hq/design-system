@@ -1,5 +1,6 @@
-// u--min-height-screen: the element is at least as tall as the viewport (full-screen pages such as the login).
-.u--min-height-screen {
+// Written by hand: 100vh first, for the browsers without dvh.
+// u--min-height-100dvh: the element is at least as tall as the viewport (full-screen pages such as the login).
+.u--min-height-100dvh {
     min-height: 100vh;
     min-height: 100dvh;
 }

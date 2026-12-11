@@ -58,7 +58,7 @@ const section = shown?.nav_group[0] ?? ''
         <div class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--justify-content-between u--gap-2 u--mb-1">
           <h1 class="f--font-b">{shown.title}</h1>
           <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1">
-            {path === 'overview' && <span class="u--display-none u--display-tablets-block"><TerraformTrio shapes={TRIOS.hero} size={52} colors={['forest', 'sky', 'pink']} /></span>}
+            {path === 'overview' && <span class="u--display-none u--display-block@tablets"><TerraformTrio shapes={TRIOS.hero} size={52} colors={['forest', 'sky', 'pink']} /></span>}
             <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({ page: path })} download>Download .md</a>
           </div>
         </div>

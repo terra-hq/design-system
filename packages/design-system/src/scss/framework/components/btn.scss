@@ -25,12 +25,12 @@ $btn-second-edge: if($btn-second-border, $btn-second-border, $btn-ink);
 // A project can still ask for a color change with the $btn-*-hover-* variables: null (the default) means no change.
 $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
 
-// --small 32px · --medium 40px (the default, written out so it can be forced) · --large 48px
+// --small, --medium (the default, written out so it can be forced) and --large: the heights of `controls` (32, 40 and 48px)
 @mixin btn-size($name, $height, $font, $px) {
     &--#{$name} {
         --c-btn-r: #{$height * 0.5};
         --c-btn-h: #{$height};
-        height: $height;
+        --control-h: #{$height};
         padding-inline: $px;
         @if $font == f {
             @include make-font-f(500);
@@ -41,9 +41,9 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
 }
 // the three sizes of one letter; c and e (the ones with less padding) take the narrower side
 @mixin btn-sizes($narrow: false) {
-    @include btn-size(small, $measure * 4, f, if($narrow, $measure * 1.5, $measure * 1.75));
-    @include btn-size(medium, $measure * 5, e, if($narrow, $measure * 1.5, $measure * 2.5));
-    @include btn-size(large, $measure * 6, e, if($narrow, $measure * 2, $measure * 3.5));
+    @include btn-size(small, map.get($controls, small) * $measure, f, if($narrow, $measure * 1.5, $measure * 1.75));
+    @include btn-size(medium, map.get($controls, medium) * $measure, e, if($narrow, $measure * 1.5, $measure * 2.5));
+    @include btn-size(large, map.get($controls, large) * $measure, e, if($narrow, $measure * 2, $measure * 3.5));
 }
 
 .c--btn-a,
@@ -55,16 +55,17 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
     @extend .u--align-items-center;
     @extend .u--justify-content-center;
     @extend .f--font-e;
-    @extend .u--font-medium;
+    @extend .u--font-weight-500;
     @extend .u--text-decoration-none;
     @extend .u--cursor-pointer;
     gap: $measure;
     box-sizing: border-box;
-    height: $measure * 5;
+    --control-h: #{map.get($controls, medium) * $measure};
+    min-height: max(var(--control-h), 2em);
     padding: 0 $measure * 2.5;
     border: 1px solid $btn-ink;
-    --c-btn-r: #{$measure * 2.5};
-    --c-btn-h: #{$measure * 5};
+    --c-btn-r: #{map.get($controls, medium) * $measure * 0.5};
+    --c-btn-h: #{map.get($controls, medium) * $measure};
     border-radius: radius($buttons-radius, 999px);
     white-space: nowrap;
     transition:

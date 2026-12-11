@@ -6,7 +6,7 @@ const { headings = [], rail = false } = Astro.props as { headings?: Heading[]; r
 
 {
   (headings.length > 0 || rail) && (
-    <aside id="terra-toc" class="f--col-12 f--col-laptop-3 u--display-none u--display-laptop-block u--py-3" aria-label="Page versions and contents">
+    <aside id="terra-toc" class="f--col-12 f--col-3@laptop u--display-none u--display-block@laptop u--py-3" aria-label="Page versions and contents">
       {rail && <slot name="rail" />}
       {
         headings.length > 0 && (

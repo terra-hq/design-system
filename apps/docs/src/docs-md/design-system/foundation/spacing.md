@@ -23,7 +23,7 @@ It is the same four steps as [gap](/system/foundation/gap), but as a margin of t
 
 ## Configure it
 
-**There is no option for it yet.** `f--sp-*` does not follow `spacing` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.
+**There is no option for it yet.** `f--sp-*` does not follow `scale` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.
 
 Until there is one, change a value by writing the class again in your own CSS, loaded after the package:
 
@@ -32,4 +32,4 @@ Until there is one, change a value by writing the class again in your own CSS, l
 @media (min-width: 810px) { .f--sp-c { margin-bottom: 24px; } }
 ```
 
-Or use `u--mb-*`, which does follow `spacing`. This page will get its own "defaults and how to override them" block when the package has the option.
+Or use `u--mb-*`, which does follow `scale`. This page will get its own "defaults and how to override them" block when the package has the option.

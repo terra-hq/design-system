@@ -70,9 +70,9 @@ describe('system-md', () => {
 
   it('changelog is compact', () => {
     const md = readFileSync(new URL('changelog.md', dir), 'utf8')
-    for (const h of ['## 0.32.0', '## 0.21.0', '### Not additive, against 0.20.0', '### New components', '### Changes to components that already existed', '### Utilities and icons', '### Options of `terra.config.js`', '## Where this is used', '## Earlier versions', '| Version | What it brought |']) expect(md, h).toContain(h)
-    expect(md).toContain('Every release is additive')
-    const old = ['0.31.0', '0.30.0', '0.29.0', '0.28.0', '0.27.0', '0.26.0', '0.25.0', '0.24.0', '0.23.0', '0.22.0', '0.20.0', '0.18.0', '0.17.0', '0.16.0', '0.15.0', '0.14.0', '0.13.0', '0.12.0', '0.11.0', '0.10.0', '0.9.0', '0.8.0', '0.7.0', '0.6.1', '0.6.0', '0.5.1', '0.5.0', '0.4.3', '0.4.2', '0.4.1', '0.4.0', '0.3.2']
+    for (const h of ['## 1.0.0', '| 0.32.0 | 1.0.0 |', '## 0.32.0', '## Where this is used', '## Earlier versions', '| Version | What it brought |']) expect(md, h).toContain(h)
+    expect(md).toContain('every release is additive')
+    const old = ['0.31.0', '0.21.0', '0.30.0', '0.29.0', '0.28.0', '0.27.0', '0.26.0', '0.25.0', '0.24.0', '0.23.0', '0.22.0', '0.20.0', '0.18.0', '0.17.0', '0.16.0', '0.15.0', '0.14.0', '0.13.0', '0.12.0', '0.11.0', '0.10.0', '0.9.0', '0.8.0', '0.7.0', '0.6.1', '0.6.0', '0.5.1', '0.5.0', '0.4.3', '0.4.2', '0.4.1', '0.4.0', '0.3.2']
     for (const v of old) {
       expect(md, v).toMatch(new RegExp(`^\\| ${v.replace(/\./g, '\\.')} \\|`, 'm'))
       expect(md, v).not.toMatch(new RegExp(`^## ${v.replace(/\./g, '\\.')}$`, 'm'))

@@ -88,7 +88,7 @@ Choose buttons when the bar should feel like actions and you want a fixed, compa
 
 ### With search
 
-A search field goes on the right, before the account. It is an input of the system (`c--input-a`) with the search icon inside (`c--input-a__icon`). **There is no component for it**: when there is no room it becomes the search icon button, and that is utilities. Put the utility on a wrapper, not on the field: a component's own `display` wins over a utility's, so `u--display-none` on `c--input-a` would not hide it. Above 810px the field shows (`u--display-none u--display-tabletm-flex` on its wrapper) and the icon button hides (`u--display-tabletm-none`); below it, the other way round. On Noche, the field goes inside a `c--group-a--second` (the dark form).
+A search field goes on the right, before the account. It is an input of the system (`c--input-a`) with the search icon inside (`c--input-a__icon`). **There is no component for it**: when there is no room it becomes the search icon button, and that is utilities. Put the utility on a wrapper, not on the field: a component's own `display` wins over a utility's, so `u--display-none` on `c--input-a` would not hide it. Above 810px the field shows (`u--display-none u--display-flex@tabletm` on its wrapper) and the icon button hides (`u--display-none@tabletm`); below it, the other way round. On Noche, the field goes inside a `c--group-a--second` (the dark form).
 
 ```html example
 <header class="c--header-a">
@@ -99,10 +99,10 @@ A search field goes on the right, before the account. It is an input of the syst
     <a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Blog</a>
   </nav>
   <div class="c--header-a__item-right">
-    <div class="u--display-none u--display-tabletm-flex">
+    <div class="u--display-none u--display-flex@tabletm">
       <div class="c--input-a u--min-width-30"><i class="c--input-a__icon c--icon-a c--icon-a--small c--icon-a--search" aria-hidden="true"></i><input class="c--input-a__item" type="search" placeholder="Search the docs" aria-label="Search"></div>
     </div>
-    <div class="u--display-tabletm-none">
+    <div class="u--display-none@tabletm">
       <button class="c--btn-a c--btn-a--third c--btn-a--icon" type="button" aria-label="Search"><i class="c--icon-a c--icon-a--search" aria-hidden="true"></i></button>
     </div>
     <button class="c--avatar-a" type="button" aria-label="Account menu">AC</button>
@@ -121,10 +121,10 @@ A search field goes on the right, before the account. It is an input of the syst
       <a class="c--btn-a c--btn-a--fifth c--btn-a--small" href="#">Blog</a>
     </nav>
     <div class="c--header-b__item-right">
-      <div class="u--display-none u--display-tabletm-flex">
+      <div class="u--display-none u--display-flex@tabletm">
         <div class="c--input-a u--min-width-30"><i class="c--input-a__icon c--icon-a c--icon-a--small c--icon-a--search" aria-hidden="true"></i><input class="c--input-a__item" type="search" placeholder="Search the docs" aria-label="Search"></div>
       </div>
-      <div class="u--display-tabletm-none">
+      <div class="u--display-none@tabletm">
         <button class="c--btn-a c--btn-a--fifth c--btn-a--icon" type="button" aria-label="Search"><i class="c--icon-a c--icon-a--search" aria-hidden="true"></i></button>
       </div>
       <button class="c--avatar-a c--avatar-a--second" type="button" aria-label="Account menu">AC</button>

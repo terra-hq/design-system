@@ -45,7 +45,7 @@ $stepper-ink-color: if($stepper-ink, pick($stepper-ink), currentColor);
     @extend .u--flex-none;
     @extend .u--align-items-center;
     @extend .u--justify-content-center;
-    @extend .u--font-medium;
+    @extend .u--font-weight-500;
     box-sizing: border-box;
     width: $stepper-circle-size;
     height: $stepper-circle-size;
@@ -100,7 +100,7 @@ $stepper-ink-color: if($stepper-ink, pick($stepper-ink), currentColor);
     }
     #{$b}__title {
         @extend .f--font-e;
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         color: ink(70%);
     }
     #{$b}__content {

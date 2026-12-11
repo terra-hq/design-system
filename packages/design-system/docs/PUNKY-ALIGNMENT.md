@@ -1,3 +1,5 @@
+> **Reemplazado por la gramática 1.0.** Los nombres de este documento son los de 0.x. Desde 1.0.0 los `u--` y `f--` siguen `capa--propiedad-valor[:estado][@breakpoint]`: ver el [spec](../../../docs/superpowers/specs/2026-12-11-gramatica-de-clases-design.md) y [CLASSES.md](./CLASSES.md). `npx terra-ds migrate "<glob>"` renombra un proyecto.
+
 # Aligning the design system with Punky
 
 Rule: the syntax of Punky (`punky-framework/punky/src/scss/framework`) is the reference. The team has worked with it for a

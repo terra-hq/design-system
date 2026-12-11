@@ -44,7 +44,7 @@ $wizard-ink-color: if($wizard-ink, pick($wizard-ink), currentColor);
     @extend .u--flex-none;
     @extend .u--align-items-center;
     @extend .u--justify-content-center;
-    @extend .u--font-medium;
+    @extend .u--font-weight-500;
     box-sizing: border-box;
     width: $wizard-circle-size;
     height: $wizard-circle-size;
@@ -91,7 +91,7 @@ $wizard-ink-color: if($wizard-ink, pick($wizard-ink), currentColor);
         @extend .u--flex-direction-column;
         @extend .u--align-items-center;
         @extend .u--min-width-0;
-        @extend .u--text-center;
+        @extend .u--text-align-center;
         flex: 1 1 0;
         gap: $measure * 0.5;
         padding: 0 $measure;
@@ -124,7 +124,7 @@ $wizard-ink-color: if($wizard-ink, pick($wizard-ink), currentColor);
     }
     &__title {
         @extend .f--font-e;
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         color: wizard-ink-mix(70%);
     }
     &__content {
@@ -188,7 +188,7 @@ $wizard-ink-color: if($wizard-ink, pick($wizard-ink), currentColor);
         white-space: nowrap;
     }
     &__content {
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         margin: 0;
         @extend .f--font-f;
     }

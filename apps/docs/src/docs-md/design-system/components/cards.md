@@ -27,7 +27,7 @@ A card here is only the box: white, a 1px edge, 16px corners and 24px of padding
 ```html example
 <article class="c--card-wrapper-a" style="max-width:320px">
   <span class="c--pill-a">new</span>
-  <h3 class="f--font-c u--font-medium">project atlas</h3>
+  <h3 class="f--font-c u--font-weight-500">project atlas</h3>
   <p class="f--font-e">A pill, a title, some text and an action. The wrapper does not care.</p>
   <button class="c--btn-a c--btn-a--second c--btn-a--small" style="align-self:flex-start">open</button>
 </article>
@@ -51,7 +51,7 @@ The half step is the line's own air: 2px for `f--font-e` and `f`, 6px for `d` an
   <div class="f--col-6">
     <article class="c--card-wrapper-a">
       <span class="c--pill-a">new</span>
-      <h3 class="f--font-d u--font-medium">project atlas</h3>
+      <h3 class="f--font-d u--font-weight-500">project atlas</h3>
       <p class="f--font-e u--opacity-70">A pill, a title, a text and a meta line.</p>
       <p class="f--font-f u--opacity-70">Nov 17 · 4 min read</p>
       <button class="c--btn-a c--btn-a--small" style="align-self:flex-start">open</button>
@@ -60,7 +60,7 @@ The half step is the line's own air: 2px for `f--font-e` and `f`, 6px for `d` an
   <div class="f--col-6">
     <article class="c--card-wrapper-a">
       <span class="c--pill-a">case study</span>
-      <h3 class="f--font-b u--font-medium">A brand in three weeks</h3>
+      <h3 class="f--font-b u--font-weight-500">A brand in three weeks</h3>
       <p class="f--font-e u--opacity-70">The headline is large and the text under it stays close.</p>
       <a class="c--link-b c--link-b--strong" href="#">see it</a>
     </article>
@@ -75,10 +75,10 @@ The same card on a white surface, painted with `f--background-c` or `f--backgrou
 ```html example
 <div class="u--display-flex u--gap-3">
   <article class="c--card-wrapper-b f--background-c" style="max-width:240px">
-    <div class="u--p-3"><h3 class="f--font-c u--font-medium">Active</h3><p class="f--font-e">Morning Haze.</p></div>
+    <div class="u--p-3"><h3 class="f--font-c u--font-weight-500">Active</h3><p class="f--font-e">Morning Haze.</p></div>
   </article>
   <article class="c--card-wrapper-b f--background-m" style="max-width:240px">
-    <div class="u--p-3"><h3 class="f--font-c u--font-medium">Selected</h3><p class="f--font-e">Light yellow.</p></div>
+    <div class="u--p-3"><h3 class="f--font-c u--font-weight-500">Selected</h3><p class="f--font-e">Light yellow.</p></div>
   </article>
 </div>
 ```
@@ -101,8 +101,8 @@ A card is white. To give it another fill, put a background utility on the card i
 
 ```html example
 <div class="u--display-flex u--gap-2">
-  <article class="c--card-wrapper-a f--background-c" style="max-width:240px"><h3 class="f--font-c u--font-medium">Morning Haze</h3></article>
-  <article class="c--card-wrapper-a f--background-m" style="max-width:240px"><h3 class="f--font-c u--font-medium">Light yellow</h3></article>
+  <article class="c--card-wrapper-a f--background-c" style="max-width:240px"><h3 class="f--font-c u--font-weight-500">Morning Haze</h3></article>
+  <article class="c--card-wrapper-a f--background-m" style="max-width:240px"><h3 class="f--font-c u--font-weight-500">Light yellow</h3></article>
 </div>
 ```
 
@@ -112,9 +112,9 @@ A card on a Morning Haze page does not stand out in Morning Haze: put it on a wh
 
 ```html example
 <article class="c--card-wrapper-b" style="max-width:320px">
-  <div class="f--background-c u--ar-a" style="aspect-ratio:16/9"></div>
+  <div class="f--background-c f--ar-a" style="aspect-ratio:16/9"></div>
   <div class="u--p-3 u--display-flex u--flex-direction-column u--gap-1">
-    <h3 class="f--font-c u--font-medium">with an image</h3>
+    <h3 class="f--font-c u--font-weight-500">with an image</h3>
     <p class="f--font-e">The image reaches the edge; the text gets its space from <code>u--p-3</code>.</p>
   </div>
 </article>
@@ -127,9 +127,9 @@ Build the card on an `<a href>` and the whole card is the link. Nothing else to 
 ```html example
 <a class="c--card-wrapper-a f--color-a u--text-decoration-none" href="#" style="max-width:320px">
   <span class="c--pill-a">guide</span>
-  <span class="f--font-d u--font-medium">Getting started</span>
+  <span class="f--font-d u--font-weight-500">Getting started</span>
   <span class="f--font-e u--opacity-70">Install the package and build your first page.</span>
-  <span class="f--font-e u--font-medium">Read the guide →</span>
+  <span class="f--font-e u--font-weight-500">Read the guide →</span>
 </a>
 ```
 
@@ -151,7 +151,7 @@ A Terraform trio highlights one card in a list. See [Terraforms](/system/terrafo
 
 ```html example
 <article class="c--card-wrapper-a" style="max-width:320px">
-  <h3 class="f--font-c u--font-medium">highlighted</h3>
+  <h3 class="f--font-c u--font-weight-500">highlighted</h3>
   <p class="f--font-e">Three shapes, three colors.</p>
   <span class="c--card-wrapper-a__artwork">
     <span class="c--terraform-trio-a">
@@ -169,7 +169,7 @@ A Terraform trio highlights one card in a list. See [Terraforms](/system/terrafo
 
 ```html example
 <article class="c--card-wrapper-a c--card-wrapper-a--second" style="max-width:320px">
-  <h3 class="f--font-c u--font-medium">a marketing card</h3>
+  <h3 class="f--font-c u--font-weight-500">a marketing card</h3>
   <p class="f--font-e">Same box, rounder corners.</p>
 </article>
 ```
@@ -181,7 +181,7 @@ A Terraform trio highlights one card in a list. See [Terraforms](/system/terrafo
 ```html example
 <article class="c--card-wrapper-a c--card-wrapper-a--third" style="max-width:320px">
   <span class="c--pill-a c--pill-a--second">featured</span>
-  <h3 class="f--font-c u--font-medium">The post of the week</h3>
+  <h3 class="f--font-c u--font-weight-500">The post of the week</h3>
   <p class="f--font-e u--opacity-70">One highlighted card per list, never two.</p>
   <a class="c--link-d c--link-d--strong" href="#">read it</a>
 </article>
@@ -197,9 +197,9 @@ On a card that is a link or a button, the circle moves 5px to the left on hover 
 
 ```html example
 <div class="u--display-flex u--flex-wrap-wrap u--gap-4">
-  <a class="c--card-wrapper-c" style="width:18rem" href="#"><span class="c--pill-a">link</span><h3 class="f--font-d u--font-medium">Gold winner</h3><p class="f--font-e u--opacity-70">A link card: hover it.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">Read the case <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-h"></span></a>
-  <button class="c--card-wrapper-c" style="width:18rem" type="button"><span class="c--pill-a">button</span><h3 class="f--font-d u--font-medium">Open the case</h3><p class="f--font-e u--opacity-70">A button card: the same, and on focus.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">Read the case <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-f"></span></button>
-  <article class="c--card-wrapper-c" style="width:18rem"><span class="c--pill-a">article</span><h3 class="f--font-d u--font-medium">A box</h3><p class="f--font-e u--opacity-70">An article: nothing moves.</p><span class="c--card-wrapper-c__artwork f--color-g"></span></article>
+  <a class="c--card-wrapper-c" style="width:18rem" href="#"><span class="c--pill-a">link</span><h3 class="f--font-d u--font-weight-500">Gold winner</h3><p class="f--font-e u--opacity-70">A link card: hover it.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">Read the case <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-h"></span></a>
+  <button class="c--card-wrapper-c" style="width:18rem" type="button"><span class="c--pill-a">button</span><h3 class="f--font-d u--font-weight-500">Open the case</h3><p class="f--font-e u--opacity-70">A button card: the same, and on focus.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">Read the case <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-f"></span></button>
+  <article class="c--card-wrapper-c" style="width:18rem"><span class="c--pill-a">article</span><h3 class="f--font-d u--font-weight-500">A box</h3><p class="f--font-e u--opacity-70">An article: nothing moves.</p><span class="c--card-wrapper-c__artwork f--color-g"></span></article>
 </div>
 ```
 
@@ -207,12 +207,12 @@ On a card that is a link or a button, the circle moves 5px to the left on hover 
 
 ```html example
 <div class="u--display-flex u--flex-wrap-wrap u--gap-4">
-  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-medium">neon</h3><p class="f--font-e u--opacity-70">f--color-d</p><span class="c--card-wrapper-c__artwork f--color-d"></span></a>
-  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-medium">emerald</h3><p class="f--font-e u--opacity-70">f--color-e</p><span class="c--card-wrapper-c__artwork f--color-e"></span></a>
-  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-medium">cielo</h3><p class="f--font-e u--opacity-70">f--color-f</p><span class="c--card-wrapper-c__artwork f--color-f"></span></a>
-  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-medium">sol</h3><p class="f--font-e u--opacity-70">f--color-g</p><span class="c--card-wrapper-c__artwork f--color-g"></span></a>
-  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-medium">rojizo</h3><p class="f--font-e u--opacity-70">f--color-h</p><span class="c--card-wrapper-c__artwork f--color-h"></span></a>
-  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-medium">blushed</h3><p class="f--font-e u--opacity-70">f--color-i</p><span class="c--card-wrapper-c__artwork f--color-i"></span></a>
+  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-weight-500">neon</h3><p class="f--font-e u--opacity-70">f--color-d</p><span class="c--card-wrapper-c__artwork f--color-d"></span></a>
+  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-weight-500">emerald</h3><p class="f--font-e u--opacity-70">f--color-e</p><span class="c--card-wrapper-c__artwork f--color-e"></span></a>
+  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-weight-500">cielo</h3><p class="f--font-e u--opacity-70">f--color-f</p><span class="c--card-wrapper-c__artwork f--color-f"></span></a>
+  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-weight-500">sol</h3><p class="f--font-e u--opacity-70">f--color-g</p><span class="c--card-wrapper-c__artwork f--color-g"></span></a>
+  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-weight-500">rojizo</h3><p class="f--font-e u--opacity-70">f--color-h</p><span class="c--card-wrapper-c__artwork f--color-h"></span></a>
+  <a class="c--card-wrapper-c" style="width:18rem" href="#"><h3 class="f--font-d u--font-weight-500">blushed</h3><p class="f--font-e u--opacity-70">f--color-i</p><span class="c--card-wrapper-c__artwork f--color-i"></span></a>
 </div>
 ```
 
@@ -222,8 +222,8 @@ On a card that is a link or a button, the circle moves 5px to the left on hover 
 
 ```html example
 <div class="u--display-flex u--flex-wrap-wrap u--gap-4">
-  <a class="c--card-wrapper-c c--card-wrapper-c--second" style="width:18rem" href="#"><span class="c--pill-a">award</span><h3 class="f--font-d u--font-medium">2x winner</h3><p class="f--font-e u--opacity-70">Site of the day, twice in the same quarter.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">Read the case <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-f"></span></a>
-  <a class="c--card-wrapper-c c--card-wrapper-c--second" style="width:18rem" href="#"><span class="c--pill-a">culture</span><h3 class="f--font-d u--font-medium">Exceptional culture</h3><p class="f--font-e u--opacity-70">Top 3% of agencies, according to the people who work in them.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">See more <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-g"></span></a>
+  <a class="c--card-wrapper-c c--card-wrapper-c--second" style="width:18rem" href="#"><span class="c--pill-a">award</span><h3 class="f--font-d u--font-weight-500">2x winner</h3><p class="f--font-e u--opacity-70">Site of the day, twice in the same quarter.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">Read the case <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-f"></span></a>
+  <a class="c--card-wrapper-c c--card-wrapper-c--second" style="width:18rem" href="#"><span class="c--pill-a">culture</span><h3 class="f--font-d u--font-weight-500">Exceptional culture</h3><p class="f--font-e u--opacity-70">Top 3% of agencies, according to the people who work in them.</p><span class="c--link-b c--link-b--strong c--link-b--icon f--font-e">See more <i class="c--icon-a c--icon-a--small c--icon-a--chevron-right"></i></span><span class="c--card-wrapper-c__artwork f--color-g"></span></a>
 </div>
 ```
 
@@ -235,15 +235,15 @@ A list of cards is built with the grid, not with the card. Four layers, from the
 
 1. **Container:** `f--container` (90% wide, centred, 16px of side padding, up to 1300px) or `f--container--fluid` (100% wide, no padding, up to 2000px). Fluid when the list runs edge to edge or the page already has a container around it.
 2. **Row:** `f--row`, with `f--gap-c` on it. The row is the grid; the gap is the space **between its rows** of cards.
-3. **Column:** one `f--col-*` per card. Mobile first: `f--col-12 f--col-tabletm-6 f--col-tablets-4` is one card per line on a phone, two from 810px and three from the next breakpoint.
-4. **Card:** `c--card-wrapper-a` (or `b`), with `u--height-100` so the cards of a row share the height and their bottom actions line up.
+3. **Column:** one `f--col-*` per card. Mobile first: `f--col-12 f--col-6@tabletm f--col-4@tablets` is one card per line on a phone, two from 810px and three from the next breakpoint.
+4. **Card:** `c--card-wrapper-a` (or `b`), with `u--height-100%` so the cards of a row share the height and their bottom actions line up.
 
 ```html example
 <div class="f--container">
   <div class="f--row f--gap-c">
-    <div class="f--col-12 f--col-tabletm-6 f--col-tablets-4"><article class="c--card-wrapper-a u--height-100"><h3 class="f--font-d u--font-medium">one</h3><p class="f--font-e">Same box, same width.</p></article></div>
-    <div class="f--col-12 f--col-tabletm-6 f--col-tablets-4"><article class="c--card-wrapper-a u--height-100"><h3 class="f--font-d u--font-medium">two</h3><p class="f--font-e">Same box, same width.</p></article></div>
-    <div class="f--col-12 f--col-tabletm-6 f--col-tablets-4"><article class="c--card-wrapper-a u--height-100"><h3 class="f--font-d u--font-medium">three</h3><p class="f--font-e">Same box, same width.</p></article></div>
+    <div class="f--col-12 f--col-6@tabletm f--col-4@tablets"><article class="c--card-wrapper-a u--height-100%"><h3 class="f--font-d u--font-weight-500">one</h3><p class="f--font-e">Same box, same width.</p></article></div>
+    <div class="f--col-12 f--col-6@tabletm f--col-4@tablets"><article class="c--card-wrapper-a u--height-100%"><h3 class="f--font-d u--font-weight-500">two</h3><p class="f--font-e">Same box, same width.</p></article></div>
+    <div class="f--col-12 f--col-6@tabletm f--col-4@tablets"><article class="c--card-wrapper-a u--height-100%"><h3 class="f--font-d u--font-weight-500">three</h3><p class="f--font-e">Same box, same width.</p></article></div>
   </div>
 </div>
 ```
@@ -342,7 +342,7 @@ Each key is explained in [configure](/system/guides/configure#card).
 | `radius` | `radius` and `radiusSecond` are keys of it |
 | `time.b`, `ease.standard-a` | The edge changing on hover, and the circle of `c--card-wrapper-c` moving |
 | `colors` (the `f--color-*` classes) | The colour of the art of `c--card-wrapper-c`: the six accents |
-| `spacing` | Nothing: `padding` is a number of steps of 8px, not a key of `spacing` |
+| `scale` | Nothing: `padding` is a number of steps of `measure`, not a step of `scale` (it follows `measure`) |
 
 ### What is not an option yet
 

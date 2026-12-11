@@ -1,3 +1,4 @@
+@use "sass:meta";
 @use "sass:map";
 @use "@scss/framework/_var/_vars.scss" as *;
 @use "@scss/framework/utilities/utilities";
@@ -12,11 +13,12 @@
     @if map.has-key($color-options, $value) {
         @return map.get($color-options, $value);
     }
-    @return $value;
+    // a colour written out, or a letter the palette lacks (falls back to a, like pick())
+    @return if(meta.type-of($value) == color, $value, map.get($color-options, a));
 }
 
 .c--code-a {
-    @extend .u--font-regular;
+    @extend .u--font-weight-400;
     padding: 0.1em 0.4em;
     border-radius: radius(a, $measure);
     background: rgba(code-tint($code-tint), $code-wash);

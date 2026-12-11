@@ -7,37 +7,37 @@ order: 40
 
 | Group | Classes |
 |---|---|
-| Text align | `u--text-left` `u--text-center` `u--text-right` `u--text-justify` |
+| Text align | `u--text-align-left` `u--text-align-center` `u--text-align-right` `u--text-align-justify` |
 | Text decoration | `u--text-decoration-underline` `u--text-decoration-line-through` `u--text-decoration-none` |
 | Font style | `u--font-style-italic` `u--font-style-normal` |
-| Font weight | `u--font-thin` (100) `u--font-extralight` (200) `u--font-light` (300) `u--font-regular` (400) `u--font-medium` (500) `u--font-semibold` (600) `u--font-bold` (700) `u--font-extrabold` (800) `u--font-black` (900) |
+| Font weight | `u--font-weight-100` (100) `u--font-weight-200` (200) `u--font-weight-300` (300) `u--font-weight-400` (400) `u--font-weight-500` (500) `u--font-weight-600` (600) `u--font-weight-700` (700) `u--font-weight-800` (800) `u--font-weight-900` (900) |
 
-The brand uses 300, 400, 500 and 700. `f--font-a`, `f--font-b` and `f--font-c` are already 700 (headlines); `f--font-d` to `f--font-f` are 400. Add one of these to change the weight of a single element, for example `u--font-medium` (500) for navigation or emphasis. Weight 600 is not part of the set.
+The brand uses 300, 400, 500 and 700. `f--font-a`, `f--font-b` and `f--font-c` are already 700 (headlines); `f--font-d` to `f--font-f` are 400. Add one of these to change the weight of a single element, for example `u--font-weight-500` (500) for navigation or emphasis. Weight 600 is not part of the set.
 
 ## See each class
 
 Click a class name to copy it.
 
 ```html tiles
-u--font-light :: <span class="f--font-c u--font-light">Aa</span> <span style="font-size:12px">300</span>
-u--font-regular :: <span class="f--font-c u--font-regular">Aa</span> <span style="font-size:12px">400</span>
-u--font-medium :: <span class="f--font-c u--font-medium">Aa</span> <span style="font-size:12px">500</span>
-u--font-semibold :: <span class="f--font-c u--font-semibold">Aa</span> <span style="font-size:12px">600, not brand</span>
-u--font-bold :: <span class="f--font-c u--font-bold">Aa</span> <span style="font-size:12px">700</span>
+u--font-weight-300 :: <span class="f--font-c u--font-weight-300">Aa</span> <span style="font-size:12px">300</span>
+u--font-weight-400 :: <span class="f--font-c u--font-weight-400">Aa</span> <span style="font-size:12px">400</span>
+u--font-weight-500 :: <span class="f--font-c u--font-weight-500">Aa</span> <span style="font-size:12px">500</span>
+u--font-weight-600 :: <span class="f--font-c u--font-weight-600">Aa</span> <span style="font-size:12px">600, not brand</span>
+u--font-weight-700 :: <span class="f--font-c u--font-weight-700">Aa</span> <span style="font-size:12px">700</span>
 u--font-style-italic :: <span class="f--font-c u--font-style-italic">Aa</span> <span style="font-size:12px">italic</span>
-u--text-left :: <p class="u--text-left">Left aligned text on two lines of copy.</p>
-u--text-center :: <p class="u--text-center">Centered text on two lines of copy.</p>
-u--text-right :: <p class="u--text-right">Right aligned text on two lines of copy.</p>
+u--text-align-left :: <p class="u--text-align-left">Left aligned text on two lines of copy.</p>
+u--text-align-center :: <p class="u--text-align-center">Centered text on two lines of copy.</p>
+u--text-align-right :: <p class="u--text-align-right">Right aligned text on two lines of copy.</p>
 ```
 
 ## Weight
 
 ```html example
 <div class="u--display-flex u--flex-direction-column u--gap-1 f--font-d">
-  <span class="u--font-light">Light 300</span>
-  <span class="u--font-regular">Regular 400</span>
-  <span class="u--font-medium">Medium 500, for titles</span>
-  <span class="u--font-bold">Bold 700</span>
+  <span class="u--font-weight-300">Light 300</span>
+  <span class="u--font-weight-400">Regular 400</span>
+  <span class="u--font-weight-500">Medium 500, for titles</span>
+  <span class="u--font-weight-700">Bold 700</span>
 </div>
 ```
 
@@ -46,16 +46,16 @@ u--text-right :: <p class="u--text-right">Right aligned text on two lines of cop
 A type style from [typography](/system/foundation/font) plus the weight utility.
 
 ```html example
-<h2 class="f--font-c u--font-medium">project atlas</h2>
+<h2 class="f--font-c u--font-weight-500">project atlas</h2>
 ```
 
 ## Alignment and style
 
 ```html example
 <div class="u--display-flex u--flex-direction-column u--gap-1">
-  <p class="u--text-left">Left (the default)</p>
-  <p class="u--text-center">Centered</p>
-  <p class="u--text-right">Right</p>
+  <p class="u--text-align-left">Left (the default)</p>
+  <p class="u--text-align-center">Centered</p>
+  <p class="u--text-align-right">Right</p>
   <p class="u--font-style-italic">Italic</p>
 </div>
 ```
@@ -103,8 +103,8 @@ The underline sits 3px away from the letters so it does not cut the descenders. 
 
 ## Per breakpoint
 
-Every class has a variant per breakpoint: `u--text-desktop-center`, `u--font-tablets-bold`.
+Every class has a variant per breakpoint: `u--text-align-center@desktop`, `u--font-weight-700@tablets`.
 
 ```html example
-<p class="u--text-left u--text-tablets-center">Left-aligned, and centered from 580px up.</p>
+<p class="u--text-align-left u--text-align-center@tablets">Left-aligned, and centered from 580px up.</p>
 ```

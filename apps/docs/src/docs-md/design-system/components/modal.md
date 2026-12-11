@@ -20,7 +20,7 @@ order: 46
 <div style="position:relative;min-height:16rem">
 <dialog class="c--modal-a" style="position:static;margin:0 auto" open>
   <div class="c--modal-a__hd">
-    <h3 class="f--font-d u--font-medium">Delete this question?</h3>
+    <h3 class="f--font-d u--font-weight-500">Delete this question?</h3>
     <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--small" aria-label="Close"><i class="c--icon-a c--icon-a--close"></i></button>
   </div>
   <p class="f--font-e">The answers go with it. This cannot be undone.</p>
@@ -38,7 +38,7 @@ The same, ready to copy, with the button that opens it:
 <button class="c--btn-a" id="open">open</button>
 <dialog class="c--modal-a" id="dialog">
   <div class="c--modal-a__hd">
-    <h3 class="f--font-d u--font-medium">Delete this question?</h3>
+    <h3 class="f--font-d u--font-weight-500">Delete this question?</h3>
     <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--small" id="close" aria-label="Close"><i class="c--icon-a c--icon-a--close"></i></button>
   </div>
   <p class="f--font-e">The answers go with it. This cannot be undone.</p>
@@ -63,7 +63,7 @@ The same, ready to copy, with the button that opens it:
 <div style="position:relative;min-height:16rem">
 <dialog class="c--modal-b" style="position:static;margin:0 auto" open>
   <div class="c--modal-b__hd">
-    <h3 class="f--font-d u--font-medium">Delete this question?</h3>
+    <h3 class="f--font-d u--font-weight-500">Delete this question?</h3>
     <button class="c--btn-a c--btn-a--fourth c--btn-a--icon c--btn-a--small" aria-label="Close"><i class="c--icon-a c--icon-a--close"></i></button>
   </div>
   <p class="f--font-e">The answers go with it. This cannot be undone.</p>
@@ -81,7 +81,7 @@ The same, ready to copy:
 <button class="c--btn-a" id="open-dark">open</button>
 <dialog class="c--modal-b" id="dialog-dark">
   <div class="c--modal-b__hd">
-    <h3 class="f--font-d u--font-medium">Delete this question?</h3>
+    <h3 class="f--font-d u--font-weight-500">Delete this question?</h3>
     <button class="c--btn-a c--btn-a--fourth c--btn-a--icon c--btn-a--small" aria-label="Close"><i class="c--icon-a c--icon-a--close"></i></button>
   </div>
   <p class="f--font-e">The answers go with it. This cannot be undone.</p>
@@ -104,7 +104,7 @@ A confirmation is not a component: it is a `c--modal-a` with the pattern of `des
 <div style="position:relative;min-height:16rem">
 <dialog class="c--modal-a" style="position:static;margin:0 auto" open aria-labelledby="confirm-title">
   <div class="c--modal-a__hd">
-    <h3 class="f--font-d u--font-medium" id="confirm-title">Delete “Onboarding / Access”?</h3>
+    <h3 class="f--font-d u--font-weight-500" id="confirm-title">Delete “Onboarding / Access”?</h3>
     <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--small" aria-label="Close"><i class="c--icon-a c--icon-a--close"></i></button>
   </div>
   <p class="f--font-e">The page and its 3 sections will be removed. You can't undo this.</p>
@@ -122,7 +122,7 @@ The same, ready to copy:
 <button class="c--btn-a" id="open-confirm">delete</button>
 <dialog class="c--modal-a" id="confirm" aria-labelledby="confirm-title">
   <div class="c--modal-a__hd">
-    <h3 class="f--font-d u--font-medium" id="confirm-title">Delete “Onboarding / Access”?</h3>
+    <h3 class="f--font-d u--font-weight-500" id="confirm-title">Delete “Onboarding / Access”?</h3>
     <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--small" aria-label="Close"><i class="c--icon-a c--icon-a--close"></i></button>
   </div>
   <p class="f--font-e">The page and its 3 sections will be removed. You can't undo this.</p>

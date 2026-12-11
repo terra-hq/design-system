@@ -3,7 +3,11 @@
 
 export type ClassGroup = { section: 'Foundation' | 'Utilities' | 'Components'; title: string; note: string; visual: string | null; classes: [string, string][] }
 
-const BREAKPOINT = /-(mobile|tablets|tabletm|tabletl|laptop|desktop)(-|$)/
+// 1.0: capa--propiedad-valor[:estado][@breakpoint]. In the CSS the signs are escaped (u--p-0\.5, f--col-6\@tabletl).
+const BREAKPOINT = /@[a-z]+$/
+const NAME = String.raw`(?:f|u|c)--(?:\\.|[\w-])+`
+const unescape = (n: string) => n.replace(/\\(.)/g, '$1')
+const names = (head: string) => [...head.matchAll(new RegExp(String.raw`\.(${NAME})`, 'g'))].map((m) => unescape(m[1]))
 
 function* blocks(s: string): Generator<[string, string]> {
   let i = 0
@@ -26,7 +30,7 @@ export function parseCss(css: string): { base: [string, string][]; all: Set<stri
   // `@charset "UTF-8";` opens the file: left in, it glues to the first rule and drops it (it was f--background-a)
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@charset\s+"[^"]*";/g, '')
   const all = new Set<string>()
-  for (const m of clean.matchAll(/\.((?:f|u|c)--[\w-]+)/g)) all.add(m[1])
+  for (const n of names(clean)) all.add(n)
   const seen = new Map<string, string>()
   // a component class that an @extend added to the selector list of a utility or a foundation rule (`.u--flex-none, .c--x-a { … }`)
   const extended = new Map<string, string[]>()
@@ -37,11 +41,10 @@ export function parseCss(css: string): { base: [string, string][]; all: Set<stri
         continue
       }
       if (head.startsWith('@')) continue
-      const names = [...head.split(',')[0].matchAll(/\.((?:f|u|c)--[\w-]+)/g)].map((m) => m[1])
-      const name = names.at(-1)
+      const name = names(head.split(',')[0]).at(-1)
       if (!name || BREAKPOINT.test(name) || seen.has(name)) continue
       seen.set(name, body.trim().replace(/;$/, '').replace(/;/g, '; '))
-      for (const sel of /^\.(?:u|f)--[\w-]+$/.test(head.split(',')[0].trim()) ? head.split(',').slice(1) : []) {
+      for (const sel of new RegExp(String.raw`^\.(?:u|f)--(?:\\.|[\w-])+$`).test(head.split(',')[0].trim()) ? head.split(',').slice(1) : []) {
         const m = sel.trim().match(/^\.(c--[\w-]+)$/)
         // the letters b to f of a component repeat the look of its a (the catalog lists the a, as it does for any shared list)
         const aForm = m ? m[1].replace(/-[b-f](?=--|__|$)/, '-a') : ''
@@ -58,11 +61,10 @@ type Rule = [ClassGroup['section'], string, RegExp, string, string | null]
 const RULES: Rule[] = [
   ['Foundation', 'Container', /^f--container/, 'Wraps the page content; fluid variants span the full width.', null],
   ['Foundation', 'Row', /^f--row/, 'A flex row of columns with a 32px gutter.', null],
-  ['Foundation', 'Columns', /^f--col-\d+$/, '12 columns. Mobile-first, like Punky: f--col-12 is the base and f--col-tabletl-6 applies from 1024px up.', 'cols'],
+  ['Foundation', 'Columns', /^f--col-\d+$/, '12 columns, mobile-first: f--col-12 is the base and f--col-6@tabletl applies from 1024px up.', 'cols'],
   ['Foundation', 'Offset', /^f--offset-\d+$/, 'Pushes a column right by N columns.', null],
-  ['Foundation', 'Order', /^f--order-\d+$/, 'The order of a column. Add a breakpoint for a variant: f--order-tabletm-1.', null],
-  ['Foundation', 'Text color', /^f--color-/, 'Only a (Noche) and b (white) are text colors for brand work.', null],
-  ['Foundation', 'Background', /^f--background-/, 'Only a, b and c (Noche, white, Morning Haze) are backgrounds for brand work.', null],
+  ['Foundation', 'Text color', /^f--color-[a-p]$/, 'Only a (Noche) and b (white) are text colors for brand work.', null],
+  ['Foundation', 'Background', /^f--background-[a-p]$/, 'Only a, b and c (Noche, white, Morning Haze) are backgrounds for brand work.', null],
   ['Foundation', 'Typography', /^f--font-/, 'Family, size, line height, weight and the responsive step. a, b and c are 700; d, e and f are 400.', 'type'],
   ['Foundation', 'Radius', /^f--radius-/, 'Corners, named with letters.', 'radius'],
   ['Foundation', 'Shadow', /^f--shadow-/, 'Elevation for things that float.', null],
@@ -80,32 +82,33 @@ const RULES: Rule[] = [
   ['Utilities', 'Z index', /^u--z-index-/, 'Stacking order: 20 for sticky bars, 40 for dropdowns over them.', null],
   ['Utilities', 'Cursor', /^u--cursor-/, 'The hand cursor for a clickable row that is not a link or a button.', null],
   ['Utilities', 'Overflow', /^u--overflow-/, '', null],
-  ['Utilities', 'Order', /^u--order-/, '', null],
+  ['Utilities', 'Order', /^u--order-/, 'The order of a flex or grid child. Add a breakpoint for a variant: u--order-1@tabletm.', null],
   ['Utilities', 'Width', /^u--(width|min-width)-/, 'u--min-width-0 lets a flex child shrink below its content; u--min-width-10 to 40 set a floor of n x 0.5rem.', null],
   ['Utilities', 'Height', /^u--(height|min-height)-/, '', null],
   ['Utilities', 'Max width', /^u--max-width-/, 'A ceiling of n x 0.5rem: u--max-width-70 keeps a column of text readable.', null],
-  ['Utilities', 'Aspect ratio', /^u--ar/, '', 'ar'],
-  ['Utilities', 'Text align', /^u--text-((tablets|tabletm|tabletl|laptop|desktop|wide)-)?(center|left|right|justify)$/, 'Written like Punky: u--text-center. Add a breakpoint for a variant: u--text-tablets-left.', null],
-  ['Utilities', 'Text transform', /^u--text-((tablets|tabletm|tabletl|laptop|desktop|wide)-)?uppercase$/, '', null],
+  ['Utilities', 'Aspect ratio', /^f--ar/, '', 'ar'],
+  ['Utilities', 'Text align', /^u--text-align-/, 'u--text-align-center. Add a breakpoint for a variant: u--text-align-left@tablets.', null],
+  ['Utilities', 'Text transform', /^u--text-transform-/, '', null],
   ['Utilities', 'Text decoration', /^u--text-decoration-/, 'No breakpoint variants.', null],
   ['Utilities', 'Font style', /^u--font-style-/, '', null],
-  ['Utilities', 'Font weight', /^u--font-(thin|extralight|light|regular|medium|semibold|bold|extrabold|black)$/, 'f--font-a, b and c are 700 by default; add one of these to change it.', 'weights'],
+  ['Utilities', 'Font weight', /^u--font-weight-/, 'f--font-a, b and c are 700 by default; add one of these to change it.', 'weights'],
   ['Utilities', 'Text overflow', /^u--(truncate$|white-space-)/, 'u--truncate cuts one line with an ellipsis (give the element a width); white-space nowrap or normal.', null],
   ['Utilities', 'Font variant', /^u--font-variant-numeric-/, 'tabular-nums: digits of one width, for tables and counters.', null],
   ['Utilities', 'Visually hidden', /^u--visually-hidden$/, 'Read by screen readers, not seen: a label for an icon button or a live region.', null],
-  ['Utilities', 'Hover', /^u--(color|border|background|radius)-((tablets|tabletm|tabletl|laptop|desktop|wide)-)?hover-/, 'Written like the breakpoints of Punky: u--background-hover-c. With a breakpoint it comes first: u--background-tablets-hover-c. u--radius-hover-a is the corners on hover (pair it with u--transition-all u--duration-b). Only on devices that can hover.', null],
-  ['Utilities', 'Group hover', /^u--((color|border|background|radius)-group-hover-|group$)/, 'Put u--group on the parent and u--color-group-hover-* on its children.', null],
-  ['Utilities', 'Focus', /^u--outline-focus-/, 'A 2px outline in that color, only for keyboard focus.', null],
-  ['Utilities', 'Active', /^u--transform-active-/, 'Pressed: transform scale.', null],
-  ['Utilities', 'Disabled', /^u--opacity-disabled-/, 'On :disabled and [aria-disabled="true"].', null],
-  ['Utilities', 'Border', /^u--border-/, 'A 1px solid border in a palette color.', null],
+  ['Utilities', 'Hover', /(:hover$|^u--background-hover-row$)/, 'The state goes after the value, like in CSS: f--background-c:hover. With a breakpoint it comes last: f--background-c:hover@tablets. Only on devices that can hover.', null],
+  ['Utilities', 'Group hover', /(:group-hover$|^u--group$)/, 'Put u--group on the parent and f--color-*:group-hover (or background, border-color) on its children.', null],
+  ['Utilities', 'Focus', /:focus-visible$/, 'A 2px outline in that color, only for keyboard focus.', null],
+  ['Utilities', 'Active', /:active$/, 'Pressed: the scale property.', null],
+  ['Utilities', 'Scale', /^u--scale-/, 'The scale property: u--scale-95:active is the pressed look of a button.', null],
+  ['Utilities', 'Disabled', /:disabled$/, 'On :disabled and [aria-disabled="true"].', null],
+  ['Utilities', 'Border', /^u--border-/, 'u--border-{letter} is a 1px solid border in a palette color; u--border-color-{letter} changes only the colour.', null],
   ['Utilities', 'Divide', /^u--divide-/, 'A 1px rule (Noche at 14%) between the children, not before the first.', null],
   ['Utilities', 'Opacity', /^u--opacity-/, 'Strength of the element. Use it for secondary text.', null],
-  ['Utilities', 'Transition', /^u--transition-/, 'Properties to animate. Default 0.1s with the productive curve.', null],
-  ['Utilities', 'Duration', /^u--duration-/, 'a 0.1s, b 0.3s, c 0.6s.', null],
-  ['Utilities', 'Easing', /^u--ease-/, 'a productive, b expressive.', null],
+  ['Utilities', 'Transition', /^u--transition-(all|colors|opacity|transform)$/, 'Properties to animate. Default 0.1s with the productive curve.', null],
+  ['Utilities', 'Duration', /^u--transition-duration-/, 'a 0.1s, b 0.3s, c 0.6s.', null],
+  ['Utilities', 'Easing', /^u--transition-timing-function-/, 'standard, entrance and exit; a productive, b expressive.', null],
   ['Utilities', 'Animation', /^u--animation-/, 'All of them respect prefers-reduced-motion.', null],
-  ['Utilities', 'Spacing', /^u--(p|pt|pr|pb|pl|px|py|m|mt|mr|mb|ml|mx|my|gap|row-gap|column-gap)-/, 'Steps are multiplied by 8px: u--p-4 is 32px. Mobile-first, like Punky: add a breakpoint for a variant, u--p-tablets-4 applies from 580px up.', null],
+  ['Utilities', 'Spacing', /^u--(p|pt|pr|pb|pl|px|py|m|mt|mr|mb|ml|mx|my|gap|row-gap|column-gap)-/, 'Steps of the scale times measure (0.5rem): u--p-4 is 2rem, u--p-0.5 is 0.25rem. Mobile-first: add a breakpoint for a variant, u--p-4@tablets applies from 580px up.', null],
   ['Components', 'Button', /^c--btn-/, 'a primary, b secondary, c tertiary. Sizes are modifiers: --small, --medium, --large.', null],
   ['Components', 'Card', /^c--card-/, 'The box of a card: put anything inside. b has no padding.', null],
   ['Components', 'Colour picker', /^c--input-picker-/, 'A field that picks a colour: swatches of the palette, a free colour and its hex. __item is a swatch (aria-pressed marks the chosen one; --d to --p is the letter of its colour in the palette), __btn the free colour (--is-active when it is the chosen one), __content the hex. States --error, --valid, --disabled; on Noche inside c--group-a--second.', null],
@@ -173,6 +176,7 @@ export function diffNames(documented: Iterable<string>, base: Iterable<string>):
 /** Class names written in prose (`u--p-4`, `f--font-c`...) that are not in the package. Placeholders such as `u--p-` or `f--col-*` are skipped. */
 export function unknownMentions(md: string, all: Set<string>): string[] {
   const out = new Set<string>()
-  for (const m of md.matchAll(/(?<![\w-])((?:f|u|c)--[a-z0-9]+(?:-[a-z0-9]+)*)(?![\w-]|\*|\{|…)/g)) if (!all.has(m[1])) out.add(m[1])
+  // a name with the signs of the grammar: u--p-0.5, u--width-50%, f--background-c:hover@tablets (a trailing . is the sentence's)
+  for (const m of md.matchAll(/(?<![\w-])((?:f|u|c)--[a-z0-9]+(?:[-.][a-z0-9]+)*%?(?::[a-z][a-z-]*)?(?:@[a-z]+)?)(?![\w-]|\*|\{|…|\\)/g)) if (!all.has(m[1])) out.add(m[1])
   return [...out].sort()
 }

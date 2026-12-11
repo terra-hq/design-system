@@ -47,7 +47,7 @@ for (const rel of readdirSync(dir, { recursive: true }).filter((f) => f.endsWith
   if (rel === 'design.md') continue // Terra's own naming convention, not the package
   if (rel === 'changelog.md') continue // names the classes that were renamed or removed, on purpose
   // Classes that only exist in a project's own build: a custom color (`j`, `brand`), custom steps, and c--pill-g (pills.kinds in terra.config.js)
-  const bad = unknownMentions(md, all).filter((n) => !/-(j|brand|brand-dark)$|^f--(radius|shadow)-soft$|^u--opacity-(40|90)$|^u--top-50$|^u--z-index-(5|50)$|^u--min-width-5$|^u--(p|mt-tablets)-20$|^c--pill-g$/.test(n))
+  const bad = unknownMentions(md, all).filter((n) => !/-(j|brand|brand-dark)$|^f--(radius|shadow)-soft$|^u--opacity-(40|90)(:disabled)?$|^u--opacity-70:hover$|^u--(top|left)-50%$|^u--top-header$|^u--z-index-(5|50|modal)$|^u--min-width-5$|^u--(p|mt)-20(@tablets)?$|^c--pill-g$/.test(n))
   if (bad.length) { problems++; console.log(`\n${rel} mentions classes that are not in the package:\n  ${bad.join('\n  ')}`) }
 }
 

@@ -20,12 +20,13 @@
 @each $letter, $dark in (a: false, b: true) {
     .c--segment-#{$letter} {
         @extend .u--display-inline-flex;
-        @extend .u--font-medium;
+        @extend .u--font-weight-500;
         align-self: flex-start;
         gap: 0.1429em;
         box-sizing: border-box;
         width: fit-content;
         max-width: 100%;
+        --control-h: #{map.get($controls, medium) * $measure};
         padding: 0.2143em;
         border-radius: radius($segment-radius, 999px);
         @if $dark {
@@ -44,7 +45,7 @@
             @extend .u--cursor-pointer;
             gap: 0.5em;
             box-sizing: border-box;
-            min-height: 2em;
+            min-height: calc(max(var(--control-h), 2em) - 0.4286em); // the track's padding: the whole segment is a control high
             margin: 0;
             padding: 0.2143em 0.8571em;
             border: 0;
@@ -93,7 +94,7 @@
 
             // a count after the label: a plain number in mute, as in the tabs (never a pill: the option is already the control)
             &__badge {
-                @extend .u--font-regular;
+                @extend .u--font-weight-400;
                 opacity: 0.6;
             }
 

@@ -88,7 +88,7 @@ The description is optional. Four steps at most is a good limit for `a`: the tit
 </div></div>
 ```
 
-To use one or the other by width, put both and hide one with the display utilities (`u--display-none`, `u--display-tablets-flex`): the wizard does not decide by itself.
+To use one or the other by width, put both and hide one with the display utilities (`u--display-none`, `u--display-flex@tablets`): the wizard does not decide by itself.
 
 ## States
 

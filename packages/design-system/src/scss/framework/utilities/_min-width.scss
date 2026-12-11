@@ -1,9 +1,0 @@
-@use "@scss/framework/_var/_vars.scss" as *;
-
-// u--min-width-{n}: floor of n x $measure (n = 10 is 5rem, n = 30 is 15rem), for menus and popovers whose
-// content is short. The steps live in _vars.scss and come from `minWidth` in terra.config.js.
-@each $n in $min-width-steps {
-    .u--min-width-#{$n} {
-        min-width: $n * $measure;
-    }
-}

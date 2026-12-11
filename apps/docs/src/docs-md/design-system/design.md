@@ -312,7 +312,7 @@ The actions of the system: what you do to an object (a page, a client, a file). 
 - **On hover and on keyboard focus,** the button shows the sunk tint and the 8px shape, and **only its icon** takes the colour of its intent. The label stays ink: none of the four colours reaches 4.5:1 as text on white.
 - There is no hover on touch, so the colour is only a reinforcement: the action must be understood without it, by its icon, its place and its confirmation.
 - **The icon colours are the foundation ones** (rojizo, sol, cielo, neon), never a darker tone made for this use. Sol and neon are weak on white (1.8:1 and 1.6:1; they read well on Noche), so colour never carries the meaning alone: the accessible name, the tooltip and the shape change do.
-- **On a dark surface** use the variants for dark (`--fourth`, `--fifth`) with the same `--icon` and intent classes: the icon rests in white and takes the same four colours on hover and focus. A menu on Noche has white text and icons in white at 70%; on hover the item fills with white at 8% (`color-j`, `u--background-hover-j`) and the icon goes full white or takes its intent colour.
+- **On a dark surface** use the variants for dark (`--fourth`, `--fifth`) with the same `--icon` and intent classes: the icon rests in white and takes the same four colours on hover and focus. A menu on Noche has white text and icons in white at 70%; on hover the item fills with white at 8% (`color-j`, `f--background-j:hover`) and the icon goes full white or takes its intent colour.
 
 **Where it goes.**
 - Row actions sit at the right end of the row, 8px apart, as **Tertiary icon buttons** (no outline), so a list does not become a column of outlined pills. The Secondary is for the one action that matters in the row.
@@ -567,7 +567,7 @@ A link goes somewhere; a button does something. A link is ink (white on Noche) a
 - A link that wraps onto two lines keeps its underline under every line.
 - It opens in the same tab. Files and links that leave the product may open in a new tab, with `rel="noopener noreferrer"`. Opening in a new tab changes nothing in how the link looks.
 - A link that fills a whole card is the card itself (see Card), not a link inside it.
-- **Every link is written with a `c--link-*`.** It is never rebuilt by hand from colour, weight and underline utilities (`f--color-a u--font-medium u--text-decoration-underline`): hand-written links drift apart, and the underline, the fade and the focus ring come only with the component.
+- **Every link is written with a `c--link-*`.** It is never rebuilt by hand from colour, weight and underline utilities (`f--color-a u--font-weight-500 u--text-decoration-underline`): hand-written links drift apart, and the underline, the fade and the focus ring come only with the component.
 
 **Content.** The text says where it goes: "Read the post", "Open the docs". Never "Click here", never the bare URL in running text (an email or phone number is the exception). Links inside a sentence are sentence case; a standalone link is Title Case.
 
@@ -633,7 +633,7 @@ Every card is a raised box: 1px edge, 16px radius (20px on marketing pages, with
 
 Why not a fixed value: 8px between two 12px texts is not the same as 8px between two 32px headings, and `em` would change the unit Terra works in. The half step is the line's own air: less leading (`f--font-b` and `a` are 1.1) means a bigger half step, so the seen space stays the same. `c--card-wrapper-a` draws it for its direct children, with no class to add: a margin on the later child in `measure`, with the leading of each line taken off. Anything it does not know keeps 12px, and a utility on a child (`u--mt-2`) still wins.
 
-**A list of cards.** A list is a grid, never margins on the cards: a container (`f--container`, or `f--container--fluid` when it runs edge to edge), a row (`f--row`) with `f--gap-c` for the space between rows, one column (`f--col-*`) per card, and the card inside with `u--height-100` so a row shares the height. Between two cards of a row the space is the grid's gutter (32px); between two rows it is `f--gap-c` (24px on a phone, 32px from 810px). The "24px between cards" above reads as that: 24px on a phone, 32px (the gutter) from 810px up.
+**A list of cards.** A list is a grid, never margins on the cards: a container (`f--container`, or `f--container--fluid` when it runs edge to edge), a row (`f--row`) with `f--gap-c` for the space between rows, one column (`f--col-*`) per card, and the card inside with `u--height-100%` so a row shares the height. Between two cards of a row the space is the grid's gutter (32px); between two rows it is `f--gap-c` (24px on a phone, 32px from 810px). The "24px between cards" above reads as that: 24px on a phone, 32px (the gutter) from 810px up.
 
 **Behaviour: link or not, pick one.**
 
@@ -873,7 +873,7 @@ Status: **approved by design (Meche), 2026-11-20**.
 
 **Content.** The title says what is missing ("No Suggestions Yet"); the sentence says when it will fill in and what the person can do. The action appears only when the person can fix it.
 
-**How it is built.** `<div class="c--card-wrapper-a u--text-center u--align-items-center">` with an `h3` (`f--font-d u--font-medium`), a `p` in mute (`f--font-e u--opacity-70`) and, at most, a small secondary button (`c--btn-a c--btn-a--second c--btn-a--small`).
+**How it is built.** `<div class="c--card-wrapper-a u--text-align-center u--align-items-center">` with an `h3` (`f--font-d u--font-weight-500`), a `p` in mute (`f--font-e u--opacity-70`) and, at most, a small secondary button (`c--btn-a c--btn-a--second c--btn-a--small`).
 
 **A project may change.** The copy and the action.
 
@@ -1085,7 +1085,7 @@ Status: **proposed**.
 
 **Class naming** (Terra's front-end convention):
 
-- `f--` foundations and utilities — `f--container`, `f--col-tabletm-6`, `f--font-c`, `f--sp-d`, `f--bg-a`
+- `f--` foundations and utilities — `f--container`, `f--col-6@tabletm`, `f--font-c`, `f--sp-d`, `f--bg-a`
 - `c--component-variant` — `c--header-a`, `c--modal-a`, with elements as `__wrapper__item`
 - `g--element-nn` global pieces — `g--btn-01`, `g--pill-01`, `g--form-input-01`
 - `js--` hooks for JavaScript only, never styled

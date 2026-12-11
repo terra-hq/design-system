@@ -25,21 +25,25 @@ It only works on a positioned element (`u--position-relative`, `-absolute`, `-fi
 
 ## Configure it
 
-The levels are the `zIndex` option of `terra.config.js`. Each number is a level and creates `u--z-index-{n}`. This is what the package ships. **It is optional, and without `zIndex` you get exactly this.**
+The levels are the `z-index` entry of `utilities` in `terra.config.js`. Each value of its `type` is a level and creates `u--z-index-{n}`. This is what the package ships. **It is optional, and without it you get exactly this.**
 
 ```js
-"zIndex": [
-  0,    // the default level
-  10,   // a little above its neighbours
-  20,   // a sticky bar
-  40,   // a dropdown or popover over the bar
-],
+utilities: {
+  'z-index': {
+    type: [
+      0,    // the default level
+      10,   // a little above its neighbours
+      20,   // a sticky bar
+      40,   // a dropdown or popover over the bar
+    ],
+  },
+},
 ```
 
 ### Change or add a level
 
-**What you write is what you keep.** `zIndex` replaces the list, it does not merge with it. With `"zIndex": [5, 50]` only `u--z-index-5` and `u--z-index-50` exist, and `u--z-index-20` is gone. The build does not fail.
+**What you write is what you keep.** `type` replaces the list, it does not merge with it. With `'z-index': { type: [5, 50] }` only `u--z-index-5` and `u--z-index-50` exist, and `u--z-index-20` is gone. The build does not fail; `npx terra-ds check` lists the classes your HTML uses that are gone. A map gives a level a name: `type: { modal: 100 }` is `u--z-index-modal`.
 
-### What is not an option yet
+### What is not an option
 
-A level is a whole number of 0 or higher: anything else stops the build with `zIndex steps must be whole numbers, 0 or higher`. The name of a level is its number. It cannot be a word.
+The 0.x key `zIndex` stops the build with `"zIndex" moved in 1.0`.

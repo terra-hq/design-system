@@ -1,23 +1,40 @@
-// Copy to your project as terra.config.js, then: npx terra-ds build
+// Copy to your project as terra.config.js, then: npx terra-ds build (and npx terra-ds check to find classes that do not exist)
 // Every key is optional: what you leave out keeps the value Terra ships with, shown here as a comment.
 export default {
   // Palette and type
-  colors: { a: '#0f0f0f', b: '#ffffff' },        // replaces the palette; "a" and "b" are required
-  backgrounds: ['a', 'b'],                         // which colors also get f--background-* (default a to e)
+  // replaces the palette (these are the defaults); "a" and "b" are required, and every letter another key names must be here
+  colors: { a: '#0f0f0f', b: '#ffffff', c: '#f7f8f4', d: '#7ce55e', e: '#189b5c', f: '#3d9dd8', g: '#ffb41d', h: '#f96e43', i: '#f78bd8', j: 'rgb(255 255 255 / 0.08)', k: '#bae1ce', l: '#d8f7cf', m: '#ffe9bb', n: '#c5e2f3', o: '#fdd4c7', p: '#fddcf3' },
+  backgrounds: ['a', 'b', 'c', 'd', 'e', 'j', 'k', 'l', 'm', 'n', 'o', 'p'], // which colors also get f--background-* (the default)
   font: "'Uncut Sans', system-ui, sans-serif",    // font-family of f--font-* (this is the default)
 
   // Shape and depth
-  radius: { a: '4px', full: '999px' },             // replaces f--radius-* (default a 8px, b 12px, c 16px, d 20px, full, round)
+  radius: { a: '0.5rem', b: '0.75rem', c: '1rem', d: '1.25rem', full: '999px', round: '50%' }, // replaces f--radius-* (the default); every key another key names must be here
   shadows: { a: '0 1px 2px rgb(15 15 15 / .06), 0 4px 16px rgb(15 15 15 / .08)' }, // f--shadow-* (default a, b, c)
 
-  // Scales of the utilities (each step is a class)
-  spacing: [0, 0.5, 1, 2, 4, 8],                   // u--padding-*, u--margin-*, u--gap-* (x 8px; default 0, 0.5 (class 05, 4px), 1 to 10, 12 and 15)
-  sizes: [2, 4, 5, 6, 8],                          // u--height-*, u--width-* (x 8px; default 2, 3, 4, 5, 6, 8, 10, 12)
-  minWidth: [10, 20, 30, 40],                      // u--min-width-* (x 8px; this is the default)
-  maxWidth: [40, 50, 60, 70, 80, 90, 100, 120],    // u--max-width-* (x 8px; this is the default: 320px to 960px)
-  opacity: { 100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25 }, // u--opacity-* (this is the default)
-  zIndex: [0, 10, 20, 40],                         // u--z-index-* (this is the default)
-  offsets: { 0: '0', 100: '100%' },                // u--top-*, u--right-*, u--bottom-*, u--left-* (this is the default)
+  // The scale: one step is `measure`, and every spacing, width and height class is a number of steps (u--p-4 is 4 x measure)
+  measure: '0.5rem',                               // this is the default (8px)
+  scale: [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15], // the steps of u--p-*, u--m-*, u--gap-*, u--width-*, u--height-* (the default)
+  breakpoints: { tablets: '580px', tabletm: '810px', tabletl: '1024px', laptop: '1300px', desktop: '1570px', wide: '1700px' }, // @tablets… (the default)
+  controls: { small: 4, medium: 5, large: 6 },     // the height of button, field and segment, in steps of measure (the default: 32, 40, 48px)
+
+  // Utilities: change one, add one with its CSS name, or remove one with false. Each entry: type (a list of keywords, a map
+  // name → value, or 'scale', 'percent', 'color'), and optionally states (hover, group-hover, focus-visible, active, disabled),
+  // bp: false (no @breakpoint), steps (part of the scale), props (the CSS properties, when the name is not one).
+  utilities: {
+    'letter-spacing': { type: { tight: '-0.02em', wide: '0.04em' } }, // adds u--letter-spacing-tight and -wide, with @breakpoint
+    opacity: { type: { 100: 1, 50: 0.5, 0: 0 }, states: ['hover', 'disabled'] }, // replaces the values of u--opacity-*, adds :hover
+    'text-transform': false,                                          // removes u--text-transform-*
+  },
+
+  // Animations: u--animation-{name}. Add one, change one, or remove one with false. duration: a key of time or '0.4s';
+  // ease: a key of ease or 'linear'. Every u--animation-* stops with prefers-reduced-motion.
+  animations: {
+    wiggle: { keyframes: { '0%, 100%': { rotate: '0deg' }, '50%': { rotate: '3deg' } }, duration: 'c', ease: 'standard-a', iterations: 'infinite' },
+    shake: false,
+  },
+
+  // terra-ds check: the files to look in for classes that do not exist (npx terra-ds check, with no glob)
+  content: ['src/**/*.{html,astro,vue,php,js}'],
 
   // Buttons: the states a design decision can change (any CSS color; what you leave out keeps DESIGN.md's rule)
   buttons: { hoverRadius: '8px', secondRest: '#fff', secondBorder: '#0f0f0f', ink: 'colors.a', paper: 'colors.b', radius: 'radius.full', danger: 'colors.h', warning: 'colors.g', info: 'colors.f', success: 'colors.d' }, // ink, paper and the four intents are letters of the palette, radius a key of radius; these are the defaults; primaryHover, secondHover and secondHoverText (a color) are off by default: only the shape changes on hover
@@ -62,4 +79,6 @@ export default {
   ease: { 'standard-a': 'cubic-bezier(0.2, 0, 0.38, 0.9)' }, // also standard-b, entrance-a/b, exit-a/b
 
   output: 'public/terra.css',                      // where the CSS is written
+  // scss: 'src/scss/_terra.scss',                 // instead (or as well): a Sass file your own SCSS uses (@use "terra" as *), so your
+                                                   // components can @extend the classes of this config. Needs the @scss alias in your bundler.
 }

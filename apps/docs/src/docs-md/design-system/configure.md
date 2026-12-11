@@ -21,7 +21,7 @@ Pick the route that matches your project. A and C need no Node; B needs a bundle
 ### A. a link in the head
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@0.32.0/dist/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.0.0/dist/style.css">
 ```
 
 Pin the version (`@0.10.0`) so the page never changes by surprise. `@latest` always takes the newest. The font is not included: see [the font](#the-font).
@@ -61,7 +61,7 @@ Then use the classes in any `.astro` file:
 ```astro
 <section class="f--section-a">
   <div class="f--container">
-    <h1 class="f--font-b u--font-medium">Hello</h1>
+    <h1 class="f--font-b u--font-weight-500">Hello</h1>
   </div>
 </section>
 ```
@@ -93,7 +93,7 @@ If your bundler can't resolve a package that exports a CSS file, use [C](#c-down
 No import, no Node. Save the file and link it like any stylesheet.
 
 ```bash
-curl -o public/terra.css https://unpkg.com/@terrahq/design-system@0.32.0/dist/style.css
+curl -o public/terra.css https://unpkg.com/@terrahq/design-system@1.0.0/dist/style.css
 ```
 
 ```html
@@ -153,9 +153,8 @@ These are the files you touch:
    ```js
    // terra.config.mjs
    export default {
-     "colors": { "a": "#0f0f0f", "b": "#ffffff" },
-     "backgrounds": ["a", "b"],
-     "spacing": [0, 1, 2, 4, 8],
+     "scale": [0, 0.5, 1, 2, 4, 8],
+     "content": ["src/**/*.astro"],
      "output": "src/styles/terra.css",
    }
    ```
@@ -223,14 +222,16 @@ export default {
   radius: { a: '4px', full: '999px' },             // replaces f--radius-* (default a 8px, b 12px, c 16px, d 20px, full, round)
   shadows: { a: '0 1px 2px rgb(15 15 15 / .06), 0 4px 16px rgb(15 15 15 / .08)' }, // f--shadow-* (default a, b, c)
 
-  // Scales of the utilities (each step is a class)
-  spacing: [0, 0.5, 1, 2, 4, 8],                   // u--p-*, u--m-*, u--gap-* (x 8px; default 0, 0.5 (class 05, 4px), 1 to 10, 12 and 15)
-  sizes: [2, 4, 5, 6, 8],                          // u--height-*, u--width-* (x 8px; default 2, 3, 4, 5, 6, 8, 10, 12)
-  minWidth: [10, 20, 30, 40],                      // u--min-width-* (x 8px; this is the default)
-  maxWidth: [40, 50, 60, 70, 80, 90, 100, 120],    // u--max-width-* (x 8px; this is the default: 320px to 960px)
-  opacity: { 100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25 }, // u--opacity-* (this is the default)
-  zIndex: [0, 10, 20, 40],                         // u--z-index-* (this is the default)
-  offsets: { 0: '0', 100: '100%' },                // u--top-*, u--right-*, u--bottom-*, u--left-* (this is the default)
+  // The scale and the breakpoints
+  measure: '0.5rem',                               // one step of the scale (the default, 8px)
+  scale: [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15], // u--p-*, u--m-*, u--gap-*, u--width-*, u--height-* (the default)
+  breakpoints: { tablets: '580px', tabletm: '810px', tabletl: '1024px', laptop: '1300px', desktop: '1570px', wide: '1700px' }, // the default
+  controls: { small: 4, medium: 5, large: 6 },     // the height of button, field and segment, in steps of measure (the default)
+
+  // Utilities: change one, add one with its CSS name, remove one with false (see "utilities" below)
+  utilities: { 'letter-spacing': { type: { tight: '-0.02em' }, states: ['hover'] }, 'text-transform': false },
+  animations: { wiggle: { keyframes: { '50%': { rotate: '3deg' } }, duration: 'c', ease: 'standard-a' }, shake: false },
+  content: ['src/**/*.{html,astro,vue}'],         // where npx terra-ds check looks for classes that do not exist
 
   // Buttons: the design decisions of the button (any CSS colour; what you leave out keeps the rule of design.md)
   buttons: { hoverRadius: '8px', secondRest: '#fff', secondBorder: '#0f0f0f', ink: 'colors.a', paper: 'colors.b', radius: 'radius.full', danger: 'colors.h', warning: 'colors.g', info: 'colors.f', success: 'colors.d' }, // these are the defaults (the first three are CSS values, the rest letters of the palette and a key of radius); primaryHover, secondHover and secondHoverText are off by default
@@ -301,91 +302,101 @@ You can add colors that don't exist by default. The default palette uses the let
 
 A list of letters that get an `f--background-*` class. It exists apart from `colors` because by default backgrounds stop at `e`, while text colors go up to `i`. A letter that is in this list but not in `colors` is skipped without an error.
 
-### spacing
+### measure
 
-A list of whole numbers, and the half step `0.5`. These numbers are **steps**, not pixels: each step is multiplied by 8px to get the real size. A step is also the number you write in the class name, except the half step, which is written `05` so it is not mistaken for `5`.
+One step of the scale, a CSS length. The default is `'0.5rem'` (8px). Every class of the scale is a number of steps (`u--p-4` is 4 × measure), and the components sized in steps (the controls, the padding of a card, the circles of the stepper) follow it too: `measure: '0.25rem'` halves them all.
+
+### scale
+
+A list of numbers, 0 or higher: the steps of the spacing (`u--p-*`, `u--m-*`, `u--gap-*` and their sides), the width and the height (`u--width-*`, `u--height-*`). The number is the name of the class and its size in steps of `measure`.
 
 | Step | Size | Example class |
 |---|---|---|
 | `0` | 0 | `u--p-0` |
-| `0.5` | 4px | `u--p-05` (not `u--p-5`, which is 40px) |
-| `1` | 8px | `u--p-1` |
-| `2` | 16px | `u--p-2` |
-| `3` | 24px | `u--p-3` |
-| `4` | 32px | `u--p-4` |
-| `5` | 40px | `u--p-5` |
-| `6` | 48px | `u--p-6` |
-| `7` | 56px | `u--p-7` |
-| `8` | 64px | `u--p-8` |
-| `9` | 72px | `u--p-9` |
-| `10` | 80px | `u--p-10` |
-| `12` | 96px | `u--p-12` |
-| `15` | 120px | `u--p-15` |
+| `0.5` | 0.25rem | `u--p-0.5` (not `u--p-5`, which is 2.5rem) |
+| `1` | 0.5rem | `u--p-1` |
+| `1.5` | 0.75rem | `u--p-1.5` |
+| `2` | 1rem | `u--p-2` |
+| `3` | 1.5rem | `u--p-3` |
+| `4` | 2rem | `u--p-4` |
+| `5` | 2.5rem | `u--p-5` |
+| `6` to `10`, `12`, `15` | 3rem to 7.5rem | `u--p-6` … `u--p-15` |
 
-That table is the default list. The jump from 10 to 12 and from 12 to 15 is intentional: bigger spaces don't need every step. Sizes are written in `rem` (`0.5rem` per step), so they follow the visitor's font size; the pixel values above assume the usual 16px.
+That is the default list. **What you write is what you keep.** `scale: [0, 1, 2, 4, 8]` means that only those steps exist; `u--p-3` and `u--width-6` are gone, and any HTML that still uses them silently loses that size (`npx terra-ds check` lists them). A step that is not in the default, such as `20`, gives every class of the scale a `-20`.
 
-**What you write is what you keep.** `spacing: [0, 1, 2, 4, 8]` means that only `u--p-0`, `u--p-1`, `u--p-2`, `u--p-4` and `u--p-8` exist. `u--p-3` and `u--p-6` no longer exist, and any HTML that still uses them silently loses that spacing. You can also add a step that isn't in the default list, such as `20` (160px): every spacing class then gets a `-20` step.
+Each step is applied at every breakpoint. In SCSS the dot of a half step is escaped: `@extend .u--p-0\.5;`. The scale **doesn't affect** `f--section-*`, `f--gap-*` or `f--sp-*`: those are fixed Terra decisions.
 
-**Every step is applied to all of these**, at every breakpoint:
+The 0.x key `spacing` stops the build with `"spacing" moved in 1.0`, and so do `sizes`, `minWidth`, `maxWidth`, `opacity`, `zIndex` and `offsets`, each with where it moved.
 
-| Group | Classes |
-|---|---|
-| Padding | `u--p-N` `u--pt-N` `u--pr-N` `u--pb-N` `u--pl-N` `u--px-N` `u--py-N` |
-| Margin | `u--m-N` `u--mt-N` `u--mr-N` `u--mb-N` `u--ml-N` |
-| Gap | `u--gap-N` `u--row-gap-N` `u--column-gap-N` |
-
-That is 17 classes per step, and each one also exists once per breakpoint (six), for example `u--p-tablets-N`. With the 13 default steps that makes 1,547 classes. With `[0, 1, 2, 4, 8]` it makes 595. This is why `spacing` has the biggest effect on file size. The `u--mx-auto` class is always generated and doesn't depend on the list.
-
-**Rules**
-- Whole numbers, 0 or higher. A decimal such as `0.5` can't be used in a class name, and a negative number would create invalid CSS. The command stops with a message if you try.
-- The list **doesn't affect** `f--section-*`, `f--gap-*` or `f--sp-*`. Those are fixed Terra decisions with their own values.
-- The only half step is `0.5` (4px, class `05`), since 0.32.0. Other decimals (`0.25`, `1.5`) stop the build.
-
-See [spacing](/system/utilities/spacing) for the classes in use.
-
-### minWidth
-
-A list of whole numbers, 1 or higher. Each one is a step of 8px and creates `u--min-width-{n}`: `10` is `u--min-width-10` (5rem) and `30` is `u--min-width-30` (15rem). By default the steps are `[10, 20, 30, 40]`. `u--min-width-0` always exists. Use it for menus and popovers whose content is short, so they don't shrink to a few characters.
-
-What you write is what you keep, as with `spacing`: `minWidth: [5, 25]` leaves only those two steps (and `u--min-width-0`).
-
-### maxWidth
-
-A list of whole numbers, 1 or higher. Each one is a step of 8px and creates `u--max-width-{n}`: `90` is `u--max-width-90` (45rem, 720px). By default the steps are `[40, 50, 60, 70, 80, 90, 100, 120]` (320px to 960px). Use it to keep a block of text or a card readable. Since 0.31.0.
-
-What you write is what you keep, as with `minWidth`: `maxWidth: [52, 90]` leaves only those two steps. A width that is not a multiple of 8px is the nearest step: 420px is `52` (416px).
-
-See [size](/system/utilities/size) for the classes in use.
-
-### sizes
-
-A list of whole numbers, 1 or higher, and not 25, 50, 75 or 100 (those four are the percentage classes). Each one is a step of 8px and creates `u--height-{n}` and `u--width-{n}`: `4` is 2rem (32px), `5` is 40px and `6` is 48px, the same heights as the button sizes. The default steps are `[2, 3, 4, 5, 6, 8, 10, 12]`. Use them for what needs a fixed size: a button, an avatar or an icon box.
+See [spacing](/system/utilities/spacing) and [size](/system/utilities/size) for the classes in use.
 
 {{ds:CfgSizes}}
+
+### breakpoints
+
+The widths of the six breakpoints, mobile-first (`min-width`): `tablets`, `tabletm`, `tabletl`, `laptop`, `desktop` and `wide`. A class with `@tablets` applies from that width up. `breakpoints: { tablets: '600px' }` moves only `@tablets`; the names are fixed, and a name that is not one of the six stops the build.
+
+### controls
+
+The height of the button, the field and the segment, in steps of `measure`: `{ small: 4, medium: 5, large: 6 }` (32, 40 and 48px). The three share it, so a button and a field side by side line up. A control measures `max(that height, 2em)`: with a big font it grows, and the text is never cut. Each value is a number from 3 to 10.
+
+### utilities
+
+Every utility of one property comes from a registry (the list is the [class reference](/system/guides/classes)), and this key changes it. An entry is keyed by the CSS name of the property:
+
+```js
+utilities: {
+  'letter-spacing': { type: { tight: '-0.02em', wide: '0.04em' }, states: ['hover'] }, // a new utility
+  opacity: { type: { 100: 1, 50: 0.5, 0: 0 } },      // replaces its values (its states stay)
+  'min-width': { steps: [10, 30] },                  // only part of the scale
+  top: { percent: [50, 100] },                       // u--top-50% and u--top-100%
+  'text-transform': false,                           // removes it
+}
+```
+
+- `type`: a list of keywords (`['nowrap', 'normal']`), a map name → value (`{ tight: '-0.02em' }`), `'scale'`, `'percent'`, `'color'`, or a list of those.
+- `states`: any of `hover`, `group-hover`, `focus-visible`, `active`, `disabled`. Each value then has its `:state` version.
+- `bp: false`: no `@breakpoint` versions.
+- `steps`: for `'scale'`, only those steps. `percent`: for `'percent'`, which percentages.
+- `props`: the CSS properties, when the name is not one (`{ props: ['padding-inline'], type: 'scale' }`).
+- `defaults` (a key of `utilities`, not a utility): the `bp` and `states` of every entry that does not say its own. `defaults: { bp: false }` leaves the whole build without `@breakpoint` classes.
+
+The registry as the package ships it:
+
+{{ds:Registry}}
+
+What you leave out of an entry keeps its default. Every typo stops the build with a message: a name that is not a CSS property (and has no `props`), a type that does not exist, a key an entry does not have, a state that is not one of the five, a value that cannot end a class name (`16/9`: give it a name, `{ wide: '16/9' }`), or `false` on a utility that is written by hand.
+
+{{ds:CfgOpacity}}
+
+{{ds:CfgZIndex}}
+
+{{ds:CfgOffsets}}
+
+### animations
+
+`u--animation-{name}`. Add one, change one, or remove one with `false`. Each has `keyframes` (a map step → declarations), `duration` (a key of `time` or a value such as `'0.4s'`), `ease` (a key of `ease` or `'linear'`), and optionally `iterations` and `fill`. Every `u--animation-*` stops with `prefers-reduced-motion`.
+
+```js
+animations: {
+  wiggle: { keyframes: { '0%, 100%': { rotate: '0deg' }, '50%': { rotate: '3deg' } }, duration: 'c', ease: 'standard-a', iterations: 'infinite' },
+  shake: false,
+}
+```
+
+### content
+
+A list of globs. `npx terra-ds check` (with no glob of its own) reads those files and lists every `u--`, `f--` or `c--` class that this config does not build: a typo, a step you removed, a 0.x name.
+
+### scss
+
+A path. Instead of (or as well as) the CSS, `terra-ds build` writes a Sass file that forwards the package's SCSS with the values of this config, so your own SCSS can `@use` it and `@extend` the classes of your build. Your bundler needs the alias `@scss` → `node_modules/@terrahq/design-system/src/scss`. With `scss` and no `output`, no CSS is written. **`@use` it once**, in your global SCSS entry: each `@use` writes the whole CSS of the system, so a Vue or Astro `<style>` compiled on its own that `@use`s it ships all of it again, and `@extend` works only inside one compilation.
 
 ### shadows
 
 An object with a name and a CSS `box-shadow` for each size. Each key becomes `f--shadow-{key}`. The default has `a`, `b` and `c` (small, medium and large). A value can hold several shadows separated by commas.
 
 {{ds:CfgShadows}}
-
-### opacity
-
-An object that maps the number in the class to an opacity from 0 to 1: `{ 90: 0.9, 40: 0.4 }` creates `u--opacity-90` and `u--opacity-40`. The default is `{ 100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25 }` (`25` since 0.30.0).
-
-{{ds:CfgOpacity}}
-
-### zIndex
-
-A list of whole numbers, 0 or higher: `[5, 50]` creates `u--z-index-5` and `u--z-index-50`. The default is `[0, 10, 20, 40]`: 20 for a sticky bar and 40 for a dropdown over it.
-
-{{ds:CfgZIndex}}
-
-### offsets
-
-An object that maps the number in the class to a CSS length: `{ 0: '0', 50: '50%' }` creates `u--top-0`, `u--top-50` and the same for `right`, `bottom` and `left`. The default is `{ 0: '0', 100: '100%' }`.
-
-{{ds:CfgOffsets}}
 
 ### buttons
 
@@ -853,28 +864,28 @@ The file path for the generated CSS. Missing folders are created. If you omit it
 export default {
   colors: { a: '#111111', b: '#ffffff', j: '#ff00aa' },
   backgrounds: ['a', 'b', 'j'],
-  spacing: [0, 1, 2, 4, 8],
+  scale: [0, 1, 2, 4, 8],
   output: 'public/terra.css',
 }
 ```
 
-This project keeps two base colors (`a` is its text and dark color, `b` is its white) and adds one of its own, named `j` because the default palette already uses `a` to `i`. The nine default colors are gone: only those three exist. The resulting file has `f--color-a/b/j`, `f--background-a/b/j`, `u--border-a/b/j`, spacing utilities only for 0, 1, 2, 4 and 8, and the default font and radius. It is about 105 kB, against 164 kB for the default build.
+This project keeps two base colors (`a` is its text and dark color, `b` is its white) and adds one of its own, named `j` because the default palette already uses `a` to `i`. The nine default colors are gone: only those three exist. The resulting file has `f--color-a/b/j`, `f--background-a/b/j`, `u--border-a/b/j`, spacing, width and height utilities only for 0, 1, 2, 4 and 8, and the default font and radius. It is about 223 kB, against 317 kB for the default build.
 
 ## what you can't configure yet
 
 These values exist in the SCSS but are not available in `terra.config.js`:
 
-- **Breakpoints** (names and widths). Seventeen utilities define their own copy, so changing them needs a refactor first.
-- **Grid and container** (12 columns, 32px gutter, container widths).
-- **The base 8px measure.**
-- **The spacing of `f--section-*`, `f--gap-*` and `f--sp-*`.** These are fixed Terra decisions. Their numbers are not affected by the `spacing` option.
+- **The names of the breakpoints** (the widths are `breakpoints`).
+- **Grid and container** (12 columns, 32px gutter, container widths). The grid utilities (`u--grid-cols-*`) are written by hand, outside the registry.
+- **The spacing of `f--section-*`, `f--gap-*` and `f--sp-*`.** These are fixed Terra decisions. Their numbers are not affected by `scale`.
+- **The dark theme.**
 
-Existing classes are never renamed or removed by the package itself, so a project can keep using them while another one customizes its own copy.
+1.0.0 renamed every `u--` and `f--` class to the grammar `capa--propiedad-valor[:estado][@breakpoint]`: `npx terra-ds migrate "src/**/*.{html,astro,vue,php,js,scss}"` renames a project in place. Within 1.x, classes are not renamed or removed.
 
 ## good to know
 
 - **The CDN version doesn't change.** Configuring only affects the CSS you build yourself.
-- **Check the output.** After building, search the file for a class you expect to exist. If you removed a step or a color that your HTML still uses, that class silently stops working.
+- **Check the output.** `npx terra-ds check` lists the classes your files use that the build does not have. If you removed a step or a color that your HTML still uses, that class silently stops working.
 - **Brand colors.** Some package defaults differ slightly from the brand (see [color](/system/foundation/color)). Set the brand values in `colors` until the package is updated.
 - **How it works.** The command turns your config into a Sass `@use ... with (...)` call and compiles the package's SCSS. All defaults live in `src/scss/framework/_var/_vars.scss`, which is also where a new configurable value gets added.
 - **Components follow the config.** `c--btn-*`, `c--card-wrapper-*` and `c--pill-a` use your palette and radius. The icon types and Terraform shapes are not generated by `terra-ds build`: load `icons.css` and `terraforms.css` from the package next to your own CSS.

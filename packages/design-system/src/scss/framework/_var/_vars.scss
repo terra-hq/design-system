@@ -16,7 +16,7 @@ $color-g: #ffb41d;
 $color-h: #f96e43;
 $color-i: #f78bd8;
 
-/* Transparent white: white at 8%, only to fill a hover over Noche (u--background-hover-j). Never text, never a page background. */
+/* Transparent white: white at 8%, only to fill a hover over Noche (f--background-j:hover). Never text, never a page background. */
 $color-j: rgba($color-b, 0.08);
 
 /* Tints (designer, Nov 2026): each accent at 70% lighter, solid. k emerald, l neon, m sol, n cielo, o rojizo, p blushed. */
@@ -181,12 +181,12 @@ $g-container-width-mobile: 95%;
 
 // * breakpoints (the same names and widths as Punky)
 $all: 0;
-$tablets: 580px;
-$tabletm: 810px;
-$tabletl: 1024px;
-$laptop: 1300px;
-$desktop: 1570px;
-$wide: 1700px;
+$tablets: 580px !default;
+$tabletm: 810px !default;
+$tabletl: 1024px !default;
+$laptop: 1300px !default;
+$desktop: 1570px !default;
+$wide: 1700px !default;
 
 $breakpoints-grid: (
     all: $all,
@@ -203,7 +203,7 @@ $breakpoints-grid: (
 */
 
 // * Measure
-$measure: 0.5rem; /* 0.5rem = 8px */
+$measure: 0.5rem !default; /* 0.5rem = 8px */
 
 // * border
 $border-radius-a: $measure;
@@ -235,6 +235,17 @@ $ease-entrance-a: cubic-bezier(0, 0, 0.38, 0.9) !default; // * productive
 $ease-entrance-b: cubic-bezier(0.4, 0.14, 0.3, 1) !default; // * expresive
 $ease-exit-a: cubic-bezier(0.2, 0, 1, 0.9) !default; // * productive
 $ease-exit-b: cubic-bezier(0.4, 0.14, 1, 1) !default; // * expresive
+
+// The time and ease tokens as maps: the `time` and `ease` types of the utilities read them (u--transition-duration-b).
+$time-options: (a: $time-a, b: $time-b, c: $time-c);
+$ease-options: (standard-a: $ease-standard-a, standard-b: $ease-standard-b, entrance-a: $ease-entrance-a, entrance-b: $ease-entrance-b, exit-a: $ease-exit-a, exit-b: $ease-exit-b);
+
+// The steps of the scale, x $measure: u--p-0.5 is 4px, u--p-4 is 32px. Set them with `scale`.
+$scale: (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15) !default;
+
+// The height of the controls (button, field, segment), x $measure: one height for all, so a button and a field side by side line
+// up. A control measures max(var(--control-h), 2em): with a big font it grows, and the text is never cut. Set it with `controls`.
+$controls: (small: 4, medium: 5, large: 6) !default;
 // What a design decision can change in the form fields (input, textarea, select, checkbox, radio, toggle, label, error).
 // Set it from terra.config.js with `forms`. Each one is a letter of the palette (the two radius ones, a key of `radius`).
 // The defaults are the ones of the design, so without `forms` nothing changes; changing one does not touch the other pieces.

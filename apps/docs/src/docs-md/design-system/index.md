@@ -19,7 +19,7 @@ From a CDN, with nothing to install:
 <link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@latest/dist/style.css">
 ```
 
-Pin a version instead of `latest` if the page must never change, for example `@terrahq/design-system@0.32.0`. From npm:
+Pin a version instead of `latest` if the page must never change, for example `@terrahq/design-system@1.0.0`. From npm:
 
 ```bash
 npm i @terrahq/design-system
@@ -33,7 +33,7 @@ import '@terrahq/design-system' // resolves to dist/style.css
 
 {{ds:Layers}}
 
-If a foundation class already covers something, there is no utility for it. To tweak one detail of a foundation class, add a utility: `f--font-c u--font-medium`. Utilities load after foundation, so they win. On top of both there are [components](/system/guides/naming): `c--btn-a`, `c--card-wrapper-a`, icons and Terraforms, for pieces that would take many utilities.
+If a foundation class already covers something, there is no utility for it. To tweak one detail of a foundation class, add a utility: `f--font-c u--font-weight-500`. Utilities load after foundation, so they win. On top of both there are [components](/system/guides/naming): `c--btn-a`, `c--card-wrapper-a`, icons and Terraforms, for pieces that would take many utilities.
 
 ## How it looks
 
@@ -53,8 +53,8 @@ A card built only with classes, following [how Terra works](/system/guides/desig
 
 ```html
 <article class="f--background-b f--radius-c u--border-a u--p-4 u--display-flex u--flex-direction-column u--gap-2">
-  <span class="f--font-f u--font-medium u--px-2 f--radius-full u--border-d" style="align-self:flex-start">new</span>
-  <h3 class="f--font-c u--font-medium">project atlas</h3>
+  <span class="f--font-f u--font-weight-500 u--px-2 f--radius-full u--border-d" style="align-self:flex-start">new</span>
+  <h3 class="f--font-c u--font-weight-500">project atlas</h3>
   <p class="f--font-e">Built only with Terra classes.</p>
 </article>
 ```
