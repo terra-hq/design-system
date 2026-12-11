@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 // Usage: npx terra-ds build [terra.config.js]   -> writes the CSS to config.output
 //        npx terra-ds migrate "<glob>"         -> renames the 0.x classes of those files to the 1.0 grammar
-import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, relative, resolve, sep } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as sass from 'sass'
-import { ANIMATIONS, BREAKPOINTS, STATES, UTILITIES, animationsToSass, mergeUtilities, toSass } from '../src/registry.mjs'
+import { ANIMATIONS, BREAKPOINTS, STATES, TYPES, UTILITIES, animationsToSass, mergeUtilities, toSass } from '../src/registry.mjs'
 import { CSS_PROPERTIES } from '../src/css-properties.mjs'
 
+// fs.globSync is Node 22+: loaded only by migrate and check, so build keeps working on the Node the package declares (18+)
+const glob = async (g) => {
+  const { globSync } = await import('node:fs')
+  if (!globSync) { console.error('terra-ds migrate and check need Node 22 or later (fs.globSync).'); process.exit(1) }
+  return globSync(g)
+}
 const scssRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../src/scss')
 const [cmd] = process.argv.slice(2)
 // build [config] · check ["<glob>"] [config] · migrate "<glob>"
@@ -17,14 +23,16 @@ const USAGE = 'Usage: terra-ds build [terra.config.js] | terra-ds check ["<glob>
 // terra-ds migrate "<glob>": the 0.x class names of a project to the 1.0 grammar, once (src/migrate.mjs has the table).
 if (cmd === 'migrate') {
   if (!process.argv[3]) { console.error(USAGE); process.exit(1) }
-  const { migrateText } = await import('../src/migrate.mjs')
-  for (const f of globSync(process.argv[3])) {
+  const { migrateFile } = await import('../src/migrate.mjs')
+  const review = []
+  for (const f of await glob(process.argv[3])) {
     let n = 0
-    const after = migrateText(readFileSync(f, 'utf8'), () => n++)
+    const after = migrateFile(f, readFileSync(f, 'utf8'), (from, to, flag) => { n++; if (flag) review.push(`${f}: .${to} (was .${from})`) })
     if (!n) continue
     writeFileSync(f, after)
     console.log(`${f}: ${n} class(es) renamed`)
   }
+  if (review.length) console.log(`\nReview by hand: a selector in JS needs its signs escaped twice in the string ('.u--p-0\\\\.5'):\n  ${review.join('\n  ')}`)
   process.exit(0)
 }
 if (cmd !== 'build' && cmd !== 'check') { console.error(USAGE); process.exit(1) }
@@ -290,16 +298,32 @@ if (cfg.breakpoints !== undefined) {
 }
 const sassValue = s => s.slice(s.indexOf('(')).replace(/ !default;$/, '')
 if (cfg.utilities !== undefined) {
-  for (const [k, e] of Object.entries(cfg.utilities)) {
-    if (e === false) continue
+  const { defaults = {}, ...entries } = cfg.utilities
+  for (const k of Object.keys(defaults)) if (!['bp', 'states'].includes(k)) fail(`utilities.defaults takes bp and states. Got ${k}`)
+  for (const s of defaults.states ?? []) if (!STATES.includes(s)) fail(`utilities.defaults.states: "${s}" is not a state. The states are ${STATES.join(', ')}`)
+  const KEYS = ['type', 'states', 'bp', 'steps', 'percent', 'props', 'short', 'layer', 'base']
+  const NAME = /^[a-z0-9][a-z0-9.%-]*$/i
+  const typeOk = (t) => (typeof t === 'string' ? TYPES.includes(t) : Array.isArray(t) || (t && typeof t === 'object'))
+  for (const [k, e] of Object.entries(entries)) {
+    if (e === false) {
+      if (!(k in UTILITIES)) fail(`utilities.${k}: false removes a utility of the registry, and "${k}" is not one (it is written by hand, or misspelled). The registry: ${Object.keys(UTILITIES).join(', ')}`)
+      continue
+    }
     if (!e || typeof e !== 'object') fail(`utilities.${k} is an entry such as { type: ['nowrap', 'normal'] } or false. Got ${JSON.stringify(e)}`)
     if (!(k in UTILITIES) && !e.props && !CSS_PROPERTIES.has(k)) fail(`utilities.${k}: "${k}" is not a CSS property. Write its CSS name (letter-spacing, accent-color…), or give props: [...]`)
     if (!(k in UTILITIES) && !e.type) fail(`utilities.${k} needs a type: 'scale', 'color', 'percent', a list of keywords or a map name → value`)
+    for (const x of Object.keys(e)) if (!KEYS.includes(x)) fail(`utilities.${k}: "${x}" is not a key of an entry. The keys are ${KEYS.join(', ')}`)
+    if (e.type !== undefined && !typeOk(e.type)) fail(`utilities.${k}.type: "${e.type}" is not a type. Write ${TYPES.map((t) => `'${t}'`).join(', ')}, a list of keywords or a map name → value`)
+    const names = [e.type].flat().flatMap((t) => (Array.isArray(t) ? t : t && typeof t === 'object' ? Object.keys(t) : typeof t === 'string' && !TYPES.includes(t) ? [t] : [])).flat()
+    for (const n of names) if (!NAME.test(String(n))) fail(`utilities.${k}: "${n}" cannot be the end of a class name. Use letters, numbers, - . or %: ${JSON.stringify(n)} → a name of your own, such as { wide: '${n}' }`)
+    if (e.layer !== undefined && !['u', 'f'].includes(e.layer)) fail(`utilities.${k}.layer is 'u' (a utility) or 'f' (a foundation). Got ${JSON.stringify(e.layer)}`)
+    if (e.short !== undefined && !/^[a-z][a-z0-9-]*$/.test(e.short)) fail(`utilities.${k}.short is a name in lowercase with dashes. Got ${JSON.stringify(e.short)}`)
+    for (const p of e.props ?? []) if (!CSS_PROPERTIES.has(p) && !p.startsWith('--')) fail(`utilities.${k}.props: "${p}" is not a CSS property`)
     const st = Array.isArray(e.states) ? e.states : Object.keys(e.states ?? {})
     for (const s of st) if (!STATES.includes(s)) fail(`utilities.${k}.states: "${s}" is not a state. The states are ${STATES.join(', ')}`)
     for (const n of e.steps ?? []) if (typeof n !== 'number') fail(`utilities.${k}.steps are numbers of the scale. Got ${JSON.stringify(n)}`)
   }
-  vars.push(`$utilities: ${sassValue(toSass(mergeUtilities(UTILITIES, cfg.utilities)))}`)
+  vars.push(`$utilities: ${sassValue(toSass(mergeUtilities(UTILITIES, entries), { bp: true, ...defaults }))}`)
 }
 if (cfg.animations !== undefined) {
   const all = { ...ANIMATIONS }
@@ -335,7 +359,7 @@ if (cmd === 'check') {
   const extra = ['icons.css', 'terraforms.css'].map(f => existsSync(resolve(dist, f)) ? readFileSync(resolve(dist, f), 'utf8') : '').join('\n')
   const known = knownFromCss(compile() + extra)
   let files = 0, bad = 0
-  for (const f of globs.flatMap(g => globSync(g))) {
+  for (const f of (await Promise.all(globs.map(glob))).flat()) {
     files++
     const u = unknownClasses(readFileSync(f, 'utf8'), known)
     if (u.length) { bad++; console.log(`${f}: ${u.join(', ')}`) }
@@ -348,9 +372,12 @@ if (cmd === 'check') {
 // It forwards the Sass of the package with the variables of this config; the project's Sass needs the @scss alias of the package.
 if (cfg.scss) {
   const target = resolve(process.cwd(), cfg.scss)
-  const rel = relative(dirname(target), resolve(scssRoot, 'index')).split(sep).join('/')
   mkdirSync(dirname(target), { recursive: true })
-  writeFileSync(target, `// Generated by terra-ds build from ${file}. Do not edit: change the config and build again.\n// Your Sass needs the alias @scss → node_modules/@terrahq/design-system/src/scss (resolve.alias in Vite).\n@forward "${rel}"${vars.length ? ` with (${vars.join(', ')})` : ''};\n`)
+  writeFileSync(target, `// Generated by terra-ds build from ${file}. Do not edit: change the config and build again.
+// Your Sass needs the alias @scss → node_modules/@terrahq/design-system/src/scss (resolve.alias in Vite).
+// @use it once, in your global SCSS entry: each @use writes the whole CSS of the system, so a component compiled on its own
+// (a Vue or Astro <style>) that @uses it ships all of it again. @extend works only inside that one compilation.
+@forward "@scss/index"${vars.length ? ` with (${vars.join(', ')})` : ''};\n`)
   console.log(`terra-ds: ${target}`)
   if (!cfg.output) process.exit(0)
 }

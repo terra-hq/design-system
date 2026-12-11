@@ -61,7 +61,8 @@ has('breakpoints', { breakpoints: { tablets: '600px' } }, /@media screen and \(m
   writeFileSync(file, `export default ${JSON.stringify({ scss, breakpoints: { tablets: '600px' } })}`)
   const r = spawnSync('node', [bin, 'build', file], { encoding: 'utf8', cwd: dir })
   if (r.status !== 0) fails.push(`scss without output must build: ${r.stderr}`)
-  else if (!/@forward ".*src\/scss\/index" with \(\$tablets: 600px\)/.test(readFileSync(scss, 'utf8'))) fails.push('scss: must write a file that forwards the package with the variables of the config')
+  else if (!/@forward "@scss\/index" with \(\$tablets: 600px\)/.test(readFileSync(scss, 'utf8'))) fails.push('scss: must forward "@scss/index" (the alias it needs anyway, portable under pnpm) with the variables of the config')
+  else if (!/once/.test(readFileSync(scss, 'utf8'))) fails.push('scss: the file must say to @use it once, in the global entry (each @use writes the whole CSS)')
 }
 // The controls share one height (controls, x measure): button, field and segment, and grow with a big font (2em)
 {
@@ -85,6 +86,19 @@ has('breakpoints', { breakpoints: { tablets: '600px' } }, /@media screen and \(m
 {
   const two = build('two-colours', { colors: { a: '#111111', b: '#ffffff' }, backgrounds: ['a', 'b'] })
   if (!two.ok) fails.push(`a palette of only a and b must build: ${two.err.split('\n').find((l) => /Error|null|not in/.test(l)) ?? two.err.slice(0, 200)}`)
+}
+// utilities: every typo fails instead of building something else (review of 1.0)
+refused('util-type-typo', { utilities: { padding: { type: 'scal' } } })
+refused('util-unknown-key', { utilities: { padding: { step: [1, 2] } } })
+refused('util-layer', { utilities: { 'letter-spacing': { type: { tight: '-0.02em' }, layer: 'c' } } })
+refused('util-props', { utilities: { gutter: { type: 'scale', props: ['colour'] } } })
+refused('util-value-name', { utilities: { 'aspect-ratio': { type: { '16/9': '16/9' } } } })
+refused('util-false-by-hand', { utilities: { 'text-decoration': false } })
+// utilities.defaults (the spec): the bp and states of every entry that does not say its own
+{
+  const r = build('util-defaults', { utilities: { defaults: { bp: false }, 'letter-spacing': { type: { tight: '-0.02em' } } } })
+  if (!r.ok) fails.push(`utilities.defaults must build: ${r.err.split('\n')[0]}`)
+  else if (!/\.u--letter-spacing-tight\{/.test(r.css) || /u--letter-spacing-tight\\@/.test(r.css)) fails.push('utilities.defaults: { bp: false } must leave the classes without @breakpoint')
 }
 if (fails.length) { console.error('check-config failed:\n- ' + fails.join('\n- ')); process.exit(1) }
 console.log("ok: 'colors.a' and 'a' build the same CSS, wrong prefixes refused, circles in steps of measure; 1.0: the 0.x keys refused with where they moved, utilities, scale, measure, breakpoints, animations and scss")

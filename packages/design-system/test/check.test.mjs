@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -37,4 +37,15 @@ test('grammarProblem: a u-- or f-- name that breaks capa--propiedad-valor[:estad
   assert.match(grammarProblem('u--p-4@tablets:hover'), /state .* before/)
   assert.match(grammarProblem('u--p-tablets-4'), /breakpoint in the middle/)
   assert.match(grammarProblem('u--opacity-50:pressed'), /state/)
+})
+
+test('the CLI loads on Node 18/20: fs.globSync (Node 22) is not a static import', () => {
+  const src = readFileSync(new URL('../bin/terra-ds.mjs', import.meta.url), 'utf8')
+  assert.doesNotMatch(src, /^import \{[^}]*\bglobSync\b[^}]*\} from 'node:fs'/m)
+})
+
+test('unknownClasses: a c-- block the package does not have is the project\'s own; URLs, pseudo-classes and template prefixes are not classes', () => {
+  const known = new Set(['u--p-4', 'c--btn-a', 'c--btn-a--second', 'c--card-wrapper-a', 'c--card-wrapper-a__artwork'])
+  const text = '<div class="c--hero-a c--hero-a__title"><a href="https://x.dev/u--docs">x</a></div> .c--btn-a:hover{} `c--btn-${size}` <b class="c--btn-z c--card-wrapper-a__nope u--p-4x">'
+  assert.deepEqual(unknownClasses(text, known), ['c--btn-z', 'c--card-wrapper-a__nope', 'u--p-4x'])
 })

@@ -359,12 +359,13 @@ utilities: {
 - `bp: false`: no `@breakpoint` versions.
 - `steps`: for `'scale'`, only those steps. `percent`: for `'percent'`, which percentages.
 - `props`: the CSS properties, when the name is not one (`{ props: ['padding-inline'], type: 'scale' }`).
+- `defaults` (a key of `utilities`, not a utility): the `bp` and `states` of every entry that does not say its own. `defaults: { bp: false }` leaves the whole build without `@breakpoint` classes.
 
 The registry as the package ships it:
 
 {{ds:Registry}}
 
-What you leave out of an entry keeps its default. A new name that is not a CSS property, and has no `props`, stops the build; so does a state that is not one of the five.
+What you leave out of an entry keeps its default. Every typo stops the build with a message: a name that is not a CSS property (and has no `props`), a type that does not exist, a key an entry does not have, a state that is not one of the five, a value that cannot end a class name (`16/9`: give it a name, `{ wide: '16/9' }`), or `false` on a utility that is written by hand.
 
 {{ds:CfgOpacity}}
 
@@ -389,7 +390,7 @@ A list of globs. `npx terra-ds check` (with no glob of its own) reads those file
 
 ### scss
 
-A path. Instead of (or as well as) the CSS, `terra-ds build` writes a Sass file that forwards the package's SCSS with the values of this config, so your own SCSS can `@use` it and `@extend` the classes of your build. Your bundler needs the alias `@scss` → `node_modules/@terrahq/design-system/src/scss`. With `scss` and no `output`, no CSS is written.
+A path. Instead of (or as well as) the CSS, `terra-ds build` writes a Sass file that forwards the package's SCSS with the values of this config, so your own SCSS can `@use` it and `@extend` the classes of your build. Your bundler needs the alias `@scss` → `node_modules/@terrahq/design-system/src/scss`. With `scss` and no `output`, no CSS is written. **`@use` it once**, in your global SCSS entry: each `@use` writes the whole CSS of the system, so a Vue or Astro `<style>` compiled on its own that `@use`s it ships all of it again, and `@extend` works only inside one compilation.
 
 ### shadows
 

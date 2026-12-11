@@ -43,10 +43,19 @@ export const cssEscape = (name) => name.replace(/([.%:@])/g, '\\$1')
 
 /** Every 0.x class in a text (HTML, SCSS, markdown) renamed; after a `.` (a selector, an @extend) the new name is escaped.
  * onRename(old, new) is called for each one. A name counts only between boundaries, so `u--p-4x` or a URL that contains a class name stays as it is. */
-export const migrateText = (text, onRename = () => {}) =>
-  text.replace(/(^|[\s"'`.(,>{])([uf]--[a-z0-9-]+)(?=$|[\s"'`;,{})\]:[<>.])/g, (all, pre, name) => {
+export const migrateText = (text, onRename = () => {}, { css = true } = {}) =>
+  text.replace(/(^|[\s"'`.(,>{=])([uf]--[a-z0-9-]+)(?=$|[\s"'`;,{})\]:[<>.])/g, (all, pre, name) => {
     const to = translate(name)
     if (to === name) return all
-    onRename(name, to)
-    return pre + (pre === '.' ? cssEscape(to) : to)
+    // outside CSS a `.name` is a selector in a JS string: '\.' there is just '.', so the plain name is written and flagged
+    const review = pre === '.' && !css && to !== cssEscape(to)
+    onRename(name, to, review)
+    return pre + (pre === '.' && css ? cssEscape(to) : to)
   })
+
+/** migrateText for one file: CSS escapes in .scss/.css/.sass/.less and in the <style> blocks of a page or a component; elsewhere
+ * (JS, TS, markup) a selector after a `.` gets the plain name and onRename(old, new, true): it needs `\\.` by hand in a JS string. */
+export function migrateFile(path, text, onRename = () => {}) {
+  if (/\.(s?css|sass|less)$/.test(path)) return migrateText(text, onRename, { css: true })
+  return text.split(/(<style\b[^>]*>[\s\S]*?<\/style>)/).map((part) => migrateText(part, onRename, { css: part.startsWith('<style') })).join('')
+}

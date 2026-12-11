@@ -54,7 +54,7 @@ If a foundation class already covers something, there is no utility for it. To t
 
 **Breakpoints** (`min-width`, mobile-first): `@tablets` 580 · `@tabletm` 810 · `@tabletl` 1024 · `@laptop` 1300 · `@desktop` 1570 · `@wide` 1700. `u--display-none u--display-block@tabletl` is hidden on a phone and shown from 1024px.
 
-**Coming from 0.x?** `npx terra-ds migrate "src/**/*.{html,astro,vue,php,js,scss}"` renames every class in place (and escapes the names inside SCSS `@extend`s). Then `npx terra-ds check "src/**/*.html"` lists any class that does not exist.
+**Coming from 0.x?** `npx terra-ds migrate "src/**/*.{html,astro,vue,php,js,scss}"` renames every class in place (and escapes the names inside SCSS `@extend`s and selectors). A selector inside a JS string is listed for you to escape by hand (`'.u--p-0\\.5'`), and terra-ds migrate and check need Node 22. Then `npx terra-ds check "src/**/*.html"` lists any class that does not exist.
 
 **Typography.** `f--font-a` to `f--font-f` use Uncut Sans, then `system-ui`. The package does **not** ship the font files; load Uncut Sans yourself or the browser falls back to `system-ui`. Titles use weight 500: add `u--font-weight-500`.
 

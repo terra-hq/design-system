@@ -2,8 +2,11 @@
 
 // A class of the system: u--, f-- or c--, with the characters of the grammar (u--p-0.5, u--width-50%, f--col-6@tabletl,
 // f--background-c:hover, c--btn-a--second). A trailing . or : is punctuation, not part of the name.
-const CLASS = /(?<![\w-])([ucf]--[a-z0-9][a-z0-9_.%:@-]*)/g
+// (?<!/): not inside a URL path. A name that ends in - is a prefix a template completes (`c--btn-${size}`): skipped.
+const CLASS = /(?<![\w\/-])([ucf]--[a-z0-9][a-z0-9_.%:@-]*)/g
 const tidy = (n) => n.replace(/[.:]+$/, '')
+// the block of a component: c--card-wrapper-a__artwork → card-wrapper. A project's own blocks (c--hero-a) are not checked.
+const block = (n) => n.match(/^c--([a-z0-9-]+?)-[a-z](?=$|__|--|:)/)?.[1]
 
 /** The class names a compiled CSS defines, unescaped (u--p-0\.5 → u--p-0.5); a pseudo-class after the name is not part of it. */
 export function knownFromCss(css) {
@@ -14,9 +17,15 @@ export function knownFromCss(css) {
 
 /** The u--, f-- and c-- classes of a text that are not in `known`, in the order they first appear. */
 export function unknownClasses(text, known) {
+  const blocks = new Set([...known].map(block).filter(Boolean))
   const out = []
   for (const m of text.matchAll(CLASS)) {
-    const n = tidy(m[1])
+    let n = tidy(m[1])
+    if (n.startsWith('c--')) {
+      n = n.replace(/:.*$/, '') // a pseudo-class of a CSS selector, not the grammar's state (components have none)
+      if (!blocks.has(block(n))) continue
+    }
+    if (n.endsWith('-')) continue
     if (!known.has(n) && !out.includes(n)) out.push(n)
   }
   return out

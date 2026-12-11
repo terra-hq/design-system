@@ -17,7 +17,7 @@ capa--propiedad-valor[:estado][@breakpoint]
 
 The property is its CSS name (only the spacing keeps its short names, `p pt … my`), the state goes after the value with a colon, like in CSS, and the breakpoint goes last: `f--background-c:hover@tablets`. Every rule of 0.32.0 is still in 1.0, under its new name, with the same CSS (the package checks it on every build). The whole list is the [class reference](/system/guides/classes).
 
-**Migrate a project in one command.** It renames every class in place, in HTML, templates, JS and SCSS (where it also escapes the new signs inside an `@extend`), and prints how many it changed per file:
+**Migrate a project in one command.** It renames every class in place, in HTML, templates, JS and SCSS (where it also escapes the new signs in a selector or an `@extend`, also inside a `<style>` block), and prints how many it changed per file. A selector inside a JS string (`querySelector('.u--p-05')`) gets the plain name and is listed under **Review by hand**: in a JS string the signs need a double escape, `'.u--p-0\\.5'`. Leave your own changelog out of the glob: it would rename history too.
 
 ```bash
 npx terra-ds migrate "src/**/*.{html,astro,vue,php,js,ts,scss}"

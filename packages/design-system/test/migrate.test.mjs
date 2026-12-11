@@ -80,3 +80,14 @@ test('terra-ds migrate "<glob>" rewrites the files and says how many classes cha
   assert.equal(readFileSync(join(dir, 'b.scss'), 'utf8'), '.x { @extend .u--width-100\\%; }')
   assert.match(r.stdout, /a\.html: 2/)
 })
+
+test('migrateFile escapes after a dot only in CSS: in JS it writes the plain name and flags it for review', async () => {
+  const { migrateFile } = await import('../src/migrate.mjs')
+  const review = []
+  const js = migrateFile('a.js', "document.querySelector('.u--p-05'); el.className = 'u--p-05'", (o, n, r) => r && review.push(n))
+  assert.equal(js, "document.querySelector('.u--p-0.5'); el.className = 'u--p-0.5'")
+  assert.deepEqual(review, ['u--p-0.5'])
+  assert.equal(migrateFile('a.scss', '.x { @extend .u--p-05; }'), '.x { @extend .u--p-0\\.5; }')
+  const vue = migrateFile('a.vue', "<template><b class=\"u--p-05\"/></template><script>q('.u--width-50')</script><style lang=\"scss\">.x{@extend .u--width-50;}</style>")
+  assert.equal(vue, "<template><b class=\"u--p-0.5\"/></template><script>q('.u--width-50%')</script><style lang=\"scss\">.x{@extend .u--width-50\\%;}</style>")
+})
