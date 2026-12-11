@@ -15,7 +15,7 @@ order: 10
 | `mx` `my` | margin on an axis |
 | `gap` `row-gap` `col-gap` | gap |
 
-Default steps: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15. The fixed spaces of Terra, `f--sp-a` to `d`, are on the [foundation spacing](/system/foundation/spacing) page: they do not follow the `spacing` option. Replace them with `spacing` in your config (see [configure](/system/guides/configure)).
+Default steps (the `scale`): 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15. The fixed spaces of Terra, `f--sp-a` to `d`, are on the [foundation spacing](/system/foundation/spacing) page: they do not follow the `spacing` option. Replace them with `spacing` in your config (see [configure](/system/guides/configure)).
 
 {{ds:Spacing}}
 
@@ -24,7 +24,7 @@ Default steps: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15. The fixed spaces of Ter
 The tinted area is the padding around the box. Click a class name to copy it.
 
 ```html tiles
-u--p-05 :: <div class="u--p-05 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">4px, the half step</span>
+u--p-0.5 :: <div class="u--p-0.5 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">4px, the half step</span>
 u--p-1 :: <div class="u--p-1 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">8px</span>
 u--p-2 :: <div class="u--p-2 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">16px</span>
 u--p-3 :: <div class="u--p-3 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">24px</span>
@@ -32,7 +32,7 @@ u--p-4 :: <div class="u--p-4 f--background-c" style="display:inline-block"><b cl
 u--p-6 :: <div class="u--p-6 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">48px</span>
 u--px-4 :: <div class="u--px-4 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">sides 32px</span>
 u--py-4 :: <div class="u--py-4 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">top and bottom 32px</span>
-u--gap-05 :: <div class="u--display-flex u--gap-05"><b class="bx"></b><b class="bx"></b><b class="bx"></b></div> <span style="font-size:12px">gap 4px, between a title and its subtitle</span>
+u--gap-0.5 :: <div class="u--display-flex u--gap-0.5"><b class="bx"></b><b class="bx"></b><b class="bx"></b></div> <span style="font-size:12px">gap 4px, between a title and its subtitle</span>
 u--gap-2 :: <div class="u--display-flex u--gap-2"><b class="bx"></b><b class="bx"></b><b class="bx"></b></div> <span style="font-size:12px">gap 16px</span>
 ```
 
@@ -57,7 +57,7 @@ u--gap-2 :: <div class="u--display-flex u--gap-2"><b class="bx"></b><b class="bx
 <div class="f--background-c f--radius-b u--p-2">
   <div class="f--background-b u--border-a f--radius-a u--p-2 u--mb-2">mb-2</div>
   <div class="f--background-b u--border-a f--radius-a u--p-2 u--ml-6">ml-6</div>
-  <div class="f--background-b u--border-a f--radius-a u--p-2 u--mt-2 u--width-50 u--mx-auto">mx-auto, width 50</div>
+  <div class="f--background-b u--border-a f--radius-a u--p-2 u--mt-2 u--width-50% u--mx-auto">mx-auto, width 50</div>
 </div>
 ```
 
@@ -77,68 +77,70 @@ Space between the children of a flex container. `u--gap-N` for both axes, `u--ro
   <span class="u--border-a f--radius-full u--px-2">one</span>
   <span class="u--border-a f--radius-full u--px-2">two</span>
   <span class="u--border-a f--radius-full u--px-2">three</span>
-  <span class="u--border-a f--radius-full u--px-2 u--width-100">four, on its own row</span>
+  <span class="u--border-a f--radius-full u--px-2 u--width-100%">four, on its own row</span>
 </div>
 ```
 
 ## One value per screen size
 
-Put a breakpoint name before the step. Classes are mobile-first, as in Punky: a class with a breakpoint applies from that width up, so write the small value first and the larger one after: `u--p-2 u--p-tablets-4` is 16px, and 32px from 580px up.
+Put a breakpoint name before the step. Classes are mobile-first, as in Punky: a class with a breakpoint applies from that width up, so write the small value first and the larger one after: `u--p-2 u--p-4@tablets` is 16px, and 32px from 580px up.
 
 ```html example
-<div class="f--background-c f--radius-b u--p-2 u--p-tablets-4 u--mb-4">
+<div class="f--background-c f--radius-b u--p-2 u--p-4@tablets u--mb-4">
   Resize the window past 580px: the padding goes from 16px to 32px.
 </div>
 ```
 
 ## Configure it
 
-The steps are the `spacing` option of `terra.config.js`. Each number is a step, and a step is multiplied by 8px. This is what the package ships, written as the config that produces it. **It is optional, and without `spacing` you get exactly this.**
+The steps are the `scale` option of `terra.config.js`, and one step is `measure` (default `0.5rem`, 8px). The same scale gives the spacing, the width and the height classes. This is what the package ships, written as the config that produces it. **Both are optional, and without them you get exactly this.**
 
 ```js
-"spacing": [
+measure: '0.5rem',
+scale: [
   0,    // 0
-  0.5,  // 4px, the half step: the class ends in 05
-  1,    // 8px
-  2,    // 16px
-  3,    // 24px
-  4,    // 32px
-  5,    // 40px
-  6,    // 48px
-  7,    // 56px
-  8,    // 64px
-  9,    // 72px
-  10,   // 80px
-  12,   // 96px
-  15,   // 120px
+  0.5,  // 0.25rem, the half step: u--p-0.5
+  1,    // 0.5rem
+  1.5,  // 0.75rem
+  2,    // 1rem
+  3,    // 1.5rem
+  4,    // 2rem
+  5,    // 2.5rem
+  6,    // 3rem
+  7,    // 3.5rem
+  8,    // 4rem
+  9,    // 4.5rem
+  10,   // 5rem
+  12,   // 6rem
+  15,   // 7.5rem
 ],
 ```
 
-Each step creates `u--p-N`, `u--m-N`, `u--gap-N` and their sides and axes, at every breakpoint.
+Each step creates `u--p-N`, `u--m-N`, `u--gap-N` and their sides and axes, at every breakpoint, and `u--width-N` and `u--height-N`.
 
-:::caution[05 is 4px, 5 is 40px]
-The half step (`0.5`, 4px) is written `05` in the class: `u--gap-05`, `u--p-05`, `u--px-05`, `u--mt-tablets-05`. It is not `u--gap-5`, which is the step 5 (40px). Use it for the small distance that belongs together, such as a title and its subtitle or a label and its value. Since 0.32.0.
+:::caution[0.5 is 4px, 5 is 40px]
+The half step is written as the number: `u--gap-0.5`, `u--p-0.5`, `u--mt-0.5@tablets`. It is not `u--gap-5`, which is the step 5 (40px). Use it for the small distance that belongs together, such as a title and its subtitle or a label and its value. In SCSS the dot is escaped: `@extend .u--p-0\.5;`.
 :::
 
-:::caution[A step has no key]
-`spacing` is a list of numbers, not an object with keys. The number is both the name of the class and its size (the number × 8px), so there is nowhere to put a name of your own. To get another size, add the number that gives it: `20` is 160px.
-:::
-
-A project that only needs a few sizes lists only those steps: `"spacing": [0, 6, 7]` leaves `u--p-0`, `u--p-6` and `u--p-7` (and the same for margin and gap), and nothing else.
+A project that only needs a few sizes lists only those steps: `scale: [0, 6, 7]` leaves `u--p-0`, `u--p-6` and `u--p-7` (and the same for margin, gap, width and height), and nothing else.
 
 ### Change the steps
 
-**What you write is what you keep.** `spacing` replaces the list, it does not merge with it. With `"spacing": [0, 1, 2, 4, 8]` only those steps exist, and `u--p-3` or `u--p-6` are gone: any HTML that still uses them silently loses that spacing. The build does not fail.
+**What you write is what you keep.** `scale` replaces the list, it does not merge with it. With `scale: [0, 1, 2, 4, 8]` only those steps exist, and `u--p-3` or `u--p-6` are gone: any HTML that still uses them silently loses that spacing. The build does not fail; `npx terra-ds check` lists them.
 
 ### Add a step
 
-Write the number in the list. With `20` in it, every spacing class gets a `-20` step (160px): `u--p-20`, `u--mt-tablets-20`…
+Write the number in the list. With `20` in it, every spacing class gets a `-20` step (20 × 0.5rem, 160px): `u--p-20`, `u--mt-20@tablets`…
 
 ```js
-"spacing": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20],
+scale: [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20],
 ```
 
-### What is not an option yet
+### Change the step
 
-- A step is a whole number × 8px, or the half step `0.5` (4px, class `05`). Any other decimal (`0.25`) or a negative number stops the build with `spacing steps must be whole numbers, 0 or higher, or the half step 0.5`.
-- No component reads `spacing`: the sizes inside the components are fixed.
+`measure: '0.25rem'` halves every class of the scale: `u--p-4` is then 1rem. The components that are sized in steps (the controls, the card padding) follow it too.
+
+### What is not an option
+
+- A step is a number, 0 or higher. Anything else stops the build with `scale is a list of numbers, 0 or higher`.
+- The 0.x key `spacing` stops the build with `"spacing" moved in 1.0: write it as scale`.

@@ -69,7 +69,7 @@ What is inside is utilities and buttons of the system, not a new piece: a week i
 <div class="c--input-a__bd" id="date-light" popover role="dialog" aria-label="Choose a date">
 <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:17.5rem">
 <div class="u--display-flex u--align-items-center u--justify-content-space-between">
-<p class="f--font-e u--font-medium">November 2026</p>
+<p class="f--font-e u--font-weight-500">November 2026</p>
 <div class="u--display-flex u--gap-1">
 <button type="button" class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small" aria-label="Previous month">
 <i class="c--icon-a c--icon-a--small c--icon-a--chevron-left" aria-hidden="true">
@@ -244,7 +244,7 @@ On a Noche surface the field goes inside `c--group-a--second`, and the buttons i
 <div class="c--input-a__bd" id="date-dark" popover role="dialog" aria-label="Choose a date">
 <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:17.5rem">
 <div class="u--display-flex u--align-items-center u--justify-content-space-between">
-<p class="f--font-e u--font-medium">November 2026</p>
+<p class="f--font-e u--font-weight-500">November 2026</p>
 <div class="u--display-flex u--gap-1">
 <button type="button" class="c--btn-a c--btn-a--fifth c--btn-a--icon c--btn-a--small" aria-label="Previous month">
 <i class="c--icon-a c--icon-a--small c--icon-a--chevron-left" aria-hidden="true">
@@ -421,7 +421,7 @@ For a date and a time the panel carries three lists next to the month: the hour,
 <div class="c--input-a__bd" id="datetime-light" popover role="dialog" aria-label="Choose a date">
 <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:17.5rem">
 <div class="u--display-flex u--align-items-center u--justify-content-space-between">
-<p class="f--font-e u--font-medium">November 2026</p>
+<p class="f--font-e u--font-weight-500">November 2026</p>
 <div class="u--display-flex u--gap-1">
 <button type="button" class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small" aria-label="Previous month">
 <i class="c--icon-a c--icon-a--small c--icon-a--chevron-left" aria-hidden="true">
@@ -577,36 +577,36 @@ For a date and a time the panel carries three lists next to the month: the hour,
 </div>
 <div class="u--display-flex u--gap-1">
 <div class="u--display-flex u--flex-direction-column u--overflow-auto u--width-8" style="height:15rem" role="listbox" aria-label="Hour">
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">01</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">02</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">03</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">04</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">05</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">06</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">07</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">08</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">09</button>
-<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100">10</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">11</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">12</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">01</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">02</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">03</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">04</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">05</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">06</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">07</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">08</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">09</button>
+<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100%">10</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">11</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">12</button>
 </div>
 <div class="u--display-flex u--flex-direction-column u--overflow-auto u--width-8" style="height:15rem" role="listbox" aria-label="Minutes">
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">00</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">05</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">10</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">15</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">20</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">25</button>
-<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100">30</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">35</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">40</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">45</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">50</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">55</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">00</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">05</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">10</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">15</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">20</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">25</button>
+<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100%">30</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">35</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">40</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">45</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">50</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">55</button>
 </div>
 <div class="u--display-flex u--flex-direction-column u--overflow-auto u--width-8" style="height:15rem" role="listbox" aria-label="AM or PM">
-<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100">AM</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--third">PM</button>
+<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100%">AM</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--third">PM</button>
 </div>
 </div>
 </div>
@@ -628,7 +628,7 @@ For a date and a time the panel carries three lists next to the month: the hour,
 <div class="c--input-a__bd" id="datetime-dark" popover role="dialog" aria-label="Choose a date">
 <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:17.5rem">
 <div class="u--display-flex u--align-items-center u--justify-content-space-between">
-<p class="f--font-e u--font-medium">November 2026</p>
+<p class="f--font-e u--font-weight-500">November 2026</p>
 <div class="u--display-flex u--gap-1">
 <button type="button" class="c--btn-a c--btn-a--fifth c--btn-a--icon c--btn-a--small" aria-label="Previous month">
 <i class="c--icon-a c--icon-a--small c--icon-a--chevron-left" aria-hidden="true">
@@ -784,36 +784,36 @@ For a date and a time the panel carries three lists next to the month: the hour,
 </div>
 <div class="u--display-flex u--gap-1">
 <div class="u--display-flex u--flex-direction-column u--overflow-auto u--width-8" style="height:15rem" role="listbox" aria-label="Hour">
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">01</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">02</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">03</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">04</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">05</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">06</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">07</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">08</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">09</button>
-<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fourth">10</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">11</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">12</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">01</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">02</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">03</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">04</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">05</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">06</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">07</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">08</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">09</button>
+<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fourth">10</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">11</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">12</button>
 </div>
 <div class="u--display-flex u--flex-direction-column u--overflow-auto u--width-8" style="height:15rem" role="listbox" aria-label="Minutes">
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">00</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">05</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">10</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">15</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">20</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">25</button>
-<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fourth">30</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">35</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">40</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">45</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">50</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">55</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">00</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">05</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">10</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">15</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">20</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">25</button>
+<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fourth">30</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">35</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">40</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">45</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">50</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">55</button>
 </div>
 <div class="u--display-flex u--flex-direction-column u--overflow-auto u--width-8" style="height:15rem" role="listbox" aria-label="AM or PM">
-<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fourth">AM</button>
-<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100 c--btn-a--fifth">PM</button>
+<button type="button" role="option" aria-selected="true" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fourth">AM</button>
+<button type="button" role="option" aria-selected="false" class="c--btn-a c--btn-a--small u--flex-none u--width-100% c--btn-a--fifth">PM</button>
 </div>
 </div>
 </div>
@@ -839,7 +839,7 @@ Two days and the ones in between: the days between get a band (`f--background-c`
 <div class="c--input-a__bd" id="range-light" popover role="dialog" aria-label="Choose a date">
 <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:17.5rem">
 <div class="u--display-flex u--align-items-center u--justify-content-space-between">
-<p class="f--font-e u--font-medium">November 2026</p>
+<p class="f--font-e u--font-weight-500">November 2026</p>
 <div class="u--display-flex u--gap-1">
 <button type="button" class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small" aria-label="Previous month">
 <i class="c--icon-a c--icon-a--small c--icon-a--chevron-left" aria-hidden="true">

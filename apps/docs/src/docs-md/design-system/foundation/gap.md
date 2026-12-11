@@ -16,8 +16,8 @@ order: 51
 
 ```html
 <div class="f--row f--gap-b">
-  <div class="f--col-12 f--col-tabletm-6">…</div>
-  <div class="f--col-12 f--col-tabletm-6">…</div>
+  <div class="f--col-12 f--col-6@tabletm">…</div>
+  <div class="f--col-12 f--col-6@tabletm">…</div>
 </div>
 ```
 
@@ -25,7 +25,7 @@ For the space between stacked elements, a margin, see [spacing](/system/foundati
 
 ## Configure it
 
-**There is no option for it yet.** `f--gap-*` does not follow `spacing` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.
+**There is no option for it yet.** `f--gap-*` does not follow `scale` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.
 
 Until there is one, change a value by writing the class again in your own CSS, loaded after the package:
 
@@ -34,4 +34,4 @@ Until there is one, change a value by writing the class again in your own CSS, l
 @media (min-width: 810px) { .f--gap-b { row-gap: 48px; } }
 ```
 
-Or use `u--gap-*` / `u--row-gap-*`, which do follow `spacing`. This page will get its own "defaults and how to override them" block when the package has the option.
+Or use `u--gap-*` / `u--row-gap-*`, which do follow `scale`. This page will get its own "defaults and how to override them" block when the package has the option.

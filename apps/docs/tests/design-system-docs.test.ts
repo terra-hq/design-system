@@ -69,8 +69,8 @@ describe('design system docs (markdown in the repo)', () => {
   })
   it('every class used in a live example exists in the package (breakpoint variants allowed)', () => {
     const known = new Set(CLASS_GROUPS.flatMap((g) => g.classes.map(([n]) => n)))
-    const bps = ['mobile', 'tablets', 'tabletm', 'tabletl', 'laptop', 'desktop']
-    const base = (c: string) => c.replace(new RegExp(`-(${bps.join('|')})(?=-)`), '').replace(/^(.*?)-(?:mobile|tablets|tabletm|tabletl|laptop|desktop)$/, '$1')
+    // 1.0: the breakpoint is the end of the name (u--p-4@tablets); the catalog lists the base class
+    const base = (c: string) => c.replace(/@(tablets|tabletm|tabletl|laptop|desktop|wide)$/, '')
     const missing: string[] = []
     let examples = 0
     for (const d of docs) {

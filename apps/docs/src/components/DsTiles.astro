@@ -8,8 +8,8 @@ const css = DS_CSS
 
 <div class="f--row u--mb-3">
   {items.map((it) => (
-    <div class="f--col-6 f--col-tablets-4 f--col-laptop-3 u--mb-2">
-      <div class="c--card-wrapper-b u--divide-edge u--height-100">
+    <div class="f--col-6 f--col-4@tablets f--col-3@laptop u--mb-2">
+      <div class="c--card-wrapper-b u--divide-a u--height-100%">
         <div class="u--flex-1">
           <template shadowrootmode="open">
             {css.map((href) => <link rel="stylesheet" href={href} />)}
@@ -22,7 +22,7 @@ const css = DS_CSS
             <div class="s" set:html={it.code} />
           </template>
         </div>
-        <button type="button" class="copy-cls u--p-1 f--font-f f--color-a u--text-left u--cursor-pointer u--background-hover-c" data-copy={it.label} title="Copy the class" aria-label={`Copy ${it.label}`} style="overflow-wrap:anywhere">{it.label}</button>
+        <button type="button" class="copy-cls u--p-1 f--font-f f--color-a u--text-align-left u--cursor-pointer f--background-c:hover" data-copy={it.label} title="Copy the class" aria-label={`Copy ${it.label}`} style="overflow-wrap:anywhere">{it.label}</button>
       </div>
     </div>
   ))}

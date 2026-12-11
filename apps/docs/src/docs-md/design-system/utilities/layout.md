@@ -5,7 +5,7 @@ group: Design System/Utilities
 order: 30
 ---
 
-Add a breakpoint name before the value to apply a class only from there, for example `u--display-tablets-none`. Classes are mobile-first, as in Punky: a class with a breakpoint applies from that width up.
+Add a breakpoint name before the value to apply a class only from there, for example `u--display-none@tablets`. Classes are mobile-first, as in Punky: a class with a breakpoint applies from that width up.
 
 ## See each class
 
@@ -68,26 +68,26 @@ u--justify-content-space-evenly :: <div class="u--display-flex u--justify-conten
 Percentages of the parent. For `u--height-*` the parent needs a height (here 72px). For a minimum height, see [Size](/system/utilities/size).
 
 ```html tiles
-u--width-100 :: <div class="u--width-100 u--border-a f--radius-a" style="height:24px"></div>
-u--width-75 :: <div class="u--width-75 u--border-a f--radius-a" style="height:24px"></div>
-u--width-50 :: <div class="u--width-50 u--border-a f--radius-a" style="height:24px"></div>
-u--width-25 :: <div class="u--width-25 u--border-a f--radius-a" style="height:24px"></div>
-u--height-100 :: <div style="height:72px"><div class="u--height-100 u--border-a f--radius-a" style="width:40px"></div></div>
-u--height-50 :: <div style="height:72px"><div class="u--height-50 u--border-a f--radius-a" style="width:40px"></div></div>
+u--width-100% :: <div class="u--width-100% u--border-a f--radius-a" style="height:24px"></div>
+u--width-75% :: <div class="u--width-75% u--border-a f--radius-a" style="height:24px"></div>
+u--width-50% :: <div class="u--width-50% u--border-a f--radius-a" style="height:24px"></div>
+u--width-25% :: <div class="u--width-25% u--border-a f--radius-a" style="height:24px"></div>
+u--height-100% :: <div style="height:72px"><div class="u--height-100% u--border-a f--radius-a" style="width:40px"></div></div>
+u--height-50% :: <div style="height:72px"><div class="u--height-50% u--border-a f--radius-a" style="width:40px"></div></div>
 ```
 
 ### Aspect ratio
 
 ```html tiles
-u--ar-a :: <div class="u--ar-a f--background-c f--radius-a u--width-75"></div> <span style="font-size:12px">16:9</span>
-u--ar-b :: <div class="u--ar-b f--background-c f--radius-a u--width-50"></div> <span style="font-size:12px">4:3</span>
-u--ar-c :: <div class="u--ar-c f--background-c f--radius-a u--width-50"></div> <span style="font-size:12px">3:2</span>
-u--ar-d :: <div class="u--ar-d f--background-c f--radius-a u--width-25"></div> <span style="font-size:12px">1:1</span>
-u--ar-e :: <div class="u--ar-e f--background-c f--radius-a u--width-25"></div> <span style="font-size:12px">3:4</span>
-u--ar-f :: <div class="u--ar-f f--background-c f--radius-a u--width-25"></div> <span style="font-size:12px">1:3</span>
+f--ar-a :: <div class="f--ar-a f--background-c f--radius-a u--width-75%"></div> <span style="font-size:12px">16:9</span>
+f--ar-b :: <div class="f--ar-b f--background-c f--radius-a u--width-50%"></div> <span style="font-size:12px">4:3</span>
+f--ar-c :: <div class="f--ar-c f--background-c f--radius-a u--width-50%"></div> <span style="font-size:12px">3:2</span>
+f--ar-d :: <div class="f--ar-d f--background-c f--radius-a u--width-25%"></div> <span style="font-size:12px">1:1</span>
+f--ar-e :: <div class="f--ar-e f--background-c f--radius-a u--width-25%"></div> <span style="font-size:12px">3:4</span>
+f--ar-f :: <div class="f--ar-f f--background-c f--radius-a u--width-25%"></div> <span style="font-size:12px">1:3</span>
 ```
 
-`u--align-self-*` does the same for one child: `u--align-self-flex-start`, `-center`, `-flex-end`, `-stretch` and `-baseline`, with a variant per breakpoint (`u--align-self-tablets-center`). Since 0.31.0.
+`u--align-self-*` does the same for one child: `u--align-self-flex-start`, `-center`, `-flex-end`, `-stretch` and `-baseline`, with a variant per breakpoint (`u--align-self-center@tablets`). Since 0.31.0.
 
 ```html tiles
 u--align-self-flex-end :: <div class="u--display-flex u--align-items-flex-start" style="height:72px;gap:6px"><b class="bx"></b><b class="bx o u--align-self-flex-end"></b><b class="bx"></b></div> <span style="font-size:12px">the outlined one goes to the bottom</span>
@@ -107,7 +107,7 @@ u--overflow-auto :: <div class="u--overflow-auto u--border-a f--radius-a u--px-1
 u--overflow-visible :: <div class="u--overflow-visible u--border-a f--radius-a u--px-1" style="height:30px"><p>One line, then two, then three of text that spills out.</p></div>
 ```
 
-Order takes `first`, `last` (shown at the end), `none` (0, the default) and the numbers `1` to `12`, each with a variant per breakpoint: `u--order-tablets-first`.
+Order takes `first`, `last` (shown at the end), `none` (0, the default) and the numbers `1` to `12`, each with a variant per breakpoint: `u--order-first@tablets`.
 
 Also available: `u--position-fixed` `u--position-sticky` `u--position-inherit` `u--position-unset`, `u--width-auto` and `u--height-auto`, and `u--display-table`, `u--display-table-cell`, `u--display-table-row`, `u--display-inline`, `u--display-inline-flex`, `u--flex-direction-row`, `u--flex-direction-column-reverse`, `u--flex-wrap-nowrap`.
 
@@ -156,7 +156,7 @@ A logo on one side and actions on the other.
 
 ```html example
 <div class="u--display-flex u--align-items-center u--justify-content-space-between u--border-a f--radius-full u--px-3 u--py-1">
-  <strong class="u--font-medium">terra</strong>
+  <strong class="u--font-weight-500">terra</strong>
   <span class="u--display-flex u--gap-2"><a href="#">docs</a><a href="#">blog</a></span>
 </div>
 ```
@@ -191,10 +191,10 @@ Percentages of the parent. The parent needs a height for `u--height-*` to mean s
 
 ```html example
 <div class="u--display-flex u--flex-direction-column u--gap-1">
-  <div class="u--border-a f--radius-a u--p-1 u--width-100">width-100</div>
-  <div class="u--border-a f--radius-a u--p-1 u--width-75">width-75</div>
-  <div class="u--border-a f--radius-a u--p-1 u--width-50">width-50</div>
-  <div class="u--border-a f--radius-a u--p-1 u--width-25">width-25</div>
+  <div class="u--border-a f--radius-a u--p-1 u--width-100%">width-100</div>
+  <div class="u--border-a f--radius-a u--p-1 u--width-75%">width-75</div>
+  <div class="u--border-a f--radius-a u--p-1 u--width-50%">width-50</div>
+  <div class="u--border-a f--radius-a u--p-1 u--width-25%">width-25</div>
 </div>
 ```
 
@@ -202,8 +202,8 @@ Percentages of the parent. The parent needs a height for `u--height-*` to mean s
 
 ```html example
 <div class="u--display-flex u--gap-2">
-  <div class="f--background-c f--radius-b u--ar-a u--width-50 u--display-flex u--align-items-center u--justify-content-center">ar-a · 16:9</div>
-  <div class="f--background-c f--radius-b u--ar-d u--width-25 u--display-flex u--align-items-center u--justify-content-center">ar-d · 1:1</div>
+  <div class="f--background-c f--radius-b f--ar-a u--width-50% u--display-flex u--align-items-center u--justify-content-center">ar-a · 16:9</div>
+  <div class="f--background-c f--radius-b f--ar-d u--width-25% u--display-flex u--align-items-center u--justify-content-center">ar-d · 1:1</div>
 </div>
 ```
 
@@ -230,7 +230,7 @@ Percentages of the parent. The parent needs a height for `u--height-*` to mean s
 
 ```html example
 <div>
-  <p class="u--display-none u--display-tablets-block">Visible from 580px up.</p>
-  <p class="u--display-block u--display-tablets-none">Visible below 580px. Resize the window to see it.</p>
+  <p class="u--display-none u--display-block@tablets">Visible from 580px up.</p>
+  <p class="u--display-block u--display-none@tablets">Visible below 580px. Resize the window to see it.</p>
 </div>
 ```

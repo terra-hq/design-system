@@ -29,7 +29,7 @@ A `u--` class sets one CSS property. A `c--` class sets several, and can have st
 <article class="c--card-wrapper-b" style="max-width:280px">
   <div class="u--p-3 u--display-flex u--flex-direction-column u--gap-1">
     <span class="c--pill-a">new</span>
-    <h3 class="f--font-c u--font-medium">project atlas</h3>
+    <h3 class="f--font-c u--font-weight-500">project atlas</h3>
     <button class="c--btn-a c--btn-a--second c--btn-a--small" style="align-self:flex-start">open</button>
   </div>
 </article>

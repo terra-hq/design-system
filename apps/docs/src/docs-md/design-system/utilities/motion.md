@@ -22,16 +22,16 @@ Pick what to animate, then adjust the duration or the curve. The `u--transition-
 
 | Duration | Value | Use |
 |---|---|---|
-| `u--duration-a` | 0.1s | Hover, press, toggles |
-| `u--duration-b` | 0.3s | Menus, toasts, expanding panels |
-| `u--duration-c` | 0.6s | Overlays, page transitions |
+| `u--transition-duration-a` | 0.1s | Hover, press, toggles |
+| `u--transition-duration-b` | 0.3s | Menus, toasts, expanding panels |
+| `u--transition-duration-c` | 0.6s | Overlays, page transitions |
 
 | Easing | Curve |
 |---|---|
-| `u--ease-standard-a` | `cubic-bezier(0.2, 0, 0.38, 0.9)` productive, for interfaces |
-| `u--ease-standard-b` | `cubic-bezier(0, 0, 0.3, 1)` expressive, for marketing |
-| `u--ease-entrance-a` `-b` | Things appearing |
-| `u--ease-exit-a` `-b` | Things leaving |
+| `u--transition-timing-function-standard-a` | `cubic-bezier(0.2, 0, 0.38, 0.9)` productive, for interfaces |
+| `u--transition-timing-function-standard-b` | `cubic-bezier(0, 0, 0.3, 1)` expressive, for marketing |
+| `u--transition-timing-function-entrance-a` `-b` | Things appearing |
+| `u--transition-timing-function-exit-a` `-b` | Things leaving |
 
 ## Animations
 
@@ -53,7 +53,7 @@ On marketing pages, spend motion on one orchestrated moment (a hero reveal) rath
 ### A button that changes color
 
 ```html example
-<button class="u--transition-colors u--duration-a u--background-hover-a u--color-hover-b f--radius-full u--border-a u--px-3 u--py-1">
+<button class="u--transition-colors u--transition-duration-a f--background-a:hover f--color-b:hover f--radius-full u--border-a u--px-3 u--py-1">
   hover me
 </button>
 ```
@@ -99,10 +99,10 @@ On marketing pages, spend motion on one orchestrated moment (a hero reveal) rath
 
 ### Slow it down
 
-`u--duration-c` with an expressive curve, for a marketing hover.
+`u--transition-duration-c` with an expressive curve, for a marketing hover.
 
 ```html example
-<a href="#" class="u--transition-colors u--duration-c u--ease-standard-b u--background-hover-a u--color-hover-b u--border-a f--radius-c u--p-3" style="display:inline-block">hover me, slowly</a>
+<a href="#" class="u--transition-colors u--transition-duration-c u--transition-timing-function-standard-b f--background-a:hover f--color-b:hover u--border-a f--radius-c u--p-3" style="display:inline-block">hover me, slowly</a>
 ```
 
 ## Configure it
@@ -126,16 +126,27 @@ Two options of `terra.config.js` set the time and the curves: `time` and `ease`.
 },
 ```
 
-`time` creates `u--duration-{key}`. `ease` creates `u--ease-{key}`.
+`time` creates `u--transition-duration-{key}`. `ease` creates `u--transition-timing-function-{key}`.
 
 ### Change one
 
-**These two do merge**, unlike the rest of the options. Write only what you change: `"time": { "a": "0.2s" }` makes `u--duration-a` 0.2s and keeps `u--duration-b` and `u--duration-c` as they were. The same with `ease`. A value is any CSS time (`"0.2s"`, `"150ms"`) or any CSS easing.
+**These two do merge**, unlike the rest of the options. Write only what you change: `"time": { "a": "0.2s" }` makes `u--transition-duration-a` 0.2s and keeps `u--transition-duration-b` and `u--transition-duration-c` as they were. The same with `ease`. A value is any CSS time (`"0.2s"`, `"150ms"`) or any CSS easing.
 
 ### What the components read
 
 `time.a` is the colours of a component on hover and focus. `time.b` is the shapes and fills changing: the corners of a button or a pill, the underline of a tab, the chevron of the sidebar. `ease.standard-a` is the curve of all of them. `time.c` and the other curves are only for the utilities. See [what each component reads](/system/guides/naming#what-each-component-reads-from-terraconfigjs).
 
+### Animations
+
+The animations are the `animations` key of `terra.config.js`: add one, change one, or remove one with `false`. Each has its `keyframes`, a `duration` (a key of `time` or a value such as `'0.4s'`) and an `ease` (a key of `ease` or `'linear'`), and optionally `iterations` and `fill`. Every `u--animation-*`, yours included, stops with `prefers-reduced-motion`, and has its `@breakpoint` versions (`u--animation-fade-up@tablets`).
+
+```js
+"animations": {
+  "wiggle": { "keyframes": { "0%, 100%": { "rotate": "0deg" }, "50%": { "rotate": "3deg" } }, "duration": "c", "ease": "standard-a", "iterations": "infinite" },
+  "shake": false,
+},
+```
+
 ### What is not an option yet
 
-The keys are fixed: `a`, `b` and `c` for time, and the six names above for ease. You cannot add a fourth duration with a name of your own. The animations (`u--animation-*`) have their own durations and are not an option.
+The keys are fixed: `a`, `b` and `c` for time, and the six names above for ease. You cannot add a fourth duration with a name of your own. The band that `u--animation-shimmer` paints is fixed.

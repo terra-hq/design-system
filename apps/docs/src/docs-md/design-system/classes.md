@@ -11,13 +11,23 @@ Every class the package generates. For how to load it, configure it and what eac
 
 {{ds:Anatomy}}
 
+Every `u--` and `f--` class follows one grammar, `capa--propiedad-valor[:estado][@breakpoint]`:
+
+- **capa**: `f--` a decision of Terra (several properties, or a token), `u--` one property, `c--` a component.
+- **propiedad**: the CSS name, `u--justify-content-center`, `u--font-weight-500`. Only the spacing is short: `p pt pr pb pl px py m mt mr mb ml mx my`.
+- **valor**: a keyword, a letter of a token (`f--background-c`), a number of the scale (`u--p-4`, `u--p-0.5`) or a percentage (`u--width-50%`).
+- **:estado**, optional: `:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled`. See [states](/system/utilities/states).
+- **@breakpoint**, optional and always last: `f--background-c:hover@tablets`.
+
+In SCSS the signs are escaped: `@extend .u--p-0\.5;`. Coming from 0.x, `npx terra-ds migrate "src/**/*"` renames a project: see [what's new](/system/guides/changelog).
+
 ## Breakpoints
 
 {{ds:Breakpoints}}
 
 ## All classes
 
-Hover a class to see the CSS it sets. Every class below also exists once per breakpoint, for example `u--text-desktop-center` or `u--p-tablets-4`.
+Hover a class to see the CSS it sets. Every class below also exists once per breakpoint, for example `u--text-align-center@desktop` or `u--p-4@tablets`.
 
 {{ds:ClassIndex}}
 

@@ -81,5 +81,10 @@ has('breakpoints', { breakpoints: { tablets: '600px' } }, /@media screen and \(m
   if (!r.ok) fails.push(`terra.config.example.js must build: ${r.err.split('\n').find((l) => l && !l.startsWith('WARN')) ?? r.err}`)
   else if (!/u--letter-spacing-tight/.test(r.css) || /\.u--animation-shake\{/.test(r.css)) fails.push('terra.config.example.js: its utilities and animations must take effect')
 }
+// A palette of only a and b builds: a letter a component or a utility names and the palette lacks falls back to a
+{
+  const two = build('two-colours', { colors: { a: '#111111', b: '#ffffff' }, backgrounds: ['a', 'b'] })
+  if (!two.ok) fails.push(`a palette of only a and b must build: ${two.err.split('\n').find((l) => /Error|null|not in/.test(l)) ?? two.err.slice(0, 200)}`)
+}
 if (fails.length) { console.error('check-config failed:\n- ' + fails.join('\n- ')); process.exit(1) }
 console.log("ok: 'colors.a' and 'a' build the same CSS, wrong prefixes refused, circles in steps of measure; 1.0: the 0.x keys refused with where they moved, utilities, scale, measure, breakpoints, animations and scss")

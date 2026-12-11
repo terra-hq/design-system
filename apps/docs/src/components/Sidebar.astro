@@ -6,7 +6,7 @@ const { nav = [], current = '', base = '/system', openAll = true } = Astro.props
 ---
 
 {/* Hidden below 810px until the Menu button of the top bar opens it (it removes u--display-none). */}
-<nav class="f--col-12 f--col-tabletm-3 f--col-desktop-2 u--display-none u--display-tabletm-block u--py-3" id="terra-docs-nav" aria-label="Design System">
+<nav class="f--col-12 f--col-3@tabletm f--col-2@desktop u--display-none u--display-block@tabletm u--py-3" id="terra-docs-nav" aria-label="Design System">
   <div class="c--sidebar-a f--font-e">
     <NavList nav={nav} current={current} base={base} openAll={openAll} />
   </div>

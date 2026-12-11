@@ -6,7 +6,7 @@ const { code, html } = Astro.props as { code: string; html: string }
 const css = DS_CSS
 ---
 
-<figure class="c--card-wrapper-b u--divide-edge u--mb-3">
+<figure class="c--card-wrapper-b u--divide-a u--mb-3">
   <div data-ds-example>
     <template shadowrootmode="open">
       {css.map((href) => <link rel="stylesheet" href={href} />)}

@@ -5,7 +5,7 @@ group: Design System/Foundation
 order: 30
 ---
 
-Columns are mobile-first: `f--col-6` applies everywhere, `f--col-tabletm-6` from that breakpoint up. `f--offset-N` pushes a column right by N columns (0 to 11).
+Columns are mobile-first: `f--col-6` applies everywhere, `f--col-6@tabletm` from that breakpoint up. `f--offset-N` pushes a column right by N columns (0 to 11).
 
 ## Breakpoints
 
@@ -24,9 +24,9 @@ These are the same names and widths as Punky, and they are mobile-first: a class
 
 - Container: `f--container` `f--container--fluid`
 - Row: `f--row` `f--row--remove-gutter`
-- Columns: `f--col-1` … `f--col-12`, and the same with a breakpoint, for example `f--col-tabletm-6`
-- Offsets: `f--offset-0` … `f--offset-11`, and the same with a breakpoint, for example `f--offset-desktop-3`
-- Order: `f--order-1`, `f--order-tabletm-1` and `f--order-tabletl-1`. They set `order: 1` on a column, so it moves after its siblings from that breakpoint up (the rest keep `order: 0`). Only the value `1` exists, and only at the base, `tabletm` and `tabletl`: use it to swap two columns on a wide screen, for example an image that comes first on a phone and second on a laptop.
+- Columns: `f--col-1` … `f--col-12`, and the same with a breakpoint, for example `f--col-6@tabletm`
+- Offsets: `f--offset-0` … `f--offset-11`, and the same with a breakpoint, for example `f--offset-3@desktop`
+- Order: `u--order-1`, `u--order-1@tabletm` and `u--order-1@tabletl`. They set `order: 1` on a column, so it moves after its siblings from that breakpoint up (the rest keep `order: 0`). Only the value `1` exists, and only at the base, `tabletm` and `tabletl`: use it to swap two columns on a wide screen, for example an image that comes first on a phone and second on a laptop.
 
 {{ds:Grid}}
 
@@ -35,8 +35,8 @@ These are the same names and widths as Punky, and they are mobile-first: a class
 ```html
 <div class="f--container">
   <div class="f--row">
-    <div class="f--col-12 f--col-tabletm-6">left</div>
-    <div class="f--col-6 f--offset-3 f--col-tabletm-3">offset 3</div>
+    <div class="f--col-12 f--col-6@tabletm">left</div>
+    <div class="f--col-6 f--offset-3 f--col-3@tabletm">offset 3</div>
   </div>
 </div>
 ```

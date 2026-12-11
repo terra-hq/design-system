@@ -26,7 +26,7 @@ There is **one breakpoint**: 810px (`tabletm`). From 810px up every class uses i
 
 ## Weight and case
 
-From `f--font-c` up (`a`, `b` and `c`, 32px and larger) the weight is **700**. `f--font-d`, `f--font-e` and `f--font-f` are **400**. To change it on one element add a weight utility, for example `f--font-c u--font-medium` for 500 or `f--font-c u--font-regular` for 400. The utility wins because it loads later. Weight 600 is not part of the brand set.
+From `f--font-c` up (`a`, `b` and `c`, 32px and larger) the weight is **700**. `f--font-d`, `f--font-e` and `f--font-f` are **400**. To change it on one element add a weight utility, for example `f--font-c u--font-weight-500` for 500 or `f--font-c u--font-weight-400` for 400. The utility wins because it loads later. Weight 600 is not part of the brand set.
 
 {{ds:Weights}}
 

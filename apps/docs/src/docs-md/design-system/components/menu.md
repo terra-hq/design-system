@@ -30,11 +30,11 @@ order: 22
 
 ### A divider
 
-The divider goes **where you want it**. Wrap each group of items in a `<div>` and put **`u--divide-edge`** on the element that holds them: it draws a 1px rule between the groups. Give the rule 8px of air on each side with `u--pb-1` on the group above it and `u--pt-1` on the group below (a group in the middle takes both). The example splits the menu of the avatar in two: what is yours (profile, your suggestions) and the work (manage, review, log out).
+The divider goes **where you want it**. Wrap each group of items in a `<div>` and put **`u--divide-a`** on the element that holds them: it draws a 1px rule between the groups. Give the rule 8px of air on each side with `u--pb-1` on the group above it and `u--pt-1` on the group below (a group in the middle takes both). The example splits the menu of the avatar in two: what is yours (profile, your suggestions) and the work (manage, review, log out).
 
 ```html example
 <div class="c--menu-a" role="menu">
-  <div class="u--divide-edge">
+  <div class="u--divide-a">
     <div class="u--display-flex u--flex-direction-column u--pb-1">
       <a class="c--menu-a__item" role="menuitem" href="#">My profile</a>
       <a class="c--menu-a__item" role="menuitem" href="#">My suggestions</a>

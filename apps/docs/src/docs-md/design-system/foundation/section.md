@@ -24,7 +24,7 @@ order: 50
 
 ## Configure it
 
-**There is no option for it yet.** `f--section-*` does not follow `spacing` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.
+**There is no option for it yet.** `f--section-*` does not follow `scale` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.
 
 Until there is one, change a value by writing the class again in your own CSS, loaded after the package:
 
@@ -33,4 +33,4 @@ Until there is one, change a value by writing the class again in your own CSS, l
 @media (min-width: 810px) { .f--section-a { padding: 96px 0; } }
 ```
 
-Or do not use the class and set the padding with the [spacing utilities](/system/utilities/spacing) (`u--py-8`, `u--py-tabletm-12`). This page will get its own "defaults and how to override them" block when the package has the option.
+Or do not use the class and set the padding with the [spacing utilities](/system/utilities/spacing) (`u--py-8`, `u--py-12@tabletm`). This page will get its own "defaults and how to override them" block when the package has the option.

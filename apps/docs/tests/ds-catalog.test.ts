@@ -6,9 +6,10 @@ import { DS_VERSION } from '../src/lib/design-system-version'
 const CSS = `
 .f--font-c{font-size:32px;line-height:1.3}
 @media (max-width:810px){.f--font-c{font-size:26px}}
-.u--p-4{padding:2rem}.u--p-tablets-4{padding:2rem}
-@media (hover: hover){.u--background-hover-a:hover{background-color:#0f0f0f}.u--group:hover .u--color-group-hover-a{color:#0f0f0f}}
-.u--opacity-disabled-50:disabled,.u--opacity-disabled-50[aria-disabled="true"]{opacity:.5}
+.u--p-4{padding:2rem}.u--p-0\\.5{padding:.25rem}.u--width-50\\%{width:50%}
+@media screen and (min-width:580px){.u--p-4\\@tablets{padding:2rem}}
+@media (hover: hover){.f--background-a\\:hover:hover{background-color:#0f0f0f}.u--group:hover .f--color-a\\:group-hover{color:#0f0f0f}}
+.u--opacity-50\\:disabled:disabled,.u--opacity-50\\:disabled[aria-disabled="true"]{opacity:.5}
 @keyframes u-fade-in{from{opacity:0}to{opacity:1}}
 .u--brand-new{x:1}
 `
@@ -25,21 +26,29 @@ describe('ds catalog', () => {
   it('reads base classes (no breakpoint variants, no keyframes) and every class name', () => {
     const { base, all } = parseCss(CSS)
     const names = base.map(([n]) => n)
-    expect(names).toEqual(expect.arrayContaining(['f--font-c', 'u--p-4', 'u--background-hover-a', 'u--color-group-hover-a', 'u--opacity-disabled-50', 'u--brand-new']))
-    expect(names).not.toContain('u--p-tablets-4')
+    expect(names).toEqual(expect.arrayContaining(['f--font-c', 'u--p-4', 'u--p-0.5', 'u--width-50%', 'f--background-a:hover', 'f--color-a:group-hover', 'u--opacity-50:disabled', 'u--brand-new']))
+    expect(names).not.toContain('u--p-4@tablets')
+    expect(base.find(([n]) => n === 'f--background-a:hover')![1]).toBe('background-color:#0f0f0f')
     expect(base.find(([n]) => n === 'f--font-c')![1]).toBe('font-size:32px; line-height:1.3')
-    expect(all.has('u--p-tablets-4')).toBe(true)
+    expect(all.has('u--p-4@tablets')).toBe(true)
+    expect(all.has('u--p-0.5')).toBe(true)
   })
   it('groups by family and reports a class no group claims', () => {
     const { groups, ungrouped } = buildGroups(parseCss(CSS).base)
     expect(groups.find((g) => g.title === 'Typography')!.classes.map(([n]) => n)).toEqual(['f--font-c'])
-    expect(groups.find((g) => g.title === 'Group hover')!.classes.map(([n]) => n)).toEqual(['u--color-group-hover-a'])
+    expect(groups.find((g) => g.title === 'Group hover')!.classes.map(([n]) => n)).toEqual(['f--color-a:group-hover'])
+    expect(groups.find((g) => g.title === 'Hover')!.classes.map(([n]) => n)).toEqual(['f--background-a:hover'])
+    expect(groups.find((g) => g.title === 'Disabled')!.classes.map(([n]) => n)).toEqual(['u--opacity-50:disabled'])
     expect(ungrouped).toEqual(['u--brand-new'])
   })
   it('diffs documented and published names, and finds classes mentioned in prose that do not exist', () => {
     expect(diffNames(['a', 'b'], ['b', 'c'])).toEqual({ missingInPackage: ['a'], undocumented: ['c'] })
-    const all = new Set(['u--p-4', 'u--p-tablets-4', 'f--font-c'])
-    expect(unknownMentions('Use `u--p-4`, `u--p-tablets-4`, `f--col-*`, `u--padding-` and `u--nope-1`.', all)).toEqual(['u--nope-1'])
+    const all = new Set(['u--p-4', 'u--p-4@tablets', 'f--font-c', 'f--background-c:hover', 'u--p-0.5', 'u--width-50%'])
+    expect(unknownMentions('Use `u--p-4`, `u--p-4@tablets`, `f--col-*`, `u--padding-` and `u--nope-1`.', all)).toEqual(['u--nope-1'])
+    expect(unknownMentions('`u--p-4@tablets` `f--background-c:hover`, `u--p-0.5` and `u--width-50%`. End of u--p-4.', all)).toEqual([])
+    expect(unknownMentions('`u--p-4@tablet`', all)).toEqual(['u--p-4@tablet'])
+    expect(unknownMentions('In SCSS: `@extend .u--width-50\\%;`', all)).toEqual([])
+    expect(unknownMentions('`f--background-c:hovered`', all)).toEqual(['f--background-c:hovered'])
   })
   it('renders a TypeScript catalog with the version and escaped values', () => {
     const ts = renderCatalogTs([{ section: 'Utilities', title: "It's", note: '', visual: null, classes: [['u--x', "content:'a'"]] }], '9.9.9')

@@ -2,6 +2,8 @@
 // Visual demos for the Design System pages (src/docs-md/design-system), placed with a `{{ds:Name}}` line in the markdown.
 // Brand rules apply here too: Noche, white and Morning Haze for backgrounds and text; accents only as rings, dots and outlines.
 import { CLASS_GROUPS } from '../lib/design-system-classes'
+// the registry of the package of this commit: what the engine writes (Registry demo)
+import { UTILITIES } from '../../../../packages/design-system/src/registry.mjs'
 import { DS_STYLE_CSS } from '../lib/design-system-css'
 const { name } = Astro.props as { name: string }
 const CAP_N = 24
@@ -45,14 +47,14 @@ const tag = (c = '') => (c ? `c--pill-a c--pill-a--${c} u--flex-none` : 'c--pill
 const CODE = 'f--font-f f--background-b f--radius-a u--px-1'
 const MUTE = 'f--font-e u--opacity-70'
 const CAP = 'f--font-f u--opacity-70'
-const T = 'f--font-e u--font-medium'
-const BOX = 'c--card-wrapper-a u--height-100'
+const T = 'f--font-e u--font-weight-500'
+const BOX = 'c--card-wrapper-a u--height-100%'
 const WELL = 'u--p-2 f--background-c f--radius-b u--display-flex u--flex-direction-column u--gap-1'
 const CHIPS = 'u--display-flex u--flex-wrap-wrap u--gap-1'
-const COL2 = 'f--col-12 f--col-tablets-6 u--mb-2'
+const COL2 = 'f--col-12 f--col-6@tablets u--mb-2'
 // The article column is about half the page next to the sidebar and the contents: two columns at most.
-const COL3 = 'f--col-12 f--col-tablets-6 u--mb-2'
-const COL4 = 'f--col-12 f--col-tablets-6 u--mb-2'
+const COL3 = 'f--col-12 f--col-6@tablets u--mb-2'
+const COL4 = 'f--col-12 f--col-6@tablets u--mb-2'
 const SW = 'f--radius-round u--border-a u--display-inline-block'
 const BAR = 'u--display-block f--background-a f--radius-a'
 ---
@@ -71,11 +73,11 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       <div class={COL3}>
         <div class={BOX}>
           <div class="u--display-flex u--align-items-center u--gap-1"><span class={tag('i')}>u--</span><span class={T}>utilities</span></div>
-          <span class={MUTE}>One property per class, with a variant per breakpoint. To tweak a detail of a foundation class: <code class={CODE}>f--font-c u--font-regular</code>.</span>
+          <span class={MUTE}>One property per class, with a variant per breakpoint. To tweak a detail of a foundation class: <code class={CODE}>f--font-c u--font-weight-400</code>.</span>
           <div class={WELL}>
             {[1, 2, 4].map((n) => <div class="u--display-flex u--align-items-center u--gap-2"><i class={BAR} style={`width:${n * 8}px;height:14px`}></i><span class={CAP}>{`u--padding-${n} · ${n * 8}px`}</span></div>)}
           </div>
-          <div class={CHIPS}><code class={CODE}>u--p-4</code><code class={CODE}>u--p-tablets-2</code><code class={CODE}>u--display-flex</code></div>
+          <div class={CHIPS}><code class={CODE}>u--p-4</code><code class={CODE}>u--p-2@tablets</code><code class={CODE}>u--display-flex</code></div>
         </div>
       </div>
       <div class={COL3}>
@@ -103,11 +105,11 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     <div class="f--row">
       {next.map((n) => (
         <div class={COL4}>
-          <a class="c--card-wrapper-a u--height-100 f--color-a u--text-decoration-none" href={n.href}>
+          <a class="c--card-wrapper-a u--height-100% f--color-a u--text-decoration-none" href={n.href}>
             <span class="u--display-flex u--align-items-end u--gap-1" style="height:2.25rem" aria-hidden="true">
               {n.v === 'rings' && <><i class={`${SW} f--background-a`} style="width:22px;height:22px"></i><i class={`${SW} u--border-d`} style="width:22px;height:22px;border-width:2px"></i><i class={`${SW} u--border-f`} style="width:22px;height:22px;border-width:2px"></i><i class={`${SW} u--border-i`} style="width:22px;height:22px;border-width:2px"></i></>}
               {n.v === 'aa' && <span class="f--font-b" style="line-height:1">Aa</span>}
-              {n.v === 'grid' && <span class="u--display-flex u--gap-1 u--width-100">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i > 2 && i < 9 ? '' : 'u--opacity-50'}`} style="height:22px"></i>)}</span>}
+              {n.v === 'grid' && <span class="u--display-flex u--gap-1 u--width-100%">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i > 2 && i < 9 ? '' : 'u--opacity-50'}`} style="height:22px"></i>)}</span>}
               {n.v === 'radius' && <><i class="u--border-a" style="width:36px;height:22px;border-radius:8px"></i><i class="u--border-a" style="width:36px;height:22px;border-radius:16px"></i><i class="u--border-a" style="width:36px;height:22px;border-radius:999px"></i></>}
             </span>
             <span class={`${T} u--mt-1`}>{n.t}</span><span class={MUTE}>{n.d}</span>
@@ -121,7 +123,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     <>
       <div class="f--row">
         {[['f--background-a', 'a · Noche', '#0f0f0f'], ['f--background-b', 'b · White', '#ffffff'], ['f--background-c', 'c · Morning Haze', '#f7f8f4']].map(([cls, label, hex]) => (
-          <div class="f--col-12 f--col-tablets-4 u--mb-2">
+          <div class="f--col-12 f--col-4@tablets u--mb-2">
             <i class={`u--display-block f--radius-c u--border-a ${cls}`} style="height:6.5rem"></i>
             <span class={`${T} u--display-block u--mt-1`}>{label}</span><code class={CODE}>{hex}</code>
           </div>
@@ -199,7 +201,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
   )}
 
   {name === 'TypeSpecimens' && (
-    <div class="c--card-wrapper-b u--divide-edge">
+    <div class="c--card-wrapper-b u--divide-a">
       {styles.map((s) => (
         <div class="u--p-3 u--display-flex u--flex-wrap-wrap u--gap-2 u--align-items-baseline">
           <div class="u--display-flex u--flex-direction-column" style="flex:0 0 11rem"><code class={CODE}>{s.cls}</code><span class={CAP}>{s.size} · line {s.lh}</span></div>
@@ -230,23 +232,23 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {name === 'Weights' && (
     <div class="f--row">
-      <div class={COL2}><div class="c--card-wrapper-a u--height-100 u--border-a"><div class="u--display-flex u--align-items-center u--gap-1"><code class={CODE}>f--font-c</code><span class={tag('d')}>default</span></div><span class="f--font-c">Welcome Back</span><span class={CAP}>weight 700 (a, b and c)</span></div></div>
-      <div class={COL2}><div class={BOX}><code class={CODE}>f--font-c u--font-regular</code><span class="f--font-c u--font-regular">Welcome Back</span><span class={CAP}>weight 400</span></div></div>
+      <div class={COL2}><div class="c--card-wrapper-a u--height-100% u--border-a"><div class="u--display-flex u--align-items-center u--gap-1"><code class={CODE}>f--font-c</code><span class={tag('d')}>default</span></div><span class="f--font-c">Welcome Back</span><span class={CAP}>weight 700 (a, b and c)</span></div></div>
+      <div class={COL2}><div class={BOX}><code class={CODE}>f--font-c u--font-weight-400</code><span class="f--font-c u--font-weight-400">Welcome Back</span><span class={CAP}>weight 400</span></div></div>
     </div>
   )}
 
   {name === 'Case' && (
     <div class="f--row">
-      <div class={COL3}><div class={BOX}><span class={tag()}>lowercase</span><span class="f--font-c u--font-medium">new things you should take a look at</span><span class={CAP}>Headlines, titles, navigation, buttons, tabs, pills, captions.</span></div></div>
+      <div class={COL3}><div class={BOX}><span class={tag()}>lowercase</span><span class="f--font-c u--font-weight-500">new things you should take a look at</span><span class={CAP}>Headlines, titles, navigation, buttons, tabs, pills, captions.</span></div></div>
       <div class={COL3}><div class={BOX}><span class={tag('i')}>sentence case</span><span class="f--font-e">Everything the Terra team needs to build, ship and maintain our projects.</span><span class={CAP}>Body text, labels, help text, messages, table headers.</span></div></div>
-      <div class={COL3}><div class={BOX}><span class={tag('g')}>names keep their casing</span><span class="f--font-e u--font-medium">NY Bone &amp; Joint · Weekly SEO report</span><span class={CAP}>No all-caps and no letter-spaced labels, ever.</span></div></div>
+      <div class={COL3}><div class={BOX}><span class={tag('g')}>names keep their casing</span><span class="f--font-e u--font-weight-500">NY Bone &amp; Joint · Weekly SEO report</span><span class={CAP}>No all-caps and no letter-spaced labels, ever.</span></div></div>
     </div>
   )}
 
   {name === 'Radius' && (
     <div class="f--row">
       {radius.map((r) => (
-        <div class="f--col-6 f--col-tablets-4 f--col-laptop-2 u--mb-2">
+        <div class="f--col-6 f--col-4@tablets f--col-2@laptop u--mb-2">
           <div class={`${r.cls} f--background-b u--border-a`} style="height:6rem"></div>
           <code class={`${CODE} u--display-block u--mt-1`}>{r.cls}</code><span class={CAP}>{r.v} · {r.use}</span>
         </div>
@@ -257,9 +259,9 @@ const BAR = 'u--display-block f--background-a f--radius-a'
   {name === 'Shadow' && (
     <div class="f--background-c f--radius-c u--p-4">
       <div class="f--row">
-        <div class="f--col-12 f--col-tablets-4 u--mb-2"><div class="f--shadow-a f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-a</code><span class={T}>float-sm</span><span class={CAP}>Toasts, tooltips</span></div></div>
-        <div class="f--col-12 f--col-tablets-4 u--mb-2"><div class="f--shadow-b f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-b</code><span class={T}>float-md</span><span class={CAP}>Menus</span></div></div>
-        <div class="f--col-12 f--col-tablets-4 u--mb-2"><div class="f--shadow-c f--background-b f--radius-d u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-c</code><span class={T}>float-lg</span><span class={CAP}>Modals</span></div></div>
+        <div class="f--col-12 f--col-4@tablets u--mb-2"><div class="f--shadow-a f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-a</code><span class={T}>float-sm</span><span class={CAP}>Toasts, tooltips</span></div></div>
+        <div class="f--col-12 f--col-4@tablets u--mb-2"><div class="f--shadow-b f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-b</code><span class={T}>float-md</span><span class={CAP}>Menus</span></div></div>
+        <div class="f--col-12 f--col-4@tablets u--mb-2"><div class="f--shadow-c f--background-b f--radius-d u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-c</code><span class={T}>float-lg</span><span class={CAP}>Modals</span></div></div>
       </div>
     </div>
   )}
@@ -281,12 +283,36 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     </div>
   )}
 
+  {name === 'Registry' && (() => {
+    // one row per utility of the registry: its class, its values, its states and whether it has @breakpoint
+    const typeName = (t) => (typeof t === 'string' ? `{${t}}` : Array.isArray(t) ? t.join(' · ') : Object.keys(t).join(' · '))
+    const isUnion = (t) => Array.isArray(t) && t.some((x) => typeof x === 'object' || ['scale', 'percent', 'color', 'background', 'time', 'ease', 'animations'].includes(x))
+    const values = (e) => (e.steps ? `{scale}: ${e.steps.join(' · ')}` : isUnion(e.type) ? e.type.map(typeName).join(' · ') : typeName(e.type)) + (e.percent ? ` (${e.percent.map((n) => `${n}%`).join(' · ')})` : '')
+    const states = (s) => (Array.isArray(s) ? s : Object.keys(s ?? {}))
+    return (
+      <div class="c--table-a__wrapper">
+        <table class="c--table-a f--font-f">
+          <thead><tr><th scope="col">Class</th><th scope="col">Values</th><th scope="col">Variants</th></tr></thead>
+          <tbody>
+            {Object.entries(UTILITIES).map(([k, e]) => (
+              <tr>
+                <th scope="row"><code class={CODE}>{`${e.layer ?? 'u'}--${e.short ?? k}-`}</code></th>
+                <td><span class="u--display-block" style="max-width:15rem;white-space:normal">{values(e)}</span></td>
+                <td><span class="u--display-block" style="max-width:7rem;white-space:normal">{[...states(e.states).map((x) => `:${x}`), e.bp === false ? '' : '@bp'].filter(Boolean).join(' ') || '—'}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  })()}
+
   {name === 'States' && (
     <div class="f--row">
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--background-hover-a</code><span class="u--display-inline-block u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-colors u--background-hover-a u--color-hover-b" tabindex="0">hover me</span><span class={CAP}>Fill turns Noche on hover.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--outline-focus-a</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--outline-focus-a" type="button" style="align-self:flex-start">focus me (Tab)</button><span class={CAP}>2px ring for keyboard focus.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--transform-active-scale-95</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-transform u--transform-active-scale-95" type="button" style="align-self:flex-start">press me</button><span class={CAP}>Scales to 95% while pressed.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--opacity-disabled-50</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--opacity-disabled-50" type="button" disabled style="align-self:flex-start">disabled</button><span class={CAP}>Half opacity when disabled.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>f--background-a:hover</code><span class="u--display-inline-block u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-colors f--background-a:hover f--color-b:hover" tabindex="0">hover me</span><span class={CAP}>Fill turns Noche on hover.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--outline-a:focus-visible</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--outline-a:focus-visible" type="button" style="align-self:flex-start">focus me (Tab)</button><span class={CAP}>2px ring for keyboard focus.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--scale-95:active</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-transform u--scale-95:active" type="button" style="align-self:flex-start">press me</button><span class={CAP}>Scales to 95% while pressed.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--opacity-50:disabled</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--opacity-50:disabled" type="button" disabled style="align-self:flex-start">disabled</button><span class={CAP}>Half opacity when disabled.</span></div></div>
     </div>
   )}
 
@@ -297,8 +323,8 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           <span class={T}>Duration</span>
           {[['a', '0.1s'], ['b', '0.3s'], ['c', '0.6s']].map(([k, t]) => (
             <div class="u--display-flex u--align-items-center u--gap-2">
-              <code class={CODE} style="flex:0 0 8.5rem">u--duration-{k}</code>
-              <span class={`u--flex-1 u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a f--font-f u--transition-colors u--duration-${k} u--background-hover-a u--color-hover-b`} tabindex="0">hover</span>
+              <code class={CODE} style="flex:0 0 12rem">u--transition-duration-{k}</code>
+              <span class={`u--flex-1 u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a f--font-f u--transition-colors u--transition-duration-${k} f--background-a:hover f--color-b:hover`} tabindex="0">hover</span>
               <span class={CAP}>{t}</span>
             </div>
           ))}
@@ -321,17 +347,17 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {name === 'Anatomy' && (
     <div class="c--card-wrapper-a">
-      <div class={CHIPS} aria-label="u--p-tablets-4">
-        {[['u--', 'layer'], ['p', 'property: padding'], ['-tablets', 'breakpoint (optional)'], ['-4', 'value: 4 × 8px']].map(([b, i]) => <span class={WELL}><code class="f--font-d">{b}</code><span class={CAP}>{i}</span></span>)}
+      <div class={CHIPS} aria-label="f--background-c:hover@tablets">
+        {[['f--', 'layer'], ['background', 'property: its CSS name'], ['-c', 'value: a letter, a keyword or a number'], [':hover', 'state (optional)'], ['@tablets', 'breakpoint (optional), always last']].map(([b, i]) => <span class={WELL}><code class="f--font-d">{b}</code><span class={CAP}>{i}</span></span>)}
       </div>
-      <span class={CAP}>f-- classes work the same way, with a letter instead of a number: f--font-c, f--radius-c.</span>
+      <span class={CAP}>u-- classes work the same way: u--p-4@tablets is padding 4 × measure from 580px up.</span>
     </div>
   )}
 
   {name === 'Breakpoints' && (
     <div class="c--card-wrapper-a">
       {bps.map(([n, w]) => <div class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 5rem">{n}</code><span class="u--flex-1 u--min-width-0"><i class={BAR} style={`height:14px;width:${(w / 1700) * 100}%`}></i></span><span class={CAP} style="flex:0 0 3.5rem">{w}px</span></div>)}
-      <span class={CAP}>min-width, as in Punky: a class with a breakpoint applies from that width up, for example u--display-tablets-none hides from 580px.</span>
+      <span class={CAP}>min-width, as in Punky: a class with a breakpoint applies from that width up, for example u--display-none@tablets hides from 580px.</span>
     </div>
   )}
 
@@ -344,7 +370,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       ].map(([k, t, d, c, n, w]) => (
         <div class={COL3}>
           <div class={BOX}>
-            <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1"><span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-medium" style="width:28px;height:28px">{k}</span><span class={tag('d')}>{n}</span></div>
+            <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1"><span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{k}</span><span class={tag('d')}>{n}</span></div>
             <span class={T}>{t}</span>
             <span class={MUTE}>{d}</span>
             <code class={CODE} style="overflow-wrap:anywhere">{c}</code>
@@ -365,7 +391,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       ].map(([c, d], i) => (
         <li class={COL4}>
           <div class={BOX}>
-            <span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-medium" style="width:28px;height:28px">{i + 1}</span>
+            <span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{i + 1}</span>
             <code class={CODE} style="overflow-wrap:anywhere">{c}</code><span class={CAP}>{d}</span>
           </div>
         </li>
@@ -394,10 +420,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {name === 'SizeBars' && (
     <div class="c--card-wrapper-a">
-      {[['default CSS', 108, 'all classes'], ['two colors + 5 spacing steps', 77, 'same file, smaller config']].map(([l, kb]) => (
-        <div class="u--display-flex u--align-items-center u--gap-2"><span class="f--font-e" style="flex:0 0 11rem">{l}</span><i class={BAR} style={`height:14px;width:${(Number(kb) / 108) * 60}%`}></i><span class={CAP}>{kb} kB</span></div>
+      {[['default CSS', 318, 'all classes'], ['three colors + 5 steps of scale', 223, 'same file, smaller config']].map(([l, kb]) => (
+        <div class="u--display-flex u--align-items-center u--gap-2"><span class="f--font-e" style="flex:0 0 11rem">{l}</span><i class={BAR} style={`height:14px;width:${(Number(kb) / 318) * 60}%`}></i><span class={CAP}>{kb} kB</span></div>
       ))}
-      <span class={CAP}>Each spacing step alone adds 105 classes (15 per step × 7 with the breakpoints), so the spacing list is what changes the size most.</span>
+      <span class={CAP}>Each step of the scale adds about 150 classes (spacing, width and height, × 7 with the breakpoints), so the scale is what changes the size most.</span>
     </div>
   )}
 
@@ -411,7 +437,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     const shadow = (c, st = '') => <i class={`${c} f--background-b f--radius-b u--display-block`} style={`width:72px;height:72px;${st}`}></i>
     const stack = (rows, off) => <span class="u--display-block" style={`position:relative;width:${off * (rows.length - 1) + 72}px;height:${12 * (rows.length - 1) + 56}px`}>{rows.map((z, i) => <i class="u--display-block f--background-b u--border-a f--radius-a f--font-f u--p-1" style={`position:absolute;left:${i * off}px;top:${i * 12}px;width:72px;height:56px;z-index:${i + 1}`}>{z}</i>)}</span>
     const dots = (pos) => <span class="u--display-block u--border-a f--radius-b" style="position:relative;width:120px;height:80px">{pos.map(([t, l]) => <i class="f--background-a f--radius-round u--display-block" style={`position:absolute;top:${t};left:${l};width:12px;height:12px;transform:translate(-50%,-50%)`}></i>)}</span>
-    const times = (l) => <span class="u--display-flex u--flex-direction-column u--gap-1">{l.map(([k, t, w]) => <span class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 6rem">u--duration-{k}</code><i class={BAR} style={`height:12px;width:${w}%`}></i><span class={CAP}>{t}</span></span>)}</span>
+    const times = (l) => <span class="u--display-flex u--flex-direction-column u--gap-1">{l.map(([k, t, w]) => <span class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 12rem">u--transition-duration-{k}</code><i class={BAR} style={`height:12px;width:${w}%`}></i><span class={CAP}>{t}</span></span>)}</span>
     const tabs = <div class="c--tabs-a f--font-e"><div class="c--tabs-a__hd"><ul class="c--tabs-a__hd__list-group">{['Clients', 'Projects', 'Teammates'].map((t, i) => <li class="c--tabs-a__hd__list-group__list-item"><button class="c--tabs-a__hd__list-group__list-item__link" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{t}</button></li>)}</ul></div></div>
     const seg = <div class="c--segment-a f--font-e" role="group" aria-label="View">{['List', 'Grid', 'Board'].map((t, i) => <button class="c--segment-a__item" type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
     const side = <nav class="c--sidebar-a f--font-e" aria-label="Pages" style="max-width:15rem"><a class="c--sidebar-a__link" href="#" aria-current="page">Overview</a><a class="c--sidebar-a__link" href="#">Components</a><a class="c--sidebar-a__link" href="#">Changelog</a></nav>
@@ -419,21 +445,21 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     const form = <div class="c--group-a" style="max-width:20rem"><label class="c--label-a" for="terra-cfg-email">Email</label><div class="c--input-a c--input-a--error"><input class="c--input-a__item" id="terra-cfg-email" type="email" value="andres@" /></div><span class="c--error-a">Add the part after the @.</span></div>
     const table = <div class="c--table-a__wrapper"><table class="c--table-a"><thead><tr><th scope="col">Page</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">guides/deploy</th><td><span class="c--pill-e">published</span></td></tr><tr class="cfg-hov"><th scope="row">frontend/accessibility</th><td><span class="c--pill-c">waiting</span></td></tr></tbody></table></div>
     const menu = <div class="c--menu-a" role="menu" style="position:static;display:flex;max-width:14rem"><button class="c--menu-a__item" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--pencil" aria-hidden="true"></i>Edit</button><button class="c--menu-a__item" role="menuitem" style="background:#0f0f0f0f"><i class="c--icon-a c--icon-a--small c--icon-a--duplicate" aria-hidden="true"></i>Duplicate</button><button class="c--menu-a__item c--menu-a__item--danger" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--trash" aria-hidden="true"></i>Delete</button></div>
-    const modal = (wash, r) => <div class="f--radius-b u--p-3 u--display-flex u--justify-content-center" style={`background:rgb(15 15 15 / ${wash})`}><div class="f--background-b u--p-3 u--display-flex u--flex-direction-column u--gap-2" style={`border-radius:${r};max-width:16rem`}><span class="f--font-d u--font-medium">Delete this page?</span><span class="f--font-e u--opacity-70">It leaves the site right away.</span><span class="u--display-flex u--gap-1"><button class="c--btn-a c--btn-a--small" type="button">Delete</button><button class="c--btn-a c--btn-a--second c--btn-a--small" type="button">Cancel</button></span></div></div>
+    const modal = (wash, r) => <div class="f--radius-b u--p-3 u--display-flex u--justify-content-center" style={`background:rgb(15 15 15 / ${wash})`}><div class="f--background-b u--p-3 u--display-flex u--flex-direction-column u--gap-2" style={`border-radius:${r};max-width:16rem`}><span class="f--font-d u--font-weight-500">Delete this page?</span><span class="f--font-e u--opacity-70">It leaves the site right away.</span><span class="u--display-flex u--gap-1"><button class="c--btn-a c--btn-a--small" type="button">Delete</button><button class="c--btn-a c--btn-a--second c--btn-a--small" type="button">Cancel</button></span></div></div>
     const tip = (r, d) => <span class={flex}><span class="f--background-a f--color-b f--font-f u--p-1" style={`border-radius:${r};padding-inline:12px`}>Copy the link</span><span class={CAP}>shows after {d}</span></span>
     const avatars = <span class={flex}><span class="c--avatar-a">AL</span><span class="c--avatar-a c--avatar-a--small">AL</span></span>
     const links = <span class="f--font-d"><a class="c--link-a" href="#">hello@terrahq.com</a></span>
     const code = <p class="f--font-e">Write the base <code class="c--code-a">c--btn-a</code> first, then one look.</p>
     const pills = <span class={flex}><button class="c--pill-a" type="button">at rest</button><button class="c--pill-a" type="button" aria-pressed="true">selected</button><span class="c--pill-a">does nothing</span></span>
-    const cards = <span class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--gap-2">{[['', 'c--card-wrapper-a'], ['--second', 'c--card-wrapper-a c--card-wrapper-a--second'], ['--third', 'c--card-wrapper-a c--card-wrapper-a--third']].map(([l, c]) => <a class={c} href="#" style="width:9rem"><span class="f--font-e u--font-medium">{l || 'card'}</span></a>)}</span>
+    const cards = <span class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--gap-2">{[['', 'c--card-wrapper-a'], ['--second', 'c--card-wrapper-a c--card-wrapper-a--second'], ['--third', 'c--card-wrapper-a c--card-wrapper-a--third']].map(([l, c]) => <a class={c} href="#" style="width:9rem"><span class="f--font-e u--font-weight-500">{l || 'card'}</span></a>)}</span>
     const W = (cls, el) => <div class={cls}>{el}</div>
 
     const V = {
-      sizes: { cfg: 'sizes: [4, 6]', d: sizes([2, 3, 4, 5, 6, 8, 10, 12]), y: sizes([4, 6]) },
+      sizes: { cfg: 'scale: [0, 2, 4, 6]', d: sizes([1, 2, 3, 4, 5, 6, 8, 10]), y: sizes([2, 4, 6]) },
       shadows: { cfg: "shadows: { a: '0 2px 8px rgb(0 0 0 / .1)' }", d: <span class="u--display-flex u--flex-wrap-wrap u--gap-3 u--p-2">{['a', 'b', 'c'].map((l) => <span class={col}>{shadow(`f--shadow-${l}`)}<code class={CODE}>f--shadow-{l}</code></span>)}</span>, y: <span class="u--p-2">{shadow('', 'box-shadow:0 2px 8px rgb(0 0 0 / .1)')}</span> },
-      opacity: { cfg: 'opacity: { 90: 0.9, 40: 0.4 }', d: <span class={flex}>{[100, 85, 70, 50].map((n) => <span class={col}><i class={`${BAR} u--opacity-${n}`} style="width:56px;height:56px"></i><code class={CODE}>u--opacity-{n}</code></span>)}</span>, y: <span class={flex}>{[0.9, 0.4].map((n) => <i class={BAR} style={`width:56px;height:56px;opacity:${n}`}></i>)}</span> },
-      zindex: { cfg: 'zIndex: [5, 50]', d: <span class={flex}>{stack([0, 10, 20, 40], 32)}<span class={CAP}>a higher number sits on top</span></span>, y: stack([5, 50], 40) },
-      offsets: { cfg: "offsets: { 0: '0', 50: '50%' }", d: <span class={flex}>{dots([['0', '0'], ['100%', '100%']])}<span class={CAP}><code class={CODE}>u--top-0</code> <code class={CODE}>u--left-100</code></span></span>, y: <span class={flex}>{dots([['0', '0'], ['50%', '50%']])}<span class={CAP}><code class={CODE}>u--top-50</code> <code class={CODE}>u--left-50</code></span></span> },
+      opacity: { cfg: 'utilities: { opacity: { type: { 90: 0.9, 40: 0.4 } } }', d: <span class={flex}>{[100, 85, 70, 50].map((n) => <span class={col}><i class={`${BAR} u--opacity-${n}`} style="width:56px;height:56px"></i><code class={CODE}>u--opacity-{n}</code></span>)}</span>, y: <span class={flex}>{[0.9, 0.4].map((n) => <i class={BAR} style={`width:56px;height:56px;opacity:${n}`}></i>)}</span> },
+      zindex: { cfg: "utilities: { 'z-index': { type: [5, 50] } }", d: <span class={flex}>{stack([0, 10, 20, 40], 32)}<span class={CAP}>a higher number sits on top</span></span>, y: stack([5, 50], 40) },
+      offsets: { cfg: 'utilities: { top: { percent: [50] }, left: { percent: [50] } }', d: <span class={flex}>{dots([['0', '0'], ['100%', '100%']])}<span class={CAP}><code class={CODE}>u--top-0</code> <code class={CODE}>u--left-100%</code></span></span>, y: <span class={flex}>{dots([['0', '0'], ['50%', '50%']])}<span class={CAP}><code class={CODE}>u--top-50%</code> <code class={CODE}>u--left-50%</code></span></span> },
       time: { cfg: "time: { a: '150ms' }", d: times([['a', '0.1s', 10], ['b', '0.3s', 30], ['c', '0.6s', 60]]), y: times([['a', '0.15s', 15]]) },
       buttons: { cfg: "buttons: { hoverRadius: '4px', primaryHover: '#333', radius: 'c' }", d: <span class={flex}><button class="c--btn-a" type="button">at rest</button><button class="c--btn-a" type="button" style="border-radius:8px">on hover</button><button class="c--btn-a c--btn-a--second" type="button">at rest</button><button class="c--btn-a c--btn-a--second" type="button" style="border-radius:8px">on hover</button></span>, y: <span class={flex}><button class="c--btn-a" type="button" style="border-radius:16px">at rest</button><button class="c--btn-a" type="button" style="border-radius:4px;background:#333">on hover</button></span> },
       alerts: { cfg: 'alerts: { wash: 0.15 }', d: <span class="u--display-flex u--flex-direction-column u--gap-1">{['a', 'b', 'c', 'd'].map((l) => <div class={`c--alert-${l}`}>c--alert-{l}</div>)}</span>, y: <span class="u--display-flex u--flex-direction-column u--gap-1">{['#3d9dd8', '#189b5c', '#ffb41d', '#f96e43'].map((c, i) => <div class={`c--alert-${'abcd'[i]}`} style={`background:color-mix(in srgb, ${c} 15%, transparent)`}>c--alert-{'abcd'[i]}</div>)}</span> },
@@ -482,19 +508,20 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           {[
             { k: 'colors', d: 'replaces the palette', cfg: "{ a, b, j: '#ff00aa' }", kind: 'sw' },
             { k: 'backgrounds', d: 'replaces which colors get a background class', cfg: "['a', 'b', 'j']", kind: 'bg' },
-            { k: 'spacing', d: 'replaces the steps (each × 8px)', cfg: '[0, 1, 2, 4, 8]', kind: 'sp' },
+            { k: 'measure', d: 'one step of the scale', cfg: "'0.25rem'", kind: 'txt', dflt: "'0.5rem'" },
+            { k: 'scale', d: 'replaces the steps of spacing, width and height (each × measure)', cfg: '[0, 1, 2, 4, 8]', kind: 'sp' },
+            { k: 'breakpoints', d: 'moves @tablets … @wide', cfg: "{ tablets: '600px' }", kind: 'txt', dflt: "tablets 580px · tabletm 810px · tabletl 1024px · laptop 1300px · desktop 1570px · wide 1700px" },
+            { k: 'controls', d: 'the height of button, field and segment (× measure)', cfg: '{ medium: 6 }', kind: 'txt', dflt: 'small 4 · medium 5 · large 6' },
             { k: 'font', d: 'replaces the font family', cfg: "\"'Inter', system-ui, sans-serif\"", kind: 'ft' },
             { k: 'radius', d: 'replaces the corner sizes', cfg: "{ a: '4px', full: '999px' }", kind: 'rd' },
-            { k: 'minWidth', d: 'replaces the u--min-width steps (each × 8px)', cfg: '[10, 30]', kind: 'chips', dflt: ['10', '20', '30', '40'], yours: ['10', '30'] },
-            { k: 'sizes', d: 'replaces the u--height and u--width steps (each × 8px)', kind: 'v', v: 'sizes' },
+            { k: 'utilities', d: 'changes, adds or removes a utility', cfg: "{ 'min-width': { steps: [10, 30] } }", kind: 'chips', dflt: ['u--min-width-10', '-20', '-30', '-40'], yours: ['u--min-width-10', '-30'] },
             { k: 'shadows', d: 'replaces the f--shadow sizes', kind: 'v', v: 'shadows' },
-            { k: 'opacity', d: 'replaces the u--opacity steps', kind: 'v', v: 'opacity' },
-            { k: 'zIndex', d: 'replaces the u--z-index levels', kind: 'v', v: 'zindex' },
-            { k: 'offsets', d: 'replaces the top, right, bottom and left steps', kind: 'v', v: 'offsets' },
+            { k: 'animations', d: 'adds, changes or removes u--animation-*', cfg: '{ wiggle: { … }, shake: false }', kind: 'chips', dflt: ['fade-in', 'fade-up', 'spin', 'pulse', 'scale-in', 'slide-left', 'shake', 'shimmer'], yours: ['fade-in', 'fade-up', 'spin', 'pulse', 'scale-in', 'slide-left', 'shimmer', 'wiggle'] },
+            { k: 'content', d: 'where npx terra-ds check looks for classes that do not exist', cfg: "['src/**/*.astro']", kind: 'txt', dflt: 'none: give a glob to terra-ds check' },
             { k: 'time', d: 'replaces the three durations', kind: 'v', v: 'time' },
             { k: 'output', d: 'where the CSS is written', cfg: "'src/styles/terra.css'", kind: 'out' },
           ].map((o) => (
-            <div class="f--col-12 f--col-laptop-6 u--mb-2">
+            <div class="f--col-12 f--col-6@laptop u--mb-2">
               <div class={BOX}>
                 <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1"><code class={CODE}>{o.k}</code><span class={tag()}>{o.d}</span></div>
                 {o.kind === 'v' ? pair(o.v) : (
@@ -507,6 +534,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
                       {o.kind === 'rd' && <span class={CHIPS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
                       {o.kind === 'chips' && <span class={CHIPS}>{o.dflt.map((c) => <code class={CODE}>{c}</code>)}</span>}
                       {o.kind === 'out' && <code class={CODE}>terra.css</code>}
+                      {o.kind === 'txt' && <code class={CODE}>{o.dflt}</code>}
                     </div>
                     <div class="u--p-2 u--border-a f--background-b f--radius-b u--display-flex u--flex-direction-column u--gap-1"><span class={CAP}>yours · <code class={CODE}>{o.cfg}</code></span>
                       {o.kind === 'sw' && <span class={CHIPS}>{['#0f0f0f', '#ffffff', '#ff00aa'].map((c) => <i class={SW} style={`width:22px;height:22px;background:${c}`}></i>)}</span>}
@@ -516,6 +544,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
                       {o.kind === 'rd' && <span class={CHIPS}>{['4px', '999px'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
                       {o.kind === 'chips' && <span class={CHIPS}>{o.yours.map((c) => <code class={CODE}>{c}</code>)}</span>}
                       {o.kind === 'out' && <code class={CODE}>src/styles/terra.css</code>}
+                      {o.kind === 'txt' && <code class={CODE}>{o.cfg}</code>}
                     </div>
                   </>
                 )}
@@ -546,11 +575,11 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           <span class="f--font-c u--mt-2">{sec}</span>
           <div class="f--row">
             {CLASS_GROUPS.filter((g) => g.section === sec).map((g) => (
-              <div class="f--col-12 f--col-tablets-6 u--mb-2" data-group>
-                <div class="c--card-wrapper-a u--height-100">
+              <div class="f--col-12 f--col-6@tablets u--mb-2" data-group>
+                <div class="c--card-wrapper-a u--height-100%">
                   <div class="u--display-flex u--justify-content-space-between u--align-items-baseline u--gap-1"><span class={T}>{g.title}</span><span class={CAP}>{g.classes.length} classes</span></div>
                   {g.note && <span class={MUTE}>{g.note}</span>}
-                  {g.visual === 'cols' && <span class="u--display-flex u--gap-1 u--width-100">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i < 6 ? '' : 'u--opacity-50'}`} style="height:20px"></i>)}</span>}
+                  {g.visual === 'cols' && <span class="u--display-flex u--gap-1 u--width-100%">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i < 6 ? '' : 'u--opacity-50'}`} style="height:20px"></i>)}</span>}
                   {g.visual === 'type' && <span class={WELL}><span class="u--display-flex u--align-items-end u--gap-2">{[34, 26, 20, 16, 12].map((px) => <span style={`font-size:${px}px;line-height:1`}>Aa</span>)}</span></span>}
                   {g.visual === 'radius' && <span class={CHIPS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
                   {g.visual === 'ar' && <span class="u--display-flex u--align-items-end u--gap-1">{[[16, 9], [4, 3], [3, 2], [1, 1], [3, 4], [1, 3]].map(([w, h]) => <i class="u--border-a f--radius-a" style={`aspect-ratio:${w}/${h};height:${Math.min(40, 40 * (h / w) * 1.2)}px`}></i>)}</span>}

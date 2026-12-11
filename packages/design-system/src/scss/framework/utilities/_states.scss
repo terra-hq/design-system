@@ -7,7 +7,8 @@
 .u--background-hover-row {
     @media (hover: hover) {
         &:hover {
-            background-color: rgba(map.get($color-options, $table-hover), $table-hover-wash);
+            // a letter the palette lacks falls back to a, like pick() in the components
+            background-color: rgba(map.get($color-options, if(map.has-key($color-options, $table-hover), $table-hover, a)), $table-hover-wash);
         }
     }
 }
