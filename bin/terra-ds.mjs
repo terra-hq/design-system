@@ -43,8 +43,8 @@ if (cfg.backgrounds) vars.push(`$colorbg-keys: ${list(cfg.backgrounds)}`)
 if (cfg.font) vars.push(`$type-a: (${cfg.font})`)
 if (cfg.radius) vars.push(`$radius-options: ${map(cfg.radius)}`)
 if (cfg.spacing) {
-  const bad = cfg.spacing.filter(n => !Number.isInteger(n) || n < 0)
-  if (bad.length) { console.error(`spacing steps must be whole numbers, 0 or higher (got ${bad.join(', ')}). Each step is that number x 8px.`); process.exit(1) }
+  const bad = cfg.spacing.filter(n => !(Number.isInteger(n) && n >= 0) && n !== 0.5)
+  if (bad.length) { console.error(`spacing steps must be whole numbers, 0 or higher, or the half step 0.5 (got ${bad.join(', ')}). Each step is that number x 8px; 0.5 is 4px and its class ends in 05.`); process.exit(1) }
 }
 if (cfg.spacing) vars.push(`$space-values: ${list(cfg.spacing)}`)
 if (cfg.sizes) {
