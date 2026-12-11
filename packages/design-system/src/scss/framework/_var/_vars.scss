@@ -181,12 +181,12 @@ $g-container-width-mobile: 95%;
 
 // * breakpoints (the same names and widths as Punky)
 $all: 0;
-$tablets: 580px;
-$tabletm: 810px;
-$tabletl: 1024px;
-$laptop: 1300px;
-$desktop: 1570px;
-$wide: 1700px;
+$tablets: 580px !default;
+$tabletm: 810px !default;
+$tabletl: 1024px !default;
+$laptop: 1300px !default;
+$desktop: 1570px !default;
+$wide: 1700px !default;
 
 $breakpoints-grid: (
     all: $all,
@@ -203,7 +203,7 @@ $breakpoints-grid: (
 */
 
 // * Measure
-$measure: 0.5rem; /* 0.5rem = 8px */
+$measure: 0.5rem !default; /* 0.5rem = 8px */
 
 // * border
 $border-radius-a: $measure;

@@ -7,7 +7,7 @@
 export const STATES = ['hover', 'group-hover', 'focus-visible', 'active', 'disabled']
 export const BREAKPOINTS = ['tablets', 'tabletm', 'tabletl', 'laptop', 'desktop', 'wide']
 /** The types of value that read a token: the class takes the key of the token (u--p-4, f--color-e, u--transition-duration-b). */
-export const TYPES = ['scale', 'color', 'background', 'percent', 'time', 'ease']
+export const TYPES = ['scale', 'color', 'background', 'percent', 'time', 'ease', 'animations']
 
 const COLOR_STATES = { hover: { bp: true }, 'group-hover': {} } // the hover of a colour also exists per breakpoint, as in 0.x
 const ALIGN = ['baseline', 'stretch', 'center', 'flex-start', 'flex-end']
@@ -70,6 +70,21 @@ export const UTILITIES = {
   'white-space': { type: ['nowrap', 'normal'] },
   'font-variant-numeric': { type: ['tabular-nums', 'normal'] },
   'overflow-wrap': { type: ['anywhere', 'normal'] },
+  animation: { type: 'animations' }, // the classes of ANIMATIONS: u--animation-fade-up, u--animation-fade-up@tabletm
+}
+
+/** The animations: u--animation-{name} plays @keyframes u-{name}. duration is a key of `time` or a CSS time, ease a key of `ease`
+ * or a CSS curve. All of them stop with prefers-reduced-motion. A project adds or replaces them with `animations` in terra.config.js. */
+export const ANIMATIONS = {
+  'fade-in': { keyframes: { from: { opacity: 0 }, to: { opacity: 1 } }, duration: 'b', ease: 'entrance-a', fill: 'both' },
+  'fade-up': { keyframes: { from: { opacity: 0, transform: 'translateY(1rem)' }, to: { opacity: 1, transform: 'none' } }, duration: 'b', ease: 'entrance-a', fill: 'both' },
+  spin: { keyframes: { to: { transform: 'rotate(360deg)' } }, duration: '1s', ease: 'linear', iterations: 'infinite' },
+  pulse: { keyframes: { '50%': { opacity: 0.5 } }, duration: '2s', ease: 'standard-a', iterations: 'infinite' },
+  'scale-in': { keyframes: { from: { opacity: 0, transform: 'scale(0.92)' }, to: { opacity: 1, transform: 'none' } }, duration: 'b', ease: 'entrance-a', fill: 'both' },
+  'slide-left': { keyframes: { from: { opacity: 0, transform: 'translateX(-1.5rem)' }, to: { opacity: 1, transform: 'none' } }, duration: 'b', ease: 'entrance-a', fill: 'both' },
+  shake: { keyframes: { '0%, 100%': { transform: 'none' }, '20%': { transform: 'translateX(-6px)' }, '40%': { transform: 'translateX(6px)' }, '60%': { transform: 'translateX(-4px)' }, '80%': { transform: 'translateX(4px)' } }, duration: '0.4s', ease: 'standard-a', fill: 'both' },
+  // its band (the background) is written by hand in utilities/_motion.scss
+  shimmer: { keyframes: { from: { 'background-position': '200% 0' }, to: { 'background-position': '-200% 0' } }, duration: '1.6s', ease: 'linear', iterations: 'infinite' },
 }
 
 const LAYER = (key, utilities = UTILITIES) => utilities[key]?.layer ?? 'u'
@@ -121,3 +136,6 @@ export function toSass(utilities, defaults = { bp: true }) {
   })
   return `$utilities: (\n${lines.join('\n')}\n) !default;`
 }
+
+/** The animations as the Sass map the engine reads. */
+export const animationsToSass = (animations) => `$animations: ${sass(animations)} !default;`

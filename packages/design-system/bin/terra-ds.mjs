@@ -2,9 +2,11 @@
 // Usage: npx terra-ds build [terra.config.js]   -> writes the CSS to config.output
 //        npx terra-ds migrate "<glob>"         -> renames the 0.x classes of those files to the 1.0 grammar
 import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as sass from 'sass'
+import { ANIMATIONS, BREAKPOINTS, STATES, UTILITIES, animationsToSass, mergeUtilities, toSass } from '../src/registry.mjs'
+import { CSS_PROPERTIES } from '../src/css-properties.mjs'
 
 const scssRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../src/scss')
 const [cmd, file = 'terra.config.js'] = process.argv.slice(2)
@@ -32,7 +34,19 @@ const cfg = (await import(pathToFileURL(path))).default
 // A value of a component option may name the table it points to: ink: 'colors.a', radius: 'radius.c'. The prefix is dropped before
 // the options are checked, so 'a' and 'colors.a' mean the same. Only a prefix that does not fit the option is refused.
 const TABLES = ['colors', 'radius', 'shadows', 'time', 'ease']
-const NOT_COMPONENTS = new Set([...TABLES, 'backgrounds', 'font', 'spacing', 'sizes', 'opacity', 'zIndex', 'offsets', 'output'])
+const NOT_COMPONENTS = new Set([...TABLES, 'backgrounds', 'font', 'output', 'measure', 'scale', 'breakpoints', 'utilities', 'animations', 'controls', 'scss', 'content'])
+
+// The 0.x keys of the utilities: 1.0 has one scale and the `utilities` block. Refused with where each one moved.
+const MOVED = {
+  spacing: "scale: [0, 0.5, 1, …] (the steps of every spacing, width and height class)",
+  sizes: "scale (width and height use the whole scale; to limit them, utilities: { width: { steps: [...] } })",
+  minWidth: "utilities: { 'min-width': { steps: [...] } }",
+  maxWidth: "utilities: { 'max-width': { steps: [...] } }",
+  opacity: "utilities: { opacity: { type: { 70: 0.7 } } }",
+  zIndex: "utilities: { 'z-index': { type: [0, 10, 20] } }",
+  offsets: "utilities: { top: { percent: [50, 100] } } (and right, bottom, left)",
+}
+for (const [k, to] of Object.entries(MOVED)) if (k in cfg) { console.error(`"${k}" moved in 1.0: write it as ${to}.`); process.exit(1) }
 const unprefix = (where, k, v) => {
   if (typeof v !== 'string') return v
   const m = /^([a-zA-Z]+)\.([a-z0-9-]+)$/.exec(v)
@@ -58,33 +72,8 @@ if (cfg.colors) {
 if (cfg.backgrounds) vars.push(`$colorbg-keys: ${list(cfg.backgrounds)}`)
 if (cfg.font) vars.push(`$type-a: (${cfg.font})`)
 if (cfg.radius) vars.push(`$radius-options: ${map(cfg.radius)}`)
-if (cfg.spacing) {
-  const bad = cfg.spacing.filter(n => !(Number.isInteger(n) && n >= 0) && n !== 0.5)
-  if (bad.length) { console.error(`spacing steps must be whole numbers, 0 or higher, or the half step 0.5 (got ${bad.join(', ')}). Each step is that number x 8px; 0.5 is 4px and its class ends in 05.`); process.exit(1) }
-}
-if (cfg.spacing) vars.push(`$space-values: ${list(cfg.spacing)}`)
-if (cfg.sizes) {
-  const bad = cfg.sizes.filter(n => !Number.isInteger(n) || n < 1 || [25, 50, 75, 100].includes(n))
-  if (bad.length) { console.error(`sizes steps must be whole numbers, 1 or higher, and not 25, 50, 75 or 100 (those are the percentage classes). Got ${bad.join(', ')}. Each step is that number x 8px.`); process.exit(1) }
-  vars.push(`$size-steps: ${list(cfg.sizes)}`)
-}
 const fail = m => { console.error(m); process.exit(1) }
 if (cfg.shadows) vars.push(`$shadow-options: (${Object.entries(cfg.shadows).map(([k, v]) => `${k}: (${v})`).join(', ')})`)
-if (cfg.opacity) {
-  const bad = Object.entries(cfg.opacity).filter(([k, v]) => !/^\d+$/.test(k) || typeof v !== 'number' || v < 0 || v > 1)
-  if (bad.length) fail(`opacity must map whole numbers (the class) to a value from 0 to 1, for example { 70: 0.7 }. Check: ${bad.map(([k]) => k).join(', ')}`)
-  vars.push(`$opacity-values: ${map(cfg.opacity)}`)
-}
-if (cfg.zIndex) {
-  const bad = cfg.zIndex.filter(n => !Number.isInteger(n) || n < 0)
-  if (bad.length) fail(`zIndex steps must be whole numbers, 0 or higher (got ${bad.join(', ')}).`)
-  vars.push(`$z-index-values: ${list(cfg.zIndex)}`)
-}
-if (cfg.offsets) {
-  const bad = Object.keys(cfg.offsets).filter(k => !/^\d+$/.test(k))
-  if (bad.length) fail(`offsets must map whole numbers (the class) to a CSS length, for example { 0: '0', 100: '100%' }. Check: ${bad.join(', ')}`)
-  vars.push(`$offset-values: ${map(cfg.offsets)}`)
-}
 if (cfg.buttons) {
   // the colours of the hover are CSS values written out; the new ones are letters of the palette (and a key of radius)
   const keys = { hoverRadius: 'btn-hover-radius', primaryHover: 'btn-primary-hover-bg', secondRest: 'btn-second-bg', secondBorder: 'btn-second-border', secondHover: 'btn-second-hover-bg', secondHoverText: 'btn-second-hover-text', ink: 'buttons-ink', paper: 'buttons-paper', radius: 'buttons-radius', danger: 'buttons-danger', warning: 'buttons-warning', info: 'buttons-info', success: 'buttons-success' }
@@ -280,15 +269,56 @@ if (cfg.ease) {
   if (bad.length) fail(`ease takes the keys ${ok.join(', ')}. Check: ${bad.join(', ')}`)
   for (const [k, v] of Object.entries(cfg.ease)) vars.push(`$ease-${k}: ${v}`)
 }
-if (cfg.minWidth) {
-  const bad = cfg.minWidth.filter(n => !Number.isInteger(n) || n < 1)
-  if (bad.length) { console.error(`minWidth steps must be whole numbers, 1 or higher (got ${bad.join(', ')}). Each step is that number x 8px.`); process.exit(1) }
-  vars.push(`$min-width-steps: ${list(cfg.minWidth)}`)
+// 1.0: the measure, the scale, the breakpoints, the utilities and the animations
+if (cfg.measure !== undefined) {
+  if (typeof cfg.measure !== 'string' || !/^\d*\.?\d+(rem|px|em)$/.test(cfg.measure)) fail(`measure is a length such as '0.5rem' (one step of the scale). Got ${JSON.stringify(cfg.measure)}`)
+  vars.push(`$measure: ${cfg.measure}`)
 }
-if (cfg.maxWidth) {
-  const bad = cfg.maxWidth.filter(n => !Number.isInteger(n) || n < 1)
-  if (bad.length) { console.error(`maxWidth steps must be whole numbers, 1 or higher (got ${bad.join(', ')}). Each step is that number x 8px.`); process.exit(1) }
-  vars.push(`$max-width-steps: ${list(cfg.maxWidth)}`)
+if (cfg.scale !== undefined) {
+  if (!Array.isArray(cfg.scale) || !cfg.scale.length || cfg.scale.some(n => typeof n !== 'number' || n < 0)) fail(`scale is a list of numbers, 0 or higher, for example [0, 0.5, 1, 2, 4]: each one is that many x measure. Got ${JSON.stringify(cfg.scale)}`)
+  vars.push(`$scale: ${list(cfg.scale)}`)
+}
+if (cfg.breakpoints !== undefined) {
+  for (const [k, v] of Object.entries(cfg.breakpoints)) {
+    if (!BREAKPOINTS.includes(k)) fail(`breakpoints takes ${BREAKPOINTS.join(', ')}. Got ${k}`)
+    if (!/^\d+(px|em|rem)$/.test(v)) fail(`breakpoints.${k} is a width such as '580px'. Got ${JSON.stringify(v)}`)
+    vars.push(`$${k}: ${v}`)
+  }
+}
+const sassValue = s => s.slice(s.indexOf('(')).replace(/ !default;$/, '')
+if (cfg.utilities !== undefined) {
+  for (const [k, e] of Object.entries(cfg.utilities)) {
+    if (e === false) continue
+    if (!e || typeof e !== 'object') fail(`utilities.${k} is an entry such as { type: ['nowrap', 'normal'] } or false. Got ${JSON.stringify(e)}`)
+    if (!(k in UTILITIES) && !e.props && !CSS_PROPERTIES.has(k)) fail(`utilities.${k}: "${k}" is not a CSS property. Write its CSS name (letter-spacing, accent-color…), or give props: [...]`)
+    if (!(k in UTILITIES) && !e.type) fail(`utilities.${k} needs a type: 'scale', 'color', 'percent', a list of keywords or a map name → value`)
+    const st = Array.isArray(e.states) ? e.states : Object.keys(e.states ?? {})
+    for (const s of st) if (!STATES.includes(s)) fail(`utilities.${k}.states: "${s}" is not a state. The states are ${STATES.join(', ')}`)
+    for (const n of e.steps ?? []) if (typeof n !== 'number') fail(`utilities.${k}.steps are numbers of the scale. Got ${JSON.stringify(n)}`)
+  }
+  vars.push(`$utilities: ${sassValue(toSass(mergeUtilities(UTILITIES, cfg.utilities)))}`)
+}
+if (cfg.animations !== undefined) {
+  const all = { ...ANIMATIONS }
+  for (const [k, a] of Object.entries(cfg.animations)) {
+    if (a === false) { delete all[k]; continue }
+    if (!/^[a-z][a-z0-9-]*$/.test(k)) fail(`animations: "${k}" must be a name in lowercase with dashes, such as 'fade-up'`)
+    if (!a || typeof a.keyframes !== 'object' || !a.duration || !a.ease) fail(`animations.${k} needs keyframes, duration (a key of time or '0.4s') and ease (a key of ease or 'linear')`)
+    all[k] = a
+  }
+  vars.push(`$animations: ${sassValue(animationsToSass(all))}`)
+}
+if (cfg.content !== undefined && (!Array.isArray(cfg.content) || cfg.content.some(g => typeof g !== 'string'))) fail(`content is a list of globs, for example ['src/**/*.{html,astro,vue}']`)
+
+// scss: a file the project's own Sass uses (@use "terra" as *), so its components can @extend the classes of this build.
+// It forwards the Sass of the package with the variables of this config; the project's Sass needs the @scss alias of the package.
+if (cfg.scss) {
+  const target = resolve(process.cwd(), cfg.scss)
+  const rel = relative(dirname(target), resolve(scssRoot, 'index')).split(sep).join('/')
+  mkdirSync(dirname(target), { recursive: true })
+  writeFileSync(target, `// Generated by terra-ds build from ${file}. Do not edit: change the config and build again.\n// Your Sass needs the alias @scss → node_modules/@terrahq/design-system/src/scss (resolve.alias in Vite).\n@forward "${rel}"${vars.length ? ` with (${vars.join(', ')})` : ''};\n`)
+  console.log(`terra-ds: ${target}`)
+  if (!cfg.output) process.exit(0)
 }
 
 const { css } = sass.compileString(

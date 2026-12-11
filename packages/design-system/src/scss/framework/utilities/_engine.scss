@@ -3,6 +3,7 @@
 @use "sass:meta";
 @use "sass:string";
 @use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/_var/_registry.scss" as *;
 
 // The engine of the utilities. `@include utilities($utilities)` writes every class of the registry
 // (src/registry.mjs → _var/_registry.scss): capa--propiedad-valor[:estado][@breakpoint].
@@ -40,6 +41,8 @@ $states: (hover, group-hover, focus-visible, active, disabled);
         @each $k, $v in $time-options { $out: map.set($out, "#{$k}", $v); }
     } @else if $kind == "ease" {
         @each $k, $v in $ease-options { $out: map.set($out, "#{$k}", $v); }
+    } @else if $kind == "animations" {
+        @each $name, $a in $animations { $out: map.set($out, "#{$name}", animation-value($name, $a)); }
     } @else if $kind == "keywords" {
         @each $v in map.get($src, "list") { $out: map.set($out, "#{$v}", string.unquote("#{$v}")); }
     } @else if $kind == "map" {
@@ -47,6 +50,34 @@ $states: (hover, group-hover, focus-visible, active, disabled);
     }
     @return $out;
 }
+// A key of time / ease, or a CSS value written out ('1s', 'linear').
+@function token($map, $v) { @return if(map.has-key($map, "#{$v}"), map.get($map, "#{$v}"), string.unquote("#{$v}")); }
+// The animation shorthand of u--animation-{name}: u-{name} duration ease [iterations] [fill].
+@function animation-value($name, $a) {
+    $v: string.unquote("u-#{$name}") token($time-options, map.get($a, "duration")) token($ease-options, map.get($a, "ease"));
+    @if map.get($a, "iterations") { $v: list.append($v, string.unquote("#{map.get($a, 'iterations')}")); }
+    @if map.get($a, "fill") { $v: list.append($v, string.unquote("#{map.get($a, 'fill')}")); }
+    @return $v;
+}
+
+// The @keyframes of every animation, and prefers-reduced-motion after the classes so it wins: one rule for the classes without
+// a variant (as 0.x wrote it) and one for every variant (u--animation-fade-up@tabletm, u--animation-shake:hover).
+@mixin animation-extras($animations) {
+    @each $name, $a in $animations {
+        @keyframes u-#{$name} {
+            @each $step, $decls in map.get($a, "keyframes") {
+                #{$step} { @each $p, $v in $decls { #{$p}: if(meta.type-of($v) == string, string.unquote($v), $v); } }
+            }
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        $sel: ();
+        @each $name, $a in $animations { $sel: list.append($sel, string.unquote(".u--animation-#{$name}"), comma); }
+        #{$sel} { animation: none; }
+        [class*="u--animation-"] { animation: none; }
+    }
+}
+
 @function entry-values($entry) {
     $out: ();
     @each $src in map.get($entry, "sources") { $out: map.merge($out, source-values($src)); }

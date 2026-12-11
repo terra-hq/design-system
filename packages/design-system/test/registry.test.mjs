@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { UTILITIES, STATES, className, mergeUtilities, toSass } from '../src/registry.mjs'
+import { ANIMATIONS, UTILITIES, STATES, animationsToSass, className, mergeUtilities, toSass } from '../src/registry.mjs'
 
 test('class names follow capa--propiedad-valor[:estado][@breakpoint]', () => {
   assert.equal(className('padding', 0.5, null, 'tablets'), 'u--p-0.5@tablets')
@@ -39,5 +39,6 @@ test('the default registry has every family of 0.32.0, in the order of _utilitie
 
 test('the committed _registry.scss is the one toSass writes', () => {
   const file = readFileSync(new URL('../src/scss/framework/_var/_registry.scss', import.meta.url), 'utf8')
-  assert.ok(file.endsWith(toSass(UTILITIES) + '\n'))
+  assert.ok(file.includes(toSass(UTILITIES) + '\n'))
+  assert.ok(file.endsWith(animationsToSass(ANIMATIONS) + '\n'))
 })
