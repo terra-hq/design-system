@@ -32,12 +32,12 @@ Every example is editable: change a class in the code and the preview follows.
 {{ds:Spacing}}
 
 ```html tiles
-u--p-0.5 :: <div class="u--p-0.5 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">4px, the half step</span>
-u--p-1 :: <div class="u--p-1 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">8px</span>
-u--p-2 :: <div class="u--p-2 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">16px</span>
-u--p-4 :: <div class="u--p-4 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">32px</span>
-u--px-4 :: <div class="u--px-4 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">sides 32px</span>
-u--py-4 :: <div class="u--py-4 f--background-c" style="display:inline-block"><b class="bx"></b></div> <span style="font-size:12px">top and bottom 32px</span>
+u--p-0.5 :: <div class="u--p-0.5 f--background-c" style="display:inline-block"><b style="display:inline-block;width:22px;height:22px;border-radius:4px;background:#0f0f0f;vertical-align:top"></b></div> <span style="font-size:12px">4px, the half step</span>
+u--p-1 :: <div class="u--p-1 f--background-c" style="display:inline-block"><b style="display:inline-block;width:22px;height:22px;border-radius:4px;background:#0f0f0f;vertical-align:top"></b></div> <span style="font-size:12px">8px</span>
+u--p-2 :: <div class="u--p-2 f--background-c" style="display:inline-block"><b style="display:inline-block;width:22px;height:22px;border-radius:4px;background:#0f0f0f;vertical-align:top"></b></div> <span style="font-size:12px">16px</span>
+u--p-4 :: <div class="u--p-4 f--background-c" style="display:inline-block"><b style="display:inline-block;width:22px;height:22px;border-radius:4px;background:#0f0f0f;vertical-align:top"></b></div> <span style="font-size:12px">32px</span>
+u--px-4 :: <div class="u--px-4 f--background-c" style="display:inline-block"><b style="display:inline-block;width:22px;height:22px;border-radius:4px;background:#0f0f0f;vertical-align:top"></b></div> <span style="font-size:12px">sides 32px</span>
+u--py-4 :: <div class="u--py-4 f--background-c" style="display:inline-block"><b style="display:inline-block;width:22px;height:22px;border-radius:4px;background:#0f0f0f;vertical-align:top"></b></div> <span style="font-size:12px">top and bottom 32px</span>
 ```
 
 ### Padding

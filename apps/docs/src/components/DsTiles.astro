@@ -9,21 +9,28 @@ const css = DS_CSS
 <div class="f--row u--mb-3">
   {items.map((it) => (
     <div class="f--col-6 f--col-4@tablets f--col-3@laptop u--mb-2">
-      <div class="c--card-wrapper-b u--divide-a u--height-100%">
-        <div class="u--flex-1">
-          <template shadowrootmode="open">
-            {css.map((href) => <link rel="stylesheet" href={href} />)}
-            <style is:inline>
-              :host { display: block; height: 100%; }
-              .s { box-sizing: border-box; height: 100%; padding: 14px; min-height: 96px; background: #fff; font: 400 14px/1.4 'Uncut Sans', system-ui, sans-serif; color: #0f0f0f; overflow: hidden; }
-              .bx { display: inline-block; width: 22px; height: 22px; border-radius: 4px; background: #0f0f0f; vertical-align: top; }
-              .bx.o { background: #fff; border: 1px solid #0f0f0f; }
-            </style>
-            <div class="s" set:html={it.code} />
-          </template>
+      <div class="c--tile-a">
+        <div class="c--card-wrapper-b u--divide-a">
+          <div class="c--tile-a__media u--height-100%">
+            <template shadowrootmode="open">
+              {css.map((href) => <link rel="stylesheet" href={href} />)}
+              <div class="u--height-100% u--p-2 f--background-b f--color-a u--overflow-hidden" style="box-sizing:border-box;min-height:96px;font:400 14px/1.4 'Uncut Sans', system-ui, sans-serif" set:html={it.code} />
+            </template>
+          </div>
+          <button type="button" class="c--tile-a__btn js--copy-cls" data-copy={it.label} title="Copy the class" aria-label={`Copy ${it.label}`}>{it.label}</button>
         </div>
-        <button type="button" class="copy-cls u--p-1 f--font-f f--color-a u--text-align-left u--cursor-pointer f--background-c:hover" data-copy={it.label} title="Copy the class" aria-label={`Copy ${it.label}`} style="overflow-wrap:anywhere">{it.label}</button>
       </div>
     </div>
   ))}
 </div>
+
+<script>
+  // Pressing the name of a tile copies it (the code blocks have their own button, in SystemDocPage).
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button.js--copy-cls')
+    if (!b) return
+    const was = b.textContent
+    try { await navigator.clipboard.writeText(b.dataset.copy ?? '') ; b.textContent = 'copied' } catch { b.textContent = 'press ⌘C' }
+    setTimeout(() => (b.textContent = was), 1600)
+  })
+</script>

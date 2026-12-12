@@ -1,0 +1,5 @@
+// The one rule of the site that lives inside the shadow root of a live example (components/card/CardC.astro), where style.scss does
+// not reach: a wide example (a table, a row of tabs) stays inside the stage and scrolls there, instead of spilling out of both sides.
+.js--stage > * {
+    max-width: 100%;
+}

@@ -30,8 +30,8 @@ const STARTED = {
 }
 
 const html = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? html(p) : f.endsWith('.html') ? [p] : [] })
-const pages = html(join(dist, 'system')).filter((f) => readFileSync(f, 'utf8').includes('data-ds-code="js"')).map((f) => f.slice(dist.length).replace(/index\.html$/, ''))
-if (!pages.length) { console.error('live-check: no page of dist has a live example (data-ds-code="js"); the marker of DsExample.astro changed?'); process.exit(1) }
+const pages = html(join(dist, 'system')).filter((f) => readFileSync(f, 'utf8').includes('data-kind="js"')).map((f) => f.slice(dist.length).replace(/index\.html$/, ''))
+if (!pages.length) { console.error('live-check: no page of dist has a live example (js--example-code with data-kind="js"); the marker of CardC.astro changed?'); process.exit(1) }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' }
 const server = http.createServer(async (req, res) => {
@@ -54,14 +54,14 @@ try {
     page.on('pageerror', (e) => errors.push(e.message.split('\n')[0]))
     page.on('console', (m) => { if (m.type() === 'error' && m.text().includes('[live example]')) errors.push(m.text().split('\n')[0]) })
     await page.goto(base + path, { waitUntil: 'load' })
-    const figures = await page.evaluate(() => [...document.querySelectorAll('[data-ds-figure]')].filter((f) => f.querySelector('[data-ds-code="js"]')).map((f) => f.querySelector('[data-ds-code="js"] pre')?.textContent ?? ''))
+    const figures = await page.evaluate(() => [...document.querySelectorAll('.js--example')].filter((f) => f.querySelector('.js--example-code[data-kind="js"]')).map((f) => f.querySelector('.js--example-code[data-kind="js"] pre')?.textContent ?? ''))
     for (const [i, js] of figures.entries()) {
       const libs = [...js.matchAll(/^\s*import\s+(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]/gm)].map((m) => m[1]).filter((m) => !m.endsWith('.css'))
       const known = libs.filter((l) => STARTED[l])
       if (!known.length) { fails.push(`${path} example ${i + 1}: imports ${libs.join(', ') || 'nothing'}; teach scripts/live-check.mjs what "started" means for it`); continue }
       for (const lib of known) {
         const ok = await page
-          .waitForFunction(([n, test]) => { const root = [...document.querySelectorAll('[data-ds-figure]')].filter((f) => f.querySelector('[data-ds-code="js"]'))[n]?.querySelector('[data-ds-example]')?.shadowRoot; return !!root && new Function('root', `return ${test}`)(root) }, [i, STARTED[lib]], { timeout: 10_000 })
+          .waitForFunction(([n, test]) => { const root = [...document.querySelectorAll('.js--example')].filter((f) => f.querySelector('.js--example-code[data-kind="js"]'))[n]?.querySelector('.js--example-preview')?.shadowRoot; return !!root && new Function('root', `return ${test}`)(root) }, [i, STARTED[lib]], { timeout: 10_000 })
           .then(() => true, () => false)
         if (!ok) fails.push(`${path} example ${i + 1}: ${lib} did not start on the preview`)
       }

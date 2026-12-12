@@ -13,7 +13,7 @@ interface Props {
 const { preset, class: cls, intro = true } = Astro.props
 ---
 
-<canvas class:list={['ds-texture', cls]} data-ds-texture={preset} data-ds-texture-intro={intro ? '' : undefined} aria-hidden="true"></canvas>
+<canvas class={cls} data-ds-texture={preset} data-ds-texture-intro={intro ? '' : undefined} aria-hidden="true"></canvas>
 
 <script>
   import type { TextureHandle } from '../lib/ds-texture'

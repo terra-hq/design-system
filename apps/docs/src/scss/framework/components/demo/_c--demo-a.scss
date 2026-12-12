@@ -1,0 +1,140 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The frame of a demo of the design-system pages ({{ds:Name}} in the markdown): a column of
+// blocks (a card, a well, a row of chips) and the small texts that go in them.
+.c--demo-a {
+    @extend .u--display-flex;
+    @extend .u--flex-direction-column;
+    gap: $measure * 2;
+    margin: $measure * 3 0;
+
+    // the well of a "default / yours" pair; --second is the outlined one for "yours"
+    &__item {
+        @extend .u--display-flex;
+        @extend .u--flex-direction-column;
+        @extend .f--radius-b;
+        gap: $measure;
+        padding: $measure * 2;
+        background: map.get($color-options, c);
+
+        &--second {
+            @extend .u--border-a;
+            background: map.get($color-options, b);
+        }
+    }
+
+    &__title {
+        @extend .f--font-e;
+        font-weight: 500;
+
+        // the prefix of a layer: f--, u--, c--
+        &--second {
+            @extend .f--font-c;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-weight: 700;
+        }
+    }
+
+    &__subtitle {
+        @extend .f--font-e;
+        opacity: 0.7;
+    }
+
+    &__content {
+        @extend .f--font-f;
+        opacity: 0.7;
+
+        // a cell of a table: a line that wraps, never wider than its column
+        &--second,
+        &--third {
+            @extend .u--display-block;
+            opacity: 1;
+            white-space: normal;
+            max-width: $measure * 30;
+        }
+
+        &--third {
+            max-width: $measure * 14;
+        }
+    }
+
+    // a class name, or a value, as code
+    &__badge {
+        @extend .f--font-f;
+        @extend .f--background-b;
+        @extend .f--radius-a;
+        padding: 0 $measure;
+        overflow-wrap: anywhere;
+    }
+
+    // a row of chips; --second spaces them out, --third stands them on a line, --fourth centres them
+    &__list-group {
+        @extend .u--display-flex;
+        @extend .u--flex-wrap-wrap;
+        gap: $measure;
+
+        &--second {
+            gap: $measure * 3;
+
+            .c--specimen-a {
+                width: $measure * 14;
+            }
+        }
+
+        &--third {
+            gap: $measure * 2;
+            align-items: flex-end;
+        }
+
+        &--fourth {
+            gap: $measure * 2;
+            align-items: center;
+        }
+    }
+
+    // the head of a row: a name and what it is, one under the other
+    &__hd {
+        @extend .u--display-flex;
+        @extend .u--flex-direction-column;
+        flex: 0 0 $measure * 22;
+    }
+
+    // a row of a list: a specimen next to its label; --second is a row with room around it
+    &__list-item {
+        @extend .u--display-flex;
+        @extend .u--flex-wrap-wrap;
+        align-items: baseline;
+        gap: $measure * 2;
+
+        .c--specimen-a {
+            flex: 1;
+            min-width: 0;
+            justify-content: flex-start;
+        }
+
+        &--second {
+            padding: $measure * 3;
+        }
+    }
+
+    // the stage a piece is set on: --second leaves its content in the normal flow
+    &__media-wrapper {
+        @extend .u--display-flex;
+        @extend .u--justify-content-center;
+        @extend .f--background-c;
+        @extend .f--radius-c;
+        padding: $measure * 4;
+
+        .c--card-wrapper-a {
+            width: 100%;
+            max-width: $measure * 35;
+        }
+
+        &--second {
+            display: block;
+        }
+    }
+}

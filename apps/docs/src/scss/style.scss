@@ -1,0 +1,30 @@
+/* The package: reset, foundation, utilities and its components (compiled here so the partials below can @extend its classes) */
+@use "@scss/index";
+
+/* What the site adds to the foundation */
+@use "framework/foundation/_scroll.scss";
+
+/* The components of the docs site, one partial each */
+@use "framework/components/layout/_c--layout-a.scss";
+@use "framework/components/skip/_c--skip-a.scss";
+@use "framework/components/hero/_c--hero-a.scss";
+@use "framework/components/cta/_c--cta-a.scss";
+@use "framework/components/snippet/_c--snippet-a.scss";
+@use "framework/components/card/_c--card-a.scss";
+@use "framework/components/card/_c--card-b.scss";
+@use "framework/components/card/_c--card-c.scss";
+@use "framework/components/card/_c--card-d.scss";
+@use "framework/components/list-group/_c--list-group-a.scss";
+@use "framework/components/list-group/_c--list-group-b.scss";
+@use "framework/components/nav/_c--nav-a.scss";
+@use "framework/components/content/_c--content-a.scss";
+@use "framework/components/specimen/_c--specimen-a.scss";
+
+/* Demos and specimens */
+@use "framework/components/demo/_c--demo-a.scss";
+@use "framework/components/config/_c--config-a.scss";
+@use "framework/components/config/_c--config-b.scss";
+@use "framework/components/family/_c--family-a.scss";
+@use "framework/components/builder/_c--builder-a.scss";
+@use "framework/components/tile/_c--tile-a.scss";
+@use "framework/components/lab/_c--lab-a.scss";

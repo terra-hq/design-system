@@ -1,5 +1,5 @@
 // Docs only: runs the `js example` of a live example (the slider, the scrollbar) on its preview. An example is HTML in a shadow root
-// (DsExample.astro), and a <script> there does not run, so the script shown under the HTML is run here as it is written: its `import` lines
+// (components/card/CardC.astro), and a <script> there does not run, so the script shown under the HTML is run here as it is written: its `import` lines
 // take the installed libraries, and `document` is the shadow root of that example, so `document.querySelectorAll('.c--slider-a')` finds the
 // slider of the preview and nothing else. What a developer copies is what runs. This file is not part of the package.
 

@@ -1,0 +1,4 @@
+// A link to a heading or a section (#anchor) does not land under the sticky top bar.
+html {
+    scroll-padding-top: 5rem;
+}

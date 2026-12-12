@@ -1,0 +1,38 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The way to the page before or after. --second is the one on the right.
+.c--card-d {
+    @extend .u--display-block;
+    @extend .f--background-b;
+    width: 100%;
+    padding: $measure * 3;
+    border: 1px solid rgba(map.get($color-options, a), 0.12);
+    border-radius: $measure * 2;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+        border-color: map.get($color-options, a);
+    }
+
+    &__subtitle {
+        @extend .u--display-block;
+        @extend .f--font-f;
+        opacity: 0.7;
+    }
+
+    &__title {
+        @extend .u--display-block;
+        @extend .f--font-d;
+        font-weight: 500;
+    }
+
+    &--second {
+        text-align: right;
+    }
+}

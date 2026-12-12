@@ -1,0 +1,13 @@
+---
+// The tile of the home (c--card-a): a drawing on top (the slot), its name and a line below. `second`: the small one, for the long grids.
+interface Props { title: string; content?: string; href: string; second?: boolean }
+const { title, content, href, second = false } = Astro.props
+---
+
+<a class:list={['c--card-a', second && 'c--card-a--second']} href={href}>
+  <div class="c--card-a__artwork" aria-hidden="true"><slot /></div>
+  <div class="c--card-a__bd">
+    <p class="c--card-a__bd__title">{title}</p>
+    {content && <p class="c--card-a__bd__content">{content}</p>}
+  </div>
+</a>

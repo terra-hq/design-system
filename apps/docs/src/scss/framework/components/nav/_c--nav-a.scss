@@ -1,0 +1,24 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The end of a page: the way to the page before and to the page after, side by side.
+.c--nav-a {
+    @extend .u--display-flex;
+    @extend .u--flex-wrap-wrap;
+    gap: $measure * 2;
+    margin-top: $measure * 7;
+
+    &__item {
+        @extend .u--display-flex;
+        flex: 1 1 $measure * 27;
+
+        // the place of a page that is not there, so the other one keeps its side
+        &:empty {
+            @media (max-width: #{$tablets - 1px}) {
+                display: none;
+            }
+        }
+    }
+}

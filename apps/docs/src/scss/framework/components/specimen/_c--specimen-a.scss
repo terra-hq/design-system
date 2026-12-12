@@ -1,0 +1,254 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// A drawing made of values: swatches, bars, corners. The one component whose
+// items take inline styles, because the colour or the size IS the data shown.
+// The root arranges the items:
+//   --second stacks them as rows, --third stands them up as columns, --fourth is a row (label, drawing, caption),
+//   --fifth a tile (the drawing with its name under it), --sixth a frame, --seventh a row of boxes,
+//   --eighth a dot with its label, --ninth a stage (items placed by hand), --tenth a tile centred.
+// The items (the thing drawn) change by ordinal:
+//   --second a bar, --third a tile of colour, --fourth a bordered shape, --fifth a sample of text,
+//   --sixth a labelled box, --seventh a card on the stage, --eighth a dot on the stage, --ninth a dialog, --tenth a tooltip.
+.c--specimen-a {
+    $specimen: &;
+    @extend .u--display-flex;
+    @extend .u--flex-wrap-wrap;
+    @extend .u--align-items-center;
+    @extend .u--justify-content-center;
+    gap: $measure;
+
+    // what a class does not set, the item has: round, 5 measures, ink. A class (f--background-*, f--radius-*) always wins.
+    :where(&__item) {
+        display: block;
+        width: $measure * 5;
+        height: $measure * 5;
+        border-radius: 999px;
+        background: map.get($color-options, e);
+    }
+
+    &__item {
+        flex: none;
+    }
+
+    &__title {
+        @extend .f--font-b;
+        font-weight: 700;
+    }
+
+    // a piece drawn by another component (a button, a terraform) whose value is changed inline: it adds no look of its own
+    &__media {
+        flex: none;
+    }
+
+    // a class name or a value, as code
+    &__badge {
+        @extend .f--font-f;
+        @extend .f--background-b;
+        @extend .f--radius-a;
+        padding: 0 $measure;
+        overflow-wrap: anywhere;
+
+        &--second,
+        &--third {
+            flex: 0 0 $measure * 24;
+        }
+
+        &--third {
+            flex-basis: $measure * 11;
+        }
+    }
+
+    // the caption of a drawing; --second keeps a fixed column
+    &__content {
+        @extend .f--font-f;
+        opacity: 0.7;
+
+        &--second {
+            flex: 0 0 $measure * 7;
+        }
+    }
+
+    // the label of a row
+    &__subtitle {
+        @extend .f--font-e;
+        flex: 0 0 $measure * 22;
+    }
+
+    // the track of a row: what is left of it
+    &__list-item {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &--second {
+        @extend .u--flex-direction-column;
+        align-items: flex-start;
+        width: 75%;
+
+        #{$specimen}__item {
+            height: $measure;
+            border-radius: $measure * 0.5;
+        }
+    }
+
+    &--third {
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        width: 100%;
+
+        #{$specimen}__item:not([class*="__item--"]) {
+            flex: 1;
+            width: auto;
+            max-width: $measure * 2;
+            border-radius: $measure * 0.5;
+        }
+    }
+
+    &--fourth {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: $measure * 2;
+        width: 100%;
+    }
+
+    &--fifth,
+    &--tenth {
+        @extend .u--flex-direction-column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: $measure;
+
+        #{$specimen}__title {
+            @extend .f--font-e;
+            font-weight: 500;
+        }
+    }
+
+    &--tenth {
+        align-items: center;
+    }
+
+    &--sixth {
+        @extend .u--border-a;
+        @extend .f--radius-b;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        height: $measure * 6;
+        padding: 0 $measure * 2;
+    }
+
+    &--seventh {
+        flex-wrap: nowrap;
+        width: 100%;
+
+        // a strip of bars that share the width
+        #{$specimen}__item--second {
+            flex: 1;
+            width: auto;
+        }
+    }
+
+    &--eighth {
+        @extend .u--display-inline-flex;
+        @extend .f--font-f;
+        justify-content: flex-start;
+    }
+
+    &--ninth {
+        position: relative;
+        display: block;
+    }
+
+    &__item--second {
+        width: 100%;
+        height: $measure * 1.75;
+        border-radius: $measure;
+        background: map.get($color-options, a);
+    }
+
+    &__item--third {
+        @extend .u--border-a;
+        width: 100%;
+        height: $measure * 12;
+    }
+
+    // a shape with an edge; it centres what is written in it (a letter, a number)
+    &__item--fourth {
+        @extend .u--border-a;
+        @extend .f--font-f;
+        @extend .u--display-flex;
+        @extend .u--align-items-center;
+        @extend .u--justify-content-center;
+        background: transparent;
+    }
+
+    &__item--fifth {
+        width: auto;
+        height: auto;
+        border-radius: 0;
+        background: none;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    &__item--sixth {
+        @extend .u--border-a;
+        @extend .f--font-f;
+        @extend .u--display-flex;
+        @extend .u--align-items-center;
+        @extend .u--justify-content-center;
+        flex: 1;
+        width: auto;
+        height: $measure * 9;
+        border-radius: $measure * 1.5;
+    }
+
+    // placed by hand on the stage (--ninth): a card, a dot
+    &__item--seventh,
+    &__item--eighth {
+        position: absolute;
+    }
+
+    &__item--seventh {
+        @extend .u--border-a;
+        @extend .f--font-f;
+        @extend .f--background-b;
+        @extend .f--radius-a;
+        padding: $measure;
+        width: $measure * 9;
+        height: $measure * 7;
+    }
+
+    &__item--eighth {
+        width: $measure * 1.5;
+        height: $measure * 1.5;
+        background: map.get($color-options, a);
+        transform: translate(-50%, -50%);
+    }
+
+    // a dialog: white, with room, as wide as its text
+    &__item--ninth {
+        @extend .u--display-flex;
+        @extend .u--flex-direction-column;
+        @extend .f--background-b;
+        gap: $measure * 2;
+        padding: $measure * 3;
+        width: auto;
+        height: auto;
+        max-width: $measure * 32;
+    }
+
+    // a tooltip: ink, with room at the sides
+    &__item--tenth {
+        @extend .f--font-f;
+        @extend .f--background-a;
+        @extend .f--color-b;
+        display: inline-block;
+        width: auto;
+        height: auto;
+        padding: $measure $measure * 1.5;
+    }
+}

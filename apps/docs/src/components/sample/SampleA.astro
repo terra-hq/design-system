@@ -1,0 +1,12 @@
+---
+// A section of a page: its heading, an optional summary, and its content in the slot. No component class: two lines of text and a
+// margin are foundation and utilities.
+interface Props { title?: string | null; summary?: string | null; id?: string }
+const { title, summary, id } = Astro.props
+---
+
+<section class="js--section u--mb-7" id={id}>
+  {title && <h2 class:list={['f--font-c', summary ? 'u--mb-1' : 'u--mb-2']}>{title}</h2>}
+  {summary && <p class="f--font-e u--opacity-70 u--mb-3">{summary}</p>}
+  <slot />
+</section>

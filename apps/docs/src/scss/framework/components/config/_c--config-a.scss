@@ -1,0 +1,101 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// What a project's config does to a control or a navigation piece of the package: the page shows it
+// "as it comes" (the root alone, only laid out to fit the page) and "yours" (an ordinal, the piece as a config key
+// would paint it: pills, tabs, segment, sidebar, header, menu, form).
+.c--config-a {
+    .c--sidebar-a {
+        max-width: $measure * 30;
+    }
+
+    .c--header-a {
+        position: static;
+    }
+
+    .c--menu-a {
+        position: static;
+        display: flex;
+        max-width: $measure * 28;
+    }
+
+    .c--menu-a__item:nth-child(2) {
+        background: #0f0f0f0f;
+    }
+
+    .c--group-a {
+        max-width: $measure * 40;
+    }
+
+    // pills: restWash 0.15, hoverWash 0.35, hoverRadius 4px, radius a
+    &--second {
+        button.c--pill-a {
+            background: color-mix(in srgb, #{map.get($color-options, f)} 15%, transparent);
+
+            &[aria-pressed="true"] {
+                background: color-mix(in srgb, #{map.get($color-options, f)} 35%, transparent);
+                border-radius: $measure * 0.5;
+            }
+        }
+
+        span.c--pill-a {
+            border-radius: $measure;
+        }
+    }
+
+    // tabs: accent d
+    &--third .c--tabs-a__hd__list-group__list-item__link:after {
+        background: map.get($color-options, d);
+    }
+
+    // segment: chosen n, track c, radius c
+    &--fourth {
+        .c--segment-a {
+            background: map.get($color-options, c);
+            border-radius: $measure * 2;
+        }
+
+        .c--segment-a__item {
+            border-radius: $measure * 2;
+
+            &[aria-pressed="true"] {
+                background: map.get($color-options, n);
+            }
+        }
+    }
+
+    // sidebar: dot g, radius c
+    &--fifth {
+        .c--sidebar-a__link {
+            border-radius: $measure * 2;
+
+            &[aria-current="page"]:before {
+                background: map.get($color-options, g);
+            }
+        }
+    }
+
+    // header: ink e
+    &--sixth .c--header-a__logo {
+        color: map.get($color-options, e);
+    }
+
+    // menu: itemRadius a
+    &--seventh .c--menu-a__item {
+        border-radius: $measure;
+    }
+
+    // forms: error i
+    &--eighth {
+        .c--input-a--error {
+            border-color: map.get($color-options, i);
+            box-shadow: inset 0 0 0 1px map.get($color-options, i);
+        }
+
+        .c--error-a {
+            color: map.get($color-options, i);
+        }
+    }
+}

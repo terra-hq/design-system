@@ -398,7 +398,7 @@ function tooComplex(md: string): boolean {
 
 async function renderUncached(md: string, styled: boolean): Promise<{ html: string; headings: Heading[] }> {
   const p = processor;
-  const fallback = () => ({ html: (styled ? '<pre class="f--font-f f--radius-b u--p-2 u--overflow-auto u--mb-2 u--border-a">' : '<pre>') + escapeHtml(md) + '</pre>', headings: [] as Heading[] });
+  const fallback = () => ({ html: (styled ? '<pre class="c--snippet-a__content">' : '<pre>') + escapeHtml(md) + '</pre>', headings: [] as Heading[] });
   try {
     if (tooComplex(md)) return fallback();
     // Scan both texts: a `{/**/}` can hide a tag or directive from the first scan and then vanish.

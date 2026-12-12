@@ -1,0 +1,16 @@
+---
+// The closing band (c--cta-a): the live texture behind, a short call and its buttons (the slot) in front.
+import DsTexture from '../DsTexture.astro'
+import type { PresetName } from '../../lib/ds-texture-presets'
+interface Props { title: string; content: string; texture?: PresetName }
+const { title, content, texture = 'band' } = Astro.props
+---
+
+<section class="c--cta-a">
+  <DsTexture preset={texture} class="c--cta-a__bg-items" />
+  <div class="c--cta-a__ft-items">
+    <h2 class="c--cta-a__ft-items__title">{title}</h2>
+    <p class="c--cta-a__ft-items__content">{content}</p>
+    <div class="c--cta-a__ft-items__wrapper"><slot /></div>
+  </div>
+</section>

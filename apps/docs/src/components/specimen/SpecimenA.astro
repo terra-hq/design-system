@@ -1,0 +1,12 @@
+---
+// A drawing made of values (c--specimen-a): swatches, bars, corners. The one component whose items take inline styles, because the
+// colour or the size IS the data shown. `items`: one inline style per shape ('' for the default dot). `titles`: words drawn next to
+// them, each with an optional style. `second` stacks the items as rows, `third` stands them up as columns.
+interface Props { items?: string[]; titles?: { text: string; style?: string }[]; second?: boolean; third?: boolean }
+const { items = [], titles = [], second = false, third = false } = Astro.props
+---
+
+<div class:list={['c--specimen-a', second && 'c--specimen-a--second', third && 'c--specimen-a--third']}>
+  {items.map((s) => <span class="c--specimen-a__item" style={s || undefined} />)}
+  {titles.map((t) => <span class="c--specimen-a__title" style={t.style}>{t.text}</span>)}
+</div>

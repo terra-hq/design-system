@@ -1,0 +1,20 @@
+---
+// The sidebar of /system: the package's own c--sidebar-a. A section is a group that opens and closes (<details>), a category of
+// components a group inside it, the current page is marked with aria-current.
+import type { NavNode } from '../../lib/nav'
+const { nav = [], current = '', base = '/system' } = Astro.props as { nav?: NavNode[]; current?: string; base?: string }
+const href = (slug: string) => `${base}/${slug.split('/').map(encodeURIComponent).join('/')}`
+---
+
+<nav class="c--sidebar-a f--font-e" aria-label="Design System">
+  {nav.map(function group(n: NavNode): any {
+    return n.slug !== undefined ? (
+      <a class="c--sidebar-a__link" href={href(n.slug)} aria-current={n.slug === current ? 'page' : undefined}>{n.label}</a>
+    ) : (
+      <details class="c--sidebar-a__item" open>
+        <summary class="c--sidebar-a__item__hd">{n.label}<i class="c--icon-a c--icon-a--small c--icon-a--chevron-down c--sidebar-a__item__hd__icon" aria-hidden="true"></i></summary>
+        <div class="c--sidebar-a c--sidebar-a__item__bd">{n.children.map(group)}</div>
+      </details>
+    )
+  })}
+</nav>

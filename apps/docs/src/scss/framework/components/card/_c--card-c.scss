@@ -1,0 +1,27 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// A live example: the piece on a stage (__media-wrapper, a shadow root drawn with the package CSS alone) and its code below (__bd,
+// one per language, each a c--snippet-a without its own box).
+.c--card-c {
+    $line: 1px solid rgba(map.get($color-options, a), 0.12);
+    @extend .u--overflow-hidden;
+    @extend .f--background-b;
+    width: 100%;
+    margin: 0 0 $measure * 5;
+    border: $line;
+    border-radius: $measure * 2;
+
+    &__media-wrapper {
+        @extend .u--display-block;
+    }
+
+    &__bd {
+        margin: 0;
+        border: 0;
+        border-top: $line;
+        border-radius: 0;
+    }
+}

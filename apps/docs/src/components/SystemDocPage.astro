@@ -7,12 +7,13 @@ import DocsLayout from '../layouts/DocsLayout.astro'
 import DsDemo from './DsDemo.astro'
 import DsFamily from './DsFamily.astro'
 import DsBuilder from './DsBuilder.astro'
-import DsExample from './DsExample.astro'
+import CardC from './card/CardC.astro'
 import DsTiles from './DsTiles.astro'
 import TerraformTrio from './TerraformTrio.astro'
 import SystemHome from './SystemHome.astro'
-import SystemPageHeader from './SystemPageHeader.astro'
-import PrevNext from './PrevNext.astro'
+import HeroA from './hero/HeroA.astro'
+import SampleA from './sample/SampleA.astro'
+import NavA from './nav/NavA.astro'
 import '@terrahq/design-system/terraforms.css'
 import { renderMarkdown, renderMarkdownBare, type Heading } from '../lib/markdown'
 import { DEMOS, groupByH2, splitDemos, type Segment } from '../lib/design-system-docs'
@@ -59,49 +60,15 @@ const section = shown?.nav_group[0] ?? ''
 
 
     <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={path === 'overview' ? [] : headings} current={path}>
-      <div id="terra-doc-view">
-        {path === 'overview' ? <SystemHome /> : <>
-        <SystemPageHeader crumb={`System · ${section}`} title={shown.title} description={shown.description}>
+      {path === 'overview' ? <SystemHome /> : <>
+        <HeroA second title={shown.title} subtitle={`System · ${section}`} content={shown.description}>
           <Fragment slot="actions"><a class="c--btn-a c--btn-a--fourth c--btn-a--small" href={downloadHref({ page: path })} download>Download .md</a></Fragment>
-          <Fragment slot="meta"><span>Documents @terrahq/design-system {DS_VERSION}</span></Fragment>
-        </SystemPageHeader>
+          <Fragment slot="meta"><li>Documents @terrahq/design-system {DS_VERSION}</li></Fragment>
+        </HeroA>
         <article>
-          {blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
-          {
-            sections.map((t) => (
-              <section class="ds-page__section" id={t.id} data-ds-section>
-                <h2 class="f--font-c ds-page__h2">{t.title}</h2>
-                {t.blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
-              </section>
-            ))
-          }
+          {blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}
+          {sections.map((t) => <SampleA id={t.id} title={t.title}>{t.blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}</SampleA>)}
         </article>
-        <PrevNext current={path} />
-        </>}
-      </div>
+        <NavA current={path} />
+      </>}
     </DocsLayout>
-
-<script>
-  // Copy buttons: examples carry their own (data-copy); every other code block gets one here.
-  for (const pre of document.querySelectorAll<HTMLPreElement>('article pre')) {
-    if (pre.closest('.code')) continue
-    const wrap = document.createElement('div')
-    wrap.className = 'code u--position-relative'
-    pre.replaceWith(wrap)
-    wrap.append(pre)
-    const b = document.createElement('button')
-    b.type = 'button'
-    b.className = 'copy c--btn-a c--btn-a--second c--btn-a--small u--position-absolute u--top-0 u--right-0 u--mt-1 u--mr-1 u--z-index-10'
-    b.textContent = 'copy'
-    b.setAttribute('aria-label', 'Copy the code')
-    wrap.prepend(b)
-  }
-  document.addEventListener('click', async (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button.copy, button.copy-cls')
-    if (!b) return
-    const text = b.dataset.copy ?? b.parentElement?.querySelector('pre')?.textContent ?? ''
-    const was = b.textContent
-    try { await navigator.clipboard.writeText(text); b.textContent = 'copied' } catch { b.textContent = 'press ⌘C' }
-    setTimeout(() => (b.textContent = was), 1600)
-  })
-</script>

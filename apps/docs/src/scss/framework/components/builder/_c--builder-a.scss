@@ -1,0 +1,91 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The class builder of the naming guide: four selects, the class they make and a preview of what it does.
+// The class is written in colour: layer, value, state and breakpoint (title items, --second to --fourth).
+.c--builder-a {
+    margin-bottom: $measure * 4;
+
+    &__hd {
+        @extend .u--display-flex;
+        @extend .u--flex-wrap-wrap;
+        gap: $measure * 2;
+    }
+
+    &__item {
+        @extend .u--display-flex;
+        @extend .u--flex-direction-column;
+        flex: 1;
+        gap: $measure;
+    }
+
+    &__title {
+        margin: $measure * 3 0 $measure;
+        font: 600 clamp(24px, 4vw, 40px) / 1.1 ui-monospace, Menlo, monospace;
+        word-break: break-all;
+
+        &__item {
+            color: map.get($color-options, e);
+
+            &--second {
+                color: map.get($color-options, f);
+            }
+
+            &--third {
+                color: map.get($color-options, h);
+            }
+
+            &--fourth {
+                color: #b7791f;
+            }
+        }
+    }
+
+    &__content {
+        @extend .f--font-f;
+        margin-bottom: $measure * 2;
+
+        &--second {
+            opacity: 0.7;
+            margin: $measure 0 0;
+        }
+
+        &--third {
+            @extend .f--font-d;
+            margin: $measure * 2 0 0;
+        }
+
+        &--fourth {
+            opacity: 0.7;
+            margin: 0 0 $measure;
+        }
+    }
+
+    // where the class is tried: its own box, set apart from the page's CSS (a shadow root with the package CSS)
+    &__media {
+        border: 1px solid rgb(15 15 15 / 0.14);
+        border-radius: $measure * 2;
+        background: map.get($color-options, c);
+    }
+
+    // the CSS of the class
+    &__bd {
+        min-height: 100%;
+        margin: 0;
+        padding: $measure * 2;
+        overflow-x: auto;
+        border-radius: $measure * 2;
+        background: map.get($color-options, a);
+        color: map.get($color-options, c);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    &__list-group {
+        @extend .u--display-flex;
+        @extend .u--flex-wrap-wrap;
+        gap: $measure;
+    }
+}

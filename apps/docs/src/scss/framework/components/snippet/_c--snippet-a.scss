@@ -1,0 +1,38 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// A block of code with its buttons (copy, and reset when it can be edited) on its top right corner.
+.c--snippet-a {
+    @extend .u--position-relative;
+    @extend .f--background-b;
+    margin-bottom: $measure * 2;
+    border: 1px solid rgba(map.get($color-options, a), 0.12);
+    border-radius: $measure;
+
+    &__wrapper {
+        @extend .u--position-absolute;
+        @extend .u--display-flex;
+        top: $measure;
+        right: $measure;
+        z-index: 10;
+        gap: $measure;
+
+        // reset stays hidden until the code is edited (a button of the package has its own display)
+        [hidden] {
+            display: none;
+        }
+    }
+
+    &__content {
+        @extend .u--overflow-auto;
+        margin: 0;
+        padding: $measure * 2;
+        padding-top: $measure * 6; // room for the buttons
+        border-radius: inherit;
+        background: transparent !important; // Shiki paints its own
+        font-size: 0.8125rem;
+        line-height: 1.6;
+    }
+}

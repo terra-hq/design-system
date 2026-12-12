@@ -79,6 +79,30 @@ The option of the segment that holds only an icon is `c--segment-a__item--second
 
 The label, the legend and the error of a form keep their own names: `c--label-a`, `c--legend-a` and `c--error-a`. The markup of `@andresclua/validate` uses them, so they are not elements of the field.
 
+## A new letter or an ordinal
+
+When a piece looks like one that exists, the question is whether it is a new component (`c--btn-b`) or a variation of the same one (`c--btn-a--second`).
+
+| It is | Write | When |
+|---|---|---|
+| A variation | An ordinal: `c--btn-a--second` | It looks very much like the original: the same parts in the same order, and a few values change (a size, a colour, a padding, an alignment). |
+| A new component | The next letter: `c--btn-b` | It is built another way: other parts, another order, another layout. |
+
+When in doubt, use the ordinal. A letter is a new file to keep in step with the first; an ordinal is a few lines in the same one.
+
+```scss
+// the same button with another fill: an ordinal
+.c--btn-a {
+    &--second {
+        background: transparent;
+    }
+}
+```
+
+A component can hold other components, the way a slot does. The parent gives the place a class with a reserved word (`__wrapper`, `__item`) and what goes inside keeps its own class (`c--btn-a`).
+
+Not every piece is a component. A heading and its line of text, or a row of buttons, are foundation and utilities in the markup (`f--font-c u--mb-2`). Write a component when the piece has a build of its own.
+
 ## In your own project
 
 The same list applies to the components you write yourself. If no word fits, use an ordinal: `__item--second` is always valid, a new word is not. To write a component on top of the package, see [your own classes in Sass](/system/guides/sass).

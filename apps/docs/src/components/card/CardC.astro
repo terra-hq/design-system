@@ -1,0 +1,78 @@
+---
+// A live example in the Design System docs (c--card-c): the HTML is rendered with the real package CSS (the installed package, in a shadow
+// root so it cannot touch the page), followed by its code and a copy button. Placed by an "html example" fence in the markdown. A
+// "js example" fence right after it is the script that starts its library (the slider, the scrollbar): it is shown under the HTML with
+// its own copy button and run on the preview as written (src/lib/ds-live.ts).
+// Inside the shadow root only the package CSS applies, so the stage is dressed with its utilities.
+import { DS_CSS } from '../../lib/design-system-css'
+import STAGE_CSS from '../../scss/stage.scss?url'
+import { renderMarkdownBare } from '../../lib/markdown'
+import { dressPre, fenced } from '../../lib/snippet'
+const { code, html, js } = Astro.props as { code: string; html: string; js?: string }
+const panels = [{ kind: 'html', text: code, html: dressPre(html), label: 'Copy the HTML' }]
+if (js) panels.push({ kind: 'js', text: js, html: dressPre((await renderMarkdownBare(fenced('js', js))).html), label: 'Copy the JavaScript' })
+---
+
+<figure class="c--card-c js--example">
+  <div class="c--card-c__media-wrapper js--example-preview">
+    <template shadowrootmode="open">
+      {[...DS_CSS, STAGE_CSS].map((href) => <link rel="stylesheet" href={href} />)}
+      <div class="js--stage u--display-flex u--flex-direction-column u--align-items-center u--justify-content-center u--px-2 u--py-4 u--px-4@tablets u--py-6@tablets u--overflow-auto f--background-c f--color-a f--font-e" set:html={code} />
+    </template>
+  </div>
+  {panels.map((p) => (
+    <div class="c--card-c__bd c--snippet-a js--example-code" data-kind={p.kind}>
+      <div class="c--snippet-a__wrapper">
+        <button type="button" class="js--reset c--btn-a c--btn-a--second c--btn-a--small" hidden>reset</button>
+        <button type="button" class="js--copy c--btn-a c--btn-a--second c--btn-a--small" data-copy={p.text} aria-label={p.label}>copy</button>
+      </div>
+      <Fragment set:html={p.html} />
+    </div>
+  ))}
+</figure>
+
+<script>
+  import { runExample, stopExample } from '../../lib/ds-live'
+
+  // The code of an example is editable: what you type is drawn above (the HTML at once, a script when you stop typing, so a half-written
+  // line does not run); reset brings the original back. An example with a script (the slider, the scrollbar) runs it on the preview at load
+  // and again on a fresh copy of the HTML after every edit.
+  for (const fig of document.querySelectorAll<HTMLElement>('.js--example')) {
+    const root = fig.querySelector<HTMLElement>('.js--example-preview')?.shadowRoot
+    const stage = root?.querySelector<HTMLElement>('.js--stage')
+    if (!root || !stage) continue
+    const panel = (kind: string) => {
+      const box = fig.querySelector<HTMLElement>(`.js--example-code[data-kind="${kind}"]`)
+      const pre = box?.querySelector<HTMLElement>('pre')
+      const copy = box?.querySelector<HTMLElement>('.js--copy')
+      const reset = box?.querySelector<HTMLButtonElement>('.js--reset')
+      return pre && copy && reset ? { pre, copy, reset, original: pre.innerHTML } : null
+    }
+    const htmlP = panel('html')
+    const jsP = panel('js')
+    const run = () => { if (jsP) runExample(root, jsP.pre.textContent ?? '') }
+    const redraw = () => {
+      if (jsP) stopExample(root)
+      if (htmlP) stage.innerHTML = htmlP.pre.textContent ?? ''
+      run()
+    }
+    run()
+    if (fig.closest('[data-no-edit]')) continue
+    let timer = 0
+    for (const p of [htmlP, jsP]) {
+      if (!p) continue
+      const isJs = p === jsP
+      p.pre.setAttribute('contenteditable', 'plaintext-only')
+      p.pre.setAttribute('spellcheck', 'false')
+      p.pre.setAttribute('aria-label', isJs ? 'The script of the example, editable' : 'The code of the example, editable')
+      p.pre.addEventListener('input', () => {
+        p.copy.dataset.copy = p.pre.textContent ?? ''
+        p.reset.hidden = false
+        clearTimeout(timer)
+        if (isJs) timer = window.setTimeout(redraw, 400)
+        else redraw()
+      })
+      p.reset.addEventListener('click', () => { p.pre.innerHTML = p.original; p.copy.dataset.copy = p.pre.textContent ?? ''; p.reset.hidden = true; redraw() })
+    }
+  }
+</script>

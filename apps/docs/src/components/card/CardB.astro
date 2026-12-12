@@ -1,0 +1,19 @@
+---
+// "How a class reads" (c--card-b): a class name cut into its parts, one tinted chip per part (the ordinals give each its tint).
+interface Props { title: string; parts: { text: string; label: string }[] }
+const { title, parts } = Astro.props
+const ORDINALS = ['', 'second', 'third', 'fourth', 'fifth']
+---
+
+<section class="c--card-b">
+  <h2 class="c--card-b__title">{title}</h2>
+  <ul class="c--card-b__list-group" aria-label={parts.map((p) => p.text).join('')}>
+    {parts.map((p, i) => (
+      <li class:list={['c--card-b__list-group__item', ORDINALS[i] && `c--card-b__list-group__item--${ORDINALS[i]}`]}>
+        <p class="c--card-b__list-group__item__title">{p.text}</p>
+        <p class="c--card-b__list-group__item__subtitle">{p.label}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="c--card-b__content"><slot /></p>
+</section>
