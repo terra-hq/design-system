@@ -28,7 +28,10 @@ test('the base, @breakpoint and :state of a class, escaped', () => {
   has('.u--width-50\\% {\n  width: 50%;')
   has('.u--width-auto {\n  width: auto;')
   assert.ok(!css.includes('u--opacity-50\\@'), 'bp: false has no breakpoints')
-  assert.ok(!css.includes('f--background-f'), 'f is not a background letter')
+  has('.f--background-f\\:hover:hover {')
+  // a letter that is not in $colorbg-keys (backgrounds, in terra.config.js) gets no background class
+  const few = sass.compileString(`@use "@scss/framework/_var/_vars.scss" with ($colorbg-keys: (a, b, c));\n@use "@scss/framework/utilities/engine" as *;\n${toSass(SAMPLE).replace(' !default', '')}\n@include utilities($utilities);`, { importers: [importer], style: 'expanded' }).css
+  assert.ok(few.includes('f--background-c') && !few.includes('f--background-f'), 'f is not a background letter when backgrounds leaves it out')
 })
 
 test('order: disabled after hover, a bigger breakpoint after a smaller one, the bases of a breakpoint before its states', () => {

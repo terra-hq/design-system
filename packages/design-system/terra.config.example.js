@@ -4,7 +4,7 @@ export default {
   // Palette and type
   // replaces the palette (these are the defaults); "a" and "b" are required, and every letter another key names must be here
   colors: { a: '#0f0f0f', b: '#ffffff', c: '#f7f8f4', d: '#7ce55e', e: '#189b5c', f: '#3d9dd8', g: '#ffb41d', h: '#f96e43', i: '#f78bd8', j: 'rgb(255 255 255 / 0.08)', k: '#bae1ce', l: '#d8f7cf', m: '#ffe9bb', n: '#c5e2f3', o: '#fdd4c7', p: '#fddcf3' },
-  backgrounds: ['a', 'b', 'c', 'd', 'e', 'j', 'k', 'l', 'm', 'n', 'o', 'p'], // which colors also get f--background-* (the default)
+  backgrounds: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'], // which colors also get f--background-* (the default)
   font: "'Uncut Sans', system-ui, sans-serif",    // font-family of f--font-* (this is the default; load the files with @terrahq/design-system/fonts.css, or load your own font and name it here)
 
   // Shape and depth
