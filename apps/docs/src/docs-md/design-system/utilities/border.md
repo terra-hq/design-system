@@ -1,18 +1,17 @@
 ---
-title: Border and divide
-description: A 1px border in a palette colour, on the four sides or on one; its colour on hover; and divide, the rule between the children of a list.
+title: Border
+description: A 1px border in a palette colour, on the four sides or on one, and its colour on hover.
 group: Design System/Utilities
 order: 25
 ---
 
-`u--border-{color}` draws a 1px solid border in a colour of the palette, `u--border-top-{color}` (and `right`, `bottom`, `left`) only on one side, and `u--border-none` takes it away. `u--border-color-{color}` changes only the colour, with `:hover` and `:group-hover`. `u--divide-a` draws a rule between the children of an element.
+`u--border-{color}` draws a 1px solid border in a colour of the palette, `u--border-top-{color}` (and `right`, `bottom`, `left`) only on one side, and `u--border-none` takes it away. `u--border-color-{color}` changes only the colour, with `:hover` and `:group-hover`.
 
 ## What it is for
 
 - **An outline**: a card, a field, a tag. `u--border-a` is Noche, `u--border-b` white.
 - **A line on one side**: the rule under a header, the line on the left of a quote (`u--border-bottom-a`, `u--border-left-e`). New in 1.1.
 - **A border that reacts**: the colour changes when the mouse is over the element, or over the whole card (`u--group` on the card).
-- **A list with separators**: `u--divide-a` on the list, no class on each row.
 
 ## Examples
 
@@ -51,16 +50,6 @@ The element needs a border at rest; on hover only its colour changes. For a bord
 </div>
 ```
 
-### Divide
-
-```html example
-<ul class="u--divide-a c--card-wrapper-b u--list-style-none" style="max-width:360px">
-  <li class="u--p-2">first row</li>
-  <li class="u--p-2">second row</li>
-  <li class="u--p-2">third row</li>
-</ul>
-```
-
 ## All options
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
@@ -94,4 +83,6 @@ utilities: {
 }
 ```
 
-The width (1px), the style (solid) and the colour of divide (Noche at 14%) are fixed in the package. For another width, write your own class on top: see [your own classes in Sass](/system/guides/sass).
+The width (1px) and the style (solid) are fixed in the package. For another width, write your own class on top: see [your own classes in Sass](/system/guides/sass).
+
+For a line between the rows of a list, see [divide](/system/utilities/divide).

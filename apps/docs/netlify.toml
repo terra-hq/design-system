@@ -113,11 +113,6 @@
   status = 301
 
 [[redirects]]
-  from = "/system/utilities/divide"
-  to = "/system/utilities/border#divide"
-  status = 301
-
-[[redirects]]
   from = "/system/utilities/opacity"
   to = "/system/utilities/effects"
   status = 301
