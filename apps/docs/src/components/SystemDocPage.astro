@@ -10,6 +10,7 @@ import DsBuilder from './DsBuilder.astro'
 import DsExample from './DsExample.astro'
 import DsTiles from './DsTiles.astro'
 import TerraformTrio from './TerraformTrio.astro'
+import SystemHome from './SystemHome.astro'
 import '@terrahq/design-system/terraforms.css'
 import { renderMarkdown, renderMarkdownBare, type Heading } from '../lib/markdown'
 import { DEMOS, groupByH2, splitDemos, type Segment } from '../lib/design-system-docs'
@@ -56,6 +57,7 @@ const section = shown?.nav_group[0] ?? ''
 
     <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={path === 'overview' ? [] : headings} current={path}>
       <div id="terra-doc-view">
+        {path === 'overview' ? <SystemHome /> : <>
         <p class="f--font-f u--opacity-70 u--mb-1">System · {section}</p>
         <div class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--justify-content-between u--gap-2 u--mb-1">
           <h1 class="f--font-b">{shown.title}</h1>
@@ -96,6 +98,7 @@ const section = shown?.nav_group[0] ?? ''
             )
           }
         </article>
+        </>}
       </div>
     </DocsLayout>
 
