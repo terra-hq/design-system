@@ -1,0 +1,54 @@
+---
+// The procedural texture as a background: <DsTexture preset="hero" class="..." />. The canvas is decoration (aria-hidden) and takes the size
+// its class gives it. three.js is loaded with a dynamic import, and only when a page has one of these canvases; without WebGL2 a small 2D
+// painter draws a still picture instead. The presets are in lib/ds-texture-presets.ts and can be tuned at /system/lab.
+import type { PresetName } from '../lib/ds-texture-presets'
+
+interface Props {
+  preset: PresetName
+  class?: string
+  /** false: the form is there from the first frame instead of growing in */
+  intro?: boolean
+}
+const { preset, class: cls, intro = true } = Astro.props
+---
+
+<canvas class:list={['ds-texture', cls]} data-ds-texture={preset} data-ds-texture-intro={intro ? '' : undefined} aria-hidden="true"></canvas>
+
+<script>
+  import type { TextureHandle } from '../lib/ds-texture'
+
+  const live: TextureHandle[] = []
+  async function boot() {
+    const found = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-ds-texture]:not([data-ds-texture-on])')]
+    if (!found.length) return
+    for (const c of found) c.dataset.dsTextureOn = ''
+    const [{ PRESETS }, { hasWebGL2, paintTexture2D }] = await Promise.all([import('../lib/ds-texture-presets'), import('../lib/ds-texture-2d')])
+    const presetOf = (c: HTMLCanvasElement) => PRESETS[c.dataset.dsTexture as keyof typeof PRESETS] ?? PRESETS.hero
+    if (!hasWebGL2()) return found.forEach((c) => paintTexture2D(c, presetOf(c)))
+
+    const [{ createTexture }, { tweenTo }] = await Promise.all([import('../lib/ds-texture'), import('mugitu')])
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    for (const c of found) {
+      const preset = presetOf(c)
+      const grow = c.dataset.dsTextureIntro !== undefined && !still
+      const tex = createTexture(c, grow ? { ...preset, shapeSize: 0, inkGain: 0 } : preset)
+      live.push(tex)
+      // the form grows in the first time the canvas is on screen: mugitu tweens one number and set() carries it to the uniforms
+      if (grow) tex.ready.then((kind) => {
+        if (kind !== 'webgl') return tex.set(preset)
+        const seen = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return
+          seen.disconnect()
+          const k = { v: 0 }
+          tweenTo(k, { v: 1, duration: 1.2, easing: 'out3', onUpdate: () => tex.set({ shapeSize: preset.shapeSize * k.v, inkGain: preset.inkGain * k.v }) })
+        })
+        seen.observe(c)
+      })
+    }
+  }
+  boot()
+  // with Astro's client router the page is swapped, not loaded: free the old canvases, start the new ones
+  document.addEventListener('astro:before-swap', () => { for (const t of live.splice(0)) t.destroy() })
+  document.addEventListener('astro:page-load', boot)
+</script>
