@@ -763,10 +763,10 @@ A slider shows a set of the same kind of thing one at a time: testimonials, case
 
 Status: **proposed, 2026-12-02** (0.26.0).
 
-A box that scrolls inside a page (a side list, a panel, a row of pills) gets a thin bar instead of the browser's. **It is always [@andresclua/scrollbar](https://scrollbarandres.netlify.app/)**, painted by `c--scrollbar-a`. Never another scrollbar library and never `::-webkit-scrollbar` rules in a page.
+A box that scrolls inside a page (a side list, a panel, a row of pills) gets a thin bar instead of the browser's. **It is always [@andresclua/scrollbar](https://scrollbar.js.org/)**, painted by `c--scrollbar-a`. Never another scrollbar library and never `::-webkit-scrollbar` rules in a page.
 
 - **Look:** a 4px bar in sol at 30% (`thumb`) on a track at 6%; full ink on hover and while dragging. Vertical, horizontal or both (`axis`).
-- **Anatomy:** `c--scrollbar-a scrollbar` with a height (or a width) and one child, `scrollbar__content` (library 3.x; the 2.x names `c--scrollbar-a__content` still work). The library draws the track and the thumb.
+- **Anatomy:** `c--scrollbar-a scrollbar` with a height (or a width) and one child, `scrollbar__content` (library 3.x; the names before 3.x, `c--scrollbar-a__content`, still work). The library draws the track and the thumb.
 - **Behaviour:** the project starts it with `width: null` and without the library's `style.css` (the lines are on the [scrollbar page](/system/scrollbar)); `update({})` after the content changes.
 - **A project may change:** the colour (`ink`), the thickness (`size`) and how much of the ink the thumb shows at rest (`thumb`), in `terra.config.js`.
 - **Never:** a custom bar on the whole page, a bar per project in another colour or width.
