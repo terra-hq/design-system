@@ -4,6 +4,7 @@
    2. Heading links (#anchor) would land under the sticky top bar. */
 article ul { list-style: disc; }
 article ol { list-style: decimal; }
+article ol.f--row { list-style: none; } /* a row of tiles that is a list, not a numbered one */
 article ul ul { list-style: circle; }
 html { scroll-padding-top: 5rem; }
 
