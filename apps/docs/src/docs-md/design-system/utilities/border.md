@@ -20,12 +20,12 @@ Every example is editable: change a class in the code and the preview follows.
 ```html tiles
 u--border-a :: <div class="u--border-a f--radius-b" style="height:56px"></div>
 u--border-b :: <div class="f--background-a u--border-b f--radius-b" style="height:56px"></div>
-u--border-d :: <div class="u--border-d f--radius-full" style="height:56px"></div>
-u--border-e :: <div class="u--border-e f--radius-full" style="height:56px"></div>
-u--border-f :: <div class="u--border-f f--radius-full" style="height:56px"></div>
-u--border-g :: <div class="u--border-g f--radius-full" style="height:56px"></div>
-u--border-h :: <div class="u--border-h f--radius-full" style="height:56px"></div>
-u--border-i :: <div class="u--border-i f--radius-full" style="height:56px"></div>
+u--border-d :: <div class="u--border-d f--radius-e" style="height:56px"></div>
+u--border-e :: <div class="u--border-e f--radius-e" style="height:56px"></div>
+u--border-f :: <div class="u--border-f f--radius-e" style="height:56px"></div>
+u--border-g :: <div class="u--border-g f--radius-e" style="height:56px"></div>
+u--border-h :: <div class="u--border-h f--radius-e" style="height:56px"></div>
+u--border-i :: <div class="u--border-i f--radius-e" style="height:56px"></div>
 ```
 
 ### On one side

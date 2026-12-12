@@ -42,6 +42,9 @@ test('translate: one per rule of the spec', () => {
     'u--border-a': 'u--border-a',
     'u--font-style-italic': 'u--font-style-italic',
     'c--btn-a': 'c--btn-a',
+    'f--radius-full': 'f--radius-e',
+    'f--radius-round': 'f--radius-f',
+    'f--radius-c': 'f--radius-c',
   }
   for (const [from, to] of Object.entries(cases)) assert.equal(translate(from), to, from)
 })

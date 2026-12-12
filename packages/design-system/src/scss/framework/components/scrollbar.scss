@@ -3,7 +3,7 @@
 
 // c--scrollbar-a: the look of @andresclua/scrollbar (its default class). The package only paints it: the project installs the library and
 // starts it with `width: null` (the size comes from here), and does not load the library's style.css. Kept simple: a thin bar that is
-// faint and turns to full ink on hover and while dragging. The colours are the ones of the surface (currentColor).
+// faint and turns to full ink on hover and while dragging. The ink is sol (g) by default; `scrollbar.ink: false` gives the colour of the surface (currentColor).
 //
 //   <div class="c--scrollbar-a scrollbar" style="max-height: 20rem">   (3.x; with 2.x it is only c--scrollbar-a)   it needs a height (or a width for axis: 'x')
 //     <div class="c--scrollbar-a__content">…</div>
@@ -13,7 +13,7 @@
 // Its layout rules are in :where(), so these win without a fight.
 
 $scrollbar-size: $scrollbar-size-px * 0.0625rem; // 4px
-$scrollbar-color: if($scrollbar-ink, pick($scrollbar-ink), currentColor); // the surface unless `scrollbar.ink` fixes it
+$scrollbar-color: if($scrollbar-ink, pick($scrollbar-ink), currentColor); // sol by default; the surface when `scrollbar.ink` is false
 
 .c--scrollbar-a {
     --scrollbar-width: #{$scrollbar-size};

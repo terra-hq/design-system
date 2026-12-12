@@ -32,6 +32,10 @@ if (!/\.c--scrollbar-a__track--y[^{]*\{[^}]*width:\.5rem/.test(build('scrollbar-
 if (build('scrollbar-ink', { scrollbar: { ink: 'd' } }).css.includes('pick(')) fails.push('scrollbar.ink must resolve to a colour, not stay as pick(d)')
 if (!build('slider-ink', { slider: { ink: 'd' } }).ok) fails.push('slider.ink must build')
 refused('scrollbar-thumb-too-low', { scrollbar: { thumb: 5 } })
+// 1.1: the radius keys are letters; 'full' and 'round' are refused with their new name. The scrollbar is sol by default, false gives the surface
+refused('radius-full-renamed', { buttons: { radius: 'radius.full' } })
+refused('radius-round-renamed', { menu: { itemRadius: 'round' } })
+if (!/\.c--scrollbar-a__thumb:hover\{background:currentColor\}/.test(build('scrollbar-ink-false', { scrollbar: { ink: false } }).css)) fails.push('scrollbar.ink: false must give the colour of the surface')
 if (!/\.c--scrollbar-a__thumb[^{]*\{[^}]*100%/.test(build('scrollbar-thumb', { scrollbar: { ink: 'g', thumb: 100 } }).css)) fails.push('scrollbar.thumb: 100 must paint the bar at 100%')
 // 1.0: the utilities come from the registry and the config can change it
 const has = (name, cfg, re, why) => { const r = build(name, cfg); if (!r.ok) fails.push(`${name} must build: ${r.err}`); else if (!re.test(r.css)) fails.push(why) }

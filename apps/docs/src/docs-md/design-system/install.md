@@ -47,7 +47,7 @@ import '@terrahq/design-system/icons.css'        // only if you use c--icon-a
 import '@terrahq/design-system/terraforms.css'   // only if you use c--terraform-a
 ```
 
-The package exports these three entries and nothing else. A path inside it does not work:
+The package exports these entries (and `fonts.css`, [below](#the-font)) and nothing else. A path inside it does not work:
 
 ```js
 import '@terrahq/design-system/dist/style.css'   // does NOT work
@@ -87,24 +87,40 @@ If your bundler cannot resolve a package that exports a CSS file, download the f
 
 ## The font
 
-The package sets the family to Uncut Sans, with `system-ui` as a fallback, but **it does not include the font files**. Until you load them, the browser shows the fallback. Put the files in your public folder and declare them once:
+The package sets the family to Uncut Sans, with `system-ui` as a fallback, and **ships the font files** (Uncut Sans, copyright 2022 Kasper Nordkvist, under the SIL Open Font License 1.1; the license is next to the files, in `fonts/OFL.txt`). Load `fonts.css` once, next to the CSS; until you do, the browser shows the fallback.
 
-```css
-@font-face {
-  font-family: 'Uncut Sans';
-  src: url('/fonts/UncutSans-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Uncut Sans';
-  src: url('/fonts/UncutSans-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
+From npm:
+
+```js
+import '@terrahq/design-system/fonts.css'      // the six weights of Uncut Sans, with font-display: swap
+```
+
+From a CDN:
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.1.0/fonts/fonts.css">
+```
+
+`fonts.css` declares Light (300), Book (350), Regular (400), Italic (400), Medium (500) and Bold (700). Its `url()`s are relative, so the files are found next to it, from `node_modules` or from the CDN. To serve them yourself, copy `node_modules/@terrahq/design-system/fonts/` to your public folder (the license with them) and link its `fonts.css`.
+
+### Another font
+
+The family is the `font` key of [your own build](#your-own-build): it is the `font-family` of every `f--font-*` class. Load your font the way you prefer, with its `@font-face` or a link from a font service, and name it in the config:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+```
+
+```js
+// terra.config.mjs
+export default {
+  font: "'Inter', system-ui, sans-serif",
+  output: 'src/styles/terra.css',
 }
 ```
 
-Declare the weights you use.
+Then you do not need `fonts.css`. Load the weights the classes use: 400 for text, 500 for titles and buttons, 700 for `f--font-a` to `f--font-c`.
 
 ## Your own build
 

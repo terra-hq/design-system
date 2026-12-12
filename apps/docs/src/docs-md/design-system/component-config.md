@@ -46,14 +46,14 @@ controls: { medium: 6 },   // the default button and field are 48px
 | Key | What it changes | Default |
 |---|---|---|
 | `hoverRadius` | The corners on hover, a CSS length. Every `c--btn-a` except `--fourth` | `radius.a`, 8px |
-| `primaryHover` | The fill of the primary on hover, a CSS colour | none: only the shape changes |
+| `primaryHover` | The fill of the primary on hover (`c--btn-a` with no look modifier), a CSS colour | none: only the shape changes |
 | `secondRest` | The fill of `--second` at rest, a CSS colour | `paper` |
 | `secondBorder` | The border of `--second`, a CSS colour | `ink` |
 | `secondHover` | The fill of `--second` on hover, a CSS colour | none |
 | `secondHoverText` | The label of `--second` on hover, a CSS colour | none |
 | `ink` | The fill of the primary and the label of the other looks on light | `a` |
 | `paper` | The label of the primary and the fill of `--second` and `--fourth` | `b` |
-| `radius` | The corners at rest of `c--btn-b` to `c--btn-e` (`c--btn-a` is always a capsule at rest) | `full` |
+| `radius` | The corners at rest of every button, `c--btn-a` included (all sizes and the icon button); `e` is the capsule | `e` |
 | `danger`, `warning`, `info`, `success` | The icon of an icon button on hover, per intent (`--sixth` to `--ninth`), and the same intent in a [menu](/system/menu) | `h`, `g`, `f`, `d` |
 
 Every key, with an example, is on [buttons](/system/buttons#configure-it).
@@ -70,7 +70,7 @@ The **clickable** pill (`c--pill-a` on an `<a>` or a `<button>`; see [pills](/sy
 | `hoverWash` | The fill on hover and when selected (`aria-pressed` or `aria-current`), 0 to 1 | `0.2` |
 | `hoverRadius` | The corners on hover and when selected, a CSS length | `radius.a`, 8px |
 | `kinds` | The colours of the pills, 1 to 26 letters of your palette. The first is `c--pill-a`, the second `c--pill-b`… It replaces the list | `['f', 'e', 'g', 'h', 'd', 'i']` |
-| `radius` | The corners of a pill that does nothing, a key of `radius` | `full` |
+| `radius` | The corners of a pill that does nothing, a key of `radius` | `e` |
 | `inkOnDark` | The label and the focus ring of `c--pill-a--second`, the pill on Noche | `b` |
 
 ```js
@@ -114,7 +114,7 @@ tabs: { accent: 'colors.d', dropdownBelow: 'tabletl' },
 | `trackOnDark` | The track on Noche | none: `inkOnDark` at 14% |
 | `ink` | The labels of the other options, at 70% (full on hover) | `a` |
 | `inkOnDark` | The same on Noche | `b` |
-| `radius` | The corners of the track and of the options, a key of `radius` | `full` |
+| `radius` | The corners of the track and of the options, a key of `radius` | `e` |
 
 ```js
 segment: { chosen: 'colors.n', track: 'colors.c', radius: 'radius.c' },
@@ -140,7 +140,7 @@ stepper: { ink: 'colors.e', circle: 5, line: 3 },
 
 | Key | What it changes | Default |
 |---|---|---|
-| `ink` | A fixed colour for the bar and its track, a letter | none: the colour of the surface |
+| `ink` | The colour of the bar and its track, a letter; `false` takes the colour of the surface (`currentColor`) | `g`, sol |
 | `size` | The thickness of the bar in pixels, from 2 to 12 | `4` |
 | `thumb` | How much of the ink the thumb shows at rest, in percent from 10 to 100. Hover and drag stay at full ink | `30` |
 
@@ -195,7 +195,7 @@ header: { burgerBelow: 'tabletl', inkOnDark: 'colors.c' },
 | `paper` | The label inside that capsule | `b` |
 | `inkOnDark` | The same as `ink` on Noche | `b` |
 | `paperOnDark` | The same as `paper` on Noche | `a` |
-| `radius` | The corners of a link and of a group title, so of the capsule, a key of `radius` | `full` |
+| `radius` | The corners of a link and of a group title, so of the capsule, a key of `radius` | `e` |
 
 ```js
 sidebar: { dot: 'colors.g', radius: 'radius.c' },
@@ -230,7 +230,7 @@ The input, the textarea, the select, the checkbox, the radio, the toggle, the la
 | `track`, `trackOnDark` | The track of a toggle that is on | `e`, `d` |
 | `valid`, `validOnDark` | The edge of a valid field | `e`, `d` |
 | `error` | The edge of a field in error and the error message | `h` |
-| `fieldRadius` | The corners of the input and the select, a key of `radius` | `full` |
+| `fieldRadius` | The corners of the input and the select, a key of `radius` | `e` |
 | `areaRadius` | The corners of the textarea, a key of `radius` | `c` |
 
 ```js

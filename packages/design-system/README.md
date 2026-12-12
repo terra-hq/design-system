@@ -34,7 +34,7 @@ A white card with a 1px border, an outlined pill and a title at weight 500:
 
 ```html
 <article class="f--background-b f--radius-c u--border-a u--p-4 u--display-flex u--flex-direction-column u--gap-2">
-  <span class="f--font-f u--font-weight-500 u--px-2 f--radius-full u--border-f u--align-self-flex-start">new</span>
+  <span class="f--font-f u--font-weight-500 u--px-2 f--radius-e u--border-f u--align-self-flex-start">new</span>
   <h3 class="f--font-c u--font-weight-500">project atlas</h3>
   <p class="f--font-e">Built only with classes.</p>
 </article>
@@ -44,7 +44,7 @@ A white card with a 1px border, an outlined pill and a title at weight 500:
 
 | Layer | What it is | Examples |
 |---|---|---|
-| `f--` **foundation** | Terra's design decisions. Several properties per class, responsive included. They don't change between versions. | `f--font-c`, `f--color-a`, `f--background-b`, `f--radius-c`, `f--shadow-a`, `f--row`, `f--col-6` |
+| `f--` **foundation** | Terra's design decisions. Several properties per class, responsive included. They change only in a release the changelog marks as not additive. | `f--font-c`, `f--color-a`, `f--background-b`, `f--radius-c`, `f--shadow-a`, `f--row`, `f--col-6` |
 | `u--` **utilities** | One property per class, with its states and a variant per breakpoint. | `u--p-4`, `u--p-2@tablets`, `u--display-flex`, `f--background-c:hover` |
 | `c--` **components** | Ready-made pieces with several properties and states. Variants are letters; sizes, icon types and Terraform shapes are modifiers. | `c--btn-a`, `c--card-wrapper-a`, `c--icon-a--check` |
 
@@ -56,7 +56,7 @@ If a foundation class already covers something, there is no utility for it. To t
 
 **Coming from 0.x?** `npx terra-ds migrate "src/**/*.{html,astro,vue,php,js,scss}"` renames every class in place (and escapes the names inside SCSS `@extend`s and selectors). A selector inside a JS string is listed for you to escape by hand (`'.u--p-0\\.5'`), and terra-ds migrate and check need Node 22. Then `npx terra-ds check "src/**/*.html"` lists any class that does not exist.
 
-**Typography.** `f--font-a` to `f--font-f` use Uncut Sans, then `system-ui`. The package does **not** ship the font files; load Uncut Sans yourself or the browser falls back to `system-ui`. Titles use weight 500: add `u--font-weight-500`.
+**Typography.** `f--font-a` to `f--font-f` use Uncut Sans, then `system-ui`. The package ships the font files (SIL Open Font License 1.1, in `fonts/`): `import '@terrahq/design-system/fonts.css'`, or `<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@latest/fonts/fonts.css">`. Without it the browser falls back to `system-ui`. Another font: load it yourself (its `@font-face` or a Google Fonts link) and name it in `terra.config.js`, `font: "'Inter', system-ui, sans-serif"`. Titles use weight 500: add `u--font-weight-500`.
 
 ## Components
 
@@ -92,6 +92,8 @@ Components are named `c--name-variant--modifier`. They follow `terra.config.js` 
 <button class="c--pill-a" aria-pressed="true">review</button>
 <div class="f--background-a"><a class="c--pill-a c--pill-a--second" href="#">docs</a></div>
 ```
+
+**1.1.0** (part of it not additive): the radius keys are all letters. `f--radius-full` is `f--radius-e` (999px, the capsule) and `f--radius-round` is `f--radius-f` (50%, the circle); in `terra.config.js` `'radius.full'` is `'radius.e'` and `'radius.round'` is `'radius.f'`, and a `radius` table of your own names them `e` and `f`. `npx terra-ds migrate "<glob>"` renames the classes. `c--scrollbar-a` is sol (`g`) by default; `scrollbar: { ink: false }` gives back the colour of the surface. `buttons.radius` now sets the corners at rest of `c--btn-a` (every size, the icon button too), and `buttons.primaryHover` changes only the primary, not `--second`, `--third` or `--fifth`. The font files ship with the package: `@terrahq/design-system/fonts.css`.
 
 **1.0.0** (not additive): the class grammar. Every `u--` and `f--` class follows `capa--propiedad-valor[:estado][@breakpoint]`: `u--p-tablets-2` is `u--p-2@tablets`, `u--align-items-tablets-center` is `u--align-items-center@tablets`, `u--background-hover-c` is `f--background-c:hover`, `u--gap-05` is `u--gap-0.5`, `u--width-50` is `u--width-50%`, `u--duration-a` is `u--transition-duration-a`, `u--font-medium` is `u--font-weight-500`. `npx terra-ds migrate "<glob>"` renames a project; every rule of 0.32.0 is in 1.0 under its new name (`scripts/check-migration.mjs`). The utilities come from one registry and an engine, so a project adds or changes one in `terra.config.js` (`utilities`, `animations`), with one `scale` and `measure`, configurable `breakpoints`, and `controls` (button, field and segment share one height, and grow with a big font). New: `npx terra-ds check`, the classes of a project that do not exist; `scss` in the config, a Sass file to `@extend` the classes of your build. Out: the 0.x keys `spacing`, `sizes`, `minWidth`, `maxWidth`, `opacity`, `zIndex`, `offsets`.
 
@@ -141,7 +143,7 @@ When you build something that carries the Terra brand:
 - **A card's fill** is white unless you put a background utility on it, and only two are brand: `f--background-c` (Morning Haze) and `f--background-m` (the light yellow, the sol tint). No other tint, no `style` attribute. Morning Haze does not stand out on a Morning Haze page: put the card on a white surface. A highlighted card is `--third` (Noche), not a background utility.
 - **Text** is only `a` or `b`: `f--color-a`, `f--color-b`. Never color text.
 - **Accents** (`d` to `i`) are outlines and dots, not fills: `u--border-d` … `u--border-i`.
-- **Shape.** Everything you click or tag is a capsule (`f--radius-full`); cards use `f--radius-c` with a 1px border and no shadow.
+- **Shape.** Everything you click or tag is a capsule (`f--radius-e`); cards use `f--radius-c` with a 1px border and no shadow.
 
 The package still ships a few default values that differ slightly from the brand (`b`, `e`, `f`, `g`, `h`, `i`). Until they are updated, set the brand palette in a `terra.config.js` (next section):
 
@@ -157,7 +159,7 @@ colors: {
 A state is written after the value, with a colon, like in CSS: `:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled` (which also covers `aria-disabled="true"`). Hover only applies on devices that can hover. The colour hovers also have breakpoints: `f--background-c:hover@tablets`.
 
 ```html
-<button class="u--transition-colors u--transition-duration-a f--background-a:hover f--color-b:hover u--outline-f:focus-visible u--scale-95:active u--opacity-50:disabled f--radius-full u--border-a u--px-3 u--py-1">
+<button class="u--transition-colors u--transition-duration-a f--background-a:hover f--color-b:hover u--outline-f:focus-visible u--scale-95:active u--opacity-50:disabled f--radius-e u--border-a u--px-3 u--py-1">
   save
 </button>
 ```

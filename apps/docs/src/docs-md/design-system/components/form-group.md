@@ -41,7 +41,7 @@ The form fields read the `forms` option of `terra.config.js` and the global ones
   "valid": "colors.e",   // the edge of a valid field
   "validOnDark": "colors.d", // the same on a dark surface
   "error": "colors.h",   // the edge of a field in error and the message
-  "fieldRadius": "radius.full", // the corners of the input and the select (a key of radius)
+  "fieldRadius": "radius.e", // the corners of the input and the select (a key of radius)
   "areaRadius": "radius.c", // the corners of the textarea
 },
 ```
@@ -53,7 +53,7 @@ The form fields read the `forms` option of `terra.config.js` and the global ones
 | Option | What it changes in the form |
 |---|---|
 | `colors` | The letters above point to the palette: change a colour there and every key that points to it follows |
-| `radius.full`, `radius.c` | The corners, unless `forms.fieldRadius` or `forms.areaRadius` point to another key |
+| `radius.e`, `radius.c` | The corners, unless `forms.fieldRadius` or `forms.areaRadius` point to another key |
 | `time.a`, `ease.standard-a` | Focus and the change of state |
 | `font` | The text of the label, the field and the error |
 

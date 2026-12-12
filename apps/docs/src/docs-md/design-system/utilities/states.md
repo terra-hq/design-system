@@ -45,10 +45,10 @@ Every example is editable: change a class in the code and the preview follows.
 
 ```html example
 <div class="u--display-flex u--flex-wrap-wrap u--gap-2">
-  <button class="u--border-a f--background-a:hover f--color-b:hover f--radius-full u--px-3 u--py-1">hover: fill</button>
-  <button class="u--border-a u--outline-a:focus-visible f--radius-full u--px-3 u--py-1">focus: ring (press Tab)</button>
-  <button class="u--border-a u--scale-95:active f--radius-full u--px-3 u--py-1">active: press and hold</button>
-  <button class="u--border-a u--opacity-50:disabled f--radius-full u--px-3 u--py-1" disabled>disabled: 50%</button>
+  <button class="u--border-a f--background-a:hover f--color-b:hover f--radius-e u--px-3 u--py-1">hover: fill</button>
+  <button class="u--border-a u--outline-a:focus-visible f--radius-e u--px-3 u--py-1">focus: ring (press Tab)</button>
+  <button class="u--border-a u--scale-95:active f--radius-e u--px-3 u--py-1">active: press and hold</button>
+  <button class="u--border-a u--opacity-50:disabled f--radius-e u--px-3 u--py-1" disabled>disabled: 50%</button>
 </div>
 ```
 
@@ -59,14 +59,14 @@ Put `u--group` on the parent. A child with a `:group-hover` class changes when t
 ```html example
 <a href="#" class="u--group u--display-flex u--justify-content-space-between u--border-a u--border-color-a:group-hover f--radius-c u--p-3" style="max-width:360px">
   <span>A card</span>
-  <span class="f--background-a:group-hover f--color-b:group-hover f--radius-full u--px-2">open</span>
+  <span class="f--background-a:group-hover f--color-b:group-hover f--radius-e u--px-2">open</span>
 </a>
 ```
 
 ### A hover only from a breakpoint
 
 ```html example
-<button class="u--border-a f--background-c:hover@tablets f--radius-full u--px-3 u--py-1">hover me, wider than 580px</button>
+<button class="u--border-a f--background-c:hover@tablets f--radius-e u--px-3 u--py-1">hover me, wider than 580px</button>
 ```
 
 ### A button from utilities
@@ -74,7 +74,7 @@ Put `u--group` on the parent. A child with a `:group-hover` class changes when t
 All the states together: a delete button without the `c--btn-a` component.
 
 ```html example
-<button class="u--display-inline-flex u--align-items-center u--gap-1 u--height-4 u--px-2 f--radius-full u--border-h f--color-h f--font-f u--font-weight-500 f--background-c:hover u--outline-a:focus-visible u--cursor-pointer u--transition-colors u--scale-98:active u--opacity-50:disabled"><i class="c--icon-a c--icon-a--small c--icon-a--trash"></i>delete</button>
+<button class="u--display-inline-flex u--align-items-center u--gap-1 u--height-4 u--px-2 f--radius-e u--border-h f--color-h f--font-f u--font-weight-500 f--background-c:hover u--outline-a:focus-visible u--cursor-pointer u--transition-colors u--scale-98:active u--opacity-50:disabled"><i class="c--icon-a c--icon-a--small c--icon-a--trash"></i>delete</button>
 ```
 
 ### Which utility has which state

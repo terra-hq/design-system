@@ -36,7 +36,7 @@ What goes after `--`: a variation of the component or of an element.
 
 Terra also allows an ordinal joined to a CSS property. The package uses none, and its check does not accept them.
 
-## Exceptions for AI projects
+## Exceptions
 
 Words this package accepts on top of the reserved ones. They were decided with the team and each has a reason. Use them only where the table says.
 

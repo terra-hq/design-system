@@ -46,7 +46,7 @@ A column on mobile, a row from 580px up.
 ### Space between
 
 ```html example
-<div class="u--display-flex u--align-items-center u--justify-content-space-between u--border-a f--radius-full u--px-3 u--py-1">
+<div class="u--display-flex u--align-items-center u--justify-content-space-between u--border-a f--radius-e u--px-3 u--py-1">
   <strong class="u--font-weight-500">terra</strong>
   <span class="u--display-flex u--gap-2"><a href="#">docs</a><a href="#">blog</a></span>
 </div>
@@ -69,11 +69,11 @@ A column on mobile, a row from 580px up.
 
 ```html example
 <div class="u--display-flex u--flex-wrap-wrap u--align-content-flex-end u--gap-1 u--border-a f--radius-a u--p-1" style="height:120px">
-  <span class="u--border-a f--radius-full u--px-2">design</span>
-  <span class="u--border-a f--radius-full u--px-2">development</span>
-  <span class="u--border-a f--radius-full u--px-2">strategy</span>
-  <span class="u--border-a f--radius-full u--px-2">content</span>
-  <span class="u--border-a f--radius-full u--px-2">motion</span>
+  <span class="u--border-a f--radius-e u--px-2">design</span>
+  <span class="u--border-a f--radius-e u--px-2">development</span>
+  <span class="u--border-a f--radius-e u--px-2">strategy</span>
+  <span class="u--border-a f--radius-e u--px-2">content</span>
+  <span class="u--border-a f--radius-e u--px-2">motion</span>
 </div>
 ```
 
@@ -81,7 +81,7 @@ A column on mobile, a row from 580px up.
 
 ```html example
 <div class="u--display-flex u--align-items-center u--gap-1 u--border-a f--radius-a u--p-1" style="width:220px">
-  <span class="u--flex-shrink-0 u--width-4 u--height-4 f--background-a f--radius-full"></span>
+  <span class="u--flex-shrink-0 u--width-4 u--height-4 f--background-a f--radius-e"></span>
   <span class="u--min-width-0 u--truncate">A title that is much longer than the row</span>
 </div>
 ```

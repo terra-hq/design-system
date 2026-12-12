@@ -69,7 +69,7 @@ $type-a: 'Uncut Sans', system-ui, sans-serif !default;
 // The same, as letters of the palette (and a key of `radius`): `buttons`: { ink, paper, radius, danger, warning, info, success }.
 $buttons-ink: a !default; // the fill of the primary and the label of the secondary: a letter of the palette. Set it with `buttons.ink`
 $buttons-paper: b !default; // the label of the primary and the fill of the secondary. Set it with `buttons.paper`
-$buttons-radius: full !default; // the corners at rest: a key of `radius`, the capsule by default. Set it with `buttons.radius`
+$buttons-radius: e !default; // the corners at rest: a key of `radius`, the capsule by default. Set it with `buttons.radius`
 $buttons-danger: h !default; // the colour of the icon of a --danger icon button on hover, and of a --danger item of a menu. Set it with `buttons.danger`
 $buttons-warning: g !default; // --warning. Set it with `buttons.warning`
 $buttons-info: f !default; // --info. Set it with `buttons.info`
@@ -87,7 +87,7 @@ $pill-rest-wash: 0.1 !default; // the fill at rest: the accent of the dot at thi
 $pill-hover-wash: 0.2 !default; // the fill on hover and when selected: the same accent at this opacity (0 to 1)
 $pill-hover-radius: null !default; // the corners on hover and when selected: the capsule becomes this radius (default radius-a, 8px)
 $pill-kinds: (f, e, g, h, d, i) !default; // the colours of the pills, a letter of the palette each: the first one is c--pill-a, the second c--pill-b… (default: a cielo, b emerald, c sol, d rojizo, e neon, f blushed). Add 'a' at the end for c--pill-g, Noche, a pill with no colour. Set them with `pills.kinds`
-$pill-radius: full !default; // the corners of a pill that does nothing (a <span>): a key of `radius`, the capsule by default. Set it with `pills.radius`
+$pill-radius: e !default; // the corners of a pill that does nothing (a <span>): a key of `radius`, the capsule by default. Set it with `pills.radius`
 $pill-ink-on-dark: b !default; // the label and the focus ring of c--pill-a--second (a pill on a Noche surface): a letter of the palette. Set it with `pills.inkOnDark`
 
 // * TABS
@@ -107,7 +107,7 @@ $segment-chosen-on-dark: null !default; // the same as `chosen`, on a dark surfa
 $segment-track-on-dark: null !default; // the letter for the track on a dark surface; null = white at 14%. Set it with `segment.trackOnDark`
 $segment-ink: a !default; // the label of the options that are not chosen, at 70% (and in full on hover), on a light surface. Set it with `segment.ink`
 $segment-ink-on-dark: b !default; // the same on a dark surface (and the translucent track). Set it with `segment.inkOnDark`
-$segment-radius: full !default; // the corners of the track and of the options: a key of `radius`. Set it with `segment.radius`
+$segment-radius: e !default; // the corners of the track and of the options: a key of `radius`. Set it with `segment.radius`
 
 // * WIZARD
 // What a design decision can change in the wizard (c--wizard-a and b). Kept next to the stepper (0.27.0) so no app breaks; new work uses c--stepper-*. Set it with `wizard`: { ink, circle, line }.
@@ -116,8 +116,8 @@ $wizard-circle: 4 !default; // the diameter of the circle in steps of $measure (
 $wizard-line: 2px !default; // the thickness of the line between the circles. Set it with `wizard.line`, a number of pixels from 1 to 4
 
 // * SCROLLBAR
-// What a design decision can change in the scrollbar (c--scrollbar-a). Set it from terra.config.js with `scrollbar`: { ink, size }.
-$scrollbar-ink: null !default; // a letter of the palette that fixes the colour of the bar and its track; null = the colour of the surface (currentColor). Set it with `scrollbar.ink`
+// What a design decision can change in the scrollbar (c--scrollbar-a). Set it from terra.config.js with `scrollbar`: { ink, size, thumb }.
+$scrollbar-ink: g !default; // a letter of the palette for the bar and its track, sol (g) by default (1.1); false = the colour of the surface (currentColor). Set it with `scrollbar.ink`
 $scrollbar-size-px: 4 !default; // the thickness of the bar in pixels, without the unit. Set it with `scrollbar.size`, a number from 2 to 12
 $scrollbar-thumb: 30 !default; // % of the ink the bar shows; 100 is the full colour (`scrollbar.thumb` in terra.config.js)
 
@@ -142,7 +142,7 @@ $sidebar-ink: a !default; // the text, the line and the capsule of the current p
 $sidebar-paper: b !default; // the label inside the capsule of the current page, on a light surface. Set it with `sidebar.paper`
 $sidebar-ink-on-dark: b !default; // the same as `ink`, on a Noche surface (c--sidebar-b). Set it with `sidebar.inkOnDark`
 $sidebar-paper-on-dark: a !default; // the same as `paper`, on a Noche surface. Set it with `sidebar.paperOnDark`
-$sidebar-radius: full !default; // the corners of a link and of the title of a group, and so of the capsule: a key of `radius`. Set it with `sidebar.radius`
+$sidebar-radius: e !default; // the corners of a link and of the title of a group, and so of the capsule: a key of `radius`. Set it with `sidebar.radius`
 
 // * CODE
 // What a design decision can change in the literal inside a sentence (c--code-a). Set them from terra.config.js with `code`: { tint, wash, size, font }.
@@ -207,8 +207,8 @@ $measure: 0.5rem !default; /* 0.5rem = 8px */
 
 // * border
 $border-radius-a: $measure;
-// f--radius-*  a 8 · b 12 · c 16 · d 20 · full (pills) · round (circles)
-$radius-options: (a: $measure, b: $measure * 1.5, c: $measure * 2, d: $measure * 2.5, full: 999px, round: 50%) !default;
+// f--radius-*  a 8 · b 12 · c 16 · d 20 · e 999px (pills, capsules) · f 50% (circles)
+$radius-options: (a: $measure, b: $measure * 1.5, c: $measure * 2, d: $measure * 2.5, e: 999px, f: 50%) !default;
 // f--shadow-*  a float-sm · b float-md · c float-lg
 $shadow-options: (
     a: (0 1px 2px rgb(15 15 15 / 0.06), 0 4px 16px rgb(15 15 15 / 0.08)),
@@ -258,7 +258,7 @@ $forms-track-dark: d !default; // the same on a dark surface
 $forms-valid: e !default; // the edge of a valid field
 $forms-valid-dark: d !default; // the same on a dark surface
 $forms-error: h !default; // the edge of a field in error and the error message
-$forms-field-radius: full !default; // input and select
+$forms-field-radius: e !default; // input and select
 $forms-area-radius: c !default; // textarea
 
 // What a design decision can change in the table (c--table-a, c--table-b). Set it from terra.config.js with `table`.

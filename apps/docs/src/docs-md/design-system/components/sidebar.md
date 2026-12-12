@@ -84,7 +84,7 @@ The sidebar reads the `sidebar` option and the global ones. This is what the pac
   "paper": "colors.b",  // the label inside the capsule, on a light surface
   "inkOnDark": "colors.b", // the same as ink, on a Noche surface (c--sidebar-b)
   "paperOnDark": "colors.a", // the same as paper, on a Noche surface
-  "radius": "radius.full", // the corners of a link and of the title of a group: a key of radius
+  "radius": "radius.e", // the corners of a link and of the title of a group: a key of radius
 },
 ```
 
@@ -93,7 +93,7 @@ The sidebar reads the `sidebar` option and the global ones. This is what the pac
 | Option | What it changes in the sidebar |
 |---|---|
 | `colors` | The letters above point to the palette |
-| `radius.full` | The capsule, unless `sidebar.radius` points to another key |
+| `radius.e` | The capsule, unless `sidebar.radius` points to another key |
 | `time.b` and `ease.standard-a` | The chevron turning, the group sliding open and the label changing colour |
 | `font` | The typeface; the size is the `f--font-*` you put on the sidebar |
 

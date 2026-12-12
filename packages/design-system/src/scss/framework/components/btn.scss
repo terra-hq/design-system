@@ -97,8 +97,13 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
 
 // c--btn-a is the button; its modifiers come after the base and the letters so they win at equal specificity.
 .c--btn-a {
-    // half of its height: a capsule that can morph smoothly to radius-a on hover (999px could not be animated)
-    border-radius: var(--c-btn-r);
+    // half of its height: a capsule that can morph smoothly to radius-a on hover (999px could not be animated).
+    // Another key of radius in `buttons.radius` is the corners at rest of every size and of the icon button.
+    @if $buttons-radius == e {
+        border-radius: var(--c-btn-r);
+    } @else {
+        border-radius: radius($buttons-radius, 999px);
+    }
     background: $btn-ink;
     color: $btn-paper;
 
@@ -108,7 +113,10 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
     @media (hover: hover) {
         &:not(.c--btn-a--fourth):hover {
             border-radius: $btn-hover-r;
-            @if $btn-primary-hover-bg {
+        }
+        // `buttons.primaryHover`: the primary only (no look modifier), so it does not beat the hover of the others
+        @if $btn-primary-hover-bg {
+            &:not(.c--btn-a--second, .c--btn-a--third, .c--btn-a--fourth, .c--btn-a--fifth):hover {
                 background: $btn-primary-hover-bg;
             }
         }

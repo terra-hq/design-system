@@ -40,7 +40,7 @@ const groups = [{ name: 'Components', items: shown }]
                 <a class="c--link-a f--font-e" href={i.href}>{i.title}</a>
                 {'note' in i && (
                   <span class="c--tooltip-a c--tooltip-a--second">
-                    <span class:list={['u--display-inline-flex u--align-items-center u--justify-content-center u--flex-none u--width-4 u--height-4 f--radius-full', i.note ? 'u--border-a' : 'u--opacity-25']} tabindex="0" role="img" aria-label={i.note ? 'Has a designer note' : 'Missing designer note'} aria-describedby={`tt-note-${i.href.split('/').pop()}`}>
+                    <span class:list={['u--display-inline-flex u--align-items-center u--justify-content-center u--flex-none u--width-4 u--height-4 f--radius-e', i.note ? 'u--border-a' : 'u--opacity-25']} tabindex="0" role="img" aria-label={i.note ? 'Has a designer note' : 'Missing designer note'} aria-describedby={`tt-note-${i.href.split('/').pop()}`}>
                       <i class="c--icon-a c--icon-a--small c--icon-a--pencil" aria-hidden="true" />
                     </span>
                     <span class="c--tooltip-a__bd" id={`tt-note-${i.href.split('/').pop()}`} role="tooltip">{i.note ? 'Has a designer note' : 'Missing designer note'}</span>

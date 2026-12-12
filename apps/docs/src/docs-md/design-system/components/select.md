@@ -58,7 +58,7 @@ The select reads the `forms` option, shared by every form field. The keys that m
 
 ```js
 "forms": {
-  "fieldRadius": "radius.full",
+  "fieldRadius": "radius.e",
 },
 ```
 
