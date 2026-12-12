@@ -13,7 +13,7 @@ The scrollbar is **[@andresclua/scrollbar](https://scrollbar.js.org/)**, painted
 | `scrollbar__content` | The only child: what scrolls. |
 | `scrollbar__wrapper--y`, `--x`, `scrollbar__item` | Drawn by the library inside the box. You do not write them. |
 
-The 2.x names of the library (`c--scrollbar-a__content`, `__track--y`, `__thumb`) keep working, but write the 3.x ones.
+The names of the library before 3.x (`c--scrollbar-a__content`, `__track--y`, `__thumb`) keep working, but write the 3.x ones.
 
 ## Vertical
 
