@@ -1,6 +1,6 @@
 ---
 // "On this page": the sections of the page. The script marks the one on screen with aria-current, which c--list-group-a styles.
-type Heading = { depth: 2 | 3; text: string; id: string; change?: 'changed' | 'new' | null }
+type Heading = { depth: 2 | 3; text: string; id: string }
 const { headings = [] } = Astro.props as { headings?: Heading[] }
 ---
 
@@ -9,7 +9,7 @@ const { headings = [] } = Astro.props as { headings?: Heading[] }
   <ul class="c--list-group-a__wrapper">
     {headings.map((h) => (
       <li class:list={['c--list-group-a__wrapper__list-item', h.depth === 3 && 'c--list-group-a__wrapper__list-item--second']}>
-        <a class="c--list-group-a__wrapper__list-item__link" href={`#${h.id}`} data-change={h.change ?? undefined}>{h.change && <span class={h.change === 'new' ? 'f--color-d' : 'f--color-g'} aria-hidden="true">● </span>}{h.text}</a>
+        <a class="c--list-group-a__wrapper__list-item__link" href={`#${h.id}`}>{h.text}</a>
       </li>
     ))}
   </ul>
