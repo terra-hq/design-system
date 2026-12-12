@@ -51,3 +51,15 @@ test('base: false writes the variants of a class but not the class itself (f--co
   assert.ok(css.includes('.f--color-a\\:hover:hover {'), 'the hover')
   assert.ok(css.includes('.f--color-a\\@tablets {'), 'the breakpoint')
 })
+
+test('the 1.1 families are in the build, and a project can remove them', async () => {
+  const { UTILITIES, mergeUtilities } = await import('../src/registry.mjs')
+  const css = compile(UTILITIES)
+  for (const c of ['u--overflow-x-auto', 'u--overflow-y-hidden', 'u--inset-0', 'u--flex-shrink-0', 'u--justify-self-center', 'u--align-content-space-between',
+    'u--pointer-events-none', 'u--visibility-hidden', 'u--user-select-none', 'u--cursor-not-allowed', 'u--object-fit-cover', 'u--object-position-top',
+    'u--vertical-align-middle', 'u--list-style-none', 'u--text-overflow-ellipsis', 'u--text-transform-lowercase', 'u--min-height-0', 'u--min-height-100\\%',
+    'u--max-height-none', 'u--max-height-100\\%', 'u--max-width-none']) assert.ok(css.includes(`.${c} {`), `missing: ${c}`)
+  assert.ok(css.includes('.u--inset-0 {\n  inset: 0;'))
+  assert.ok(!css.includes('u--pointer-events-none\\@'), 'pointer-events has no breakpoints')
+  assert.ok(!('inset' in mergeUtilities(UTILITIES, { inset: false })))
+})

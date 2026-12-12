@@ -63,13 +63,30 @@ export const UTILITIES = {
   left: { type: [[0], 'percent'], percent: [100] },
   'z-index': { type: [0, 10, 20, 40] },
   'min-width': { type: [[0], 'scale'], steps: [10, 20, 30, 40] }, // 0 as a keyword: min-width: 0, not 0rem
-  cursor: { type: ['pointer'], bp: false },
-  'text-transform': { type: ['uppercase'] },
+  cursor: { type: ['pointer', 'default', 'not-allowed', 'grab', 'text'], bp: false },
+  'text-transform': { type: ['uppercase', 'lowercase', 'capitalize', 'none'] },
   'align-self': { type: ALIGN },
-  'max-width': { type: 'scale', steps: [40, 50, 60, 70, 80, 90, 100, 120] },
+  'max-width': { type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] },
   'white-space': { type: ['nowrap', 'normal'] },
   'font-variant-numeric': { type: ['tabular-nums', 'normal'] },
   'overflow-wrap': { type: ['anywhere', 'normal'] },
+  // 1.1: additive
+  'min-height': { type: [[0], 'percent'], percent: [100] }, // u--min-height-100dvh is written by hand
+  'max-height': { type: [['none'], 'percent'], percent: [100] },
+  'overflow-x': { type: ['hidden', 'visible', 'auto', 'clip'] },
+  'overflow-y': { type: ['hidden', 'visible', 'auto', 'clip'] },
+  inset: { type: [0] },
+  'flex-shrink': { type: [0] },
+  'justify-self': { type: ['start', 'center', 'end', 'stretch'] },
+  'align-content': { type: ['center', 'flex-start', 'flex-end', 'space-between', 'stretch'] },
+  'pointer-events': { type: ['none', 'auto'], bp: false },
+  visibility: { type: ['hidden', 'visible'] },
+  'user-select': { type: ['none', 'all', 'text'], bp: false },
+  'object-fit': { type: ['cover', 'contain'] },
+  'object-position': { type: ['center', 'top'], bp: false },
+  'vertical-align': { type: ['middle', 'top', 'bottom', 'baseline'], bp: false },
+  'list-style': { type: ['none'], bp: false },
+  'text-overflow': { type: ['ellipsis'], bp: false },
   animation: { type: 'animations' }, // the classes of ANIMATIONS: u--animation-fade-up, u--animation-fade-up@tabletm
 }
 
