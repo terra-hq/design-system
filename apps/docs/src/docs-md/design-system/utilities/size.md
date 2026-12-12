@@ -1,13 +1,29 @@
 ---
 title: Size
-description: Fixed height and width in steps, a minimum and a maximum width, and a minimum height for full-screen pages.
+description: Width and height in steps or in percent, and a minimum and a maximum for each.
 group: Design System/Utilities
 order: 33
 ---
 
-## Fixed height and width
+`u--width-{step}` and `u--height-{step}` set a fixed size from the scale: `u--height-5` is 40px. `u--width-{percent}` and `u--height-{percent}` take a share of the parent and carry the sign: `u--width-50%`. `u--min-width-*`, `u--max-width-*`, `u--min-height-*` and `u--max-height-*` set a floor or a ceiling.
 
-`u--height-{n}` and `u--width-{n}` set a fixed size of n × 0.5rem: `u--height-4` is 2rem (32px), `u--height-5` is 40px and `u--height-6` is 48px, the same heights as the button sizes. The steps are the `scale` of `terra.config.js`, the same as the spacing (see [spacing](/system/utilities/spacing)). They are what a button, an avatar or an icon box needs. The percentage classes of [Layout](/system/utilities/layout) carry the sign, `u--height-50%`, `u--width-100%`, so the two kinds never clash.
+## What it is for
+
+- **A fixed box**: an avatar, an icon box, a control (`u--width-6 u--height-6`).
+- **A share of the parent**: a column at half (`u--width-50%`), a child that fills (`u--width-100%`, `u--height-100%`).
+- **A readable line**: a block of text that stops growing (`u--max-width-90`, 720px).
+- **A menu that never gets too thin**: `u--min-width-30` (240px).
+- **A flex child that may shrink**: `u--min-width-0` lets a long title wrap or truncate instead of pushing the row.
+- **A full screen**: `u--min-height-100dvh` on a login or a landing.
+- **A panel that scrolls**: `u--max-height-100%` with `u--overflow-y-auto`; `u--max-height-none` and `u--max-width-none` lift a limit.
+
+## Examples
+
+Every example is editable: change a class in the code and the preview follows.
+
+### Fixed size
+
+The steps are the same as the spacing: 4 is 32px, 6 is 48px, 8 is 64px.
 
 ```html example
 <div class="u--display-flex u--align-items-center u--gap-2">
@@ -17,25 +33,39 @@ order: 33
 </div>
 ```
 
-## Minimum width
-
-`u--min-width-10`, `-20`, `-30` and `-40` set a floor of n x 0.5rem (so `u--min-width-30` is 15rem). Use it for menus and selects whose content is short, so they don't shrink to a few characters. The steps are the `steps` of `min-width` in the `utilities` of `terra.config.js` (below). `u--min-width-0` is different: it lets a flex child shrink below its content, so a long title wraps instead of pushing the row wider.
-
-## Maximum width
-
-`u--max-width-{n}` sets a ceiling of n × 0.5rem: `u--max-width-90` is 45rem (720px). Use it to keep a block of text or a card readable. The default steps are 40, 50, 60, 70, 80, 90, 100 and 120 (320px to 960px) and they are the `steps` of `max-width` in the `utilities` of `terra.config.js` (below). Since 0.31.0.
+### Percent of the parent
 
 ```html example
-<p class="u--max-width-60 u--border-a f--radius-a u--p-1 f--font-f">at most 30rem wide, however wide the page is</p>
+<div class="u--display-flex u--flex-direction-column u--gap-1">
+  <div class="u--border-a f--radius-a u--p-1 u--width-100%">width-100%</div>
+  <div class="u--border-a f--radius-a u--p-1 u--width-75%">width-75%</div>
+  <div class="u--border-a f--radius-a u--p-1 u--width-50%">width-50%</div>
+  <div class="u--border-a f--radius-a u--p-1 u--width-25%">width-25%</div>
+</div>
 ```
 
-## Minimum height
+For `u--height-{percent}` the parent needs a height.
 
-`u--min-height-100dvh` makes an element at least as tall as the viewport, for full-screen pages such as the login.
+### A minimum and a maximum
 
 ```html example
-<div class="u--min-width-30 u--border-a f--radius-a u--p-1 f--font-f">a menu with short content: 15rem at least</div>
+<div class="u--display-flex u--flex-direction-column u--align-items-flex-start u--gap-2">
+  <span class="u--min-width-30 u--border-a f--radius-a u--p-1">at least 15rem</span>
+  <p class="u--max-width-60 u--border-a f--radius-a u--p-1">at most 30rem wide, however wide the page is</p>
+</div>
 ```
+
+### A panel that scrolls
+
+```html example
+<div style="height:120px">
+  <div class="u--max-height-100% u--overflow-y-auto u--border-a f--radius-a u--p-2">
+    <p>One</p><p>Two</p><p>Three</p><p>Four</p><p>Five</p><p>Six</p>
+  </div>
+</div>
+```
+
+### A full screen
 
 ```html
 <main class="u--min-height-100dvh u--display-flex u--align-items-center u--justify-content-center">
@@ -43,26 +73,33 @@ order: 33
 </main>
 ```
 
-For percentages of the parent see [Layout](/system/utilities/layout).
+## All options
 
-## Configure it
+Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-`u--height-{n}` and `u--width-{n}` follow the `scale` (see [spacing](/system/utilities/spacing)). The minimum and maximum width take only part of the scale, their `steps`, which you change in the `utilities` block of `terra.config.js`. This is what the package ships. **It is optional, and without it you get exactly this.**
+{{ds:Family:size}}
+
+## How to customize
+
+| Key of `terra.config.js` | What it changes | Default |
+|---|---|---|
+| `scale` | The steps of `u--width-{step}` and `u--height-{step}` (the same as the spacing). | `[0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]` |
+| `measure` | The length of one step. | `'0.5rem'` |
+| `utilities.width`, `utilities.height` | Their values: steps, percents and `auto`. | `{ type: ['scale', 'percent', ['auto']] }`, percents 25, 50, 75, 100 |
+| `utilities['min-width']` | The floors, in steps, and `0`. | `{ type: [[0], 'scale'], steps: [10, 20, 30, 40] }` |
+| `utilities['max-width']` | The ceilings, in steps, and `none`. | `{ type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] }` |
+| `utilities['min-height']` | `0` and the percents. | `{ type: [[0], 'percent'], percent: [100] }` |
+| `utilities['max-height']` | `none` and the percents. | `{ type: [['none'], 'percent'], percent: [100] }` |
+
+Every entry has a variant per breakpoint. `u--min-height-100dvh` is written by hand and is always there.
+
+Use only part of the scale for the width, and add a ceiling of 420px (about 52 steps):
 
 ```js
 utilities: {
-  'min-width': { steps: [10, 20, 30, 40] },                    // 5rem to 20rem, and u--min-width-0
-  'max-width': { steps: [40, 50, 60, 70, 80, 90, 100, 120] },  // 20rem to 60rem
-  width: { steps: [4, 5, 6] },                                 // only part of the scale for u--width-* (default: the whole scale)
+  width: { steps: [4, 5, 6] },
+  'max-width': { steps: [40, 52, 60, 90] },
 },
 ```
 
-### Change the steps
-
-**What you write is what you keep.** A step is a number of `measure` (0.5rem): 420px is about `52`. `'min-width': { steps: [5] }` leaves only `u--min-width-5`, and `u--min-width-0`, which always exists. The build does not fail; `npx terra-ds check` lists the classes your HTML uses that are gone.
-
-### What is not an option
-
-- The 0.x keys `sizes`, `minWidth` and `maxWidth` stop the build with where each one moved.
-- The name of a step is its number. It cannot be a word.
-- `u--min-height-100dvh` is not an option: it is always there.
+`steps` replaces the list: with `'min-width': { steps: [5] }` there are only `u--min-width-0` and `u--min-width-5`. The 0.x keys `sizes`, `minWidth` and `maxWidth` stop the build with where each one moved.

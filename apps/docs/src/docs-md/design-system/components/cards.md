@@ -332,7 +332,7 @@ The card reads the `card` option and the global ones. This is what the package s
 },
 ```
 
-Each key is explained in [configure](/system/guides/configure#card).
+Each key is explained in [configure](/system/guides/component-config#card).
 
 ### What it also reads
 

@@ -21,7 +21,7 @@ order: 51
 </div>
 ```
 
-For the space between stacked elements, a margin, see [spacing](/system/foundation/spacing). To pick a space by hand, see the [spacing utilities](/system/utilities/spacing).
+For the space between stacked elements, a margin, see [spacing](/system/foundation/scale). To pick a space by hand, see the [spacing utilities](/system/utilities/spacing).
 
 ## Configure it
 

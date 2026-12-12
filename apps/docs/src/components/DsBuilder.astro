@@ -1,0 +1,81 @@
+---
+// {{ds:Builder}} on Naming: pick a property, a value, a state and a breakpoint and see the class, its CSS and what it does, drawn with the
+// package CSS. Every option comes from the build, so what it offers exists. Layout properties go on the row, the rest on its first card.
+import { builderData, classesOf } from '../lib/ds-options'
+import styleCss from '../../../../packages/design-system/dist/style.css?raw'
+import { UTILITIES } from '../../../../packages/design-system/src/registry.mjs'
+import { DS_STYLE_CSS } from '../lib/design-system-css'
+const classes = classesOf(styleCss)
+const data = builderData(classes, UTILITIES as never)
+const css = Object.fromEntries(classes.filter((c) => /^[uf]--/.test(c.name)).map((c) => [c.name, c.decl]))
+const families = Object.keys(data).sort((a, b) => a.slice(3).localeCompare(b.slice(3)))
+const F = 'u--display-flex u--flex-direction-column u--gap-1 u--flex-1'
+---
+
+<div class="ds-builder u--mb-4" data-fam={JSON.stringify(data)} data-css={JSON.stringify(css)} data-href={DS_STYLE_CSS}>
+  <div class="u--display-flex u--gap-2 u--flex-wrap-wrap">
+    <div class={F}><label class="c--label-a" for="terra-b-p">Property</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-p">{families.map((f) => <option selected={f === 'u--p'}>{f}</option>)}</select></div></div>
+    <div class={F}><label class="c--label-a" for="terra-b-v">Value</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-v"></select></div></div>
+    <div class={F}><label class="c--label-a" for="terra-b-s">State</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-s"></select></div></div>
+    <div class={F}><label class="c--label-a" for="terra-b-b">Breakpoint</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-b"></select></div></div>
+  </div>
+  <p class="ds-builder__name u--mt-3 u--mb-1" data-name aria-live="polite"></p>
+  <p class="f--font-f u--mb-2" data-exists></p>
+  <div class="f--row">
+    <div class="f--col-12 f--col-6@tabletl u--mb-2"><div class="ds-builder__stage" data-stage></div></div>
+    <div class="f--col-12 f--col-6@tabletl u--mb-2"><pre class="ds-builder__css" data-css-out></pre><p class="f--font-f u--opacity-70 u--mt-1" data-where></p></div>
+  </div>
+  <p class="f--font-d u--mt-2">The whole family</p>
+  <p class="f--font-f u--opacity-70 u--mb-1">Press a value to try it.</p>
+  <div class="u--display-flex u--gap-1 u--flex-wrap-wrap" data-values></div>
+</div>
+
+<style is:global>
+  .ds-builder__name { font: 600 clamp(24px, 4vw, 40px)/1.1 ui-monospace, Menlo, monospace; word-break: break-all; }
+  .ds-builder__name .l { color: #189b5c; } .ds-builder__name .v { color: #3d9dd8; } .ds-builder__name .s { color: #f96e43; } .ds-builder__name .b { color: #b7791f; }
+  .ds-builder__css { margin: 0; background: #0f0f0f; color: #f7f8f4; border-radius: 16px; padding: 16px; font-size: 13px; line-height: 1.5; overflow-x: auto; min-height: 100%; }
+  .ds-builder__stage { border: 1px solid rgb(15 15 15 / 0.14); border-radius: 16px; background: #f7f8f4; }
+</style>
+
+<script>
+  import { registryKeyOf, turnOn } from '../lib/ds-options'
+  import { UTILITIES } from '../../../../packages/design-system/src/registry.mjs'
+  const root = document.querySelector<HTMLElement>('.ds-builder')
+  if (root) {
+    const fam: Record<string, { v: string[]; s: string[]; b: string[] }> = JSON.parse(root.dataset.fam!)
+    const css: Record<string, string> = JSON.parse(root.dataset.css!)
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!
+    const [p, v, s, b] = ['#terra-b-p', '#terra-b-v', '#terra-b-s', '#terra-b-b'].map((x) => $<HTMLSelectElement>(x))
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+    const ON_ROW = /^u--(display|flex-direction|flex-wrap|align-items|align-content|justify-content|justify-items|place-items|gap|row-gap|column-gap|overflow)$/
+    // the preview lives in a shadow root with the package CSS, so the docs styles never win over the class
+    const shadow = $('[data-stage]').attachShadow({ mode: 'open' })
+    shadow.innerHTML = `<link rel="stylesheet" href="${root.dataset.href}"><style>:host{display:block;padding:24px}.r{outline:1.5px dashed #9aa093;outline-offset:6px;border-radius:12px}.c{background:#fff;border:1px solid #0f0f0f24;border-radius:14px;padding:12px 16px;min-width:96px;font:16px/1.4 'Uncut Sans',system-ui,sans-serif}</style><div class="r u--group u--display-flex u--gap-1 u--flex-wrap-wrap" id="terra-row"><div class="c" id="terra-c1"><b>Atlas</b><br><small>3 people</small></div><div class="c"><b>Nova</b><br><small>5 people</small></div><div class="c"><b>Orbe</b><br><small>2 people</small></div></div>`
+    const row = shadow.getElementById('terra-row')!, c1 = shadow.getElementById('terra-c1')!
+    const BASE_ROW = row.className, BASE_C = c1.className
+    const opts = (el: HTMLSelectElement, list: string[], none = false) => { el.innerHTML = (none ? ['<option value="">none</option>'] : []).concat(list.map((x) => `<option>${esc(x)}</option>`)).join('') }
+    const fill = () => {
+      const f = fam[p.value]
+      opts(v, f.v); opts(s, f.s, true); opts(b, f.b, true)
+      v.value = f.v.includes('4') ? '4' : f.v[0]
+      $('[data-values]').innerHTML = f.v.map((x) => `<button type="button" class="c--pill-a" data-v="${esc(x)}">${esc(x)}</button>`).join('')
+      draw()
+    }
+    const draw = () => {
+      const [l, name] = p.value.split('--')
+      const cls = `${p.value}-${v.value}${s.value ? ':' + s.value : ''}${b.value ? '@' + b.value : ''}`
+      $('[data-name]').innerHTML = `<span class="l">${l}--</span>${esc(name)}<span class="v">-${esc(v.value)}</span>${s.value ? `<span class="s">:${esc(s.value)}</span>` : ''}${b.value ? `<span class="b">@${esc(b.value)}</span>` : ''}`
+      const decl = css[cls]
+      $('[data-exists]').innerHTML = decl ? `✓ In ${document.documentElement.dataset.dsVersion ?? 'the package'}` : `✗ Not in the package with this state or breakpoint. Turn it on in <code>terra.config.js</code>:<pre><code>${esc(turnOn(registryKeyOf(cls, UTILITIES as never) ?? name, UTILITIES as never, s.value, b.value))}</code></pre>`
+      $('[data-css-out]').textContent = decl ? `.${cls} {\n  ${decl.split(';').join(';\n  ')};\n}` : '/* no rule */'
+      const onRow = ON_ROW.test(p.value)
+      row.className = BASE_ROW + (onRow ? ' ' + cls : '')
+      c1.className = BASE_C + (onRow ? '' : ' ' + cls)
+      $('[data-where]').textContent = onRow ? 'The class is on the row (dashed).' : `The class is on the first card.${s.value === 'hover' ? ' Hover it.' : s.value === 'group-hover' ? ' Hover the row.' : ''}${b.value ? ' It applies from that width: resize the window.' : ''}`
+      root.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.v === v.value)))
+    }
+    p.addEventListener('change', fill); [v, s, b].forEach((x) => x.addEventListener('change', draw))
+    $('[data-values]').addEventListener('click', (e) => { const x = (e.target as HTMLElement).closest<HTMLElement>('[data-v]'); if (x) { v.value = x.dataset.v!; draw() } })
+    fill()
+  }
+</script>

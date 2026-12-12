@@ -20,7 +20,25 @@
 [[redirects]]
   from = "/system/download"
   query = { category = "Guides" }
-  to = "/system/download/terra-system-guides.zip"
+  to = "/system/download/terra-system-get-started.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Get started" }
+  to = "/system/download/terra-system-get-started.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Configure" }
+  to = "/system/download/terra-system-configure.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Reference" }
+  to = "/system/download/terra-system-reference.zip"
   status = 200
 
 [[redirects]]
@@ -82,6 +100,37 @@
   from = "/system/download"
   to = "/system/download/terra-system-docs.zip"
   status = 200
+
+# 1.1: pages merged or renamed keep their old URL.
+[[redirects]]
+  from = "/system/utilities/offsets"
+  to = "/system/utilities/position"
+  status = 301
+
+[[redirects]]
+  from = "/system/utilities/z-index"
+  to = "/system/utilities/position"
+  status = 301
+
+[[redirects]]
+  from = "/system/utilities/divide"
+  to = "/system/utilities/border#divide"
+  status = 301
+
+[[redirects]]
+  from = "/system/utilities/opacity"
+  to = "/system/utilities/effects"
+  status = 301
+
+[[redirects]]
+  from = "/system/utilities/cursor"
+  to = "/system/utilities/effects"
+  status = 301
+
+[[redirects]]
+  from = "/system/foundation/spacing"
+  to = "/system/foundation/scale"
+  status = 301
 
 # The site lives under /system: the bare domain of the Netlify site (and of its deploy previews) goes there.
 [[redirects]]

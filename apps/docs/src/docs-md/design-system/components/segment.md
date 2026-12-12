@@ -125,7 +125,7 @@ The segment reads `segment` and the global options. This is what the package shi
 },
 ```
 
-Each key is a letter of your palette, except `radius` (a key of `radius`). The ones that end in `OnDark` are the same decision on a Noche surface (`c--segment-b`). **A key changes the segment and nothing else.** Each key is explained in [configure](/system/guides/configure#segment).
+Each key is a letter of your palette, except `radius` (a key of `radius`). The ones that end in `OnDark` are the same decision on a Noche surface (`c--segment-b`). **A key changes the segment and nothing else.** Each key is explained in [configure](/system/guides/component-config#segment).
 
 ### Change one
 

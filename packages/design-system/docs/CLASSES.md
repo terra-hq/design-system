@@ -376,13 +376,13 @@ With @breakpoint.
 
 No breakpoints.
 
-`u--cursor-pointer`
+`u--cursor-pointer` `u--cursor-default` `u--cursor-not-allowed` `u--cursor-grab` `u--cursor-text`
 
 ### text-transform
 
 With @breakpoint.
 
-`u--text-transform-uppercase`
+`u--text-transform-uppercase` `u--text-transform-lowercase` `u--text-transform-capitalize` `u--text-transform-none`
 
 ### align-self
 
@@ -394,7 +394,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--max-width-40` `u--max-width-50` `u--max-width-60` `u--max-width-70` `u--max-width-80` `u--max-width-90` `u--max-width-100` `u--max-width-120`
+`u--max-width-40` `u--max-width-50` `u--max-width-60` `u--max-width-70` `u--max-width-80` `u--max-width-90` `u--max-width-100` `u--max-width-120` `u--max-width-none`
 
 ### white-space
 
@@ -413,6 +413,102 @@ With @breakpoint.
 With @breakpoint.
 
 `u--overflow-wrap-anywhere` `u--overflow-wrap-normal`
+
+### min-height
+
+With @breakpoint.
+
+`u--min-height-0` `u--min-height-100%`
+
+### max-height
+
+With @breakpoint.
+
+`u--max-height-none` `u--max-height-100%`
+
+### overflow-x
+
+With @breakpoint.
+
+`u--overflow-x-hidden` `u--overflow-x-visible` `u--overflow-x-auto` `u--overflow-x-clip`
+
+### overflow-y
+
+With @breakpoint.
+
+`u--overflow-y-hidden` `u--overflow-y-visible` `u--overflow-y-auto` `u--overflow-y-clip`
+
+### inset
+
+With @breakpoint.
+
+`u--inset-0`
+
+### flex-shrink
+
+With @breakpoint.
+
+`u--flex-shrink-0`
+
+### justify-self
+
+With @breakpoint.
+
+`u--justify-self-start` `u--justify-self-center` `u--justify-self-end` `u--justify-self-stretch`
+
+### align-content
+
+With @breakpoint.
+
+`u--align-content-center` `u--align-content-flex-start` `u--align-content-flex-end` `u--align-content-space-between` `u--align-content-stretch`
+
+### pointer-events
+
+No breakpoints.
+
+`u--pointer-events-none` `u--pointer-events-auto`
+
+### visibility
+
+With @breakpoint.
+
+`u--visibility-hidden` `u--visibility-visible`
+
+### user-select
+
+No breakpoints.
+
+`u--user-select-none` `u--user-select-all` `u--user-select-text`
+
+### object-fit
+
+With @breakpoint.
+
+`u--object-fit-cover` `u--object-fit-contain`
+
+### object-position
+
+No breakpoints.
+
+`u--object-position-center` `u--object-position-top`
+
+### vertical-align
+
+No breakpoints.
+
+`u--vertical-align-middle` `u--vertical-align-top` `u--vertical-align-bottom` `u--vertical-align-baseline`
+
+### list-style
+
+No breakpoints.
+
+`u--list-style-none`
+
+### text-overflow
+
+No breakpoints.
+
+`u--text-overflow-ellipsis`
 
 ### animation
 

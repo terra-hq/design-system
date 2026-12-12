@@ -28,12 +28,12 @@ describe('design system docs (markdown in the repo)', () => {
       expect(d.body_md, d.slug).not.toMatch(/<(Playground|Finder|ClassTable|Swatches|FontScale)/)
     }
   })
-  it('serves a page by slug and builds the /system sidebar with Guides, Foundation and Utilities groups', () => {
+  it('serves a page by slug and builds the /system sidebar with its six groups', () => {
     expect(designSystemPage('configure')?.title).toBe('Configure')
     expect(designSystemPage('')?.title).toBe('Terra design system')
     expect(designSystemPage('nope')).toBeNull()
     const labels = buildNav(systemNavRows()).map((n) => n.label)
-    expect(labels).toEqual(expect.arrayContaining(['Guides', 'Foundation', 'Utilities', 'Components']))
+    expect(labels).toEqual(['Get started', 'Foundation', 'Utilities', 'Components', 'Configure', 'Reference'])
     expect(labels).not.toContain('Design System')
   })
   it('parseMd reads the frontmatter and rejects a missing title', () => {
@@ -93,6 +93,18 @@ describe('design system docs (markdown in the repo)', () => {
   })
   it('every utilities page has at least one live example', () => {
     for (const d of docs.filter((x) => x.slug.startsWith('utilities/'))) expect(splitDemos(d.body_md).some((x) => x.kind === 'example'), d.slug).toBe(true)
+  })
+  it('every utilities page has the four chapters, in order, and its table of every option', async () => {
+    const { FAMILIES } = await import('../src/lib/ds-options')
+    const pages = docs.filter((x) => x.slug.startsWith('utilities/') && x.slug !== 'utilities/all')
+    expect(pages.length).toBeGreaterThanOrEqual(10)
+    for (const d of pages) {
+      const h2 = [...d.body_md.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^## (.+)$/gm)].map((m) => m[1].trim())
+      expect(h2.filter((h) => ['What it is for', 'Examples', 'All options', 'How to customize'].includes(h)), d.slug).toEqual(['What it is for', 'Examples', 'All options', 'How to customize'])
+      const fam = /\{\{ds:Family:([\w-]+)\}\}/.exec(d.body_md)?.[1]
+      expect(fam && fam in FAMILIES, `${d.slug}: {{ds:Family:…}}`).toBe(true)
+    }
+    expect(designSystemPage('utilities/all')!.body_md).toContain('{{ds:Family:all}}')
   })
   it('the configure page pins the documented version and covers Astro and the no-bundler case', () => {
     const c = designSystemPage('configure')!.body_md

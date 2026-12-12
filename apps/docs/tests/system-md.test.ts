@@ -8,14 +8,14 @@ const files = walk()
 
 describe('system-md', () => {
   it('maps every file of the mirror to a slug and back', () => {
-    expect(files).toHaveLength(56)
+    expect(files).toHaveLength(59)
     const slugs = new Set<string>()
     for (const f of files) {
       const slug = slugFromPath(f)
       expect(pathFromSlug(slug)).toBe(f)
       slugs.add(slug)
     }
-    expect(slugs.size).toBe(56)
+    expect(slugs.size).toBe(59)
     expect(slugFromPath('index.md')).toBe('system/overview')
     expect(slugFromPath('configure.md')).toBe('system/guides/configure')
     expect(slugFromPath('foundation/color.md')).toBe('system/foundation/color')
@@ -40,10 +40,10 @@ describe('system-md', () => {
       expect(rowFromMd(f, renderSystemMd(row))).toEqual(row)
     }
   })
-  it('only design.md is tabbed and out of the sidebar, and the file keeps both flags', () => {
+  it('only design.md is tabbed; design.md and wizard are out of the sidebar; the file keeps both flags', () => {
     const rows = files.map((f) => rowFromMd(f, readFileSync(new URL(f, dir), 'utf8')))
     expect(rows.filter((r) => isTabbed(r)).map((r) => r.slug)).toEqual(['system/guides/design'])
-    expect(rows.filter((r) => isUnlisted(r)).map((r) => r.slug)).toEqual(['system/guides/design'])
+    expect(rows.filter((r) => isUnlisted(r)).map((r) => r.slug).sort()).toEqual(['system/guides/design', 'system/wizard'])
     const design = rows.find((r) => r.slug === 'system/guides/design')!
     expect(renderSystemMd(design)).toMatch(/^tabs: true$/m)
     expect(renderSystemMd(design)).toMatch(/^nav: false$/m)
@@ -92,5 +92,20 @@ describe('nav and tabs come from the frontmatter', () => {
     const row = rowFromMd('components/x.md', md(''))
     expect(isUnlisted(row)).toBe(false)
     expect(isTabbed(row)).toBe(false)
+  })
+})
+
+describe('links between pages', () => {
+  const slugify = (h: string) => h.toLowerCase().replace(/`/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')
+  const bySlug = new Map(files.map((f) => [slugFromPath(f), readFileSync(new URL(f, dir), 'utf8')]))
+  const heads = (md: string) => new Set([...md.matchAll(/^#{2,4} (.+)$/gm)].map((m) => slugify(m[1])))
+  it('every #anchor of a /system/guides, /foundation or /utilities link is a heading of that page', () => {
+    const bad: string[] = []
+    for (const [from, md] of bySlug)
+      for (const [, path, hash] of md.matchAll(/\]\(\/(system\/(?:guides|foundation|utilities)\/[a-z-]+)#([a-z0-9-]+)\)/g)) {
+        const to = bySlug.get(path)
+        if (to && !heads(to).has(hash)) bad.push(`${from} → ${path}#${hash}`)
+      }
+    expect(bad).toEqual([])
   })
 })

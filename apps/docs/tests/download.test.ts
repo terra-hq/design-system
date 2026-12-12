@@ -9,8 +9,8 @@ describe('static downloads', () => {
   const files = downloadFiles(repoRows(), '0.32.0')
   it('one zip with every page, one per section and category, one .md per page', () => {
     expect(Object.keys(files)).toContain('terra-system-docs.zip')
-    for (const c of [...SECTIONS, ...CATEGORIES]) expect(Object.keys(files)).toContain(`terra-system-${c.toLowerCase()}.zip`)
-    expect(Object.keys(files).filter((f) => f.startsWith('page/'))).toHaveLength(56)
+    for (const c of [...SECTIONS, ...CATEGORIES]) expect(Object.keys(files)).toContain(`terra-system-${c.toLowerCase().replace(/\s+/g, '-')}.zip`)
+    expect(Object.keys(files).filter((f) => f.startsWith('page/'))).toHaveLength(repoRows().length)
     expect(Object.keys(files)).toContain('page/buttons.md')
     expect(Object.keys(files)).toContain('page/foundation/color.md')
   })

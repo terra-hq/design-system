@@ -5,7 +5,7 @@ group: Design System/Components/Feedback
 order: 45
 ---
 
-The alert is an **inline message**: a soft tint of a colour (10%), big corners and no outline. Each colour is a variant with its own letter, like the buttons and the cards: **`c--alert-a`**, **`c--alert-b`**, **`c--alert-c`**, **`c--alert-d`**… By default `a` is info (cielo), `b` is success (emerald), `c` is warning (sol) and `d` is danger (rojizo); the project can change the list ([configure](/system/guides/configure#alerts)). It is only the box: what goes inside is yours, and the layout is built with [utilities](/system/utilities/layout). It can start with a [pill](/system/pills) of the same colour and end with a [button](/system/buttons); both are optional. It is in the flow, as wide as its column. The rules are in [how Terra works](/system/guides/design#alert-and-callout).
+The alert is an **inline message**: a soft tint of a colour (10%), big corners and no outline. Each colour is a variant with its own letter, like the buttons and the cards: **`c--alert-a`**, **`c--alert-b`**, **`c--alert-c`**, **`c--alert-d`**… By default `a` is info (cielo), `b` is success (emerald), `c` is warning (sol) and `d` is danger (rojizo); the project can change the list ([configure](/system/guides/component-config#alerts)). It is only the box: what goes inside is yours, and the layout is built with [utilities](/system/utilities/layout). It can start with a [pill](/system/pills) of the same colour and end with a [button](/system/buttons); both are optional. It is in the flow, as wide as its column. The rules are in [how Terra works](/system/guides/design#alert-and-callout).
 
 | Class | Use |
 |---|---|
@@ -177,7 +177,7 @@ alerts: {
 },
 ```
 
-The list is a list of letters of your palette; the first one is `c--alert-a`, the second `c--alert-b`, and so on. If you set it, list all the colours you want: it replaces the default list. Pair the pill with the same colour (`c--pill-a--{letter}`). See [configure](/system/guides/configure#alerts).
+The list is a list of letters of your palette; the first one is `c--alert-a`, the second `c--alert-b`, and so on. If you set it, list all the colours you want: it replaces the default list. Pair the pill with the same colour (`c--pill-a--{letter}`). See [configure](/system/guides/component-config#alerts).
 
 ### What it reads
 

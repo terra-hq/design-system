@@ -75,7 +75,8 @@
             outline: 2px solid pick($menu-focus);
             outline-offset: -2px;
         }
-        @each $name, $letter in (danger: $buttons-danger, warning: $buttons-warning, info: $buttons-info, success: $buttons-success) {
+        // 1.1: also as ordinals, --second (danger) … --fifth (success)
+        @each $name, $letter in (danger: $buttons-danger, warning: $buttons-warning, info: $buttons-info, success: $buttons-success, second: $buttons-danger, third: $buttons-warning, fourth: $buttons-info, fifth: $buttons-success) {
             &--#{$name} {
                 @media (hover: hover) {
                     &:hover .c--icon-a {

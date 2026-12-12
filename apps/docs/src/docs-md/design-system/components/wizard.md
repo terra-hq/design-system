@@ -3,11 +3,12 @@ title: Wizard
 description: c--wizard-a and b, the steps of a flow as numbered circles. Kept next to the stepper since 0.27.0 so no app breaks; new work uses c--stepper-*.
 group: Design System/Components/Navigation
 order: 24
+nav: false
 ---
 
 > **Kept for apps that already use it.** The wizard was replaced by the [stepper](/system/stepper) in 0.25.0 and came back in 0.27.0 next to it, so nothing breaks. **New work should use `c--stepper-a`, `b` or `c`.** Both builds read their own key of `terra.config.js` (`wizard` and `stepper`).
 
-`c--wizard-a` shows **where you are in a flow of steps** (1, 2, 3): a circle with the number, a line that joins it to the next one, and the title and a description under it. It only shows progress: Next and Back are buttons of your page. It is not [tabs](/system/tabs) (sections of a page you can open in any order). The rules are in [how Terra works](/system/guides/design#wizard).
+`c--wizard-a` shows **where you are in a flow of steps** (1, 2, 3): a circle with the number, a line that joins it to the next one, and the title and a description under it. It only shows progress: Next and Back are buttons of your page. It is not [tabs](/system/tabs) (sections of a page you can open in any order). The rules are in [how Terra works](/system/guides/design#stepper).
 
 **The two letters are two variations, not two colours.** The colours are the ones of the surface the wizard is on (`currentColor`), as in the [tabs](/system/tabs): on a Noche surface, with `f--color-b` on it, the circles, the line and the text are white. There is no version for dark.
 
@@ -146,7 +147,7 @@ The wizard reads `wizard` and the global options. This is what the package ships
 },
 ```
 
-**A key changes the wizard and nothing else.** Each key is explained in [configure](/system/guides/configure#stepper). `ink` stops the wizard from following the surface: use it only when the wizard always sits on the same one.
+**A key changes the wizard and nothing else.** Each key is explained in [configure](/system/guides/component-config#stepper). `ink` stops the wizard from following the surface: use it only when the wizard always sits on the same one.
 
 ### Change one
 
