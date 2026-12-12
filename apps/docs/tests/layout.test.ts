@@ -27,7 +27,7 @@ describe('the /system site', () => {
   })
   it('app-owned element ids in templates all use the terra- prefix', () => {
     const root = new URL('../src/', import.meta.url)
-    const files = ['components', 'layouts'].flatMap((d) => readdirSync(new URL(d + '/', root)).map((f) => `${d}/${f}`)).concat(['pages/index.astro'])
+    const files = ['components', 'layouts'].flatMap((d) => (readdirSync(new URL(d + '/', root), { recursive: true }) as string[]).filter((f) => f.endsWith('.astro')).map((f) => `${d}/${f}`)).concat(['pages/index.astro'])
     for (const f of files) {
       const src = readFileSync(new URL(f, root), 'utf8')
       for (const m of src.matchAll(/\bid="([^"{$]+)"/g)) expect(`${f}: ${m[1]}`).toMatch(/: terra-/)

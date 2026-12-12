@@ -1,0 +1,18 @@
+---
+// The end of a /system page (c--nav-a): the page before and the page after it in the order of the sidebar, each a c--card-d.
+import CardD from '../card/CardD.astro'
+import { buildNav, prevNext } from '../../lib/nav'
+import { repoRows, systemNavRowsFrom } from '../../lib/system'
+const { current } = Astro.props as { current: string }
+const { prev, next } = prevNext(buildNav(systemNavRowsFrom(repoRows())), current)
+const href = (slug: string) => `/system/${slug.split('/').map(encodeURIComponent).join('/')}`
+---
+
+{
+  (prev || next) && (
+    <nav class="c--nav-a" aria-label="Previous and next page">
+      <div class="c--nav-a__item">{prev && <CardD subtitle="Previous" title={prev.label} href={href(prev.slug)} rel="prev" />}</div>
+      <div class="c--nav-a__item">{next && <CardD second subtitle="Next" title={next.label} href={href(next.slug)} rel="next" />}</div>
+    </nav>
+  )
+}

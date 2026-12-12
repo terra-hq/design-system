@@ -13,14 +13,14 @@ describe('h2 groups are sections, not tabs', () => {
     // the second level of tabs (one per group of examples) is gone
     expect(page).not.toContain('aria-label="Example"')
     expect(page.match(/class="c--tabs-a__hd"/g)?.length).toBe(1)
-    // every group is a section that keeps the old tab id, with its h2
-    expect(page).toContain('data-ds-section')
+    // every group is a section (SampleA) that keeps the old tab id, with its h2
+    expect(page).toContain('<SampleA id={t.id}')
   })
   it('a document page renders its ## groups as sections, with no tabs of its own', () => {
     const doc = src('components/SystemDocPage.astro')
     expect(doc).not.toContain('c--tabs-a')
-    expect(doc).not.toContain('data-ds-tabs')
-    expect(doc).toContain('data-ds-section')
+    expect(doc).not.toContain('js--tabs')
+    expect(doc).toContain('<SampleA id={t.id}')
   })
 })
 

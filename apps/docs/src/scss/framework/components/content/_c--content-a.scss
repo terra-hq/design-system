@@ -1,0 +1,153 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// Running text that comes from a .md file: the tags have no class of their own, so this component dresses them.
+// What a tag cannot say gets a class from src/lib/rehype-terra.ts: __wrapper (a table that scrolls sideways) and
+// __item (an aside: note, and --second tip, --third caution, --fourth danger).
+.c--content-a {
+    $line: 1px solid rgba(map.get($color-options, a), 0.12);
+
+    h1 {
+        @extend .f--font-b;
+        margin: $measure * 4 0 $measure;
+    }
+
+    h2 {
+        @extend .f--font-c;
+        margin: $measure * 4 0 $measure;
+    }
+
+    h3 {
+        @extend .f--font-d;
+        margin: $measure * 3 0 $measure;
+        font-weight: 500;
+    }
+
+    h4, h5, h6 {
+        @extend .f--font-e;
+        margin: $measure * 2 0 $measure;
+        font-weight: 500;
+    }
+
+    p, li {
+        @extend .f--font-e;
+    }
+
+    p, ul, ol, img, video, iframe, blockquote, details {
+        margin-bottom: $measure * 2;
+    }
+
+    ul, ol {
+        padding-left: $measure * 3;
+    }
+
+    ul {
+        list-style: disc;
+
+        ul {
+            list-style: circle;
+        }
+    }
+
+    ol {
+        list-style: decimal;
+    }
+
+    li {
+        margin-bottom: $measure;
+    }
+
+    a:not([class]) {
+        @extend .f--color-a;
+        font-weight: 500;
+        text-decoration: underline;
+    }
+
+    img, video, iframe {
+        border-radius: $measure;
+    }
+
+    iframe {
+        @extend .f--ar-a;
+    }
+
+    hr {
+        margin: $measure * 4 0;
+        border: 0;
+        border-top: $line;
+    }
+
+    blockquote, details {
+        @extend .f--background-b;
+        padding: $measure * 2;
+        border-radius: $measure;
+    }
+
+    details {
+        border: $line;
+    }
+
+    summary {
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    kbd {
+        @extend .f--font-f;
+        @extend .f--background-b;
+        padding: 0 $measure;
+        border: $line;
+        border-radius: $measure * 0.5;
+    }
+
+    &__wrapper {
+        @extend .u--overflow-auto;
+        @extend .f--background-b;
+        margin-bottom: $measure * 2;
+        border: $line;
+        border-radius: $measure * 2;
+
+        table {
+            min-width: 100%;
+        }
+    }
+
+    &__item {
+        @extend .f--background-b;
+        margin-bottom: $measure * 2;
+        padding: $measure * 2;
+        border: 1px solid map.get($color-options, f);
+        border-radius: $measure;
+
+        &--second {
+            border-color: map.get($color-options, d);
+        }
+
+        &--third {
+            border-color: map.get($color-options, g);
+        }
+
+        &--fourth {
+            border-color: map.get($color-options, h);
+        }
+
+        &__title {
+            margin-bottom: $measure;
+            font-weight: 500;
+        }
+
+        &__content > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}

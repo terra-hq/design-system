@@ -1,13 +1,13 @@
+@use "sass:map";
 @use "@scss/framework/_var/_vars.scss" as *;
 @use "@scss/framework/utilities/utilities" as *;
 @use "@scss/framework/foundation/foundation" as *;
 
 // The shell of every page: the sidebar on the left and the page in the middle.
 // --second adds the column on the right, for "On this page".
+// Below 810px the sidebar is hidden until the Menu button of the top bar gives it --is-active.
 .c--layout-a {
     $layout: &;
-    @extend .f--background-c;
-    @extend .f--color-a;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: $measure * 3 $measure * 4;
@@ -19,7 +19,19 @@
         grid-template-columns: $measure * 30 minmax(0, 1fr);
     }
 
-    &__item-left,
+    &__item-left {
+        @extend .u--display-none;
+        min-width: 0;
+
+        @media (min-width: $tabletm) {
+            display: block;
+        }
+
+        &--is-active {
+            display: block;
+        }
+    }
+
     &__bd {
         min-width: 0;
     }

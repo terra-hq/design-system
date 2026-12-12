@@ -8,7 +8,6 @@
     @extend .u--overflow-hidden;
     @extend .f--background-a;
     @extend .f--color-b;
-    margin-top: $measure * 10;
     border-radius: $measure * 2.5;
 
     &__bg-items {

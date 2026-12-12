@@ -1,0 +1,22 @@
+---
+// The sidebar of /system: the package's own c--sidebar-a. A section is a group that opens and closes (<details>), a category of
+// components a group inside it, the current page is marked with aria-current, a page new in this minor version carries a pill.
+import type { NavNode } from '../../lib/nav'
+const { nav = [], current = '', base = '/system' } = Astro.props as { nav?: NavNode[]; current?: string; base?: string }
+// ponytail: pages new in 1.1 by hand; empty it (or move it to frontmatter) when 1.2 has its own.
+const NEW = new Set(['guides/install', 'guides/reserved-words', 'utilities/all', 'utilities/position', 'utilities/effects', 'utilities/color', 'guides/component-config', 'guides/sass'])
+const href = (slug: string) => `${base}/${slug.split('/').map(encodeURIComponent).join('/')}`
+---
+
+<nav class="c--sidebar-a f--font-e" aria-label="Design System">
+  {nav.map(function group(n: NavNode): any {
+    return n.slug !== undefined ? (
+      <a class="c--sidebar-a__link" href={href(n.slug)} aria-current={n.slug === current ? 'page' : undefined}>{n.label}{NEW.has(n.slug) && <span class="c--pill-b">new</span>}</a>
+    ) : (
+      <details class="c--sidebar-a__item" open>
+        <summary class="c--sidebar-a__item__hd">{n.label}<i class="c--icon-a c--icon-a--small c--icon-a--chevron-down c--sidebar-a__item__hd__icon" aria-hidden="true"></i></summary>
+        <div class="c--sidebar-a c--sidebar-a__item__bd">{n.children.map(group)}</div>
+      </details>
+    )
+  })}
+</nav>

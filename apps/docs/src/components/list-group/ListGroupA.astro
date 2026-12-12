@@ -1,0 +1,31 @@
+---
+// "On this page": the sections of the page. The script marks the one on screen with aria-current, which c--list-group-a styles.
+type Heading = { depth: 2 | 3; text: string; id: string; change?: 'changed' | 'new' | null }
+const { headings = [] } = Astro.props as { headings?: Heading[] }
+---
+
+<nav class="c--list-group-a js--toc" aria-label="On this page">
+  <h2 class="c--list-group-a__title">On this page</h2>
+  <ul class="c--list-group-a__wrapper">
+    {headings.map((h) => (
+      <li class:list={['c--list-group-a__wrapper__list-item', h.depth === 3 && 'c--list-group-a__wrapper__list-item--second']}>
+        <a class="c--list-group-a__wrapper__list-item__link" href={`#${h.id}`} data-change={h.change ?? undefined}>{h.change && <span class={h.change === 'new' ? 'f--color-d' : 'f--color-g'} aria-hidden="true">● </span>}{h.text}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  // the section on screen is marked in the index
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.js--toc a[href^="#"]')]
+  const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]))
+  if (byId.size) {
+    const seen = new IntersectionObserver((es) => {
+      const e = es.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+      if (!e) return
+      links.forEach((a) => a.removeAttribute('aria-current'))
+      byId.get(e.target.id)?.setAttribute('aria-current', 'location')
+    }, { rootMargin: '-10% 0px -70% 0px' })
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) seen.observe(el) })
+  }
+</script>

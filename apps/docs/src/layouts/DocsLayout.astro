@@ -1,12 +1,13 @@
 ---
-// The frame of every /system page: the package's own c--header-a and c--sidebar-a, the page, and the table of contents.
+// The frame of every /system page: the package's own c--header-a on top, then c--layout-a with the sidebar (the package's c--sidebar-a),
+// the page, and "On this page" (c--list-group-a) when the page has headings. The stylesheet is src/scss/style.scss: the package and the
+// components of this site, compiled together.
 import '../scss/style.scss'
 import '@terrahq/design-system/icons.css'
 import '../styles/fonts.css'
-import '../styles/prose.css'
-import SkipLink from '../components/SkipLink.astro'
-import Sidebar from '../components/Sidebar.astro'
-import Toc from '../components/Toc.astro'
+import SkipA from '../components/skip/SkipA.astro'
+import SidebarA from '../components/sidebar/SidebarA.astro'
+import ListGroupA from '../components/list-group/ListGroupA.astro'
 import { buildNav } from '../lib/nav'
 import { repoRows, systemNavRowsFrom } from '../lib/system'
 import { DS_VERSION } from '../lib/design-system-version'
@@ -35,38 +36,44 @@ const hasToc = headings.length > 0
     <link rel="preload" href="/system/fonts/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="f--background-c f--color-a">
-    <SkipLink />
+    <SkipA />
     <header class="c--header-a">
       <a class="c--header-a__logo" href="/system">Terra Design System</a>
       <div class="c--header-a__item-right">
         <a class="c--pill-a" href="/system/guides/changelog">v{DS_VERSION}</a>
         <a class="c--btn-a c--btn-a--third c--btn-a--small" href="https://www.npmjs.com/package/@terrahq/design-system" rel="noopener">npm ↗</a>
-        <button class="c--btn-a c--btn-a--third c--btn-a--icon u--display-none@tabletm" id="terra-menu-btn" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
+        <button class="js--menu-btn c--btn-a c--btn-a--third c--btn-a--icon u--display-none@tabletm" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
       </div>
     </header>
-    <div class="u--px-3 u--mx-auto" style="max-width:120rem">
-      <div class="f--row">
-        <Sidebar nav={nav} current={current} />
-        <main id="terra-main" class:list={['f--col-12 u--py-3', hasToc ? 'f--col-9@tabletm f--col-6@laptop f--col-7@desktop' : 'f--col-9@tabletm f--col-10@desktop']}>
-          <slot />
-        </main>
-        <Toc headings={headings} />
-      </div>
+    <div class:list={['c--layout-a', hasToc && 'c--layout-a--second']}>
+      <div class="c--layout-a__item-left js--menu" id="terra-docs-nav"><SidebarA nav={nav} current={current} /></div>
+      <main class="c--layout-a__bd" id="terra-main"><slot /></main>
+      {hasToc && <aside class="c--layout-a__item-right"><ListGroupA headings={headings} /></aside>}
     </div>
     <script>
-      // The sidebar is hidden below 810px (u--display-none); the Menu button of the header shows and hides it.
-      const btn = document.getElementById('terra-menu-btn')
-      const nav = document.getElementById('terra-docs-nav')
+      // The sidebar is hidden below 810px; the Menu button of the top bar shows and hides it (c--layout-a__item-left--is-active).
+      const btn = document.querySelector<HTMLButtonElement>('.js--menu-btn')
+      const menu = document.querySelector<HTMLElement>('.js--menu')
+      const ACTIVE = 'c--layout-a__item-left--is-active'
       const setOpen = (open: boolean) => {
-        nav?.classList.toggle('u--display-none', !open)
+        menu?.classList.toggle(ACTIVE, open)
         btn?.setAttribute('aria-expanded', String(open))
       }
-      btn?.addEventListener('click', () => setOpen(nav?.classList.contains('u--display-none') ?? false))
-      nav?.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !nav.classList.contains('u--display-none') && btn && getComputedStyle(btn).display !== 'none') {
+      btn?.addEventListener('click', () => setOpen(!menu?.classList.contains(ACTIVE)))
+      menu?.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains(ACTIVE)) {
           setOpen(false)
-          btn.focus()
+          btn?.focus()
         }
+      })
+      // Every copy button (js--copy): its own data-copy (an example, a class name), or the code block next to it.
+      document.addEventListener('click', async (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.js--copy')
+        if (!b) return
+        const text = b.dataset.copy ?? b.closest('.c--snippet-a')?.querySelector('pre')?.textContent ?? ''
+        const was = b.textContent
+        try { await navigator.clipboard.writeText(text); b.textContent = 'copied' } catch { b.textContent = 'press ⌘C' }
+        setTimeout(() => (b.textContent = was), 1600)
       })
     </script>
   </body>

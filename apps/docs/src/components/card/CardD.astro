@@ -1,0 +1,10 @@
+---
+// The way to the page before or after (c--card-d). `second`: the one on the right.
+interface Props { subtitle: string; title: string; href: string; rel?: string; second?: boolean }
+const { subtitle, title, href, rel, second = false } = Astro.props
+---
+
+<a class:list={['c--card-d', second && 'c--card-d--second']} href={href} rel={rel}>
+  <span class="c--card-d__subtitle">{subtitle}</span>
+  <span class="c--card-d__title">{title}</span>
+</a>

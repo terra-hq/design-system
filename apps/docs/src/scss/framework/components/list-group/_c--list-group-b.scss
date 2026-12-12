@@ -1,0 +1,26 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The designer note: what to do (a tick) and, --second, what not to do (a cross).
+.c--list-group-b {
+    @extend .u--display-flex;
+    @extend .u--flex-direction-column;
+    gap: $measure;
+    max-width: $measure * 96;
+    margin-bottom: $measure * 3;
+    list-style: none;
+
+    &__list-item {
+        @extend .f--font-e;
+
+        &::before {
+            content: "✓ ";
+        }
+    }
+
+    &--second &__list-item::before {
+        content: "✕ ";
+    }
+}

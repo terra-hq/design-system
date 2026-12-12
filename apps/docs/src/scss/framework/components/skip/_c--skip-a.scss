@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// "Skip to content": out of the screen until it takes keyboard focus.
+.c--skip-a {
+    @extend .u--position-fixed;
+    top: $measure * -8;
+    left: $measure * 2;
+    z-index: 50;
+
+    &:focus {
+        top: $measure * 2;
+    }
+}

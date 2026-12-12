@@ -13,6 +13,12 @@
     border-radius: $measure * 2;
     color: inherit;
     text-decoration: none;
+    transition: border-color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+        border-color: map.get($color-options, a);
+    }
 
     &__subtitle {
         @extend .u--display-block;
@@ -21,6 +27,7 @@
     }
 
     &__title {
+        @extend .u--display-block;
         @extend .f--font-d;
         font-weight: 500;
     }

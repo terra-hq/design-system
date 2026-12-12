@@ -15,6 +15,11 @@
         list-style: none;
 
         &__list-item {
+            // a heading of the third level, one step in
+            &--second {
+                padding-left: $measure * 2;
+            }
+
             &__link {
                 @extend .u--display-block;
                 @extend .f--font-e;

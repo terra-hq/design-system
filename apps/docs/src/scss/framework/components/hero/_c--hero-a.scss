@@ -13,6 +13,7 @@
     @extend .f--background-a;
     @extend .f--color-b;
     min-height: clamp(#{$measure * 72}, 82vh, #{$measure * 112});
+    margin-bottom: $measure * 7;
     border-radius: $measure * 2.5;
 
     &__bg-items {
@@ -38,11 +39,22 @@
             gap: $measure;
         }
 
+        // the small print under the actions: what the page documents, who has seen it
+        &__list-group {
+            @extend .f--font-f;
+            @extend .u--display-flex;
+            @extend .u--flex-wrap-wrap;
+            gap: $measure * 0.5 $measure * 2;
+            list-style: none;
+            opacity: 0.75;
+        }
+
         &__title {
             font-size: clamp(3.5rem, 8.5vw, 8.5rem);
             font-weight: 700;
             line-height: 0.9;
             letter-spacing: -0.04em;
+            overflow-wrap: anywhere;
         }
 
         &__content {
@@ -59,6 +71,7 @@
 
     &--second {
         min-height: $measure * 30;
+        margin-bottom: $measure * 3;
 
         #{$hero}__ft-items {
             gap: $measure * 1.5;

@@ -1,0 +1,29 @@
+---
+// The hero (c--hero-a): a texture behind and the words in front. The home uses it whole, with the live texture; `second` is the
+// low one that opens every other page, with a still picture of the texture (the small 2D painter, not three.js: those pages stay light).
+// Slots: `pill` (before the subtitle), `actions` (buttons), `meta` (<li> items of small print).
+import DsTexture from '../DsTexture.astro'
+import type { PresetName } from '../../lib/ds-texture-presets'
+interface Props { title: string; subtitle?: string | null; content?: string | null; second?: boolean; texture?: PresetName }
+const { title, subtitle, content, second = false, texture = second ? 'page-blue' : 'hero' } = Astro.props
+const Tag = second ? 'header' : 'section'
+---
+
+<Tag class:list={['c--hero-a', second && 'c--hero-a--second']}>
+  {second ? <canvas class="c--hero-a__bg-items js--texture-still" data-preset={texture} aria-hidden="true"></canvas> : <DsTexture preset={texture} class="c--hero-a__bg-items" />}
+  <div class="c--hero-a__ft-items">
+    {(subtitle || Astro.slots.has('pill')) && <p class="c--hero-a__ft-items__subtitle"><slot name="pill" />{subtitle}</p>}
+    <h1 class="c--hero-a__ft-items__title">{title}</h1>
+    {content && <p class="c--hero-a__ft-items__content">{content}</p>}
+    {Astro.slots.has('actions') && <div class="c--hero-a__ft-items__wrapper"><slot name="actions" /></div>}
+    {Astro.slots.has('meta') && <ul class="c--hero-a__ft-items__list-group"><slot name="meta" /></ul>}
+  </div>
+</Tag>
+
+<script>
+  // a still texture: the 2D painter and one preset, loaded after the page
+  const stills = [...document.querySelectorAll<HTMLCanvasElement>('canvas.js--texture-still')]
+  if (stills.length) Promise.all([import('../../lib/ds-texture-2d'), import('../../lib/ds-texture-presets')]).then(([{ paintTexture2D }, { PRESETS }]) => {
+    for (const c of stills) paintTexture2D(c, PRESETS[c.dataset.preset as keyof typeof PRESETS] ?? PRESETS['page-blue'])
+  })
+</script>
