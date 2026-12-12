@@ -81,9 +81,33 @@ const OWN: [RegExp, string, string][] = [
 
 export type Config = { key: string; title: string; snippet: string }
 
+/** The default steps of the scale (`$scale` in _vars.scss; a test keeps them equal). */
+export const SCALE = [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]
+const OPEN = ['scale', 'color', 'background', 'time', 'ease', 'animations']
+/** The values an entry gives, or null when they come from another table (scale, colors…). */
+function valuesOf(e: Entry): string[] | null {
+  const t = e.type as unknown
+  const parts: unknown[] = Array.isArray(t) && t.some((x) => typeof x === 'string' ? [...OPEN, 'percent'].includes(x) : typeof x === 'object') ? t : [t]
+  const out: string[] = []
+  for (const x of parts) {
+    if (typeof x === 'string' && OPEN.includes(x)) return null
+    if (x === 'percent') out.push(...((e.percent as number[]) ?? [25, 50, 75, 100]).map((n) => `${n}%`))
+    else if (Array.isArray(x)) out.push(...x.map(String))
+    else if (x && typeof x === 'object') out.push(...Object.keys(x))
+  }
+  return out
+}
+/** The value part of a class of an entry: `u--min-height-100%:hover` → `100%`. */
+const valueOf = (name: string, e: Entry, k: string) => name.replace(/[:@].*$/, '').slice(`${(e.layer as string) ?? 'u'}--${e.short ?? k}-`.length)
+
 /** What changes a class: its registry entry (with the snippet that replaces its values), or the config key of a class written by hand. */
 export function configFor(name: string, registry: Record<string, Entry>): Config | null {
-  const k = registryKeyOf(name, registry)
+  let k = registryKeyOf(name, registry)
+  if (k) {
+    const e = registry[k], vals = valuesOf(e)
+    if (e.base === false && !/[:@]/.test(name)) k = null // the base class comes from the palette, not from this entry
+    else if (vals && !vals.includes(valueOf(name, e, k))) k = null // a value written by hand next to the family
+  }
   if (k) {
     const { short, ...rest } = registry[k]
     void short
@@ -106,13 +130,38 @@ export function configFor(name: string, registry: Record<string, Entry>): Config
   return own ? { key: own[1], title: own[1], snippet: own[2] } : null
 }
 
-/** For a search with no result: the entry of terra.config.js that creates that class. */
-export function createSnippet(query: string): string {
-  const m = /^\.?([uf])?-{0,2}([a-z][a-z-]*?)(?:-([a-z0-9.%]+))?(?::([a-z-]+))?(?:@([a-z]+))?$/.exec(query.trim())
-  const prop = m?.[2] ?? 'property-name'
+/** For a search with no result: the entry of terra.config.js that creates that class. A family that exists gets the value added, never a new type. */
+export function createSnippet(query: string, registry: Record<string, Entry> = {}): string {
+  const q = query.trim().replace(/^\./, '')
+  const m = /^([uf])?-{0,2}([a-z][a-z-]*?)(?:-([a-z0-9.%]+))?(?::([a-z-]+))?(?:@([a-z]+))?$/.exec(q)
+  const wrap = (lines: string[]) => ['// terra.config.mjs', 'export default {', "  output: 'src/styles/terra.css',", ...lines.map((l) => '  ' + l), '}'].join('\n')
   const val = m?.[3] ?? 'a'
+  const k = /^[uf]--/.test(q) ? registryKeyOf(q, registry) : null
+  if (k) {
+    const e = registry[k]
+    const v = valueOf(q, e, k) || val
+    const t = e.type as unknown
+    const kinds = (Array.isArray(t) ? t : [t]).filter((x) => typeof x === 'string')
+    if (kinds.includes('scale') && /^[0-9.]+$/.test(v)) return wrap([`// ${keyOf(k)} follows the steps of the scale: add ${v} to it`, `scale: [${[...SCALE, Number(v)].sort((x, y) => x - y).join(', ')}],`])
+    if (kinds.includes('percent') && /%$/.test(v)) return wrap(['utilities: {', `  ${keyOf(k)}: { percent: ${js([...((e.percent as number[]) ?? [25, 50, 75, 100]), Number(v.slice(0, -1))])} },`, '},'])
+    if (kinds.some((x) => OPEN.includes(x as string))) return wrap([`// ${keyOf(k)} takes its values from another table (colors, time, ease…): add ${v} there`])
+    const union = Array.isArray(t) && t.some((x) => typeof x !== 'string') ? t : [t]
+    const states = m?.[4] ? `, states: ${js([...new Set([...((e.states as string[]) ?? []), m[4]])])}` : ''
+    return wrap(['utilities: {', `  ${keyOf(k)}: { type: ${js([...union, { [v]: '/* the CSS value */' }])}${states} },   // today's values stay, ${v} is added`, '},'])
+  }
+  const prop = m?.[2] ?? 'property-name'
   const opts = [`type: { ${/^[a-z]\w*$/.test(val) ? val : `'${val}'`}: '/* the CSS value */' }`, ...(m?.[4] ? [`states: ['${m[4]}']`] : [])]
-  return ['// terra.config.mjs', 'export default {', "  output: 'src/styles/terra.css',", '  utilities: {', `    '${prop}': { ${opts.join(', ')} },`, '  },', '}'].join('\n')
+  return wrap(['utilities: {', `  '${prop}': { ${opts.join(', ')} },   // the key is the CSS property`, '},'])
+}
+
+/** The entry that turns on a state, a breakpoint, or a state at a breakpoint, keeping the states the family has. */
+export function turnOn(k: string, registry: Record<string, Entry>, state: string, bp: string): string {
+  const has = registry[k]?.states as string[] | Record<string, object> | undefined
+  const list = Array.isArray(has) ? has : Object.keys(has ?? {})
+  const body = state && bp
+    ? `states: ${js(Object.fromEntries([...list.filter((x) => x !== state).map((x) => [x, (Array.isArray(has) ? {} : (has as Record<string, object>)[x])]), [state, { bp: true }]]))}`
+    : state ? `states: ${js([...new Set([...list, state])])}` : 'bp: true'
+  return `utilities: {\n  ${keyOf(k)}: { ${body} },\n}`
 }
 
 export type BuilderFamily = { v: string[]; s: string[]; b: string[] }

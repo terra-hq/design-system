@@ -401,7 +401,7 @@ Next to its block, a component reads the global tables:
 
 - `colors`: the letters its block points to.
 - `radius`: the corners, through its block or directly (`radius.a` is the shape on hover of the buttons and the pills).
-- `time` and `ease`: `time.a` for colours on hover and focus, `time.b` for shapes, fills and things that open, with `ease.standard-a`. See [motion](/system/utilities/motion#configure-it).
+- `time` and `ease`: `time.a` for colours on hover and focus, `time.b` for shapes, fills and things that open, with `ease.standard-a`. See [motion](/system/utilities/motion#how-to-customize).
 - `font`: the typeface of the text inside it.
 - `measure` and `controls`: the sizes in steps.
 

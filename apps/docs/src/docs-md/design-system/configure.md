@@ -106,9 +106,9 @@ Run the command again when the config changes. The full install, with the font a
 | Key | What it is | Explained on |
 |---|---|---|
 | `utilities` | Change a utility, add one with its CSS name, or remove one with `false` | [all utilities](/system/utilities/all) |
-| `animations` | `u--animation-*`: add one, change one, or remove one with `false` | [motion](/system/utilities/motion#configure-it) |
-| `time` | The durations `a`, `b` and `c`. Merges with the default | [motion](/system/utilities/motion#configure-it) |
-| `ease` | The six curves. Merges with the default | [motion](/system/utilities/motion#configure-it) |
+| `animations` | `u--animation-*`: add one, change one, or remove one with `false` | [motion](/system/utilities/motion#how-to-customize) |
+| `time` | The durations `a`, `b` and `c`. Merges with the default | [motion](/system/utilities/motion#how-to-customize) |
+| `ease` | The six curves. Merges with the default | [motion](/system/utilities/motion#how-to-customize) |
 
 ### Components
 

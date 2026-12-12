@@ -94,3 +94,18 @@ describe('nav and tabs come from the frontmatter', () => {
     expect(isTabbed(row)).toBe(false)
   })
 })
+
+describe('links between pages', () => {
+  const slugify = (h: string) => h.toLowerCase().replace(/`/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')
+  const bySlug = new Map(files.map((f) => [slugFromPath(f), readFileSync(new URL(f, dir), 'utf8')]))
+  const heads = (md: string) => new Set([...md.matchAll(/^#{2,4} (.+)$/gm)].map((m) => slugify(m[1])))
+  it('every #anchor of a /system/guides, /foundation or /utilities link is a heading of that page', () => {
+    const bad: string[] = []
+    for (const [from, md] of bySlug)
+      for (const [, path, hash] of md.matchAll(/\]\(\/(system\/(?:guides|foundation|utilities)\/[a-z-]+)#([a-z0-9-]+)\)/g)) {
+        const to = bySlug.get(path)
+        if (to && !heads(to).has(hash)) bad.push(`${from} → ${path}#${hash}`)
+      }
+    expect(bad).toEqual([])
+  })
+})

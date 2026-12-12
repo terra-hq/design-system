@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { FAMILIES, classesOf, configFor, createSnippet, registryKeyOf } from '@/lib/ds-options'
+import { FAMILIES, SCALE, classesOf, configFor, createSnippet, registryKeyOf, turnOn } from '@/lib/ds-options'
 import { UTILITIES } from '../../../packages/design-system/src/registry.mjs'
 
 const css = readFileSync(new URL('../../../packages/design-system/dist/style.css', import.meta.url), 'utf8')
@@ -39,6 +39,31 @@ describe('ds options', () => {
     expect(s).toMatch(/utilities: \{\n    'aspect-thing': \{ type: \{ a: /)
     expect(s).toMatch(/states: \['hover'\]/)
     expect(createSnippet('u--whatever')).toMatch(/'whatever'/)
+  })
+})
+
+describe('the review of 1.1', () => {
+  it('a missing value of an existing family adds to it, never replaces its type', () => {
+    expect(createSnippet('u--width-33%', UTILITIES)).toMatch(/width: \{ percent: \[25, 50, 75, 100, 33\] \}/)
+    expect(createSnippet('u--opacity-30', UTILITIES)).toMatch(/opacity: \{ type: \[\{ '25': 0.25, .*'100': 1 \}, \{ '30': /)
+    expect(createSnippet('u--p-13', UTILITIES)).toMatch(/scale: \[/)
+    expect(createSnippet('u--p-13', UTILITIES)).not.toMatch(/'p':/)
+    expect(createSnippet('u--p-13', UTILITIES)).toMatch(/scale: \[0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15\]/)
+    const vars = readFileSync(new URL('../../../packages/design-system/src/scss/framework/_var/_vars.scss', import.meta.url), 'utf8')
+    expect(/\$scale: \(([^)]*)\)/.exec(vars)![1].split(',').map(Number)).toEqual(SCALE)
+  })
+  it('a class written by hand, or a base the palette gives, is not its registry entry', () => {
+    expect(configFor('u--min-height-100dvh', UTILITIES)).toBeNull()
+    expect(configFor('f--color-a', UTILITIES)).toMatchObject({ key: 'colors' })
+    expect(configFor('f--background-c', UTILITIES)).toMatchObject({ key: 'colors' })
+    expect(configFor('f--background-c:hover', UTILITIES)).toMatchObject({ key: 'background' })
+    expect(configFor('u--min-height-100%', UTILITIES)).toMatchObject({ key: 'min-height' })
+  })
+  it('turning on a state or a breakpoint keeps what the family has', () => {
+    expect(turnOn('opacity', UTILITIES, 'disabled', 'tablets')).toMatch(/opacity: \{ states: \{ disabled: \{ bp: true \} \} \}/)
+    expect(turnOn('padding', UTILITIES, 'hover', '')).toMatch(/padding: \{ states: \['hover'\] \}/)
+    expect(turnOn('padding', UTILITIES, '', 'tablets')).toMatch(/padding: \{ bp: true \}/)
+    expect(turnOn('padding', UTILITIES, 'hover', '')).not.toMatch(/'hover', 'hover'/)
   })
 })
 

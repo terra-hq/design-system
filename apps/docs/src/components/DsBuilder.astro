@@ -38,6 +38,8 @@ const F = 'u--display-flex u--flex-direction-column u--gap-1 u--flex-1'
 </style>
 
 <script>
+  import { registryKeyOf, turnOn } from '../lib/ds-options'
+  import { UTILITIES } from '../../../../packages/design-system/src/registry.mjs'
   const root = document.querySelector<HTMLElement>('.ds-builder')
   if (root) {
     const fam: Record<string, { v: string[]; s: string[]; b: string[] }> = JSON.parse(root.dataset.fam!)
@@ -64,7 +66,7 @@ const F = 'u--display-flex u--flex-direction-column u--gap-1 u--flex-1'
       const cls = `${p.value}-${v.value}${s.value ? ':' + s.value : ''}${b.value ? '@' + b.value : ''}`
       $('[data-name]').innerHTML = `<span class="l">${l}--</span>${esc(name)}<span class="v">-${esc(v.value)}</span>${s.value ? `<span class="s">:${esc(s.value)}</span>` : ''}${b.value ? `<span class="b">@${esc(b.value)}</span>` : ''}`
       const decl = css[cls]
-      $('[data-exists]').innerHTML = decl ? `✓ In ${document.documentElement.dataset.dsVersion ?? 'the package'}` : `✗ Not in the package with this state or breakpoint. Turn it on in <code>terra.config.js</code>: <code>utilities: { '${esc(name)}': { states: ['${esc(s.value || 'hover')}'] } }</code>`
+      $('[data-exists]').innerHTML = decl ? `✓ In ${document.documentElement.dataset.dsVersion ?? 'the package'}` : `✗ Not in the package with this state or breakpoint. Turn it on in <code>terra.config.js</code>:<pre><code>${esc(turnOn(registryKeyOf(cls, UTILITIES as never) ?? name, UTILITIES as never, s.value, b.value))}</code></pre>`
       $('[data-css-out]').textContent = decl ? `.${cls} {\n  ${decl.split(';').join(';\n  ')};\n}` : '/* no rule */'
       const onRow = ON_ROW.test(p.value)
       row.className = BASE_ROW + (onRow ? ' ' + cls : '')
