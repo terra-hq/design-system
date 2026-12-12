@@ -34,7 +34,7 @@ const radius = [
 ]
 const spacing = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => ({ n, px: n * 8 }))
 const next = [
-  { href: '/system/foundation/color', t: 'Color', d: 'The palette and its rules.', v: 'rings' },
+  { href: '/system/foundation/color', t: 'Color', d: 'The palette, its classes and how to change it.', v: 'rings' },
   { href: '/system/foundation/font', t: 'Typography', d: 'Uncut Sans, six sizes.', v: 'aa' },
   { href: '/system/foundation/grid', t: 'Grid and offset', d: '12 columns, 32px gutter.', v: 'grid' },
   { href: '/system/foundation/radius', t: 'Radius', d: 'Corner sizes.', v: 'radius' },
@@ -132,12 +132,11 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       <div class="u--display-flex u--flex-wrap-wrap u--gap-3">
         {accents.map((a) => (
           <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:7rem">
-            <i class={`${SW} u--border-${a.l}`} style="width:84px;height:84px;border-width:9px"></i>
+            <i class={SW} style={`width:84px;height:84px;background:${a.hex}`}></i>
             <span class={T}>{a.l} · {a.name}</span><code class={CODE}>{a.hex}</code>
           </div>
         ))}
       </div>
-      <span class={CAP}>Accents are shown as rings: that is how they live in the brand, as outlines.</span>
       <div class="u--display-flex u--flex-wrap-wrap u--gap-3 u--mt-3">
         {[['k', 'Emerald 70%', '#bae1ce'], ['l', 'Neon 70%', '#d8f7cf'], ['m', 'Sol 70%', '#ffe9bb'], ['n', 'Cielo 70%', '#c5e2f3'], ['o', 'Rojizo 70%', '#fdd4c7'], ['p', 'Blushed 70%', '#fddcf3']].map(([l, name, hex]) => (
           <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:7rem">
@@ -146,7 +145,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           </div>
         ))}
       </div>
-      <span class={CAP}>Tints from design, the accents 70% lighter. No use defined yet.</span>
+      <span class={CAP}>The tints: the accents 70% lighter.</span>
     </>
   )}
 

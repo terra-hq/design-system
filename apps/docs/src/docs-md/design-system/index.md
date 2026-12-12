@@ -6,7 +6,7 @@ order: 0
 ---
 
 :::caution[Experimental]
-This is version 1.x and it is still experimental. New classes, options and pages are still being added. Within 1.x nothing is renamed or removed, but it is not meant for production projects: for those, use Terra's own setup.
+This is version 1.x and it is still experimental. New classes, options and pages are still being added. Within 1.x every release is additive: nothing is renamed or removed.
 :::
 
 `@terrahq/design-system` is a CSS package with Terra's palette, type, grid, radius and spacing as plain classes you write in your HTML. It is published to npm; these pages are its documentation.
