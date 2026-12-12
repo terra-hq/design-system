@@ -63,3 +63,9 @@ test('the 1.1 families are in the build, and a project can remove them', async (
   assert.ok(!css.includes('u--pointer-events-none\\@'), 'pointer-events has no breakpoints')
   assert.ok(!('inset' in mergeUtilities(UTILITIES, { inset: false })))
 })
+
+test('a border on one side, and none', () => {
+  const css = sass.compileString('@use "@scss/framework/utilities/border";', { importers: [importer], style: 'expanded' }).css
+  for (const t of ['.u--border-top-a {\n  border-top: 1px solid #0f0f0f;', '.u--border-left-h {\n  border-left: 1px solid', '.u--border-none {\n  border: 0;', '.u--border-bottom-none {\n  border-bottom: 0;'])
+    assert.ok(css.includes(t), `missing: ${t}`)
+})

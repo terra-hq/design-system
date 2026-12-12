@@ -6,3 +6,20 @@
         border: 1px solid $color;
     }
 }
+// u--border-{side}-{color} (1.1): one side only
+@each $side in (top, right, bottom, left) {
+    @each $name, $color in $color-options {
+        .u--border-#{$side}-#{$name} {
+            border-#{$side}: 1px solid $color;
+        }
+    }
+}
+// u--border-none, u--border-{side}-none (1.1)
+.u--border-none {
+    border: 0;
+}
+@each $side in (top, right, bottom, left) {
+    .u--border-#{$side}-none {
+        border-#{$side}: 0;
+    }
+}
