@@ -761,7 +761,7 @@ A slider shows a set of the same kind of thing one at a time: testimonials, case
 
 Status: **proposed, 2026-12-02** (0.26.0).
 
-A box that scrolls inside a page (a side list, a panel, a row of pills) gets a thin bar instead of the browser's. **It is always [@andresclua/scrollbar](https://scrollbarandres.netlify.app/)**, painted by `c--scrollbar-a`. Never another scrollbar library and never `::-webkit-scrollbar` rules in a page.
+A box that scrolls inside a page (a side list, a panel, a row of pills) gets a thin bar instead of the browser's. **It is always [@andresclua/scrollbar](https://scrollbar.js.org/)**, painted by `c--scrollbar-a`. Never another scrollbar library and never `::-webkit-scrollbar` rules in a page.
 
 - **Look:** a 4px bar in the colour of the surface at 30% (`thumb`) on a track at 6%; full ink on hover and while dragging. Vertical, horizontal or both (`axis`).
 - **Anatomy:** `c--scrollbar-a scrollbar` with a height (or a width) and one child, `scrollbar__content` (library 3.x; the 2.x names `c--scrollbar-a__content` still work). The library draws the track and the thumb.

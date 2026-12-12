@@ -9,7 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@andresclua/scrollbar": "^1.1.0",
+    "@andresclua/scrollbar": "^3.0.0",
     "@andresclua/sliderkit": "^2.4.1",
     "@andresclua/sliderkit-plugins": "^2.4.1",
     "@shikijs/rehype": "4.5.0",
