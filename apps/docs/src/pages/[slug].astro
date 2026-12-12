@@ -4,12 +4,16 @@ import DocsLayout from '../layouts/DocsLayout.astro'
 import DsDemo from '../components/DsDemo.astro'
 import DsExample from '../components/DsExample.astro'
 import DsTiles from '../components/DsTiles.astro'
-import { renderMarkdown, renderMarkdownBare } from '../lib/markdown'
+import SystemPageHeader from '../components/SystemPageHeader.astro'
+import PrevNext from '../components/PrevNext.astro'
+import { renderMarkdown, renderMarkdownBare, type Heading } from '../lib/markdown'
 import { DEMOS, type Segment } from '../lib/design-system-docs'
 import { repoRows, systemComponentFrom } from '../lib/system'
 import { componentOf, isComponentRow } from '../lib/system-md'
+import { DS_VERSION } from '../lib/design-system-version'
 
-// /system/<component>: the page of one component, from components/<component>.md. Tabs: Examples (inner tabs) · Designer note · Reference.
+// /system/<component>: the page of one component, from components/<component>.md. One row of tabs: Examples · Designer note · Reference.
+// Examples is a column of sections, one per `##` group (Looks, Icons, States…), each with its h2 and the id `ex-<group>` the old tab had.
 export function getStaticPaths() {
   return repoRows().filter(isComponentRow).map((row) => ({ params: { slug: componentOf(row.slug) }, props: { row } }))
 }
@@ -17,6 +21,7 @@ const { row } = Astro.props
 const slug = componentOf(row.slug)
 const c = systemComponentFrom(row)
 
+const refHeadings: Heading[] = []
 type Block = { html: string } | { demo: string } | { code: string; html: string; js?: string } | { tiles: { label: string; code: string }[] }
 async function toBlocks(segs: Segment[]): Promise<Block[]> {
   const out: Block[] = []
@@ -24,30 +29,31 @@ async function toBlocks(segs: Segment[]): Promise<Block[]> {
     if (seg.kind === 'tiles') out.push({ tiles: seg.items })
     else if (seg.kind === 'example') out.push({ code: seg.code, js: seg.js, html: (await renderMarkdownBare('```html\n' + seg.code + '\n```')).html })
     else if (seg.kind === 'demo') { if ((DEMOS as readonly string[]).includes(seg.name)) out.push({ demo: seg.name }) }
-    else out.push({ html: (await renderMarkdown(seg.md)).html })
+    else { const r = await renderMarkdown(seg.md); out.push({ html: r.html }); refHeadings.push(...r.headings) }
   }
   return out
 }
 
 const examples = await Promise.all(c.examples.map(async (e) => ({ id: `ex-${e.id}`, title: e.title, blocks: await toBlocks(e.segments) })))
+refHeadings.length = 0
 const reference = await toBlocks(c.reference)
+// The index of the page: one entry per group of examples, then the sections of the Reference (a link to one opens its tab).
+const headings: Heading[] = examples.length > 1 ? examples.map((e) => ({ depth: 2 as const, text: e.title, id: e.id })) : []
+if (headings.length || refHeadings.length) for (const h of refHeadings) if (h.depth === 2 && !headings.some((x) => x.text === h.text)) headings.push(h)
 const scss = c.scss
 const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', title: 'Designer note' }, { id: 'reference', title: 'Reference' }]
 ---
 
 
-    <DocsLayout title={`${c.title} · System`} description={c.intro} current={slug}>
+    <DocsLayout title={`${c.title} · System`} description={c.intro} headings={headings} current={slug}>
       <div id="terra-doc-view">
-      <p class="f--font-f u--opacity-70 u--mb-1">System · {c.category}</p>
-      <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--justify-content-between u--gap-2 u--mb-1">
-        <h1 class="f--font-b">{c.title}</h1>
-        <div class="u--display-flex u--flex-wrap-wrap u--gap-1">
-          {scss && <a class="c--btn-a c--btn-a--second c--btn-a--small" href={scss} target="_blank" rel="noopener">scss ↗</a>}
-          <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({ page: slug })} download>Download .md</a>
-        </div>
-      </div>
-      <p class="f--font-e u--opacity-70 u--mb-1">{c.intro}</p>
-      <p class="f--font-f u--mb-1">{c.note?.reviewed ? '✓ Seen by design' : '○ Not seen by design yet'}</p>
+      <SystemPageHeader crumb={`System · ${c.category}`} title={c.title} description={c.intro}>
+        <Fragment slot="actions">
+          <a class="c--btn-a c--btn-a--fourth c--btn-a--small" href={downloadHref({ page: slug })} download>Download .md</a>
+          {scss && <a class="c--btn-a c--btn-a--fifth c--btn-a--small" href={scss} target="_blank" rel="noopener">View the SCSS ↗</a>}
+        </Fragment>
+        <Fragment slot="meta"><span>{c.note?.reviewed ? '✓ Seen by design' : '○ Not seen by design yet'}</span><span>Documents @terrahq/design-system {DS_VERSION}</span></Fragment>
+      </SystemPageHeader>
 
       <div class="c--tabs-a f--font-e" data-ds-tabs>
         <div class="c--tabs-a__hd">
@@ -68,32 +74,12 @@ const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', titl
         <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id="examples" aria-labelledby="tab-examples">
           {examples.length === 0 && <p class="f--font-e u--opacity-70">This component has no examples in its .md yet.</p>}
           {
-            examples.length === 1 && examples[0].blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))
-          }
-          {
-            examples.length > 1 && (
-              <div class="c--tabs-a f--font-e" data-ds-tabs>
-                <div class="c--tabs-a__hd">
-                  <ul class="c--tabs-a__hd__list-group" role="tablist">
-                    {examples.map((t, i) => (
-                      <li class="c--tabs-a__hd__list-group__list-item">
-                        <button class="c--tabs-a__hd__list-group__list-item__link" type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-expanded={i === 0 ? 'true' : 'false'} data-tab-control={t.id}>{t.title}</button>
-                      </li>
-                    ))}
-                  </ul>
-                  <div class="c--tabs-a__hd__wrapper">
-                    <select class="c--tabs-a__hd__wrapper__item" aria-label="Example">
-                      {examples.map((t) => <option value={t.id}>{t.title}</option>)}
-                    </select>
-                  </div>
-                </div>
-                {examples.map((t, i) => (
-                  <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id={t.id} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
-                    {t.blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
-                  </div>
-                ))}
-              </div>
-            )
+            examples.map((t) => (
+              <section class="ds-page__section" id={t.id} data-ds-section>
+                {examples.length > 1 && <h2 class="f--font-c ds-page__h2">{t.title}</h2>}
+                {t.blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+              </section>
+            ))
           }
         </div>
 
@@ -117,6 +103,7 @@ const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', titl
         </div>
         <noscript><style is:inline set:html=".ds-tab-panel[hidden]{display:block!important}"></style></noscript>
       </div>
+      <PrevNext current={slug} />
       </div>
     </DocsLayout>
 
