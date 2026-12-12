@@ -5,7 +5,7 @@ group: Design System/Utilities
 order: 45
 ---
 
-`f--color-{color}` sets the colour of the text, `f--background-{color}` the background and `u--border-color-{color}` the colour of a border. The letters are the keys of the [palette](/system/foundation/color). Each one has a `:hover` and a `:group-hover` version, and the hover has a version per breakpoint: `f--background-c:hover@tablets`.
+`f--color-{color}` sets the colour of the text, `f--background-{color}` the background and `u--border-color-{color}` the colour of a border. The letters are the keys of the [palette](/system/foundation/color). Each one has a version per breakpoint (`f--background-a@tablets`: Noche from 580px up), a `:hover` and a `:group-hover` version, and the hover also has a version per breakpoint: `f--background-c:hover@tablets`.
 
 ## What it is for
 
@@ -13,6 +13,7 @@ order: 45
 - **A fill**: a section, a card, a tag (`f--background-c`).
 - **A colour that reacts**: a row or a button that fills on hover (`f--background-c:hover`, `f--color-b:hover`).
 - **A whole card that reacts**: `u--group` on the card, `:group-hover` on what changes inside.
+- **Another colour on large screens**: `f--background-b f--background-a@tablets f--color-a f--color-b@tablets`, white on mobile and Noche from `tablets` up.
 - **A hover only on large screens**: `f--background-c:hover@tablets`.
 - **The border of a box in another colour**: `u--border-a u--border-color-f` (the border itself is on [Border](/system/utilities/border)).
 - **The hover of a table row outside a table**: `u--background-hover-row`.
@@ -67,6 +68,14 @@ f--background-e :: <div class="f--background-e f--radius-b" style="height:56px">
   <li class="u--background-hover-row u--p-1 f--radius-a">A row of a list</li>
   <li class="u--background-hover-row u--p-1 f--radius-a">Another row</li>
 </ul>
+```
+
+### Responsive
+
+The class without `@` applies everywhere; the one with `@` takes over from that width up. Resize the window to see it change at 580px.
+
+```html example
+<div class="f--background-b f--background-a@tablets f--color-a f--color-b@tablets u--border-a f--radius-c u--p-3">White on mobile, Noche from tablets up</div>
 ```
 
 ## All options

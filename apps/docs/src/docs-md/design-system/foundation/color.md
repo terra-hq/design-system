@@ -40,7 +40,7 @@ Each letter of the palette gives these classes:
 | `u--border-top-{letter}`, `-right-`, `-bottom-`, `-left-` | A 1px solid border on one side. New in 1.1 | Every letter |
 | `u--border-color-{letter}` | Only the border color, with `:hover` and `:group-hover` | Every letter |
 
-Some of them also have a state: `f--background-c:hover`, `f--color-a:hover`. The whole list, with states and breakpoints, is on [color utilities](/system/utilities/color) and [border](/system/utilities/border).
+They are responsive, `f--background-a@tablets` from 580px up, and they have states: `f--background-c:hover`, `f--color-a:hover`. The whole list, with states and breakpoints, is on [color utilities](/system/utilities/color) and [border](/system/utilities/border).
 
 ## Example
 
