@@ -5,11 +5,17 @@ group: Design System
 order: 49
 ---
 
-Pin the version you use (for example `@1.0.0`) and read this list when you move up. Within a major version every release is additive. 1.0.0 is the one that renames: read it first if you come from 0.x.
+Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
 ## 1.1.0
 
-Additive: nothing of 1.0 changes.
+**Part of it is not additive.** Read the first two points before you move up from 1.0.
+
+- **Not additive: the radius keys are letters.** `f--radius-full` is `f--radius-e` (999px, the capsule) and `f--radius-round` is `f--radius-f` (50%, the circle), with no alias. In `terra.config.js`, `'radius.full'` is `'radius.e'` and `'radius.round'` is `'radius.f'` (`buttons`, `pills`, `segment`, `sidebar`, `forms.fieldRadius`…), and a `radius` table of your own names them `e` and `f`. A config that still says `full` or `round` stops the build and says the new name; `npx terra-ds migrate "<glob>"` renames the classes. See [radius](/system/foundation/radius).
+- **Not additive: the scrollbar is sol by default.** `c--scrollbar-a` paints its bar and track in sol (`g`) instead of the colour of the surface. `scrollbar: { ink: false }` gives back the colour of the surface. See [scrollbar](/system/scrollbar).
+- **Fixed: `buttons.radius` reaches `c--btn-a`.** With a key other than `e` it is the corners at rest of `c--btn-a` in every size, the icon button included (before, `c--btn-a` stayed a capsule whatever the key said). The default is the same capsule. See [buttons](/system/buttons#configure-it).
+- **Fixed: `buttons.primaryHover` changes only the primary.** It was beating the hover of `--second`, `--third` and `--fifth`; now it is `c--btn-a` with no look modifier only.
+- **The font ships with the package.** `@terrahq/design-system/fonts.css` loads Uncut Sans (six files, SIL Open Font License 1.1, the license next to them). See [install](/system/guides/install#the-font).
 
 - **A border on one side**: `u--border-top-{color}`, `u--border-right-{color}`, `u--border-bottom-{color}`, `u--border-left-{color}`, `u--border-none` and `u--border-{side}-none`. They follow `colors`, like `u--border-{color}`, and `u--border-color-{color}:hover` still changes their colour. See [border](/system/utilities/border).
 - **Layout**: `u--overflow-x-*`, `u--overflow-y-*`, `u--inset-0`, `u--flex-shrink-0`, `u--justify-self-*`, `u--align-content-*`, `u--min-height-0`, `u--min-height-100%`, `u--max-height-none`, `u--max-height-100%`, `u--max-width-none`.

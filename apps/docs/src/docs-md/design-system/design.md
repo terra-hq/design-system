@@ -166,6 +166,8 @@ Anything above 18px inside an interface is a page title. Numbers in tables and s
 | `radius-full` | 25–65px | 999px | Buttons, pills, tabs, toggles, text fields and selects |
 | `radius-round` | 50% | 50% | Avatars, icon buttons, dots, artwork |
 
+In the package these tokens are letters: `f--radius-a` (sm), `f--radius-b` (md), `f--radius-c` (lg), `f--radius-d` (xl), `f--radius-e` (full) and `f--radius-f` (round).
+
 Primary and Secondary buttons rest at `radius-full` and take `radius-sm` on hover, so they are the one interactive piece that changes shape. Checkboxes are the one small exception at 6px. Nothing interactive has square corners; image tiles in a grid and table cells are the only flat-cornered pieces.
 
 ### Elevation
@@ -763,7 +765,7 @@ Status: **proposed, 2026-12-02** (0.26.0).
 
 A box that scrolls inside a page (a side list, a panel, a row of pills) gets a thin bar instead of the browser's. **It is always [@andresclua/scrollbar](https://scrollbar.js.org/)**, painted by `c--scrollbar-a`. Never another scrollbar library and never `::-webkit-scrollbar` rules in a page.
 
-- **Look:** a 4px bar in the colour of the surface at 30% (`thumb`) on a track at 6%; full ink on hover and while dragging. Vertical, horizontal or both (`axis`).
+- **Look:** a 4px bar in sol at 30% (`thumb`) on a track at 6%; full ink on hover and while dragging. Vertical, horizontal or both (`axis`).
 - **Anatomy:** `c--scrollbar-a scrollbar` with a height (or a width) and one child, `scrollbar__content` (library 3.x; the names before 3.x, `c--scrollbar-a__content`, still work). The library draws the track and the thumb.
 - **Behaviour:** the project starts it with `width: null` and without the library's `style.css` (the lines are on the [scrollbar page](/system/scrollbar)); `update({})` after the content changes.
 - **A project may change:** the colour (`ink`), the thickness (`size`) and how much of the ink the thumb shows at rest (`thumb`), in `terra.config.js`.

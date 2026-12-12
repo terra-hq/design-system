@@ -6,7 +6,8 @@
   "exports": {
     ".": "./dist/style.css",
     "./icons.css": "./dist/icons.css",
-    "./terraforms.css": "./dist/terraforms.css"
+    "./terraforms.css": "./dist/terraforms.css",
+    "./fonts.css": "./fonts/fonts.css"
   },
   "scripts": {
     "dev": "vite",
@@ -27,6 +28,7 @@
   },
   "files": [
     "dist",
+    "fonts",
     "src/scss",
     "src/*.mjs",
     "bin",

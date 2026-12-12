@@ -1,6 +1,6 @@
 // The oracle of the 1.0 grammar: every rule of the 0.32.0 build (scripts/frozen/style-0.32.0.css), with each u--/f-- class renamed by
-// src/migrate.mjs, must be in dist/style.css with the same declarations under the same @media. So 1.0 loses no class and changes
-// no value; only the names move. Also fails if dist/style.css is over 1.2 x the size of 0.26.0 (the budget of the spec).
+// src/migrate.mjs (to the current names: the 1.0 grammar and the radius letters of 1.1), must be in dist/style.css with the same
+// declarations under the same @media. So 1.0 loses no class and changes no value; only the names move. Also fails if dist/style.css is over 1.2 x the size of 0.26.0 (the budget of the spec).
 import { readFileSync } from 'node:fs'
 import { rules } from './css-rules.mjs'
 import { translate } from '../src/migrate.mjs'
@@ -24,7 +24,9 @@ const unescape = (s) => s.replace(/\\([.%:@])/g, '$1')
 const CONTROLS = /^[^|]*\|[^{]*\.c--(btn|input|textarea|select|segment)-/
 const noHeight = (r) => (CONTROLS.test(r) ? r.replace(/(?<=[{;])(min-height|height|--control-h|--c-btn-h|--c-btn-r):[^;}]*;?/g, '').replace(/;}/, '}') : r)
 const renamed = (rule) => rule.replace(/\.([uf]--[a-z0-9-]+)/g, (_, n) => '.' + translate(n))
-const frozen = [...rules(readFileSync(new URL('./frozen/style-0.32.0.css', import.meta.url), 'utf8'))].map(renamed).map(noHeight)
+// 1.1 (a ruling of the maintainer): c--scrollbar-a is sol (#ffb41d, palette g) by default; its bar and track, not its focus ring
+const sol11 = (r) => (/^\|[^{]*\.c--scrollbar-a/.test(r) && !r.includes('outline:') ? r.replace(/currentColor/g, '#ffb41d') : r)
+const frozen = [...rules(readFileSync(new URL('./frozen/style-0.32.0.css', import.meta.url), 'utf8'))].map(renamed).map(sol11).map(noHeight)
 const css = readFileSync(new URL('../dist/style.css', import.meta.url), 'utf8')
 const now = new Set([...rules(css)].map(unescape).map(noHeight))
 const must = [

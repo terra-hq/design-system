@@ -5,7 +5,7 @@ group: Design System/Components/Content
 order: 53
 ---
 
-The scrollbar is **[@andresclua/scrollbar](https://scrollbar.js.org/)**, painted by the package: a **thin bar** (4px) in the colour of the surface at 30% (`thumb`) that turns to full ink on hover and while you drag it. **The package only gives the look:** your project installs the library and starts it with a few lines (each example shows them under its HTML). Use it for a box that scrolls inside a page (a list, a panel, a row of pills); the page itself keeps the bar of the browser. The rules are in [how Terra works](/system/guides/design#scrollbar).
+The scrollbar is **[@andresclua/scrollbar](https://scrollbar.js.org/)**, painted by the package: a **thin bar** (4px) in sol (`g`) at 30% (`thumb`) that turns to full ink on hover and while you drag it. **The package only gives the look:** your project installs the library and starts it with a few lines (each example shows them under its HTML). Use it for a box that scrolls inside a page (a list, a panel, a row of pills); the page itself keeps the bar of the browser. The rules are in [how Terra works](/system/guides/design#scrollbar).
 
 | Class | Use |
 |---|---|
@@ -104,16 +104,16 @@ When to use it, and when not.
 
 - **Do:** use it for a box that scrolls inside a page, when the bar of the browser would look heavy: a side list, a panel, a row of pills.
 - **Don't:** use it for the whole page: the page keeps the browser's bar.
-- **Don't:** give it colours or a width per project: it is thin and takes the colour of the surface.
+- **Don't:** give it a colour or a width per screen: it is thin, and its colour is the one of the config (sol by default).
 - [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
 
 ## Configure it
 
-The scrollbar reads the `scrollbar` option (since 0.28.0; `thumb` since 0.29.0) and the global ones: `time.b` and `ease.standard-a` are the change on hover. Without a key nothing changes: the bar takes the colour of the surface.
+The scrollbar reads the `scrollbar` option (since 0.28.0; `thumb` since 0.29.0) and the global ones: `time.b` and `ease.standard-a` are the change on hover. Without a key the bar is sol (`g`), the default since 1.1 (before, it took the colour of the surface: `ink: false` gives that back).
 
 | Key | What it changes | Default |
 |---|---|---|
-| `ink` | The colour of the bar and of its track, a letter of your palette | the surface |
+| `ink` | The colour of the bar and of its track, a letter of your palette; `false` takes the colour of the surface (`currentColor`) | `g`, sol |
 | `size` | The thickness of the bar in pixels, from 2 to 12 | `4` |
 | `thumb` | How much of the ink the thumb shows at rest, in percent from 10 to 100 | `30` |
 

@@ -24,7 +24,7 @@ Every example is editable: change a class in the code and the preview follows.
 ```html example
 <div class="u--position-relative u--border-a f--radius-c u--p-4">
   A card with a badge in the corner
-  <span class="u--position-absolute u--top-0 u--right-0 u--border-d f--radius-full u--px-2 f--font-f">new</span>
+  <span class="u--position-absolute u--top-0 u--right-0 u--border-d f--radius-e u--px-2 f--font-f">new</span>
 </div>
 ```
 

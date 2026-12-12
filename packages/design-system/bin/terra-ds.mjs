@@ -70,6 +70,9 @@ const unprefix = (where, k, v) => {
 for (const [name, opts] of Object.entries(cfg)) {
   if (NOT_COMPONENTS.has(name) || !opts || typeof opts !== 'object' || Array.isArray(opts)) continue
   for (const [k, v] of Object.entries(opts)) opts[k] = Array.isArray(v) ? v.map(x => unprefix(name, k, x)) : unprefix(name, k, v)
+  // 1.1 renamed the last two radius keys to letters (not additive): say so instead of failing inside Sass
+  const RENAMED = { full: 'e', round: 'f' }
+  for (const [k, v] of Object.entries(opts)) if (/radius/i.test(k) && RENAMED[v] && !(cfg.radius && v in cfg.radius)) { console.error(`${name}.${k}: the radius '${v}' is '${RENAMED[v]}' since 1.1 (f--radius-${v} is f--radius-${RENAMED[v]}). Write 'radius.${RENAMED[v]}'.`); process.exit(1) }
 }
 
 // config key -> Sass variable. Anything set here replaces the default (palette, spacing).
@@ -91,7 +94,7 @@ if (cfg.buttons) {
   const bad = Object.keys(cfg.buttons).filter(k => !keys[k])
   if (bad.length) fail(`buttons takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
   for (const k of ['ink', 'paper', 'danger', 'warning', 'info', 'success']) if (k in cfg.buttons && !/^[a-z]$/.test(cfg.buttons[k])) fail(`buttons.${k} is a letter of your palette, for example 'h'. Got ${JSON.stringify(cfg.buttons[k])}`)
-  if ('radius' in cfg.buttons && !/^[a-z]+$/.test(cfg.buttons.radius)) fail(`buttons.radius is a key of your radius, for example 'c' or 'full'. Got ${JSON.stringify(cfg.buttons.radius)}`)
+  if ('radius' in cfg.buttons && !/^[a-z]+$/.test(cfg.buttons.radius)) fail(`buttons.radius is a key of your radius, for example 'c' or 'e'. Got ${JSON.stringify(cfg.buttons.radius)}`)
   for (const [k, v] of Object.entries(cfg.buttons)) vars.push(`$${keys[k]}: ${v}`)
 }
 if (cfg.pills) {
@@ -99,7 +102,7 @@ if (cfg.pills) {
   const bad = Object.keys(cfg.pills).filter(k => !keys[k])
   if (bad.length) fail(`pills takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
   for (const k of ['restWash', 'hoverWash']) if (k in cfg.pills && !(typeof cfg.pills[k] === 'number' && cfg.pills[k] >= 0 && cfg.pills[k] <= 1)) fail(`pills.${k} is an opacity from 0 to 1, for example 0.1. Got ${cfg.pills[k]}`)
-  if ('radius' in cfg.pills && !/^[a-z]+$/.test(cfg.pills.radius)) fail(`pills.radius is a key of your radius, for example 'c' or 'full'. Got ${JSON.stringify(cfg.pills.radius)}`)
+  if ('radius' in cfg.pills && !/^[a-z]+$/.test(cfg.pills.radius)) fail(`pills.radius is a key of your radius, for example 'c' or 'e'. Got ${JSON.stringify(cfg.pills.radius)}`)
   if ('inkOnDark' in cfg.pills && !/^[a-z]$/.test(cfg.pills.inkOnDark)) fail(`pills.inkOnDark is a letter of your palette, for example 'b'. Got ${JSON.stringify(cfg.pills.inkOnDark)}`)
   if ('kinds' in cfg.pills) {
     const kinds = cfg.pills.kinds
@@ -123,7 +126,7 @@ if (cfg.segment) {
   const keys = { chosen: 'segment-chosen', chosenText: 'segment-chosen-text', track: 'segment-track', chosenOnDark: 'segment-chosen-on-dark', trackOnDark: 'segment-track-on-dark', ink: 'segment-ink', inkOnDark: 'segment-ink-on-dark', radius: 'segment-radius' }
   const bad = Object.keys(cfg.segment).filter(k => !keys[k])
   if (bad.length) fail(`segment takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
-  for (const [k, v] of Object.entries(cfg.segment)) if (!(k === 'radius' ? /^[a-z]+$/ : /^[a-z]$/).test(v)) fail(`segment.${k} is ${k === 'radius' ? 'a key of your radius, for example \'c\' or \'full\'' : 'a letter of your palette, for example \'n\''}. Got ${v}`)
+  for (const [k, v] of Object.entries(cfg.segment)) if (!(k === 'radius' ? /^[a-z]+$/ : /^[a-z]$/).test(v)) fail(`segment.${k} is ${k === 'radius' ? 'a key of your radius, for example \'c\' or \'e\'' : 'a letter of your palette, for example \'n\''}. Got ${v}`)
   for (const [k, v] of Object.entries(cfg.segment)) vars.push(`$${keys[k]}: ${v}`)
 }
 if (cfg.wizard) {
@@ -148,7 +151,7 @@ if (cfg.scrollbar) {
   const keys = { ink: 'scrollbar-ink', size: 'scrollbar-size-px', thumb: 'scrollbar-thumb' }
   const bad = Object.keys(cfg.scrollbar).filter(k => !keys[k])
   if (bad.length) fail(`scrollbar takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
-  if ('ink' in cfg.scrollbar && !/^[a-z]$/.test(cfg.scrollbar.ink)) fail(`scrollbar.ink is a letter of your palette, for example 'a'. Got ${JSON.stringify(cfg.scrollbar.ink)}`)
+  if ('ink' in cfg.scrollbar && cfg.scrollbar.ink !== false && !/^[a-z]$/.test(cfg.scrollbar.ink)) fail(`scrollbar.ink is a letter of your palette, for example 'a' (default 'g'), or false for the colour of the surface. Got ${JSON.stringify(cfg.scrollbar.ink)}`)
   if ('size' in cfg.scrollbar && !(Number.isInteger(cfg.scrollbar.size) && cfg.scrollbar.size >= 2 && cfg.scrollbar.size <= 12)) fail(`scrollbar.size is a number of pixels from 2 to 12. Got ${JSON.stringify(cfg.scrollbar.size)}`)
   if ('thumb' in cfg.scrollbar && !(Number.isInteger(cfg.scrollbar.thumb) && cfg.scrollbar.thumb >= 10 && cfg.scrollbar.thumb <= 100)) fail(`scrollbar.thumb is a percentage from 10 to 100 (100 is the full colour). Got ${JSON.stringify(cfg.scrollbar.thumb)}`)
   for (const [k, v] of Object.entries(cfg.scrollbar)) vars.push(`$${keys[k]}: ${v}`)
@@ -167,7 +170,7 @@ if (cfg.sidebar) {
   const bad = Object.keys(cfg.sidebar).filter(k => !keys[k])
   if (bad.length) fail(`sidebar takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
   for (const [k, v] of Object.entries(cfg.sidebar)) {
-    if (!(k === 'radius' ? /^[a-z]+$/ : /^[a-z]$/).test(v)) fail(`sidebar.${k} is ${k === 'radius' ? "a key of your radius, for example 'c' or 'full'" : "a letter of your palette, for example 'd'"}. Got ${JSON.stringify(v)}`)
+    if (!(k === 'radius' ? /^[a-z]+$/ : /^[a-z]$/).test(v)) fail(`sidebar.${k} is ${k === 'radius' ? "a key of your radius, for example 'c' or 'e'" : "a letter of your palette, for example 'd'"}. Got ${JSON.stringify(v)}`)
     vars.push(`$${keys[k]}: ${v}`)
   }
 }
@@ -211,7 +214,7 @@ if (cfg.links) {
   const bad = Object.keys(cfg.links).filter(k => !keys[k])
   if (bad.length) fail(`links takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
   const palette = cfg.colors ? Object.keys(cfg.colors) : 'abcdefghijklmnop'.split('')
-  const radii = cfg.radius ? Object.keys(cfg.radius) : ['a', 'b', 'c', 'd', 'full', 'round']
+  const radii = cfg.radius ? Object.keys(cfg.radius) : ['a', 'b', 'c', 'd', 'e', 'f']
   const cssColor = /^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\(.+\)|transparent|currentcolor)$/i
   const cssLength = /^(0|\d*\.?\d+(px|rem|em|%))$/
   // A key of the palette (or radius) wins; otherwise it has to be a CSS value; anything else is a typo and the build stops.
@@ -264,7 +267,7 @@ for (const [name, keys] of Object.entries(components)) {
     else if (kind === 'percent') { if (!(typeof v === 'number' && v >= 100 && v <= 300)) fail(`${name}.${k} is a percentage of the height of the card, from 100 to 300, for example 154. Got ${JSON.stringify(v)}`) }
     else if (kind === 'steps') { if (!(typeof v === 'number' && v >= 0 && v <= 12)) fail(`${name}.${k} is a number of steps of 8px, from 0 to 12, for example 3 (24px). Got ${JSON.stringify(v)}`) }
     else if (kind === 'wash') { if (!(typeof v === 'number' && v >= 0 && v <= 1)) fail(`${name}.${k} is an opacity from 0 to 1, for example 0.1. Got ${JSON.stringify(v)}`) }
-    else if (kind === 'radius') { if (typeof v !== 'string' || !/^[a-z]+$/.test(v)) fail(`${name}.${k} is a key of your radius, for example 'c' or 'full'. Got ${JSON.stringify(v)}`) }
+    else if (kind === 'radius') { if (typeof v !== 'string' || !/^[a-z]+$/.test(v)) fail(`${name}.${k} is a key of your radius, for example 'c' or 'e'. Got ${JSON.stringify(v)}`) }
     else if (typeof v !== 'string' || !/^[a-z]$/.test(v)) fail(`${name}.${k} is a letter of your palette, for example 'e'. Got ${JSON.stringify(v)}`)
     vars.push(`$${variable}: ${v}`)
   }

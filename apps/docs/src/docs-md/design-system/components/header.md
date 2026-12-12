@@ -140,7 +140,7 @@ Nothing to set: a bigger logo, or bigger buttons (`--medium`, `--large`), make t
 
 ```html example
 <header class="c--header-a f--font-d">
-  <a class="c--header-a__logo" href="#"><span class="f--background-d u--display-block f--radius-round" style="width:56px;height:56px"></span>terra</a>
+  <a class="c--header-a__logo" href="#"><span class="f--background-d u--display-block f--radius-f" style="width:56px;height:56px"></span>terra</a>
   <nav class="c--header-a__list-group" id="header-nav-2" popover aria-label="Main">
     <a class="c--btn-a c--btn-a--small" href="#" aria-current="page">Docs</a>
     <a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Blog</a>

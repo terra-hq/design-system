@@ -5,11 +5,11 @@ group: Design System
 order: 10
 ---
 
-:::note[Made for AI projects]
-This package is for projects built with AI: demos, prototypes, internal tools. It speaks the same language as the rest of Terra, but a few things are different on purpose, so an agent can build a whole page from classes alone:
+:::note[What differs from Terra's usual rules]
+This package speaks the same language as the rest of Terra, but a few things are different on purpose, so a whole page can be built from classes alone:
 
 - **Utilities for every property.** A class per CSS property and value, `u--p-4`, `u--display-flex`, with states and breakpoints in the name.
-- **A few words outside the reserved list**, each with a reason: the sizes `--small`, `--medium`, `--large`, the icon types, the Terraform shapes, a palette letter as a modifier. See [the exceptions](/system/guides/reserved-words#exceptions-for-ai-projects).
+- **A few words outside the reserved list**, each with a reason: the sizes `--small`, `--medium`, `--large`, the icon types, the Terraform shapes, a palette letter as a modifier. See [the exceptions](/system/guides/reserved-words#exceptions).
 - **Wrappers instead of finished cards.** `c--card-wrapper-a`, `-b` and `-c` are the box of a card: the border, the radius, the padding and the hover. What goes inside is yours, built with utilities and other components, instead of a card with fixed slots.
 :::
 

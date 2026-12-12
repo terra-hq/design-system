@@ -121,7 +121,7 @@ The segment reads `segment` and the global options. This is what the package shi
   // "trackOnDark": "colors.a", // the track on Noche (off: inkOnDark at 14%)
   "ink": "colors.a",   // the label of the options that are not chosen, at 70%, on a light surface
   "inkOnDark": "colors.b", // the same on a Noche surface
-  "radius": "radius.full", // the corners of the track and of the options: a key of radius
+  "radius": "radius.e", // the corners of the track and of the options: a key of radius
 },
 ```
 
@@ -140,7 +140,7 @@ Choose a `chosenText` that reads on `chosen`. On a dark surface (`c--segment-b`)
 | Option | What it changes in the segment |
 |---|---|
 | `colors` | The letters above point to the palette |
-| `radius.full` | The capsules, unless `segment.radius` points to another key |
+| `radius.e` | The capsules, unless `segment.radius` points to another key |
 | `shadow.a` | The raised option |
 | `time.b`, `ease.standard-a` | The colour changes |
 | `font` | The typeface; the size is the `f--font-*` you put on the group (everything is in `em`) |

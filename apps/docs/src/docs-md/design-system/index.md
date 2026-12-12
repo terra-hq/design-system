@@ -6,7 +6,7 @@ order: 0
 ---
 
 :::caution[1.x · experimental]
-Classes and pages are still being added. Within 1.x every release is additive: nothing is renamed or removed.
+Classes and pages are still being added, and names can still change. Most releases are additive; one that renames or removes something is marked **Not additive** in the [changelog](/system/guides/changelog).
 :::
 
 ## Three layers

@@ -75,10 +75,10 @@ Inside a flex row, `u--ml-auto` takes all the free space on the left of the item
 
 ```html example
 <div class="u--display-flex u--flex-wrap-wrap u--gap-1 u--row-gap-3">
-  <span class="u--border-a f--radius-full u--px-2">one</span>
-  <span class="u--border-a f--radius-full u--px-2">two</span>
-  <span class="u--border-a f--radius-full u--px-2">three</span>
-  <span class="u--border-a f--radius-full u--px-2 u--width-100%">four, on its own row</span>
+  <span class="u--border-a f--radius-e u--px-2">one</span>
+  <span class="u--border-a f--radius-e u--px-2">two</span>
+  <span class="u--border-a f--radius-e u--px-2">three</span>
+  <span class="u--border-a f--radius-e u--px-2 u--width-100%">four, on its own row</span>
 </div>
 ```
 

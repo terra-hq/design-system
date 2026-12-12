@@ -53,7 +53,7 @@ Family, size, line height, weight and the responsive step. a, b and c are 700; d
 
 Corners, named with letters.
 
-`f--radius-a` `f--radius-b` `f--radius-c` `f--radius-d` `f--radius-full` `f--radius-round`
+`f--radius-a` `f--radius-b` `f--radius-c` `f--radius-d` `f--radius-e` `f--radius-f`
 
 ### Shadow
 
