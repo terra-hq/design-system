@@ -1,5 +1,5 @@
 # The package and its docs, checked together on every PR: build, the package checks, the docs tests,
-# that every class and demo of the docs exists, and that every page of /system is built.
+# that every class and demo of the docs exists, that the live demos start (headless Chrome), and that every page of /system is built.
 name: check
 on:
   pull_request:
