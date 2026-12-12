@@ -34,11 +34,9 @@ const radius = [
 ]
 const spacing = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => ({ n, px: n * 8 }))
 const next = [
-  { href: '/system/foundation/color', t: 'Color', d: 'The palette, its classes and how to change it.', v: 'rings' },
-  { href: '/system/foundation/font', t: 'Typography', d: 'Uncut Sans, six sizes.', v: 'aa' },
-  { href: '/system/foundation/grid', t: 'Grid and offset', d: '12 columns, 32px gutter.', v: 'grid' },
-  { href: '/system/foundation/radius', t: 'Radius', d: 'Corner sizes.', v: 'radius' },
-  { href: '/system/foundation/shadow', t: 'Shadow', d: 'Elevation.', v: 'radius' },
+  { href: '/system/guides/install', t: 'Install', d: 'CDN or npm, in a minute.' },
+  { href: '/system/utilities/all', t: 'Find a class', d: 'Every utility, with its CSS.' },
+  { href: '/system/buttons', t: 'See a component', d: 'Live, with its states and its anatomy.' },
 ]
 
 // Design system classes shared by the demos. Data-driven values of a specimen (a width, a radius, a hex) stay as inline styles:
@@ -62,32 +60,23 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 <div class="u--display-flex u--flex-direction-column u--gap-2 u--my-3">
   {name === 'Layers' && (
     <div class="f--row">
-      <div class={COL3}>
-        <div class={BOX}>
-          <div class="u--display-flex u--align-items-center u--gap-1"><span class={tag('f')}>f--</span><span class={T}>foundation</span></div>
-          <span class={MUTE}>Terra's design decisions: several properties per class, responsive included. They don't change between versions.</span>
-          <div class={WELL}><span class="f--font-c">f--font-c</span><span class={CAP}>family, size 32px → 26px, line height 1.3</span></div>
-          <div class={CHIPS}><code class={CODE}>f--font-c</code><code class={CODE}>f--color-a</code><code class={CODE}>f--radius-c</code><code class={CODE}>f--col-6</code></div>
-        </div>
-      </div>
-      <div class={COL3}>
-        <div class={BOX}>
-          <div class="u--display-flex u--align-items-center u--gap-1"><span class={tag('i')}>u--</span><span class={T}>utilities</span></div>
-          <span class={MUTE}>One property per class, with a variant per breakpoint. To tweak a detail of a foundation class: <code class={CODE}>f--font-c u--font-weight-400</code>.</span>
-          <div class={WELL}>
-            {[1, 2, 4].map((n) => <div class="u--display-flex u--align-items-center u--gap-2"><i class={BAR} style={`width:${n * 8}px;height:14px`}></i><span class={CAP}>{`u--padding-${n} · ${n * 8}px`}</span></div>)}
+      {[
+        { l: 'f--', c: '#189b5c', t: 'Foundation.', d: 'The brand decisions: colour, type, grid, radius.' },
+        { l: 'u--', c: '#3d9dd8', t: 'Utility.', d: 'One CSS property, one value. Adjust without inventing.' },
+        { l: 'c--', c: '#f96e43', t: 'Component.', d: 'A whole piece, with its states.' },
+      ].map((x, i) => (
+        <div class="f--col-12 f--col-4@tabletl u--mb-2">
+          <div class={`${BOX} u--gap-1`}>
+            <b class="f--font-c" style={`color:${x.c};font-family:'JetBrains Mono',ui-monospace,monospace`}>{x.l}</b>
+            <span class="f--font-e"><b class="u--font-weight-500">{x.t}</b> {x.d}</span>
+            <div class="u--mt-1">
+              {i === 0 && <div class="f--background-a f--color-b f--radius-c u--px-2 u--py-2 f--font-f">f--background-a f--radius-c</div>}
+              {i === 1 && <div class="u--border-a f--radius-b u--px-2 u--py-1 u--display-flex u--align-items-center" style="height:3rem"><i class="f--background-d f--radius-round u--display-inline-block" style="width:16px;height:16px"></i></div>}
+              {i === 2 && <a class="c--btn-a" href="/system/guides/install">Get started</a>}
+            </div>
           </div>
-          <div class={CHIPS}><code class={CODE}>u--p-4</code><code class={CODE}>u--p-2@tablets</code><code class={CODE}>u--display-flex</code></div>
         </div>
-      </div>
-      <div class={COL3}>
-        <div class={BOX}>
-          <div class="u--display-flex u--align-items-center u--gap-1"><span class={tag('i')}>c--</span><span class={T}>components</span></div>
-          <span class={MUTE}>Ready-made pieces with several properties and states. Sizes, icon types and Terraform shapes are modifiers.</span>
-          <div class={WELL}><span class="f--font-c">c--btn-a--large</span><span class={CAP}>component · variant · modifier</span></div>
-          <div class={CHIPS}><code class={CODE}>c--btn-a</code><code class={CODE}>c--card-wrapper-a</code><code class={CODE}>c--icon-a--check</code></div>
-        </div>
-      </div>
+      ))}
     </div>
   )}
 
@@ -104,15 +93,9 @@ const BAR = 'u--display-block f--background-a f--radius-a'
   {name === 'Next' && (
     <div class="f--row">
       {next.map((n) => (
-        <div class={COL4}>
+        <div class="f--col-12 f--col-4@tabletl u--mb-2">
           <a class="c--card-wrapper-a u--height-100% f--color-a u--text-decoration-none" href={n.href}>
-            <span class="u--display-flex u--align-items-end u--gap-1" style="height:2.25rem" aria-hidden="true">
-              {n.v === 'rings' && <><i class={`${SW} f--background-a`} style="width:22px;height:22px"></i><i class={`${SW} u--border-d`} style="width:22px;height:22px;border-width:2px"></i><i class={`${SW} u--border-f`} style="width:22px;height:22px;border-width:2px"></i><i class={`${SW} u--border-i`} style="width:22px;height:22px;border-width:2px"></i></>}
-              {n.v === 'aa' && <span class="f--font-b" style="line-height:1">Aa</span>}
-              {n.v === 'grid' && <span class="u--display-flex u--gap-1 u--width-100%">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i > 2 && i < 9 ? '' : 'u--opacity-50'}`} style="height:22px"></i>)}</span>}
-              {n.v === 'radius' && <><i class="u--border-a" style="width:36px;height:22px;border-radius:8px"></i><i class="u--border-a" style="width:36px;height:22px;border-radius:16px"></i><i class="u--border-a" style="width:36px;height:22px;border-radius:999px"></i></>}
-            </span>
-            <span class={`${T} u--mt-1`}>{n.t}</span><span class={MUTE}>{n.d}</span>
+            <span class="f--font-d u--font-weight-500">{n.t}</span><span class="f--font-e">{n.d}</span>
           </a>
         </div>
       ))}
