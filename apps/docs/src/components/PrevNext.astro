@@ -1,0 +1,28 @@
+---
+// The end of a /system page: the page before and the page after it in the order of the sidebar.
+import { buildNav, prevNext } from '../lib/nav'
+import { repoRows, systemNavRowsFrom } from '../lib/system'
+const { current } = Astro.props as { current: string }
+const { prev, next } = prevNext(buildNav(systemNavRowsFrom(repoRows())), current)
+const href = (slug: string) => `/system/${slug.split('/').map(encodeURIComponent).join('/')}`
+---
+
+{
+  (prev || next) && (
+    <nav class="ds-page__next" aria-label="Previous and next page">
+      {prev ? <a class="ds-page__next-a" href={href(prev.slug)} rel="prev"><small class="f--font-f">Previous</small><b>{prev.label}</b></a> : <span class="ds-page__next-gap" />}
+      {next ? <a class="ds-page__next-a ds-page__next-a--end" href={href(next.slug)} rel="next"><small class="f--font-f">Next</small><b>{next.label}</b></a> : <span class="ds-page__next-gap" />}
+    </nav>
+  )
+}
+
+<style is:global>
+  .ds-page__next { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 56px; }
+  .ds-page__next-a, .ds-page__next-gap { flex: 1 1 220px; }
+  .ds-page__next-a { display: flex; flex-direction: column; gap: 4px; padding: 20px; background: #fff; border: 1px solid #0f0f0f1f; border-radius: 16px; text-decoration: none; color: inherit; transition: border-color 0.2s; }
+  .ds-page__next-a:hover, .ds-page__next-a:focus-visible { border-color: #0f0f0f; }
+  .ds-page__next-a small { opacity: 0.6; }
+  .ds-page__next-a b { font-size: 20px; font-weight: 500; }
+  .ds-page__next-a--end { text-align: right; }
+  @media (max-width: 579px) { .ds-page__next-gap { display: none; } }
+</style>

@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { buildNav } from '@/lib/nav'
+import * as navLib from '@/lib/nav'
+import { repoRows, systemNavRowsFrom } from '@/lib/system'
+
+const src = (f: string) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')
+
+describe('h2 groups are sections, not tabs', () => {
+  it('a component page keeps one row of tabs (Examples, Designer note, Reference); the examples are not tabs', () => {
+    const page = src('pages/[slug].astro')
+    expect(page).toContain("id: 'designer-note'")
+    // the second level of tabs (one per group of examples) is gone
+    expect(page).not.toContain('aria-label="Example"')
+    expect(page.match(/class="c--tabs-a__hd"/g)?.length).toBe(1)
+    // every group is a section that keeps the old tab id, with its h2
+    expect(page).toContain('data-ds-section')
+  })
+  it('a document page renders its ## groups as sections, with no tabs of its own', () => {
+    const doc = src('components/SystemDocPage.astro')
+    expect(doc).not.toContain('c--tabs-a')
+    expect(doc).not.toContain('data-ds-tabs')
+    expect(doc).toContain('data-ds-section')
+  })
+})
+
+describe('previous and next', () => {
+  const nav = buildNav(systemNavRowsFrom(repoRows()))
+  it('follow the order of the sidebar', () => {
+    const { prevNext } = navLib as unknown as { prevNext: (nav: unknown, current: string) => { prev: { slug: string } | null; next: { slug: string } | null } }
+    expect(typeof prevNext).toBe('function')
+    const r = prevNext(nav, 'buttons')
+    expect(r.prev?.slug).toBe('utilities/motion')
+    expect(r.next?.slug).toBe('links')
+  })
+  it('the first page has no previous, the last no next, an unknown page neither', () => {
+    const { prevNext } = navLib as unknown as { prevNext: (nav: unknown, current: string) => { prev: unknown; next: unknown } }
+    expect(prevNext(nav, 'overview').prev).toBeNull()
+    expect(prevNext(nav, 'nope')).toEqual({ prev: null, next: null })
+    const all = JSON.stringify(nav).match(/"slug":"([^"]+)"/g)!
+    const last = all[all.length - 1].slice(8, -1)
+    expect(prevNext(nav, last).next).toBeNull()
+  })
+})

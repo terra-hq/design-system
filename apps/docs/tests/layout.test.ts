@@ -20,7 +20,7 @@ describe('the /system site', () => {
     expect(unlisted.length).toBeGreaterThan(0)
     for (const r of unlisted) expect(inNav).not.toContain(r.slug.replace(/^system\//, ''))
   })
-  it('tabbed pages render tabs', () => {
+  it('a tabbed page (design.md) has ## groups, rendered as sections', () => {
     const design = repoRows().find((r) => r.slug === 'system/guides/design')!
     expect(isTabbed(design)).toBe(true)
     expect(groupByH2(splitDemos(design.body_md)).groups.length).toBeGreaterThan(1)
