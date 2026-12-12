@@ -19,3 +19,12 @@
 @use "framework/components/nav/_c--nav-a.scss";
 @use "framework/components/content/_c--content-a.scss";
 @use "framework/components/specimen/_c--specimen-a.scss";
+
+/* Demos and specimens */
+@use "framework/components/demo/_c--demo-a.scss";
+@use "framework/components/config/_c--config-a.scss";
+@use "framework/components/config/_c--config-b.scss";
+@use "framework/components/family/_c--family-a.scss";
+@use "framework/components/builder/_c--builder-a.scss";
+@use "framework/components/tile/_c--tile-a.scss";
+@use "framework/components/lab/_c--lab-a.scss";

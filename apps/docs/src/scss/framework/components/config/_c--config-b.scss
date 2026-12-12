@@ -1,0 +1,49 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// What a project's config does to a piece of content of the package: "as it comes" (the root: cards laid out to fit the page,
+// the row of a table on hover) and "yours" (an ordinal): --second the row in your colour, --third the avatar,
+// --fourth the card, --fifth the inline code.
+.c--config-b {
+    .c--card-wrapper-a {
+        width: $measure * 18;
+    }
+
+    &__item th,
+    &__item td {
+        background: #ffb41d14;
+    }
+
+    &--second &__item th,
+    &--second &__item td {
+        background: #3d9dd81f;
+    }
+
+    &--third .c--avatar-a {
+        background: map.get($color-options, e);
+    }
+
+    &--fourth {
+        .c--card-wrapper-a {
+            border-radius: $measure;
+        }
+
+        .c--card-wrapper-a--second {
+            border-radius: $measure * 2;
+        }
+
+        .c--card-wrapper-a--third {
+            background: map.get($color-options, e);
+        }
+
+        a.c--card-wrapper-a:hover {
+            border-color: map.get($color-options, f);
+        }
+    }
+
+    &--fifth .c--code-a {
+        background: color-mix(in srgb, #{map.get($color-options, f)} 20%, transparent);
+    }
+}

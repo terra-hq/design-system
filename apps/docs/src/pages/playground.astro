@@ -43,9 +43,13 @@ if (import.meta.env.PROD) return Astro.redirect('/system')
           <button class="c--segment-a__item" type="button" aria-pressed="false">Grid</button>
         </div>
       </div>
-      <div class="c--group-a" style="max-width:360px">
-        <label class="c--label-a" for="pg-name">Name</label>
-        <div class="c--input-a"><input class="c--input-a__item" id="pg-name" type="text" placeholder="Your name" /></div>
+      <div class="f--row">
+        <div class="f--col-12 f--col-4@tabletm">
+          <div class="c--group-a">
+            <label class="c--label-a" for="pg-name">Name</label>
+            <div class="c--input-a"><input class="c--input-a__item" id="pg-name" type="text" placeholder="Your name" /></div>
+          </div>
+        </div>
       </div>
     </main>
   </body>

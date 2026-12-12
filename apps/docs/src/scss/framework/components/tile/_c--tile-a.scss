@@ -1,0 +1,31 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// A live preview of one class (in a shadow root, with the package CSS) and its name under it; pressing the name copies it.
+.c--tile-a {
+    height: 100%;
+
+    .c--card-wrapper-b {
+        height: 100%;
+    }
+
+    &__media {
+        flex: 1;
+        height: 100%;
+    }
+
+    &__btn {
+        @extend .f--font-f;
+        @extend .f--color-a;
+        @extend .u--text-align-left;
+        @extend .u--cursor-pointer;
+        padding: $measure;
+        overflow-wrap: anywhere;
+
+        &:hover {
+            background: map.get($color-options, c);
+        }
+    }
+}
