@@ -5,8 +5,6 @@ group: Design System
 order: 0
 ---
 
-The decisions of Terra (colour, type, radius, space) as CSS classes to build demos and prototypes outside the ecosystem, with the same names as the rest of Terra.
-
 :::caution[1.x · experimental]
 Classes and pages are still being added. Within 1.x every release is additive: nothing is renamed or removed.
 :::

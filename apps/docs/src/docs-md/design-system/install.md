@@ -148,14 +148,4 @@ When the CSS as it ships does not fit, describe what you want in a config file a
 
    The dev server does not watch the config: after you edit it, run `npm run css` again. With Vite it is the same, with `vite` and `vite build`.
 
-If you add the generated file to `.gitignore`, every build makes it again, so Netlify, Vercel and CI work as long as they run `npm run build`. If you commit it, you must rebuild by hand when the config changes.
-
-**Without a bundler** (WordPress, PHP, a static site): only the command needs Node. Set `output` to a path inside your site, for example `wp-content/themes/mytheme/assets/terra.css`, run `npx terra-ds build terra.config.mjs`, link the file from your template and commit it.
-
-**The file name.** `npx terra-ds build` with no name looks for `terra.config.js` in the current folder. A `.js` config works when your `package.json` has `"type": "module"`; on Node 22.7 or newer it also works without it, with a warning. The `.mjs` name avoids both.
-
-**Check your markup.** `npx terra-ds check` reads the files of `content` (or a glob you pass, `npx terra-ds check "src/**/*.html"`) and lists every `u--`, `f--` or `c--` class your build does not have. It needs Node 22.
-
-The icons and the Terraforms are not part of `terra-ds build`: keep loading `icons.css` and `terraforms.css` from the package next to your own CSS.
-
 Every key of the config is on [configure](/system/guides/configure).

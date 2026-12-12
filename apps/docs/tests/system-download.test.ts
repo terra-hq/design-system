@@ -6,9 +6,9 @@ import { rowFromMd } from '@/lib/system-md'
 
 describe('system download', () => {
   const rows = repoRows()
-  it('all: the 59 files at the paths of the mirror, with the installed CDN version', () => {
+  it('all: the 60 files at the paths of the mirror, with the installed CDN version', () => {
     const files = systemFiles(rows, '9.9.9', null)
-    expect(Object.keys(files)).toHaveLength(59)
+    expect(Object.keys(files)).toHaveLength(60)
     expect(Object.keys(files)).toEqual(expect.arrayContaining(['index.md', 'configure.md', 'naming.md', 'foundation/color.md', 'utilities/layout.md', 'components/links.md']))
     expect(files['configure.md']).toContain('@terrahq/design-system@9.9.9')
     expect(files['configure.md']).not.toMatch(/@terrahq\/design-system@(?!9\.9\.9)\d/)
