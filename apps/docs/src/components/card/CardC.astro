@@ -5,6 +5,7 @@
 // its own copy button and run on the preview as written (src/lib/ds-live.ts).
 // Inside the shadow root only the package CSS applies, so the stage is dressed with its utilities.
 import { DS_CSS } from '../../lib/design-system-css'
+import STAGE_CSS from '../../scss/stage.scss?url'
 import { renderMarkdownBare } from '../../lib/markdown'
 import { dressPre, fenced } from '../../lib/snippet'
 const { code, html, js } = Astro.props as { code: string; html: string; js?: string }
@@ -15,7 +16,7 @@ if (js) panels.push({ kind: 'js', text: js, html: dressPre((await renderMarkdown
 <figure class="c--card-c js--example">
   <div class="c--card-c__media-wrapper js--example-preview">
     <template shadowrootmode="open">
-      {DS_CSS.map((href) => <link rel="stylesheet" href={href} />)}
+      {[...DS_CSS, STAGE_CSS].map((href) => <link rel="stylesheet" href={href} />)}
       <div class="js--stage u--display-flex u--flex-direction-column u--align-items-center u--justify-content-center u--px-2 u--py-4 u--px-4@tablets u--py-6@tablets u--overflow-auto f--background-c f--color-a f--font-e" set:html={code} />
     </template>
   </div>
