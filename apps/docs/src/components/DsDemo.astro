@@ -30,7 +30,7 @@ const styles = [
 const steps = [{ cls: 'f--font-a', d: 80, m: 64 }, { cls: 'f--font-b', d: 56, m: 40 }, { cls: 'f--font-c', d: 32, m: 26 }, { cls: 'f--font-d', d: 24, m: 20 }]
 const radius = [
   { cls: 'f--radius-a', v: '8px', use: 'menu items' }, { cls: 'f--radius-b', v: '12px', use: 'inputs, code' }, { cls: 'f--radius-c', v: '16px', use: 'cards, menus' },
-  { cls: 'f--radius-d', v: '20px', use: 'modals' }, { cls: 'f--radius-full', v: '999px', use: 'buttons, pills' }, { cls: 'f--radius-round', v: '50%', use: 'avatars' },
+  { cls: 'f--radius-d', v: '20px', use: 'modals' }, { cls: 'f--radius-e', v: '999px', use: 'buttons, pills' }, { cls: 'f--radius-f', v: '50%', use: 'avatars' },
 ]
 const spacing = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => ({ n, px: n * 8 }))
 const next = [
@@ -53,7 +53,7 @@ const COL2 = 'f--col-12 f--col-6@tablets u--mb-2'
 // The article column is about half the page next to the sidebar and the contents: two columns at most.
 const COL3 = 'f--col-12 f--col-6@tablets u--mb-2'
 const COL4 = 'f--col-12 f--col-6@tablets u--mb-2'
-const SW = 'f--radius-round u--border-a u--display-inline-block'
+const SW = 'f--radius-f u--border-a u--display-inline-block'
 const BAR = 'u--display-block f--background-a f--radius-a'
 ---
 
@@ -71,7 +71,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
             <span class="f--font-e"><b class="u--font-weight-500">{x.t}</b> {x.d}</span>
             <div class="u--mt-1">
               {i === 0 && <div class="f--background-a f--color-b f--radius-c u--px-2 u--py-2 f--font-f">f--background-a f--radius-c</div>}
-              {i === 1 && <div class="u--border-a f--radius-b u--px-2 u--py-1 u--display-flex u--align-items-center" style="height:3rem"><i class="f--background-d f--radius-round u--display-inline-block" style="width:16px;height:16px"></i></div>}
+              {i === 1 && <div class="u--border-a f--radius-b u--px-2 u--py-1 u--display-flex u--align-items-center" style="height:3rem"><i class="f--background-d f--radius-f u--display-inline-block" style="width:16px;height:16px"></i></div>}
               {i === 2 && <a class="c--btn-a" href="/system/guides/install">Get started</a>}
             </div>
           </div>
@@ -156,9 +156,9 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           <span class={T}>Accents</span><span class={MUTE}>1px outline, 8px dot, Terraform trio.</span>
           <div class={CHIPS}><span class={tag('d')}>docs</span><span class={tag()}>blog</span><span class={tag('i')}>ai</span><span class={tag('g')}>new</span></div>
           <div class={CHIPS}>
-            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--background-d f--radius-round" style="width:8px;height:8px"></i>live</span>
-            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-round" style="width:8px;height:8px;background:#ffb41d"></i>in progress</span>
-            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-round" style="width:8px;height:8px;background:#f96e43"></i>failed</span>
+            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--background-d f--radius-f" style="width:8px;height:8px"></i>live</span>
+            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-f" style="width:8px;height:8px;background:#ffb41d"></i>in progress</span>
+            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-f" style="width:8px;height:8px;background:#f96e43"></i>failed</span>
           </div>
         </div>
       </div>
@@ -291,10 +291,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {name === 'States' && (
     <div class="f--row">
-      <div class={COL4}><div class={BOX}><code class={CODE}>f--background-a:hover</code><span class="u--display-inline-block u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-colors f--background-a:hover f--color-b:hover" tabindex="0">hover me</span><span class={CAP}>Fill turns Noche on hover.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--outline-a:focus-visible</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--outline-a:focus-visible" type="button" style="align-self:flex-start">focus me (Tab)</button><span class={CAP}>2px ring for keyboard focus.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--scale-95:active</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--cursor-pointer u--transition-transform u--scale-95:active" type="button" style="align-self:flex-start">press me</button><span class={CAP}>Scales to 95% while pressed.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--opacity-50:disabled</code><button class="u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a u--opacity-50:disabled" type="button" disabled style="align-self:flex-start">disabled</button><span class={CAP}>Half opacity when disabled.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>f--background-a:hover</code><span class="u--display-inline-block u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--transition-colors f--background-a:hover f--color-b:hover" tabindex="0">hover me</span><span class={CAP}>Fill turns Noche on hover.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--outline-a:focus-visible</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--outline-a:focus-visible" type="button" style="align-self:flex-start">focus me (Tab)</button><span class={CAP}>2px ring for keyboard focus.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--scale-95:active</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--transition-transform u--scale-95:active" type="button" style="align-self:flex-start">press me</button><span class={CAP}>Scales to 95% while pressed.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--opacity-50:disabled</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--opacity-50:disabled" type="button" disabled style="align-self:flex-start">disabled</button><span class={CAP}>Half opacity when disabled.</span></div></div>
     </div>
   )}
 
@@ -306,7 +306,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           {[['a', '0.1s'], ['b', '0.3s'], ['c', '0.6s']].map(([k, t]) => (
             <div class="u--display-flex u--align-items-center u--gap-2">
               <code class={CODE} style="flex:0 0 12rem">u--transition-duration-{k}</code>
-              <span class={`u--flex-1 u--px-2 u--py-1 f--radius-full u--border-a f--background-b f--color-a f--font-f u--transition-colors u--transition-duration-${k} f--background-a:hover f--color-b:hover`} tabindex="0">hover</span>
+              <span class={`u--flex-1 u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a f--font-f u--transition-colors u--transition-duration-${k} f--background-a:hover f--color-b:hover`} tabindex="0">hover</span>
               <span class={CAP}>{t}</span>
             </div>
           ))}
@@ -318,8 +318,8 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           <span class={T}>Animation</span>
           <div class="u--display-flex u--flex-wrap-wrap u--gap-3">
             <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="c--terraform-a c--terraform-a--small c--terraform-a--boba u--animation-spin"></i><code class={CODE}>u--animation-spin</code></span>
-            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-round u--animation-pulse" style="width:32px;height:32px"></i><code class={CODE}>u--animation-pulse</code></span>
-            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-round u--animation-fade-up" style="width:32px;height:32px"></i><code class={CODE}>u--animation-fade-up</code></span>
+            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-f u--animation-pulse" style="width:32px;height:32px"></i><code class={CODE}>u--animation-pulse</code></span>
+            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-f u--animation-fade-up" style="width:32px;height:32px"></i><code class={CODE}>u--animation-fade-up</code></span>
           </div>
           <span class={CAP}>All animations stop when the reader prefers reduced motion.</span>
         </div>
@@ -352,7 +352,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       ].map(([k, t, d, c, n, w]) => (
         <div class={COL3}>
           <div class={BOX}>
-            <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1"><span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{k}</span><span class={tag('d')}>{n}</span></div>
+            <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1"><span class="u--display-flex u--align-items-center u--justify-content-center f--radius-f u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{k}</span><span class={tag('d')}>{n}</span></div>
             <span class={T}>{t}</span>
             <span class={MUTE}>{d}</span>
             <code class={CODE} style="overflow-wrap:anywhere">{c}</code>
@@ -373,7 +373,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       ].map(([c, d], i) => (
         <li class={COL4}>
           <div class={BOX}>
-            <span class="u--display-flex u--align-items-center u--justify-content-center f--radius-round u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{i + 1}</span>
+            <span class="u--display-flex u--align-items-center u--justify-content-center f--radius-f u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{i + 1}</span>
             <code class={CODE} style="overflow-wrap:anywhere">{c}</code><span class={CAP}>{d}</span>
           </div>
         </li>
@@ -418,7 +418,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     const sizes = (l) => <span class="u--display-flex u--flex-wrap-wrap u--align-items-end u--gap-2">{l.map((n) => <span class={col}>{bar(n * 8, n * 8)}<code class={CODE}>{n}</code></span>)}</span>
     const shadow = (c, st = '') => <i class={`${c} f--background-b f--radius-b u--display-block`} style={`width:72px;height:72px;${st}`}></i>
     const stack = (rows, off) => <span class="u--display-block" style={`position:relative;width:${off * (rows.length - 1) + 72}px;height:${12 * (rows.length - 1) + 56}px`}>{rows.map((z, i) => <i class="u--display-block f--background-b u--border-a f--radius-a f--font-f u--p-1" style={`position:absolute;left:${i * off}px;top:${i * 12}px;width:72px;height:56px;z-index:${i + 1}`}>{z}</i>)}</span>
-    const dots = (pos) => <span class="u--display-block u--border-a f--radius-b" style="position:relative;width:120px;height:80px">{pos.map(([t, l]) => <i class="f--background-a f--radius-round u--display-block" style={`position:absolute;top:${t};left:${l};width:12px;height:12px;transform:translate(-50%,-50%)`}></i>)}</span>
+    const dots = (pos) => <span class="u--display-block u--border-a f--radius-b" style="position:relative;width:120px;height:80px">{pos.map(([t, l]) => <i class="f--background-a f--radius-f u--display-block" style={`position:absolute;top:${t};left:${l};width:12px;height:12px;transform:translate(-50%,-50%)`}></i>)}</span>
     const times = (l) => <span class="u--display-flex u--flex-direction-column u--gap-1">{l.map(([k, t, w]) => <span class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 12rem">u--transition-duration-{k}</code><i class={BAR} style={`height:12px;width:${w}%`}></i><span class={CAP}>{t}</span></span>)}</span>
     const tabs = <div class="c--tabs-a f--font-e"><div class="c--tabs-a__hd"><ul class="c--tabs-a__hd__list-group">{['Clients', 'Projects', 'Teammates'].map((t, i) => <li class="c--tabs-a__hd__list-group__list-item"><button class="c--tabs-a__hd__list-group__list-item__link" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{t}</button></li>)}</ul></div></div>
     const seg = <div class="c--segment-a f--font-e" role="group" aria-label="View">{['List', 'Grid', 'Board'].map((t, i) => <button class="c--segment-a__item" type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
@@ -495,7 +495,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
             { k: 'breakpoints', d: 'moves @tablets … @wide', cfg: "{ tablets: '600px' }", kind: 'txt', dflt: "tablets 580px · tabletm 810px · tabletl 1024px · laptop 1300px · desktop 1570px · wide 1700px" },
             { k: 'controls', d: 'the height of button, field and segment (× measure)', cfg: '{ medium: 6 }', kind: 'txt', dflt: 'small 4 · medium 5 · large 6' },
             { k: 'font', d: 'replaces the font family', cfg: "\"'Inter', system-ui, sans-serif\"", kind: 'ft' },
-            { k: 'radius', d: 'replaces the corner sizes', cfg: "{ a: '4px', full: '999px' }", kind: 'rd' },
+            { k: 'radius', d: 'replaces the corner sizes', cfg: "{ a: '4px', e: '999px' }", kind: 'rd' },
             { k: 'utilities', d: 'changes, adds or removes a utility', cfg: "{ 'min-width': { steps: [10, 30] } }", kind: 'chips', dflt: ['u--min-width-10', '-20', '-30', '-40'], yours: ['u--min-width-10', '-30'] },
             { k: 'shadows', d: 'replaces the f--shadow sizes', kind: 'v', v: 'shadows' },
             { k: 'animations', d: 'adds, changes or removes u--animation-*', cfg: '{ wiggle: { … }, shake: false }', kind: 'chips', dflt: ['fade-in', 'fade-up', 'spin', 'pulse', 'scale-in', 'slide-left', 'shake', 'shimmer'], yours: ['fade-in', 'fade-up', 'spin', 'pulse', 'scale-in', 'slide-left', 'shimmer', 'wiggle'] },

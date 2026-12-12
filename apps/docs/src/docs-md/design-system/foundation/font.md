@@ -5,7 +5,7 @@ group: Design System/Foundation
 order: 20
 ---
 
-Uncut Sans is Terra's only typeface. `f--font-a` to `f--font-f` set the family (Uncut Sans, then `system-ui`), size, line height and the responsive step. The package does **not** ship the font files: load Uncut Sans yourself or the browser falls back to `system-ui`.
+Uncut Sans is Terra's only typeface. `f--font-a` to `f--font-f` set the family (Uncut Sans, then `system-ui`), size, line height and the responsive step. The package ships the files of Uncut Sans: load `@terrahq/design-system/fonts.css` once (see [install](/system/guides/install#the-font)), or the browser falls back to `system-ui`.
 
 ## How it behaves across screen sizes
 
@@ -59,7 +59,7 @@ It is a CSS `font-family` list. It is the family of every `f--font-*` and of the
 "font": "'Inter', system-ui, sans-serif",
 ```
 
-The package does not ship font files, whatever you write here: load the font yourself (a `<link>` or an `@font-face`) or the browser uses the next one in the list.
+The package ships only Uncut Sans (`fonts.css`). Another font you load yourself (a `<link>` or an `@font-face`), or the browser uses the next one in the list. See [another font](/system/guides/install#another-font).
 
 ### What is not an option yet
 

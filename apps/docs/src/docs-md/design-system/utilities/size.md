@@ -29,7 +29,7 @@ The steps are the same as the spacing: 4 is 32px, 6 is 48px, 8 is 64px.
 <div class="u--display-flex u--align-items-center u--gap-2">
   <div class="u--height-4 u--width-4 f--background-a f--radius-a"></div>
   <div class="u--height-6 u--width-6 f--background-a f--radius-b"></div>
-  <div class="u--height-8 u--width-8 f--background-a f--radius-full"></div>
+  <div class="u--height-8 u--width-8 f--background-a f--radius-e"></div>
 </div>
 ```
 

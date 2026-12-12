@@ -5,7 +5,7 @@ group: Design System/Components/Content
 order: 53
 ---
 
-The scrollbar is **[@andresclua/scrollbar](https://scrollbarandres.netlify.app/)**, painted by the package: a **thin bar** (4px) in the colour of the surface at 30% (`thumb`) that turns to full ink on hover and while you drag it. **The package only gives the look:** your project installs the library and starts it with one line (below). Use it for a box that scrolls inside a page (a list, a panel, a row of pills); the page itself keeps the bar of the browser. The rules are in [how Terra works](/system/guides/design#scrollbar).
+The scrollbar is **[@andresclua/scrollbar](https://scrollbar.js.org/)**, painted by the package: a **thin bar** (4px) in sol (`g`) at 30% (`thumb`) that turns to full ink on hover and while you drag it. **The package only gives the look:** your project installs the library and starts it with a few lines (each example shows them under its HTML). Use it for a box that scrolls inside a page (a list, a panel, a row of pills); the page itself keeps the bar of the browser. The rules are in [how Terra works](/system/guides/design#scrollbar).
 
 | Class | Use |
 |---|---|
@@ -13,7 +13,7 @@ The scrollbar is **[@andresclua/scrollbar](https://scrollbarandres.netlify.app/)
 | `scrollbar__content` | The only child: what scrolls. |
 | `scrollbar__wrapper--y`, `--x`, `scrollbar__item` | Drawn by the library inside the box. You do not write them. |
 
-The 2.x names of the library (`c--scrollbar-a__content`, `__track--y`, `__thumb`) keep working, but write the 3.x ones.
+The names of the library before 3.x (`c--scrollbar-a__content`, `__track--y`, `__thumb`) keep working, but write the 3.x ones.
 
 ## Vertical
 
@@ -38,12 +38,20 @@ The 2.x names of the library (`c--scrollbar-a__content`, `__track--y`, `__thumb`
 </div>
 ```
 
+```js example
+import Scrollbar from '@andresclua/scrollbar'
+
+document.querySelectorAll('.c--scrollbar-a').forEach((element) => {
+  new Scrollbar({ element, axis: 'y', width: null }) // 'x' to scroll across, 'both' for both
+})
+```
+
 ## Horizontal
 
 Start it with `axis: 'x'`. The bar sits on the bottom edge of the content: leave a little room under it (`u--pb-2` here).
 
 ```html example
-<div class="c--scrollbar-a scrollbar" data-axis="x" style="max-width:100%">
+<div class="c--scrollbar-a scrollbar" style="max-width:100%">
   <div class="scrollbar__content">
     <div class="u--display-flex u--gap-1 u--pb-2">
       <span class="c--pill-a u--flex-none">Design</span>
@@ -63,21 +71,23 @@ Start it with `axis: 'x'`. The bar sits on the bottom edge of the content: leave
 </div>
 ```
 
+```js example
+import Scrollbar from '@andresclua/scrollbar'
+
+document.querySelectorAll('.c--scrollbar-a').forEach((element) => {
+  new Scrollbar({ element, axis: 'x', width: null })
+})
+```
+
 ## Starting it
 
 ```bash
 npm install @andresclua/scrollbar
 ```
 
-```js
-import Scrollbar from '@andresclua/scrollbar'
+**Every example above carries its script**, under the HTML: the HTML and those lines are all a project needs, and they are what runs on the page. This page runs version 3 of the library.
 
-document.querySelectorAll('.c--scrollbar-a').forEach((element) => {
-  new Scrollbar({ element, axis: 'y', width: null }) // axis: 'x' to scroll across, 'both' for both
-})
-```
-
-**`width: null` and no `style.css` of the library:** the size and the colours come from the package. When the content changes after it starts, call `update({})` on it. Everything else is an option of the library; read [its docs](https://scrollbarandres.netlify.app/api).
+**`width: null` and no `style.css` of the library:** the size and the colours come from the package. When the content changes after it starts, call `update({})` on it. Everything else is an option of the library; read [its docs](https://scrollbar.js.org/api).
 
 ## Good to know
 
@@ -94,16 +104,16 @@ When to use it, and when not.
 
 - **Do:** use it for a box that scrolls inside a page, when the bar of the browser would look heavy: a side list, a panel, a row of pills.
 - **Don't:** use it for the whole page: the page keeps the browser's bar.
-- **Don't:** give it colours or a width per project: it is thin and takes the colour of the surface.
+- **Don't:** give it a colour or a width per screen: it is thin, and its colour is the one of the config (sol by default).
 - [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
 
 ## Configure it
 
-The scrollbar reads the `scrollbar` option (since 0.28.0; `thumb` since 0.29.0) and the global ones: `time.b` and `ease.standard-a` are the change on hover. Without a key nothing changes: the bar takes the colour of the surface.
+The scrollbar reads the `scrollbar` option (since 0.28.0; `thumb` since 0.29.0) and the global ones: `time.b` and `ease.standard-a` are the change on hover. Without a key the bar is sol (`g`), the default since 1.1 (before, it took the colour of the surface: `ink: false` gives that back).
 
 | Key | What it changes | Default |
 |---|---|---|
-| `ink` | The colour of the bar and of its track, a letter of your palette | the surface |
+| `ink` | The colour of the bar and of its track, a letter of your palette; `false` takes the colour of the surface (`currentColor`) | `g`, sol |
 | `size` | The thickness of the bar in pixels, from 2 to 12 | `4` |
 | `thumb` | How much of the ink the thumb shows at rest, in percent from 10 to 100 | `30` |
 

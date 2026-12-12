@@ -169,7 +169,7 @@ The pill reads `pills` and the global options. This is what the package ships. *
     "d",                  // c--pill-e, neon
     "i",                  // c--pill-f, blushed
   ],
-  "radius": "radius.full", // the corners of a pill that does nothing (a <span>): a key of radius
+  "radius": "radius.e", // the corners of a pill that does nothing (a <span>): a key of radius
   "inkOnDark": "colors.b", // the label and the focus ring of c--pill-a--second, on a Noche surface
 },
 ```
@@ -192,7 +192,7 @@ On hover and when selected, the corners of a pill are `radius.a`, the same as th
 |---|---|
 | `colors.d` to `i` | The dot, the outline, and the fill of a clickable pill (the same colour at `restWash` and `hoverWash`). Without a modifier it is `f` |
 | `colors.a` | The label on a light surface. On a Noche surface it is `pills.inkOnDark` (`colors.b` by default) |
-| `radius.full` | The outline of a pill that does nothing, unless `pills.radius` points to another key |
+| `radius.e` | The outline of a pill that does nothing, unless `pills.radius` points to another key |
 | `time.b`, `ease.standard-a` | The fill and the corners changing together |
 | `font` | The typeface of the `f--font-*` you put on the pill, which also gives its size |
 

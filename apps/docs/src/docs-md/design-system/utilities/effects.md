@@ -37,8 +37,8 @@ Every example is editable: change a class in the code and the preview follows.
 
 ```html example
 <div class="u--display-flex u--gap-2">
-  <button class="u--border-a u--scale-95:active f--radius-full u--px-3 u--py-1">press and hold</button>
-  <button class="u--border-a u--opacity-50:disabled u--cursor-not-allowed f--radius-full u--px-3 u--py-1" disabled>disabled</button>
+  <button class="u--border-a u--scale-95:active f--radius-e u--px-3 u--py-1">press and hold</button>
+  <button class="u--border-a u--opacity-50:disabled u--cursor-not-allowed f--radius-e u--px-3 u--py-1" disabled>disabled</button>
 </div>
 ```
 

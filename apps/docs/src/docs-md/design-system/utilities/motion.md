@@ -34,7 +34,7 @@ The `u--transition-*` classes set 0.1s (`time.a`) with the productive curve (`st
 ### A button that changes colour
 
 ```html example
-<button class="u--transition-colors u--border-a f--background-a:hover f--color-b:hover f--radius-full u--px-3 u--py-1">hover me</button>
+<button class="u--transition-colors u--border-a f--background-a:hover f--color-b:hover f--radius-e u--px-3 u--py-1">hover me</button>
 ```
 
 ### Slow it down
@@ -57,8 +57,8 @@ The `u--transition-*` classes set 0.1s (`time.a`) with the productive curve (`st
 
 ```html example
 <div class="u--display-flex u--align-items-center u--gap-2">
-  <span class="u--animation-spin u--display-inline-block u--width-3 u--height-3 f--radius-full" style="border:2px solid #0f0f0f;border-top-color:transparent"></span>
-  <span class="u--animation-pulse f--background-c f--radius-full u--px-3 u--py-1">loading your files…</span>
+  <span class="u--animation-spin u--display-inline-block u--width-3 u--height-3 f--radius-e" style="border:2px solid #0f0f0f;border-top-color:transparent"></span>
+  <span class="u--animation-pulse f--background-c f--radius-e u--px-3 u--py-1">loading your files…</span>
 </div>
 <div class="u--animation-shimmer f--radius-a u--mt-2" style="height:16px;width:60%"></div>
 ```

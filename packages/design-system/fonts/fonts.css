@@ -1,0 +1,8 @@
+/* Uncut Sans, the typeface of @terrahq/design-system (f--font-*). Copyright 2022 Kasper Nordkvist, SIL Open Font License 1.1 (OFL.txt).
+   import '@terrahq/design-system/fonts.css' or <link rel="stylesheet" href=".../@terrahq/design-system/fonts/fonts.css">. */
+@font-face { font-family: 'Uncut Sans'; src: url('./UncutSans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Uncut Sans'; src: url('./UncutSans-Book.woff2') format('woff2'); font-weight: 350; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Uncut Sans'; src: url('./UncutSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Uncut Sans'; src: url('./UncutSans-RegularItalic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Uncut Sans'; src: url('./UncutSans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Uncut Sans'; src: url('./UncutSans-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }

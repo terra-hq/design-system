@@ -42,7 +42,7 @@ export { DEMOS } from './demo-check.ts'
 import { DEMOS } from './demo-check.ts'
 export type DemoName = (typeof DEMOS)[number]
 
-export type Segment = { kind: 'md'; md: string } | { kind: 'demo'; name: string; arg?: string } | { kind: 'example'; code: string } | { kind: 'tiles'; items: { label: string; code: string }[] }
+export type Segment = { kind: 'md'; md: string } | { kind: 'demo'; name: string; arg?: string } | { kind: 'example'; code: string; js?: string } | { kind: 'tiles'; items: { label: string; code: string }[] }
 
 /** A tiles block is one tile per line: `class names :: html`. The label is what a click copies; the html is drawn live. */
 export function parseTiles(src: string): { label: string; code: string }[] {
@@ -56,18 +56,20 @@ export function parseTiles(src: string): { label: string; code: string }[] {
 /**
  * Splits a page body into markdown chunks, demo markers (a line that is only `{{ds:Name}}`) and live examples
  * (a fenced block whose info string is `html example`: rendered with the package CSS, with its code and a copy button),
- * and tiles (`html tiles`: a visual grid, one live preview per class).
+ * and tiles (`html tiles`: a visual grid, one live preview per class). A `js example` fence right after an `html example` belongs to it: the
+ * script a project writes to start the library the HTML needs (the slider, the scrollbar). The page shows it under the HTML and runs it on
+ * the preview (src/lib/ds-live.ts).
  */
 export function splitDemos(md: string): Segment[] {
   const out: Segment[] = []
-  const re = /^\{\{ds:(\w+)(?::([\w-]+))?\}\}[ \t]*$|^```html example[ \t]*\r?\n([\s\S]*?)^```[ \t]*$|^```html tiles[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/gm
+  const re = /^\{\{ds:(\w+)(?::([\w-]+))?\}\}[ \t]*$|^```html example[ \t]*\r?\n([\s\S]*?)^```[ \t]*$(?:\s*^```js example[ \t]*\r?\n([\s\S]*?)^```[ \t]*$)?|^```html tiles[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/gm
   let last = 0
   for (const m of md.matchAll(re)) {
     const before = md.slice(last, m.index)
     if (before.trim()) out.push({ kind: 'md', md: before })
     if (m[1]) out.push(m[2] ? { kind: 'demo', name: m[1], arg: m[2] } : { kind: 'demo', name: m[1] })
-    else if (m[4] !== undefined) out.push({ kind: 'tiles', items: parseTiles(m[4]) })
-    else out.push({ kind: 'example', code: m[3].trim() })
+    else if (m[5] !== undefined) out.push({ kind: 'tiles', items: parseTiles(m[5]) })
+    else out.push(m[4] !== undefined ? { kind: 'example', code: m[3].trim(), js: m[4].trim() } : { kind: 'example', code: m[3].trim() })
     last = m.index + m[0].length
   }
   const rest = md.slice(last)

@@ -17,12 +17,12 @@ const { row } = Astro.props
 const slug = componentOf(row.slug)
 const c = systemComponentFrom(row)
 
-type Block = { html: string } | { demo: string } | { code: string; html: string } | { tiles: { label: string; code: string }[] }
+type Block = { html: string } | { demo: string } | { code: string; html: string; js?: string } | { tiles: { label: string; code: string }[] }
 async function toBlocks(segs: Segment[]): Promise<Block[]> {
   const out: Block[] = []
   for (const seg of segs) {
     if (seg.kind === 'tiles') out.push({ tiles: seg.items })
-    else if (seg.kind === 'example') out.push({ code: seg.code, html: (await renderMarkdownBare('```html\n' + seg.code + '\n```')).html })
+    else if (seg.kind === 'example') out.push({ code: seg.code, js: seg.js, html: (await renderMarkdownBare('```html\n' + seg.code + '\n```')).html })
     else if (seg.kind === 'demo') { if ((DEMOS as readonly string[]).includes(seg.name)) out.push({ demo: seg.name }) }
     else out.push({ html: (await renderMarkdown(seg.md)).html })
   }
@@ -68,7 +68,7 @@ const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', titl
         <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id="examples" aria-labelledby="tab-examples">
           {examples.length === 0 && <p class="f--font-e u--opacity-70">This component has no examples in its .md yet.</p>}
           {
-            examples.length === 1 && examples[0].blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))
+            examples.length === 1 && examples[0].blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))
           }
           {
             examples.length > 1 && (
@@ -89,7 +89,7 @@ const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', titl
                 </div>
                 {examples.map((t, i) => (
                   <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id={t.id} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
-                    {t.blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+                    {t.blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
                   </div>
                 ))}
               </div>
@@ -112,7 +112,7 @@ const tabs = [{ id: 'examples', title: 'Examples' }, { id: 'designer-note', titl
 
         <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id="reference" aria-labelledby="tab-reference" hidden>
           <article>
-            {reference.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+            {reference.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
           </article>
         </div>
         <noscript><style is:inline set:html=".ds-tab-panel[hidden]{display:block!important}"></style></noscript>

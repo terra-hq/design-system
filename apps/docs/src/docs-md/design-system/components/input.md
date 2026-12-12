@@ -1043,7 +1043,7 @@ The input reads the `forms` option, shared by every form field. The keys that ma
 
 ```js
 "forms": {
-  "fieldRadius": "radius.full",
+  "fieldRadius": "radius.e",
 },
 ```
 

@@ -9,7 +9,7 @@ Every utility and foundation class of the package, read from the CSS. A class is
 
 ```html example
 <div class="u--display-flex u--align-items-center u--gap-2 u--border-a f--radius-c u--p-2 u--p-3@tablets f--background-c:hover u--transition-colors">
-  <span class="u--width-5 u--height-5 f--background-a f--radius-full u--flex-shrink-0"></span>
+  <span class="u--width-5 u--height-5 f--background-a f--radius-e u--flex-shrink-0"></span>
   <span class="u--min-width-0 u--truncate u--font-weight-500">Change any class and the preview follows</span>
 </div>
 ```

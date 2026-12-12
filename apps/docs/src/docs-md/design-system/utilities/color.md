@@ -44,9 +44,9 @@ f--background-e :: <div class="f--background-e f--radius-b" style="height:56px">
 
 ```html example
 <div class="u--display-flex u--gap-2 u--flex-wrap-wrap">
-  <button class="u--border-a f--background-a:hover f--color-b:hover f--radius-full u--px-3 u--py-1">fill on hover</button>
-  <button class="u--border-a u--border-color-e:hover f--radius-full u--px-3 u--py-1">border on hover</button>
-  <button class="u--border-a f--background-c:hover@tablets f--radius-full u--px-3 u--py-1">hover from 580px up</button>
+  <button class="u--border-a f--background-a:hover f--color-b:hover f--radius-e u--px-3 u--py-1">fill on hover</button>
+  <button class="u--border-a u--border-color-e:hover f--radius-e u--px-3 u--py-1">border on hover</button>
+  <button class="u--border-a f--background-c:hover@tablets f--radius-e u--px-3 u--py-1">hover from 580px up</button>
 </div>
 ```
 
@@ -55,7 +55,7 @@ f--background-e :: <div class="f--background-e f--radius-b" style="height:56px">
 ```html example
 <a href="#" class="u--group u--display-flex u--align-items-center u--justify-content-space-between f--background-b:hover u--border-a f--radius-c u--p-3" style="max-width:360px">
   <span>A card</span>
-  <span class="f--background-a:group-hover f--color-b:group-hover u--border-a f--radius-full u--px-2">open</span>
+  <span class="f--background-a:group-hover f--color-b:group-hover u--border-a f--radius-e u--px-2">open</span>
 </a>
 ```
 

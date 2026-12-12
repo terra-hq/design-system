@@ -1,5 +1,5 @@
-/* Uncut Sans, Terra's only typeface. The design system package does not ship the font files, so every page loads this.
-   Pages with their own <head> also preload UncutSans-Regular. */
+/* Uncut Sans, Terra's only typeface. The package ships the same files with @terrahq/design-system/fonts.css; the site serves its own
+   copy from public/fonts so the URLs stay under /system and the Regular can be preloaded. Pages with their own <head> also preload UncutSans-Regular. */
 @font-face { font-family: 'Uncut Sans'; src: url('/system/fonts/UncutSans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Uncut Sans'; src: url('/system/fonts/UncutSans-Book.woff2') format('woff2'); font-weight: 350; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Uncut Sans'; src: url('/system/fonts/UncutSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
