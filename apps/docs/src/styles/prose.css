@@ -4,5 +4,14 @@
    2. Heading links (#anchor) would land under the sticky top bar. */
 article ul { list-style: disc; }
 article ol { list-style: decimal; }
+article ol.f--row { list-style: none; } /* a row of tiles that is a list, not a numbered one */
 article ul ul { list-style: circle; }
 html { scroll-padding-top: 5rem; }
+
+/* The sections of a /system page (a group of examples, a ## of a document): one after another, each with its h2. */
+.ds-page__section { margin-bottom: 56px; }
+.ds-page__h2 { margin: 0 0 16px; letter-spacing: -0.02em; }
+.ds-page__section > :last-child { margin-bottom: 0; }
+/* A table is a white rounded box that scrolls sideways (the wrapper comes from rehype-terra). */
+article .c--card-wrapper-b:has(> table) { background: #fff; border: 1px solid #0f0f0f1f; border-radius: 16px; }
+article .c--card-wrapper-b > table { min-width: 100%; }

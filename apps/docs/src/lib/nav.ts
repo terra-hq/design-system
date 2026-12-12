@@ -43,3 +43,15 @@ export function buildNav(rows: NavRow[]): NavNode[] {
   }
   return finish(root).children
 }
+
+/** The pages of the sidebar in the order they show, groups flattened. */
+export function flattenNav(nav: NavNode[]): { slug: string; label: string }[] {
+  return nav.flatMap((n) => [...(n.slug !== undefined ? [{ slug: n.slug, label: n.label }] : []), ...flattenNav(n.children)])
+}
+
+/** The page before and the page after `current` in the sidebar order (null at the ends, and for a page that is not in the sidebar). */
+export function prevNext(nav: NavNode[], current: string): { prev: { slug: string; label: string } | null; next: { slug: string; label: string } | null } {
+  const pages = flattenNav(nav)
+  const i = pages.findIndex((p) => p.slug === current)
+  return i < 0 ? { prev: null, next: null } : { prev: pages[i - 1] ?? null, next: pages[i + 1] ?? null }
+}

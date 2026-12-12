@@ -1,7 +1,7 @@
 ---
 import { downloadHref } from '../lib/download'
 // A page of /system that is a document (overview, guides, foundation, utilities), not a component: markdown with `{{ds:Name}}` demos,
-// `html example` and `html tiles` blocks. With `tabs: true` (design.md) every `##` is a tab, shareable as #section.
+// `html example` and `html tiles` blocks. With `tabs: true` (design.md) every `##` is a section with its own id, listed in "On this page".
 // The text is a .md file of src/docs-md/design-system, edited in this repo.
 import DocsLayout from '../layouts/DocsLayout.astro'
 import DsDemo from './DsDemo.astro'
@@ -10,6 +10,9 @@ import DsBuilder from './DsBuilder.astro'
 import DsExample from './DsExample.astro'
 import DsTiles from './DsTiles.astro'
 import TerraformTrio from './TerraformTrio.astro'
+import SystemHome from './SystemHome.astro'
+import SystemPageHeader from './SystemPageHeader.astro'
+import PrevNext from './PrevNext.astro'
 import '@terrahq/design-system/terraforms.css'
 import { renderMarkdown, renderMarkdownBare, type Heading } from '../lib/markdown'
 import { DEMOS, groupByH2, splitDemos, type Segment } from '../lib/design-system-docs'
@@ -40,14 +43,15 @@ async function toBlocks(segs: Segment[]): Promise<Block[]> {
 
 const segments = shown ? splitDemos(withVersion(shown.body_md, DS_VERSION)) : []
 let blocks: Block[] = []
-const tabs: { id: string; title: string; blocks: Block[] }[] = []
+const sections: { id: string; title: string; blocks: Block[] }[] = []
+// a `tabs: true` page: its ## groups are sections one after another
 if (shown && isTabbed(shown)) {
   const { intro, groups } = groupByH2(segments)
   blocks = await toBlocks(intro)
   for (const g of groups) {
     const id = (await renderMarkdown('## ' + g.title)).headings[0]?.id ?? g.title.toLowerCase().replace(/\W+/g, '-')
     headings.push({ depth: 2, text: g.title, id })
-    tabs.push({ id, title: g.title, blocks: await toBlocks(g.segments) })
+    sections.push({ id, title: g.title, blocks: await toBlocks(g.segments) })
   }
 } else blocks = await toBlocks(segments)
 const section = shown?.nav_group[0] ?? ''
@@ -56,46 +60,24 @@ const section = shown?.nav_group[0] ?? ''
 
     <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={path === 'overview' ? [] : headings} current={path}>
       <div id="terra-doc-view">
-        <p class="f--font-f u--opacity-70 u--mb-1">System · {section}</p>
-        <div class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--justify-content-between u--gap-2 u--mb-1">
-          <h1 class="f--font-b">{shown.title}</h1>
-          <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1">
-            {path === 'overview' && <span class="u--display-none u--display-block@tablets"><TerraformTrio shapes={TRIOS.hero} size={52} colors={['forest', 'sky', 'pink']} /></span>}
-            <a class="c--btn-a c--btn-a--second c--btn-a--small" href={downloadHref({ page: path })} download>Download .md</a>
-          </div>
-        </div>
-        <div class="f--font-f u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-2 u--mb-3">
-          <span class="u--opacity-70">Documents @terrahq/design-system {DS_VERSION}</span>
-        </div>
+        {path === 'overview' ? <SystemHome /> : <>
+        <SystemPageHeader crumb={`System · ${section}`} title={shown.title} description={shown.description}>
+          <Fragment slot="actions"><a class="c--btn-a c--btn-a--fourth c--btn-a--small" href={downloadHref({ page: path })} download>Download .md</a></Fragment>
+          <Fragment slot="meta"><span>Documents @terrahq/design-system {DS_VERSION}</span></Fragment>
+        </SystemPageHeader>
         <article>
           {blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
           {
-            tabs.length > 0 && (
-              <div class="c--tabs-a f--font-e u--mt-3" data-ds-tabs>
-                <div class="c--tabs-a__hd">
-                  <ul class="c--tabs-a__hd__list-group" role="tablist">
-                    {tabs.map((t, i) => (
-                      <li class="c--tabs-a__hd__list-group__list-item">
-                        <button class="c--tabs-a__hd__list-group__list-item__link" type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-expanded={i === 0 ? 'true' : 'false'} data-tab-control={t.id}>{t.title}</button>
-                      </li>
-                    ))}
-                  </ul>
-                  <div class="c--tabs-a__hd__wrapper">
-                    <select class="c--tabs-a__hd__wrapper__item" aria-label="Section">
-                      {tabs.map((t) => <option value={t.id}>{t.title}</option>)}
-                    </select>
-                  </div>
-                </div>
-                {tabs.map((t, i) => (
-                  <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id={t.id} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
-                    {t.blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
-                  </div>
-                ))}
-                <noscript><style is:inline set:html=".ds-tab-panel[hidden]{display:block!important}"></style></noscript>
-              </div>
-            )
+            sections.map((t) => (
+              <section class="ds-page__section" id={t.id} data-ds-section>
+                <h2 class="f--font-c ds-page__h2">{t.title}</h2>
+                {t.blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <DsExample code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+              </section>
+            ))
           }
         </article>
+        <PrevNext current={path} />
+        </>}
       </div>
     </DocsLayout>
 
@@ -122,35 +104,4 @@ const section = shown?.nav_group[0] ?? ''
     try { await navigator.clipboard.writeText(text); b.textContent = 'copied' } catch { b.textContent = 'press ⌘C' }
     setTimeout(() => (b.textContent = was), 1600)
   })
-</script>
-
-<script>
-  // Tabs of a page: the tab is the #section of the URL, so a link opens that tab. A link to anything inside a hidden tab opens it first.
-  const root = document.querySelector<HTMLElement>('[data-ds-tabs]')
-  if (root) {
-    // only the controls of this tabs row: a demo inside a panel may have tabs of its own
-    const panels = [...root.querySelectorAll<HTMLElement>(':scope > .ds-tab-panel')]
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>(':scope > .c--tabs-a__hd [data-tab-control]')]
-    const select = root.querySelector<HTMLSelectElement>(':scope > .c--tabs-a__hd select')
-    const open = (id: string, hash = true) => {
-      for (const p of panels) p.hidden = p.id !== id
-      for (const b of buttons) b.setAttribute('aria-expanded', String(b.dataset.tabControl === id))
-      if (select) select.value = id
-      if (hash) history.replaceState(null, '', '#' + id)
-    }
-    const tabOf = (hash: string) => {
-      const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
-      return el ? { el, panel: el.closest<HTMLElement>('.ds-tab-panel') } : null
-    }
-    const follow = () => {
-      const t = tabOf(location.hash)
-      if (!t?.panel) return
-      open(t.panel.id, false)
-      if (t.el !== t.panel) t.el.scrollIntoView()
-    }
-    for (const b of buttons) b.addEventListener('click', () => open(b.dataset.tabControl!))
-    select?.addEventListener('change', () => open(select.value))
-    addEventListener('hashchange', follow)
-    follow()
-  }
 </script>
