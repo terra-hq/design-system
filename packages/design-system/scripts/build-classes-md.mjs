@@ -1,6 +1,6 @@
 // Writes docs/CLASSES.md from the registry (src/registry.mjs): every utility with its values and variants, so the list never
 // drifts from what the engine builds. The foundation part is written by hand in classes-foundation.md. Run by `npm run build`.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { ANIMATIONS, BREAKPOINTS, STATES, UTILITIES } from '../src/registry.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
@@ -67,4 +67,9 @@ They set more than one property, or something the engine does not write. No vari
 - \`f--ar\`, \`f--ar-{a…f}\` and \`f--ar-{a…f}@breakpoint\`: the aspect ratio of a media element.
 - \`u--grid-cols-{1…12}\` and the grid helpers: the grid stays out of the engine in 1.0.
 `)
-writeFileSync(new URL('../docs/CLASSES.md', import.meta.url), out.join('\n'))
+write(new URL('../docs/CLASSES.md', import.meta.url), out.join('\n'))
+
+function write(url, text) {
+  // only when it changes: the file is watched by `npm run dev`, and a rewrite would start the build again, forever
+  if (!existsSync(url) || readFileSync(url, 'utf8') !== text) writeFileSync(url, text)
+}

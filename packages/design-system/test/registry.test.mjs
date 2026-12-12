@@ -42,3 +42,13 @@ test('the committed _registry.scss is the one toSass writes', () => {
   assert.ok(file.includes(toSass(UTILITIES) + '\n'))
   assert.ok(file.endsWith(animationsToSass(ANIMATIONS) + '\n'))
 })
+
+test('build-registry and build-classes-md leave their files alone when nothing changed (the watcher would loop)', async () => {
+  const { execFileSync } = await import('node:child_process')
+  const { statSync } = await import('node:fs')
+  const files = ['src/scss/framework/_var/_registry.scss', 'docs/CLASSES.md'].map((f) => new URL(`../${f}`, import.meta.url))
+  for (const s of ['build-registry', 'build-classes-md']) execFileSync('node', [`scripts/${s}.mjs`], { cwd: new URL('..', import.meta.url) })
+  const before = files.map((f) => statSync(f).mtimeMs)
+  for (const s of ['build-registry', 'build-classes-md']) execFileSync('node', [`scripts/${s}.mjs`], { cwd: new URL('..', import.meta.url) })
+  assert.deepEqual(files.map((f) => statSync(f).mtimeMs), before)
+})
