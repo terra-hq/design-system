@@ -4,7 +4,7 @@ import DocsLayout from '../layouts/DocsLayout.astro'
 import { CATEGORIES, pagePath, repoRows, systemComponentFrom } from '../lib/system'
 import { SECTIONS, isComponentRow, isUnlisted } from '../lib/system-md'
 
-// /system: every page, by section (Guides, Foundation, Utilities) and by component category.
+// /system: every page, by section (Get started, Foundation, Utilities, Configure, Reference) and by component category.
 // The site is static: ?category=Forms filters the grid in the browser (the script below); without JavaScript every component shows.
 const rows = repoRows()
 const comps = rows.filter(isComponentRow).map((r) => systemComponentFrom(r))

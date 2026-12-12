@@ -20,7 +20,25 @@
 [[redirects]]
   from = "/system/download"
   query = { category = "Guides" }
-  to = "/system/download/terra-system-guides.zip"
+  to = "/system/download/terra-system-get-started.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Get started" }
+  to = "/system/download/terra-system-get-started.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Configure" }
+  to = "/system/download/terra-system-configure.zip"
+  status = 200
+
+[[redirects]]
+  from = "/system/download"
+  query = { category = "Reference" }
+  to = "/system/download/terra-system-reference.zip"
   status = 200
 
 [[redirects]]

@@ -1,7 +1,7 @@
 ---
 title: Configure
 description: Add the CSS to a project (Astro, Vite, other bundlers, plain HTML) and, if you need to, build your own copy with another palette, spacing, radius or font.
-group: Design System
+group: Design System/Configure
 order: 10
 ---
 

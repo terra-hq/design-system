@@ -1,7 +1,7 @@
 ---
 title: Class reference
 description: Every class the package generates, with its breakpoint variants. Find one by name or by CSS property.
-group: Design System
+group: Design System/Reference
 order: 20
 ---
 

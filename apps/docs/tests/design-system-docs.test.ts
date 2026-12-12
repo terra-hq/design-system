@@ -28,12 +28,12 @@ describe('design system docs (markdown in the repo)', () => {
       expect(d.body_md, d.slug).not.toMatch(/<(Playground|Finder|ClassTable|Swatches|FontScale)/)
     }
   })
-  it('serves a page by slug and builds the /system sidebar with Guides, Foundation and Utilities groups', () => {
+  it('serves a page by slug and builds the /system sidebar with its six groups', () => {
     expect(designSystemPage('configure')?.title).toBe('Configure')
     expect(designSystemPage('')?.title).toBe('Terra design system')
     expect(designSystemPage('nope')).toBeNull()
     const labels = buildNav(systemNavRows()).map((n) => n.label)
-    expect(labels).toEqual(expect.arrayContaining(['Guides', 'Foundation', 'Utilities', 'Components']))
+    expect(labels).toEqual(['Get started', 'Foundation', 'Utilities', 'Components', 'Configure', 'Reference'])
     expect(labels).not.toContain('Design System')
   })
   it('parseMd reads the frontmatter and rejects a missing title', () => {

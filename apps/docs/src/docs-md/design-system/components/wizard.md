@@ -3,6 +3,7 @@ title: Wizard
 description: c--wizard-a and b, the steps of a flow as numbered circles. Kept next to the stepper since 0.27.0 so no app breaks; new work uses c--stepper-*.
 group: Design System/Components/Navigation
 order: 24
+nav: false
 ---
 
 > **Kept for apps that already use it.** The wizard was replaced by the [stepper](/system/stepper) in 0.25.0 and came back in 0.27.0 next to it, so nothing breaks. **New work should use `c--stepper-a`, `b` or `c`.** Both builds read their own key of `terra.config.js` (`wizard` and `stepper`).

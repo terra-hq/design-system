@@ -2,7 +2,7 @@
 title: Naming
 description: Ready-made pieces named c--name-variant--modifier. Variants are letters; sizes, icon types and Terraform shapes are modifiers.
 group: Design System
-order: 15
+order: 10
 ---
 
 Components are pieces you would otherwise build by hand from many utilities: a button with its hover, focus and disabled states, or the box of a card. They follow `terra.config.js` (palette, radius, time and easing) like the rest of the package, and they are in `style.css`, so there is nothing extra to load. Only the icon types and the Terraform shapes live in two extra files (see [icons](/system/icons) and [Terraforms](/system/terraforms)).

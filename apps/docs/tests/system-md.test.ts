@@ -40,10 +40,10 @@ describe('system-md', () => {
       expect(rowFromMd(f, renderSystemMd(row))).toEqual(row)
     }
   })
-  it('only design.md is tabbed and out of the sidebar, and the file keeps both flags', () => {
+  it('only design.md is tabbed; design.md and wizard are out of the sidebar; the file keeps both flags', () => {
     const rows = files.map((f) => rowFromMd(f, readFileSync(new URL(f, dir), 'utf8')))
     expect(rows.filter((r) => isTabbed(r)).map((r) => r.slug)).toEqual(['system/guides/design'])
-    expect(rows.filter((r) => isUnlisted(r)).map((r) => r.slug)).toEqual(['system/guides/design'])
+    expect(rows.filter((r) => isUnlisted(r)).map((r) => r.slug).sort()).toEqual(['system/guides/design', 'system/wizard'])
     const design = rows.find((r) => r.slug === 'system/guides/design')!
     expect(renderSystemMd(design)).toMatch(/^tabs: true$/m)
     expect(renderSystemMd(design)).toMatch(/^nav: false$/m)

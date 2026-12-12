@@ -6,17 +6,17 @@
 //
 //   file (src/docs-md/design-system/)   row slug                    nav_group[0]
 //   components/<c>.md                   system/<c>                  Actions, Forms, Navigation, Feedback, Data, Content
-//   index.md                            system/overview             Guides
-//   configure|classes|naming|design|changelog.md   system/guides/<name>   Guides
+//   index.md                            system/overview             Get started
+//   <guide>.md (GUIDES)                 system/guides/<name>        its group: Get started, Configure or Reference
 //   foundation/<x>.md                   system/foundation/<x>       Foundation
 //   utilities/<x>.md                    system/utilities/<x>        Utilities
 
 export const SYSTEM_PREFIX = 'system/'
 /** The sections that are not components. */
-export const SECTIONS = ['Guides', 'Foundation', 'Utilities'] as const
+export const SECTIONS = ['Get started', 'Foundation', 'Utilities', 'Configure', 'Reference'] as const
 /** The categories of the components (a filter of the /system index, and a download each). */
 export const CATEGORIES = ['Actions', 'Forms', 'Navigation', 'Feedback', 'Data', 'Content'] as const
-const GUIDES = ['configure', 'classes', 'naming', 'design', 'changelog']
+const GUIDES = ['configure', 'classes', 'naming', 'design', 'changelog', 'install', 'reserved-words', 'component-config', 'sass']
 
 export type SystemRow = {
   slug: string
@@ -73,8 +73,8 @@ export function rowFromMd(rel: string, raw: string): SystemRow {
   if (!fm.title) throw new Error(`${rel}: missing title`)
   const group = (fm.group ?? '').split('/').map((s) => s.trim()).filter(Boolean)
   const slug = slugFromPath(rel)
-  // `Design System` alone (the root files) is the Guides section; `Design System/Foundation` and `/Utilities` keep their name.
-  const category = group.length <= 1 ? 'Guides' : group[group.length - 1]
+  // `Design System` alone (the root files) is Get started; `Design System/Foundation`, `/Utilities`, `/Configure` and `/Reference` keep their name.
+  const category = group.length <= 1 ? 'Get started' : group[group.length - 1]
   if (!category) throw new Error(`${rel}: missing group`)
   return { slug, title: fm.title, description: fm.description || null, body_md: body, nav_group: [category], nav_order: Number(fm.order ?? 50), tabs: fm.tabs === 'true', unlisted: fm.nav === 'false' }
 }
@@ -82,8 +82,8 @@ export function rowFromMd(rel: string, raw: string): SystemRow {
 
 const groupOf = (row: SystemRow): string => {
   const c = row.nav_group[0] ?? ''
-  if (c === 'Guides') return 'Design System'
-  if (c === 'Foundation' || c === 'Utilities') return `Design System/${c}`
+  if (c === 'Get started') return 'Design System'
+  if (isSection(row)) return `Design System/${c}`
   return `Design System/Components/${c}`
 }
 

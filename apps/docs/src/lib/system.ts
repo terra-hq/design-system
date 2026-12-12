@@ -5,7 +5,7 @@
 import { groupByH2, rawFiles, splitDemos, type Segment } from './design-system-docs'
 import type { NavRow } from './nav'
 import { DS_VERSION } from './design-system-version'
-import { SECTIONS, SYSTEM_PREFIX, componentOf, isComponentRow, isUnlisted, rowFromMd, withVersion, type SystemRow } from './system-md'
+import { CATEGORIES, SYSTEM_PREFIX, componentOf, isComponentRow, isUnlisted, rowFromMd, withVersion, type SystemRow } from './system-md'
 
 export { CATEGORIES } from './system-md'
 
@@ -100,18 +100,18 @@ export function systemComponentFrom(row: SystemRow): SystemComponent {
 }
 
 /**
- * Sidebar of /system: Guides, Foundation and Utilities in their own order, then one group "Components" with every component A-Z by title.
- * The categories are a filter of the index, not of the sidebar.
- * A page flagged `nav: false` (design.md) is left out: it opens by link.
+ * Sidebar of /system: Get started, Foundation and Utilities in their own order, then "Components" with a group per category (A-Z by title
+ * inside), then Configure and Reference. A page flagged `nav: false` (design.md, wizard) is left out: it opens by link.
  */
 export const COMPONENTS_GROUP = 'Components'
 export function systemNavRowsFrom(rows: SystemRow[]): NavRow[] {
-  const sec = (r: SystemRow) => (SECTIONS as readonly string[]).indexOf(r.nav_group[0] ?? '')
-  const rank = (r: SystemRow): [number, number, string] => (sec(r) >= 0 ? [sec(r), r.nav_order, r.title] : [SECTIONS.length, 0, r.title])
+  const ORDER = ['Get started', 'Foundation', 'Utilities', COMPONENTS_GROUP, 'Configure', 'Reference']
+  const cat = (r: SystemRow) => (CATEGORIES as readonly string[]).indexOf(r.nav_group[0] ?? '')
+  const rank = (r: SystemRow): [number, number, string] => (isComponentRow(r) ? [ORDER.indexOf(COMPONENTS_GROUP), cat(r), r.title] : [ORDER.indexOf(r.nav_group[0] ?? ''), r.nav_order, r.title])
   return rows
     .filter((r) => !isUnlisted(r))
     .sort((a, b) => { const x = rank(a), y = rank(b); return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2]) })
-    .map((r, i): NavRow => ({ slug: pagePath(r), nav_label: null, title: r.title, nav_group: [sec(r) >= 0 ? r.nav_group[0] ?? '' : COMPONENTS_GROUP], nav_order: i }))
+    .map((r, i): NavRow => ({ slug: pagePath(r), nav_label: null, title: r.title, nav_group: isComponentRow(r) ? [COMPONENTS_GROUP, r.nav_group[0] ?? ''] : [r.nav_group[0] ?? ''], nav_order: i }))
 }
 export const systemNavRows = (): NavRow[] => systemNavRowsFrom(repoRows())
 

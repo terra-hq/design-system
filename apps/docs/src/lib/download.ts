@@ -4,7 +4,7 @@ import { strToU8, zipSync } from 'fflate'
 import { systemFiles } from './system-download.ts'
 import { CATEGORIES, SECTIONS, SYSTEM_PREFIX, renderSystemMd, withVersion, type SystemRow } from './system-md.ts'
 
-const zipName = (category: string | null) => (category ? `terra-system-${category.toLowerCase()}.zip` : 'terra-system-docs.zip')
+const zipName = (category: string | null) => (category ? `terra-system-${category.toLowerCase().replace(/\s+/g, '-')}.zip` : 'terra-system-docs.zip')
 const zip = (files: Record<string, string>) => zipSync(Object.fromEntries(Object.entries(files).map(([f, t]) => [f, strToU8(t)])))
 
 /** path under /system/download → bytes: every page zipped, a zip per section and category, and each page as .md. */
