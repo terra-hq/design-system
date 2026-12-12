@@ -14,10 +14,10 @@ const F = 'u--display-flex u--flex-direction-column u--gap-1 u--flex-1'
 
 <div class="ds-builder u--mb-4" data-fam={JSON.stringify(data)} data-css={JSON.stringify(css)} data-href={DS_STYLE_CSS}>
   <div class="u--display-flex u--gap-2 u--flex-wrap-wrap">
-    <div class={F}><label class="c--label-a" for="b-p">Property</label><div class="c--select-a"><select class="c--select-a__item" id="b-p">{families.map((f) => <option selected={f === 'u--p'}>{f}</option>)}</select></div></div>
-    <div class={F}><label class="c--label-a" for="b-v">Value</label><div class="c--select-a"><select class="c--select-a__item" id="b-v"></select></div></div>
-    <div class={F}><label class="c--label-a" for="b-s">State</label><div class="c--select-a"><select class="c--select-a__item" id="b-s"></select></div></div>
-    <div class={F}><label class="c--label-a" for="b-b">Breakpoint</label><div class="c--select-a"><select class="c--select-a__item" id="b-b"></select></div></div>
+    <div class={F}><label class="c--label-a" for="terra-b-p">Property</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-p">{families.map((f) => <option selected={f === 'u--p'}>{f}</option>)}</select></div></div>
+    <div class={F}><label class="c--label-a" for="terra-b-v">Value</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-v"></select></div></div>
+    <div class={F}><label class="c--label-a" for="terra-b-s">State</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-s"></select></div></div>
+    <div class={F}><label class="c--label-a" for="terra-b-b">Breakpoint</label><div class="c--select-a"><select class="c--select-a__item" id="terra-b-b"></select></div></div>
   </div>
   <p class="ds-builder__name u--mt-3 u--mb-1" data-name aria-live="polite"></p>
   <p class="f--font-f u--mb-2" data-exists></p>
@@ -43,13 +43,13 @@ const F = 'u--display-flex u--flex-direction-column u--gap-1 u--flex-1'
     const fam: Record<string, { v: string[]; s: string[]; b: string[] }> = JSON.parse(root.dataset.fam!)
     const css: Record<string, string> = JSON.parse(root.dataset.css!)
     const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!
-    const [p, v, s, b] = ['#b-p', '#b-v', '#b-s', '#b-b'].map((x) => $<HTMLSelectElement>(x))
+    const [p, v, s, b] = ['#terra-b-p', '#terra-b-v', '#terra-b-s', '#terra-b-b'].map((x) => $<HTMLSelectElement>(x))
     const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
     const ON_ROW = /^u--(display|flex-direction|flex-wrap|align-items|align-content|justify-content|justify-items|place-items|gap|row-gap|column-gap|overflow)$/
     // the preview lives in a shadow root with the package CSS, so the docs styles never win over the class
     const shadow = $('[data-stage]').attachShadow({ mode: 'open' })
-    shadow.innerHTML = `<link rel="stylesheet" href="${root.dataset.href}"><style>:host{display:block;padding:24px}.r{outline:1.5px dashed #9aa093;outline-offset:6px;border-radius:12px}.c{background:#fff;border:1px solid #0f0f0f24;border-radius:14px;padding:12px 16px;min-width:96px;font:16px/1.4 'Uncut Sans',system-ui,sans-serif}</style><div class="r u--group u--display-flex u--gap-1 u--flex-wrap-wrap" id="row"><div class="c" id="c1"><b>Atlas</b><br><small>3 people</small></div><div class="c"><b>Nova</b><br><small>5 people</small></div><div class="c"><b>Orbe</b><br><small>2 people</small></div></div>`
-    const row = shadow.getElementById('row')!, c1 = shadow.getElementById('c1')!
+    shadow.innerHTML = `<link rel="stylesheet" href="${root.dataset.href}"><style>:host{display:block;padding:24px}.r{outline:1.5px dashed #9aa093;outline-offset:6px;border-radius:12px}.c{background:#fff;border:1px solid #0f0f0f24;border-radius:14px;padding:12px 16px;min-width:96px;font:16px/1.4 'Uncut Sans',system-ui,sans-serif}</style><div class="r u--group u--display-flex u--gap-1 u--flex-wrap-wrap" id="terra-row"><div class="c" id="terra-c1"><b>Atlas</b><br><small>3 people</small></div><div class="c"><b>Nova</b><br><small>5 people</small></div><div class="c"><b>Orbe</b><br><small>2 people</small></div></div>`
+    const row = shadow.getElementById('terra-row')!, c1 = shadow.getElementById('terra-c1')!
     const BASE_ROW = row.className, BASE_C = c1.className
     const opts = (el: HTMLSelectElement, list: string[], none = false) => { el.innerHTML = (none ? ['<option value="">none</option>'] : []).concat(list.map((x) => `<option>${esc(x)}</option>`)).join('') }
     const fill = () => {
