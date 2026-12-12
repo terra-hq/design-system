@@ -134,7 +134,7 @@ The tabs read `tabs` and the global options. This is what the package ships. **E
 },
 ```
 
-`dropdownBelow` is one of `tablets`, `tabletm`, `tabletl`, `laptop`, `desktop` or `wide`. Each key is explained in [configure](/system/guides/configure#tabs).
+`dropdownBelow` is one of `tablets`, `tabletm`, `tabletl`, `laptop`, `desktop` or `wide`. Each key is explained in [configure](/system/guides/component-config#tabs).
 
 ### Change one
 

@@ -43,7 +43,7 @@ These are the same names and widths as Punky, and they are mobile-first: a class
 
 ## Configure it
 
-**There is no option for the grid yet.** None of its numbers is a key of `terra.config.js`; they are written in the package:
+**The grid has no option yet**, except the breakpoints. Its numbers are written in the package:
 
 | What | Value |
 |---|---|
@@ -53,7 +53,7 @@ These are the same names and widths as Punky, and they are mobile-first: a class
 | Container `f--container--fluid` | 100% wide with no padding, up to 2000px |
 | Breakpoints | `tablets` 580px, `tabletm` 810px, `tabletl` 1024px, `laptop` 1300px, `desktop` 1570px, `wide` 1700px |
 
-The breakpoint names are the ones the rest of the config uses: `tabs.dropdownBelow` takes one of them, and every `u--*` utility has a version with each name.
+The breakpoint names are the ones the rest of the config uses: `tabs.dropdownBelow` takes one of them, and every `u--*` utility has a version with each name. The widths of the breakpoints are the `breakpoints` key of `terra.config.js` (see [configure](/system/guides/configure#breakpoints)); the columns, gutter and container are not.
 
 Until there is an option, change a value by writing the class again in your own CSS, loaded after the package, for example a narrower container:
 

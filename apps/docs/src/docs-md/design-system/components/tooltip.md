@@ -83,7 +83,7 @@ The tooltip reads the `tooltip` option and the global ones. This is what the pac
 },
 ```
 
-Each key is explained in [configure](/system/guides/configure#tooltip).
+Each key is explained in [configure](/system/guides/component-config#tooltip).
 
 ### What it also reads
 

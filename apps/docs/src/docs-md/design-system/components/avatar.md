@@ -151,7 +151,7 @@ The avatar reads the `avatar` option and the global ones. This is what the packa
 },
 ```
 
-Each key is explained in [configure](/system/guides/configure#avatar).
+Each key is explained in [configure](/system/guides/component-config#avatar).
 
 ### What it also reads
 

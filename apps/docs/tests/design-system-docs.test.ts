@@ -94,6 +94,18 @@ describe('design system docs (markdown in the repo)', () => {
   it('every utilities page has at least one live example', () => {
     for (const d of docs.filter((x) => x.slug.startsWith('utilities/'))) expect(splitDemos(d.body_md).some((x) => x.kind === 'example'), d.slug).toBe(true)
   })
+  it('every utilities page has the four chapters, in order, and its table of every option', async () => {
+    const { FAMILIES } = await import('../src/lib/ds-options')
+    const pages = docs.filter((x) => x.slug.startsWith('utilities/') && x.slug !== 'utilities/all')
+    expect(pages.length).toBeGreaterThanOrEqual(10)
+    for (const d of pages) {
+      const h2 = [...d.body_md.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^## (.+)$/gm)].map((m) => m[1].trim())
+      expect(h2.filter((h) => ['What it is for', 'Examples', 'All options', 'How to customize'].includes(h)), d.slug).toEqual(['What it is for', 'Examples', 'All options', 'How to customize'])
+      const fam = /\{\{ds:Family:([\w-]+)\}\}/.exec(d.body_md)?.[1]
+      expect(fam && fam in FAMILIES, `${d.slug}: {{ds:Family:…}}`).toBe(true)
+    }
+    expect(designSystemPage('utilities/all')!.body_md).toContain('{{ds:Family:all}}')
+  })
   it('the configure page pins the documented version and covers Astro and the no-bundler case', () => {
     const c = designSystemPage('configure')!.body_md
     expect(c).toContain(`@terrahq/design-system@${DS_VERSION}/dist/style.css`)

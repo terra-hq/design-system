@@ -14,9 +14,11 @@ order: 17
 | `c--btn-a--fifth` | Tertiary on Noche: no fill, white text. On hover it gets a soft white tint. |
 | `--small` `--medium` `--large` | Size modifiers (32, 40 and 48px high). `--medium` is the default. The same three for every look. |
 | `--icon` | An icon button: as wide as it is tall, a circle at rest. |
-| `--danger` `--warning` `--info` `--success` | Only next to `--icon`: the icon takes the colour of its intent on hover. See system actions below. |
+| `--sixth` `--seventh` `--eighth` `--ninth` | The intent of an icon button: danger, warning, info and success. Only next to `--icon`: the icon takes the colour of its intent on hover. New in 1.1. |
+| `--danger` `--warning` `--info` `--success` | The 1.0 names of the same four intents. They work until 2.0. |
+| `c--btn-b` … `c--btn-e` | The 0.x letters, each with its own look. They still work: see [the letters](#the-letters-b-to-e). |
 
-Always write the base `c--btn-a` first, then **one** ordinal for the look (`--second` to `--fifth`), then the modifiers by name: `c--btn-a c--btn-a--third c--btn-a--small c--btn-a--icon c--btn-a--danger` (base, look, size, shape, intent). A button carries at most one ordinal: `--fifth` is already the tertiary on Noche, so it is written alone, never with `--third`. The old letters `c--btn-b`, `c--btn-c`, `c--btn-d` and `c--btn-e` still work as aliases, but use the modifiers.
+Always write the base `c--btn-a` first, then **one** ordinal for the look (`--second` to `--fifth`), then the modifiers: `c--btn-a c--btn-a--third c--btn-a--small c--btn-a--icon c--btn-a--sixth` (base, look, size, shape, intent). A button carries at most one look: `--fifth` is already the tertiary on Noche, so it is written alone, never with `--third`. Why the intents are ordinals: [reserved words](/system/guides/reserved-words).
 
 ## Looks
 
@@ -88,18 +90,38 @@ Inside a button an icon takes the size of the text, so it needs no size modifier
 
 ## System actions
 
-A button has no colour of its own. The one exception is the icon button of a **system action**, an action on an object (edit, delete, archive, share, approve). It is neutral at rest and, on hover or keyboard focus, only its icon takes the colour of its intent: `--danger` rojizo, `--warning` sol, `--info` cielo, `--success` neon. The label never changes, and the classes do nothing without `--icon`: a button with a label, or one that navigates or loads content, never takes colour. Pass the mouse over them:
+A button has no colour of its own. The one exception is the icon button of a **system action**, an action on an object (edit, delete, archive, share, approve). It is neutral at rest and, on hover or keyboard focus, only its icon takes the colour of its intent. The label never changes, and the classes do nothing without `--icon`.
+
+| Intent | 1.1 | 1.0 name, until 2.0 | Colour by default |
+|---|---|---|---|
+| Danger | `c--btn-a--sixth` | `c--btn-a--danger` | rojizo, `buttons.danger` |
+| Warning | `c--btn-a--seventh` | `c--btn-a--warning` | sol, `buttons.warning` |
+| Info | `c--btn-a--eighth` | `c--btn-a--info` | cielo, `buttons.info` |
+| Success | `c--btn-a--ninth` | `c--btn-a--success` | neon, `buttons.success` |
+
+Pass the mouse over them:
 
 ```html example
 <div class="u--display-flex u--gap-1 u--align-items-center">
-  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--info" aria-label="Share"><i class="c--icon-a c--icon-a--share"></i></button>
-  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--warning" aria-label="Archive"><i class="c--icon-a c--icon-a--archive"></i></button>
-  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--success" aria-label="Approve"><i class="c--icon-a c--icon-a--check"></i></button>
-  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--danger" aria-label="Delete"><i class="c--icon-a c--icon-a--trash"></i></button>
+  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--eighth" aria-label="Share"><i class="c--icon-a c--icon-a--share"></i></button>
+  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--seventh" aria-label="Archive"><i class="c--icon-a c--icon-a--archive"></i></button>
+  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--ninth" aria-label="Approve"><i class="c--icon-a c--icon-a--check"></i></button>
+  <button class="c--btn-a c--btn-a--third c--btn-a--icon c--btn-a--small c--btn-a--sixth" aria-label="Delete"><i class="c--icon-a c--icon-a--trash"></i></button>
 </div>
 ```
 
-Sol and neon are weak as an icon on a light surface (1.8:1 and 1.6:1 against white), so the action must be understood without the colour. A destructive action never acts at once: it goes through a confirmation step that says what is lost and confirms with the verb ("Delete Client").
+The 1.0 names draw the same thing:
+
+```html example
+<div class="u--display-flex u--gap-1 u--align-items-center">
+  <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--info" aria-label="Share"><i class="c--icon-a c--icon-a--share"></i></button>
+  <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--warning" aria-label="Archive"><i class="c--icon-a c--icon-a--archive"></i></button>
+  <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--success" aria-label="Approve"><i class="c--icon-a c--icon-a--check"></i></button>
+  <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--danger" aria-label="Delete"><i class="c--icon-a c--icon-a--trash"></i></button>
+</div>
+```
+
+Sol and neon are weak as an icon on a light surface (1.8:1 and 1.6:1 against white), so the action must be understood without the colour.
 
 ## States
 
@@ -137,70 +159,100 @@ Hover the second button of each row, and press Tab to see the ring on a real one
 </div>
 ```
 
-## Designer note
+## The letters b to e
 
-When to use it, and when not.
+`c--btn-b` to `c--btn-e` are the buttons of 0.x. They keep working, each with its own look and its own `--small`, `--medium` and `--large`, but they do not take `--icon`, the intents or the change of shape on hover. For new work use `c--btn-a` and its looks.
 
-- **Do:** use a button to **do something** (save, create, send, delete, open a modal).
-- **Do:** write the label as a verb and its object, up to three words: "Save Changes", "Create Client".
-- **Do:** use one Primary per section, the rightmost of its group, with the Secondary to its left.
-- **Don't:** use a button to **go somewhere**: that is a [link](/system/links).
-- **Don't:** write "Click here", or "OK" for a destructive action (use the verb: "Delete Client").
-- **Don't:** put two Primary buttons in one section, add a trailing arrow, or fill a button with an accent colour.
-- **Don't:** leave a button without a label or an accessible name.
-- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+| Class | Look |
+|---|---|
+| `c--btn-b` | No fill, a Noche outline and Noche text. On hover it fills with Noche and the text turns white. |
+| `c--btn-c` | No fill, no outline, less padding. On hover a soft tint. |
+| `c--btn-d` | On Noche: white fill and Noche text. On hover a white outline. |
+| `c--btn-e` | On Noche: no fill, white text, less padding. On hover a soft white tint. |
+
+```html example
+<div class="u--display-flex u--flex-direction-column u--gap-2">
+  <div class="u--display-flex u--gap-2 u--flex-wrap-wrap">
+    <button class="c--btn-b">c--btn-b</button>
+    <button class="c--btn-c">c--btn-c</button>
+    <button class="c--btn-b c--btn-b--small">small</button>
+  </div>
+  <div class="f--background-a f--radius-c u--p-3 u--display-flex u--gap-2 u--flex-wrap-wrap">
+    <button class="c--btn-d">c--btn-d</button>
+    <button class="c--btn-e">c--btn-e</button>
+    <button class="c--btn-d c--btn-d--large">large</button>
+  </div>
+</div>
+```
 
 ## Configure it
 
-The button reads `buttons` and the global options. This is what the package ships, written as the config that produces it. **Every key is optional, and without `buttons` you get exactly this.** The lines that start with `//` are off by default.
+The button reads the `buttons` block of `terra.config.js`. **Every key is optional, and without `buttons` you get exactly what this page shows.** The block has thirteen keys:
+
+| Key | What it changes | Takes | Default |
+|---|---|---|---|
+| `hoverRadius` | The corners on hover: the capsule becomes this radius. Every `c--btn-a` except `--fourth`. | A CSS length | `radius.a`, 8px |
+| `primaryHover` | The fill of the primary on hover. Today it also reaches `--second`, `--third` and `--fifth` on hover. | A CSS colour | none: only the shape changes |
+| `secondRest` | The fill of `--second` at rest. | A CSS colour | `paper`, white |
+| `secondBorder` | The border of `--second`. | A CSS colour | `ink`, Noche |
+| `secondHover` | The fill of `--second` on hover. | A CSS colour | none |
+| `secondHoverText` | The label of `--second` on hover. | A CSS colour | none |
+| `ink` | The fill and the edge of the primary, the label of `--second`, `--third` and `--fourth`, and the focus ring. | A letter of `colors` | `'colors.a'`, Noche |
+| `paper` | The label of the primary, the fill of `--second` (unless `secondRest` is set) and `--fourth`, the label of `--fifth`, and the focus ring on Noche. | A letter of `colors` | `'colors.b'`, white |
+| `radius` | The corners at rest of `c--btn-b` to `c--btn-e`. `c--btn-a` is always a capsule at rest (half its height), whatever this key says. | A key of `radius` | `'radius.full'` |
+| `danger` | The icon of `--sixth` (`--danger`) on hover, and of the danger item of a [menu](/system/menu). | A letter of `colors` | `'colors.h'`, rojizo |
+| `warning` | The icon of `--seventh` (`--warning`), and the warning item of a menu. | A letter of `colors` | `'colors.g'`, sol |
+| `info` | The icon of `--eighth` (`--info`), and the info item of a menu. | A letter of `colors` | `'colors.f'`, cielo |
+| `success` | The icon of `--ninth` (`--success`), and the success item of a menu. | A letter of `colors` | `'colors.d'`, neon |
+
+The first six take a CSS value written out (`'#111'`, `'rgb(0 0 0 / .8)'`, `'4px'`). **They do not take a letter of the palette**: `secondRest: 'c'` does not mean Morning Haze, and the build does not warn. The other seven take a letter (`'colors.h'` or `'h'`) or, for `radius`, a key of `radius`; anything else stops the build.
+
+Every key, with what the package ships:
 
 ```js
-"buttons": {
-  // "hoverRadius": "4px",        // hover: the capsule becomes this radius (off: it follows radius.a)
-  // "secondRest": "#ffffff",     // c--btn-a--second at rest: its fill (off: it follows colors.b)
-  // "secondBorder": "#0f0f0f",   // c--btn-a--second: its border (off: it follows colors.a)
-  // "primaryHover": "#333333",   // hover: the fill of the primary (off: only the shape changes)
-  // "secondHover": "#f5f5f0",    // hover: the fill of the secondary (off)
-  // "secondHoverText": "#111111",// hover: the label of the secondary (off)
-  "ink": "colors.a",   // the fill of the primary and the label of the secondary: a letter of your palette
-  "paper": "colors.b", // the label of the primary and the fill of the secondary
-  "radius": "radius.full", // the corners at rest: a key of radius
-  "danger": "colors.h", // the icon of a --danger icon button on hover (and the --danger item of a menu)
-  "warning": "colors.g", // --warning
-  "info": "colors.f",  // --info
-  "success": "colors.d", // --success
-},
+// terra.config.mjs
+export default {
+  buttons: {
+    hoverRadius: '8px',        // hover: the capsule becomes this (default: radius.a)
+    primaryHover: '#333333',   // hover: the fill of the primary (default: none)
+    secondRest: '#ffffff',     // --second at rest: its fill (default: paper)
+    secondBorder: '#0f0f0f',   // --second: its border (default: ink)
+    secondHover: '#f7f8f4',    // hover: the fill of --second (default: none)
+    secondHoverText: '#0f0f0f',// hover: the label of --second (default: none)
+    ink: 'colors.a',           // default
+    paper: 'colors.b',         // default
+    radius: 'radius.full',     // c--btn-b to e at rest (default)
+    danger: 'colors.h',        // default
+    warning: 'colors.g',       // default
+    info: 'colors.f',          // default
+    success: 'colors.d',       // default
+  },
+  output: 'src/styles/terra.css',
+}
 ```
 
-Every key is off by default, and the button follows the palette: the fill of the secondary is `colors.b` and its border `colors.a`, so changing the palette changes the buttons.
-
-The keys of the hover and of the secondary (`hoverRadius`, `secondRest`, `secondBorder`, `primaryHover`, `secondHover`, `secondHoverText`) take a CSS value. The other seven (`ink`, `paper`, `radius`, `danger`, `warning`, `info`, `success`) take a letter of your palette (`radius`, a key of `radius`). A CSS value is a colour written out (`"#111"`, `"rgb(0 0 0 / .8)"`) or, for `hoverRadius`, a length. **It is not a letter of the palette**, unlike the options of the tabs, the segment, the sidebar and the alerts: `"secondRest": "c"` does not mean Morning Haze, and the build does not warn: it writes `background: c`, which the browser ignores. Write the colour itself. Each key is explained in [configure](/system/guides/configure#buttons).
-
-### Change one
-
-Write the keys you want. What you leave out keeps its default: you do not need to write the whole block. A button that also gets darker on hover:
+Write only the keys you change. A project whose buttons get sharper on hover and whose delete icon is blushed:
 
 ```js
-"buttons": {
-  "primaryHover": "#333333",
+buttons: {
+  hoverRadius: '4px',
+  danger: 'colors.i',
 },
 ```
-
-### The corners follow `radius`
-
-The corners of a button are not an option of the button: at rest they are `radius.full` and on hover they are `radius.a`, the same `radius.a` as the pills, the menu items and every other piece that changes shape on hover. Change `radius.a` once and all of them change together. `hoverRadius` is the exception: it sets the hover corners of the buttons alone, so they can stop matching the pills. Leave it off unless you want that.
 
 ### What it also reads
 
 | Option | What it changes in the button |
 |---|---|
-| `colors` | The letters of `buttons.ink`, `paper`, `danger`, `warning`, `info` and `success` point to the palette: `a`, `b`, `h`, `g`, `f` and `d` by default |
-| `radius.full` | The capsule at rest, unless `buttons.radius` points to another key |
-| `radius.a` | The shape on hover (unless `buttons.hoverRadius` is set) |
+| `colors` | The letters of `ink`, `paper` and the four intents |
+| `radius.a` | The shape on hover, unless `hoverRadius` is set. It is the same `radius.a` as the pills and the menu items, so one change moves them all |
+| `controls` | The three heights: `small` 4, `medium` 5 and `large` 6 steps of `measure` |
 | `time.a`, `time.b`, `ease.standard-a` | The colours on hover (`a`), the change of shape (`b`) and the curve of both |
 | `font` | The typeface of the label |
 
 ### What is not an option yet
 
-- The three sizes (32, 40 and 48px), the paddings and the weight of the label are fixed.
-- The names of the looks (`--second` to `--fifth`) and of the intents (`--danger`, `--warning`, `--info`, `--success`) are fixed. The colour each intent takes is an option (`buttons.danger` and the rest), and the [menu](/system/menu) follows the same keys, so a button and a menu never disagree.
+- The paddings and the weight of the label are fixed.
+- The names of the looks and of the intents are fixed. The colour of each intent is an option, and the menu follows the same keys, so a button and a menu never disagree.
+
+Every other block of the config is on [what each component reads](/system/guides/component-config).

@@ -115,4 +115,4 @@ The scrollbar reads the `scrollbar` option (since 0.28.0; `thumb` since 0.29.0) 
 },
 ```
 
-Every key is explained in [configure](/system/guides/configure#scrollbar). A key changes the scrollbar and nothing else. The 6% of the track is fixed.
+Every key is explained in [configure](/system/guides/component-config#scrollbar). A key changes the scrollbar and nothing else. The 6% of the track is fixed.

@@ -1,56 +1,60 @@
 ---
 title: Color
-description: Terra's palette and how to use it. Backgrounds are Noche, Morning Haze or white; text is Noche or white; accents live in outlines, dots and Terraforms.
+description: Terra's palette, sixteen colours from a to p, and the classes each one gives you. Change it, or add your own, with colors and backgrounds.
 group: Design System/Foundation
 order: 10
 ---
 
-The palette has sixteen colors, `a` to `p`: the nine brand colors (`a` to `i`), a translucent one (`j`) and six tints (`k` to `p`). The colors and the rules for using them come from [how Terra works](/system/guides/design).
+The palette has sixteen colors, `a` to `p`: the nine brand colors (`a` to `i`), a translucent one (`j`) and six tints (`k` to `p`).
 
 {{ds:Palette}}
 
-| Letter | Color | Hex | Where it goes |
-|---|---|---|---|
-| `a` | Noche | `#0f0f0f` | Text, dark backgrounds, primary actions |
-| `b` | White | `#ffffff` | Cards, menus, inputs, text on Noche |
-| `c` | Morning Haze | `#f7f8f4` | Page background, quiet sections. Never a text color |
-| `d` | Neon green | `#7ce55e` | Outlines, dots, Terraforms |
-| `e` | Emerald green | `#189b5c` | Outlines, dots, Terraforms |
-| `f` | Blue cielo | `#3d9dd8` | Outlines, dots, Terraforms. The default color of a pill |
-| `g` | Sol yellow | `#ffb41d` | Outlines, dots, Terraforms |
-| `h` | Rojizo | `#f96e43` | Outlines, dots, Terraforms. It is danger when it carries meaning (the delete button) |
-| `i` | Blushed | `#f78bd8` | Outlines, dots, Terraforms |
-| `j` | Transparent white | `#ffffff` at 8% | Hover fill of an item over Noche, and nothing else |
-| `k` | Emerald 70% | `#bae1ce` | A tint of `e`. No use defined yet |
-| `l` | Neon 70% | `#d8f7cf` | A tint of `d`. No use defined yet |
-| `m` | Sol 70% | `#ffe9bb` | A tint of `g`. No use defined yet |
-| `n` | Cielo 70% | `#c5e2f3` | A tint of `f`. No use defined yet |
-| `o` | Rojizo 70% | `#fdd4c7` | A tint of `h`. No use defined yet |
-| `p` | Blushed 70% | `#fddcf3` | A tint of `i`. No use defined yet |
-
-## The rules
-
-- **Backgrounds are only `a`, `b` or `c`** (Noche, white or Morning Haze). No section, card, button, pill or banner is filled with an accent.
-- **Text is only `a` or `b`** (Noche or white). Never color text. Secondary text is Noche or white at lower opacity.
-- **Accents** (`d` to `i`) appear as a 1px outline on a pill that does nothing, as an 8px dot, and in groups of three Terraforms. On a Noche surface the outline keeps its accent too: the border always matches the dot.
-- **A clickable pill** (`c--pill-a` as an `<a>` or `<button>`) has a fill: its accent at 10%, and at 20% on hover or when selected. Those washes are computed inside the component; they are not palette colors. See [Pill and tag](/system/guides/design#pill).
-
-{{ds:ColorRules}}
+| Letter | Color | Hex |
+|---|---|---|
+| `a` | Noche | `#0f0f0f` |
+| `b` | White | `#ffffff` |
+| `c` | Morning Haze | `#f7f8f4` |
+| `d` | Neon green | `#7ce55e` |
+| `e` | Emerald green | `#189b5c` |
+| `f` | Blue cielo | `#3d9dd8` |
+| `g` | Sol yellow | `#ffb41d` |
+| `h` | Rojizo | `#f96e43` |
+| `i` | Blushed | `#f78bd8` |
+| `j` | Transparent white | `#ffffff` at 8% |
+| `k` | Emerald 70% | `#bae1ce` |
+| `l` | Neon 70% | `#d8f7cf` |
+| `m` | Sol 70% | `#ffe9bb` |
+| `n` | Cielo 70% | `#c5e2f3` |
+| `o` | Rojizo 70% | `#fdd4c7` |
+| `p` | Blushed 70% | `#fddcf3` |
 
 ## Classes
 
-Color classes: `f--color-a` … `f--color-p` (text color), `f--background-a` … `f--background-e`, `f--background-j` and `f--background-k` … `f--background-p` (background; extend it with `backgrounds` in your config) and `u--border-a` … `u--border-i` (a 1px solid border).
+Each letter of the palette gives these classes:
 
-| Group | Classes | Use for brand work |
+| Class | What it sets | Which letters |
 |---|---|---|
-| Text | `f--color-a` `f--color-b` | Yes: Noche or white |
-| Text | `f--color-c` … `f--color-i` | No: Morning Haze and accents are not text colors |
-| Background | `f--background-a` `f--background-b` `f--background-c` | Yes |
-| Background | `f--background-d` `f--background-e` | No: accents are never a background |
-| Border | `u--border-a` `u--border-b` | Neutral outline |
-| Border | `u--border-d` … `u--border-i` | Yes: this is how an accent shows up |
+| `f--color-{letter}` | The text color | Every letter, `a` to `p` |
+| `f--background-{letter}` | The background | The letters in `backgrounds`: `a` to `e`, `j` and `k` to `p` by default |
+| `u--border-{letter}` | A 1px solid border on the four sides | Every letter |
+| `u--border-top-{letter}`, `-right-`, `-bottom-`, `-left-` | A 1px solid border on one side. New in 1.1 | Every letter |
+| `u--border-color-{letter}` | Only the border color, with `:hover` and `:group-hover` | Every letter |
 
-The package generates the "No" classes so a config can use them, but a Terra site should not.
+Some of them also have a state: `f--background-c:hover`, `f--color-a:hover`. The whole list, with states and breakpoints, is on [color utilities](/system/utilities/color) and [border](/system/utilities/border).
+
+## Example
+
+Every example is editable: change a letter in the code and the preview follows.
+
+```html example
+<div class="u--display-flex u--gap-2 u--flex-wrap-wrap">
+  <div class="f--background-a f--color-b f--radius-c u--p-3">f--background-a f--color-b</div>
+  <div class="f--background-c f--color-a f--radius-c u--p-3">f--background-c</div>
+  <div class="f--background-m f--color-a f--radius-c u--p-3">f--background-m</div>
+  <div class="u--border-e f--radius-c u--p-3">u--border-e</div>
+  <div class="u--border-left-h u--pl-2 u--p-3">u--border-left-h</div>
+</div>
+```
 
 ## Configure it
 
@@ -93,7 +97,7 @@ The palette is the `colors` option of `terra.config.js`. This is what the packag
 ],
 ```
 
-Each key you list creates `f--color-{key}` and `u--border-{key}`, and `f--background-{key}` if it is also in `backgrounds`.
+Each key you list creates `f--color-{key}`, `u--border-{key}`, the four `u--border-{side}-{key}` and `u--border-color-{key}`, and `f--background-{key}` if it is also in `backgrounds`.
 
 ### Change a color
 
@@ -129,15 +133,4 @@ This creates `f--color-brand-dark`, `u--border-brand-dark` and `f--background-br
 
 - **`a` and `b` are required.** The reset, the focus ring and the autofill read them as ink and paper. If either is missing, `terra-ds build` stops with `colors must include "a" and "b"`. You can change their value, but not their name: `colors: { "coco": "#0f0f0f", "b": "#ffffff" }` does not build today.
 - **`b` must stay in `backgrounds`.** A component builds on `f--background-b`. If you write `backgrounds` without `b`, the build stops with `The target selector was not found. Use "@extend .f--background-b !optional"`. Keep `b` in the list, and add the rest you want.
-- **A component reads colors by name.** The buttons, cards and inputs read `a` and `b`; the pills, alerts, tabs, segment and sidebar read the letters you point them to with their own option (`pills.kinds`, `alerts.kinds`, `tabs.accent`, `segment`, `sidebar.dot`). If you remove a color a component points to, the build does not fail: that color falls back to `a`. See [what each component reads](/system/guides/naming#what-each-component-reads-from-terraconfigjs).
-
-## Example
-
-A pill that does nothing (a `<span>` with an outline and a dot) and a clickable one (an `<a>` or `<button>` with a fill):
-
-```html
-<span class="c--pill-a">docs</span>
-<span class="c--pill-f">blog</span>
-<a class="c--pill-a" href="#">docs</a>
-<button class="c--pill-f" aria-pressed="true">blog</button>
-```
+- **A component reads colors by name.** The buttons, cards and inputs read `a` and `b`; the pills, alerts, tabs, segment and sidebar read the letters you point them to with their own option (`pills.kinds`, `alerts.kinds`, `tabs.accent`, `segment`, `sidebar.dot`). If you remove a color a component points to, the build does not fail: that color falls back to `a`. See [what each component reads](/system/guides/component-config).

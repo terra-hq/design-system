@@ -1,0 +1,110 @@
+---
+title: Color and background
+description: The colour of the text, the background and the border, from the palette, with their hover, group-hover and breakpoint variants.
+group: Design System/Utilities
+order: 45
+---
+
+`f--color-{color}` sets the colour of the text, `f--background-{color}` the background and `u--border-color-{color}` the colour of a border. The letters are the keys of the [palette](/system/foundation/color). Each one has a `:hover` and a `:group-hover` version, and the hover has a version per breakpoint: `f--background-c:hover@tablets`.
+
+## What it is for
+
+- **Text in a colour**: `f--color-b` on a dark block, `f--color-e` for an accent.
+- **A fill**: a section, a card, a tag (`f--background-c`).
+- **A colour that reacts**: a row or a button that fills on hover (`f--background-c:hover`, `f--color-b:hover`).
+- **A whole card that reacts**: `u--group` on the card, `:group-hover` on what changes inside.
+- **A hover only on large screens**: `f--background-c:hover@tablets`.
+- **The border of a box in another colour**: `u--border-a u--border-color-f` (the border itself is on [Border](/system/utilities/border)).
+- **The hover of a table row outside a table**: `u--background-hover-row`.
+
+## Examples
+
+Every example is editable: change a class in the code and the preview follows.
+
+```html tiles
+f--background-a :: <div class="f--background-a f--radius-b" style="height:56px"></div>
+f--background-b :: <div class="f--background-b u--border-a f--radius-b" style="height:56px"></div>
+f--background-c :: <div class="f--background-c f--radius-b" style="height:56px"></div>
+f--background-d :: <div class="f--background-d f--radius-b" style="height:56px"></div>
+f--background-e :: <div class="f--background-e f--radius-b" style="height:56px"></div>
+```
+
+### Text and background
+
+```html example
+<div class="u--display-flex u--gap-2 u--flex-wrap-wrap">
+  <div class="f--background-a f--color-b f--radius-c u--p-3">white on Noche</div>
+  <div class="f--background-c f--color-a f--radius-c u--p-3">Noche on c</div>
+  <div class="f--background-b u--border-a f--color-e f--radius-c u--p-3">e on white</div>
+</div>
+```
+
+### On hover
+
+```html example
+<div class="u--display-flex u--gap-2 u--flex-wrap-wrap">
+  <button class="u--border-a f--background-a:hover f--color-b:hover f--radius-full u--px-3 u--py-1">fill on hover</button>
+  <button class="u--border-a u--border-color-e:hover f--radius-full u--px-3 u--py-1">border on hover</button>
+  <button class="u--border-a f--background-c:hover@tablets f--radius-full u--px-3 u--py-1">hover from 580px up</button>
+</div>
+```
+
+### The whole card
+
+```html example
+<a href="#" class="u--group u--display-flex u--align-items-center u--justify-content-space-between f--background-b:hover u--border-a f--radius-c u--p-3" style="max-width:360px">
+  <span>A card</span>
+  <span class="f--background-a:group-hover f--color-b:group-hover u--border-a f--radius-full u--px-2">open</span>
+</a>
+```
+
+### A row outside a table
+
+`u--background-hover-row` is the hover of a row of `c--table-a`: the colour of `table.hover` at `table.hoverWash`.
+
+```html example
+<ul class="u--list-style-none f--font-e">
+  <li class="u--background-hover-row u--p-1 f--radius-a">A row of a list</li>
+  <li class="u--background-hover-row u--p-1 f--radius-a">Another row</li>
+</ul>
+```
+
+## All options
+
+Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
+
+{{ds:Family:color}}
+
+## How to customize
+
+| Key of `terra.config.js` | What it changes | Default |
+|---|---|---|
+| `colors` | The palette. Each key gives `f--color-{key}` and `u--border-color-{key}` with their states. | the palette, `a` to `p` |
+| `backgrounds` | Which keys of `colors` also get `f--background-{key}`. | `['a', 'b', 'c', 'd', 'e', 'j', 'k', 'l', 'm', 'n', 'o', 'p']` |
+| `utilities.color` | The states and breakpoints of `f--color-*`. | `states: { hover: { bp: true }, 'group-hover': {} }` |
+| `utilities.background` | The states and breakpoints of `f--background-*`. | `states: { hover: { bp: true }, 'group-hover': {} }` |
+| `utilities['border-color']` | The states and breakpoints of `u--border-color-*`. | `states: { hover: { bp: true }, 'group-hover': {} }` |
+
+A colour named `brand` gives `f--color-brand`, `u--border-color-brand` and, listed in `backgrounds`, `f--background-brand`:
+
+```js
+// terra.config.mjs
+export default {
+  output: 'src/styles/terra.css',
+  colors: { a: '#0f0f0f', b: '#ffffff', brand: '#ff00aa' },
+  backgrounds: ['a', 'b', 'brand'],
+}
+```
+
+`colors` replaces the palette and must keep `a` and `b`: copy the whole list from [color](/system/foundation/color) and add your line.
+
+Add `:focus-visible` to the background, or drop the hover breakpoints of the text colour to weigh less:
+
+```js
+utilities: {
+  background: { states: ['hover', 'group-hover', 'focus-visible'] },
+  color: { states: ['hover', 'group-hover'] },
+},
+```
+
+A list of states has no breakpoints; write `{ hover: { bp: true } }` to keep the breakpoints of one state.

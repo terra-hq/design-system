@@ -111,7 +111,7 @@ export function systemNavRowsFrom(rows: SystemRow[]): NavRow[] {
   return rows
     .filter((r) => !isUnlisted(r))
     .sort((a, b) => { const x = rank(a), y = rank(b); return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2]) })
-    .map((r, i): NavRow => ({ slug: pagePath(r), nav_label: null, title: r.title, nav_group: isComponentRow(r) ? [COMPONENTS_GROUP, r.nav_group[0] ?? ''] : [r.nav_group[0] ?? ''], nav_order: i }))
+    .map((r, i): NavRow => ({ slug: pagePath(r), nav_label: pagePath(r) === 'overview' ? 'Overview' : null, title: r.title, nav_group: isComponentRow(r) ? [COMPONENTS_GROUP, r.nav_group[0] ?? ''] : [r.nav_group[0] ?? ''], nav_order: i }))
 }
 export const systemNavRows = (): NavRow[] => systemNavRowsFrom(repoRows())
 

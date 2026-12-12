@@ -77,7 +77,7 @@ See [configure](/system/guides/configure).
 
 ## 0.32.0
 
-Additive. The half step of [spacing](/system/utilities/spacing): `spacing` accepts `0.5` (4px) and it is in the default scale. The class ends in `05`, so it is not `5` (40px): `u--gap-05`, `u--p-05`, `u--px-05`, `u--mt-tablets-05`… The steps that existed do not change. See [configure](/system/guides/configure#spacing).
+Additive. The half step of [spacing](/system/utilities/spacing): `spacing` accepts `0.5` (4px) and it is in the default scale. The class ends in `05`, so it is not `5` (40px): `u--gap-05`, `u--p-05`, `u--px-05`, `u--mt-tablets-05`… The steps that existed do not change. See [configure](/system/foundation/scale).
 
 ## Earlier versions
 

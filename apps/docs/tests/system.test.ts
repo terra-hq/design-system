@@ -10,15 +10,15 @@ describe('/system', () => {
     for (const slug of s) expect(systemComponent(slug)).not.toBeNull()
     expect(systemComponent('naming')).toBeNull()
   })
-  it('reads the examples, the Designer note and the reference of Buttons from its .md', () => {
+  it('reads the examples and the reference of Buttons (no Designer note) from its .md', () => {
     const c = systemComponent('buttons')!
     expect(c.title).toBe('Buttons')
     expect(c.category).toBe('Actions')
     expect(c.scss).toMatch(/\/btn\.scss$/)
     expect(c.examples.length).toBeGreaterThan(1)
     expect(c.examples.every((e) => e.segments.every((s) => s.kind === 'example' || s.kind === 'tiles'))).toBe(true)
-    expect(c.note?.dos.length).toBeGreaterThan(1)
-    expect(c.note?.donts.length).toBeGreaterThan(1)
+    expect(c.note).toBeNull() // 1.1: Buttons has no Designer note; cards still has one
+    expect(systemComponent('cards')!.note?.dos.length).toBeGreaterThan(0)
     expect(c.reference.some((s) => s.kind === 'example')).toBe(false)
     expect(c.reference.some((s) => s.kind === 'md' && s.md.includes('## Configure it'))).toBe(true)
     expect(c.reference.some((s) => s.kind === 'md' && s.md.includes('Designer note'))).toBe(false)

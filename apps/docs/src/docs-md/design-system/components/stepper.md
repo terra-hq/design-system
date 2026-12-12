@@ -133,7 +133,7 @@ The stepper reads `stepper` and the global options. This is what the package shi
 },
 ```
 
-**A key changes the stepper and nothing else.** Each key is explained in [configure](/system/guides/configure#stepper). `ink` stops the stepper from following the surface: use it only when the stepper always sits on the same one. Before 0.25.0 the key was `wizard`; the build now stops with a message if it finds it.
+**A key changes the stepper and nothing else.** Each key is explained in [configure](/system/guides/component-config#stepper). `ink` stops the stepper from following the surface: use it only when the stepper always sits on the same one. Before 0.25.0 the key was `wizard`; the build now stops with a message if it finds it.
 
 ### Change one
 

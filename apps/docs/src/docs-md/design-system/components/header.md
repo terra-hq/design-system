@@ -204,7 +204,7 @@ The header reads the `header` option and the global ones. This is what the packa
 },
 ```
 
-`burgerBelow` is one of `tablets`, `tabletm`, `tabletl`, `laptop`, `desktop` or `wide`. Each key is explained in [configure](/system/guides/configure#header).
+`burgerBelow` is one of `tablets`, `tabletm`, `tabletl`, `laptop`, `desktop` or `wide`. Each key is explained in [configure](/system/guides/component-config#header).
 
 ### What it also reads
 

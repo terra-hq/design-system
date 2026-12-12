@@ -176,4 +176,4 @@ The slider reads the `slider` option (since 0.28.0) and the global ones: `time.b
 },
 ```
 
-Every key is explained in [configure](/system/guides/configure#slider). A key changes the slider and nothing else.
+Every key is explained in [configure](/system/guides/component-config#slider). A key changes the slider and nothing else.

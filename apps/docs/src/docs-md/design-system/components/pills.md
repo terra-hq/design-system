@@ -12,7 +12,7 @@ One component, the pill. Its class is `c--pill-a`, and `c--pill-b`, `c--pill-c`â
 | `c--pill-a` to `f` on a `<span>` | A pill that does nothing: a 1px outline and a dot, 24px high. Cielo by default. |
 | `c--pill-a` to `f` on an `<a href>` or a `<button>` | A clickable pill: no outline, the accent of its dot at 10% as a fill. On hover the corners go from capsule to 8px, like a button, and the fill to 20%. |
 | `c--pill-a` `b` `c` `d` `e` `f` | One variant per colour, as letters: the colour of the dot, the outline and the fill. By default `a` cielo, `b` emerald, `c` sol, `d` rojizo, `e` neon, `f` blushed. It is the same list as the alerts: the pill of `c--alert-b` is `c--pill-b`. The project sets the list with `pills.kinds`. |
-| `c--pill-g` | A pill with no colour (Noche), for a state that has none: Paused, Queued, Not refreshed. It is **not in the default**: add `'colors.a'` at the end of `pills.kinds` (see [configure](/system/guides/configure#pills)) and the seventh variant exists. |
+| `c--pill-g` | A pill with no colour (Noche), for a state that has none: Paused, Queued, Not refreshed. It is **not in the default**: add `'colors.a'` at the end of `pills.kinds` (see [configure](/system/guides/component-config#pills)) and the seventh variant exists. |
 | `c--pill-a--d` `--e` `--g` `--h` `--i` | The older way, kept so nothing breaks: the same colours as a modifier of `c--pill-a`. Use the letters. |
 | `c--pill-a--second` | On a Noche surface: white label and white focus ring. The outline and the dot keep their accent. |
 | `aria-pressed="true"` or `aria-current="true"` | Selected: the clickable pill keeps the 8px corners and the 20% fill. |
@@ -174,7 +174,7 @@ The pill reads `pills` and the global options. This is what the package ships. *
 },
 ```
 
-Each key is explained in [configure](/system/guides/configure#pills).
+Each key is explained in [configure](/system/guides/component-config#pills).
 
 ### Change the colours
 

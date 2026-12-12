@@ -147,7 +147,7 @@ The wizard reads `wizard` and the global options. This is what the package ships
 },
 ```
 
-**A key changes the wizard and nothing else.** Each key is explained in [configure](/system/guides/configure#stepper). `ink` stops the wizard from following the surface: use it only when the wizard always sits on the same one.
+**A key changes the wizard and nothing else.** Each key is explained in [configure](/system/guides/component-config#stepper). `ink` stops the wizard from following the surface: use it only when the wizard always sits on the same one.
 
 ### Change one
 
