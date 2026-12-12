@@ -46,6 +46,11 @@ $color-options: (
     p: $color-p,
 ) !default;
 
+// The dark value of a letter of $color-options (1.1), set with `colors: { c: { light: '#f7f8f4', dark: '#1e1e1e' } }` in terra.config.js.
+// A class that ends in #dark (f--background-c#dark) applies it inside [data-theme="dark"]; a letter that is not here keeps its only
+// value there. Empty, as it is by default, no #dark class is built.
+$color-dark: () !default;
+
 // Which of $color-options also get an f--background-* class (keys missing from $color-options are skipped).
 $colorbg-keys: (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p) !default;
 

@@ -133,6 +133,16 @@ This creates `f--color-brand`, `u--border-brand` and `f--background-brand`. The 
 
 This creates `f--color-brand-dark`, `u--border-brand-dark` and `f--background-brand-dark`.
 
+### A dark value
+
+A colour can also be its two values. A class that ends in `#dark` then applies the dark one inside `data-theme="dark"`:
+
+```js
+"colors": { "a": { "light": "#0f0f0f", "dark": "#ffffff" }, "b": { "light": "#ffffff", "dark": "#0f0f0f" } },
+```
+
+Without a dark value nothing changes. See [dark theme](/system/guides/dark-theme).
+
 ### What cannot be renamed
 
 - **`a` and `b` are required.** The reset, the focus ring and the autofill read them as ink and paper. If either is missing, `terra-ds build` stops with `colors must include "a" and "b"`. You can change their value, but not their name: `colors: { "coco": "#0f0f0f", "b": "#ffffff" }` does not build today.

@@ -2,7 +2,7 @@
 @use "@scss/framework/_var/_registry.scss" as *;
 @use "./engine" as *;
 
-// Every utility of the registry (src/registry.mjs) comes from the engine: capa--propiedad-valor[:estado][@breakpoint].
+// Every utility of the registry (src/registry.mjs) comes from the engine: capa--propiedad-valor[:estado][#tema][@breakpoint].
 // The files below are the classes written by hand, because they set more than one property or something the engine
 // does not write. Their place matters:
 // - before the engine: u--border-{letter} (the whole border), so u--border-color-*:hover wins over its colour;
@@ -17,6 +17,7 @@
 @forward './states.scss';
 
 @include utilities($utilities);
+@include theme-utilities($utilities);
 @include animation-extras($animations);
 
 // u--truncate: one line of text that ends in "…" when it does not fit. It needs a width to fit in (a block with a limit, or a flex child with u--min-width-0).

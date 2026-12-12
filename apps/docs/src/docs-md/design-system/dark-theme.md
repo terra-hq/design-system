@@ -1,0 +1,116 @@
+---
+title: Dark theme
+description: Give a letter of the palette a dark value, and a class that ends in #dark applies it inside data-theme="dark". Written in the HTML or extended in a component. Off until a colour has a dark value.
+group: Design System/Configure
+order: 25
+---
+
+A class that ends in `#dark` applies only inside `data-theme="dark"`. Every other class stays as it is, so the theme changes what you mark and nothing else.
+
+It is off by default: **without a dark value in `colors`, no `#dark` class is built and the CSS is the one you have today.**
+
+## Turn it on
+
+In `terra.config.js`, a colour is a value, or its two values:
+
+```js
+colors: {
+  a: { light: '#0f0f0f', dark: '#ffffff' },   // the ink
+  b: { light: '#ffffff', dark: '#0f0f0f' },   // the page
+  c: { light: '#f7f8f4', dark: '#0f0f0f' },   // a surface
+  i: '#f78bd8',                               // one value: the same in both themes
+}
+```
+
+The rule is one sentence: **`#dark` applies the dark value of its letter; a letter with one value keeps that value.** As soon as one letter has a dark value, every letter gets its `#dark` classes.
+
+## The theme in a name
+
+The grammar gains one part, between the state and the breakpoint:
+
+```
+capa--propiedad-valor[:estado][#tema][@breakpoint]
+
+f--background-c#dark
+f--background-c:hover#dark
+f--background-c:hover#dark@tablets
+```
+
+`dark` is the only theme. A class without `#dark` has no theme: it applies everywhere. There is no `#light`.
+
+## In the HTML
+
+Add the `#dark` pair to what has to follow the theme. What has no pair does not change.
+
+```html
+<body class="f--background-b f--color-a f--background-b#dark f--color-a#dark">
+
+  <!-- follows the theme -->
+  <div class="f--background-c f--background-c#dark">…</div>
+
+  <!-- stays as it is -->
+  <div class="f--background-c">…</div>
+
+  <!-- the letter has one value: the same colour in dark -->
+  <div class="f--background-i">…</div>
+</body>
+```
+
+The two classes need not share the letter: `f--background-b f--background-i#dark` is white, and blushed in dark.
+
+## In a component
+
+A component of yours follows the theme when its Sass extends the `#dark` classes. The `#` is escaped, like the other signs of the grammar:
+
+```scss
+.c--quote-a{
+  @extend .f--background-c;
+  @extend .f--color-a;
+  @extend .f--background-c\#dark;
+  @extend .f--color-a\#dark;
+  @extend .f--background-c\:hover\#dark;   // a state and the theme
+}
+```
+
+Its HTML is the same in both themes. See [your own classes in Sass](/system/guides/sass) for the setup.
+
+Sass does not let an `@extend` inside an `@media` reach a class outside it. For "in dark, from tablets up", extend the class that says so from outside the `@media`: `@extend .f--background-c\#dark\@tablets;`.
+
+## Set the theme
+
+The theme is an attribute. On `<html>` it is the whole page; on any element, that element and what is inside it.
+
+```html
+<html data-theme="dark">
+
+<footer data-theme="dark" class="f--background-b f--background-b#dark">…</footer>
+```
+
+The package does not set it: your page does. To follow the system of the visitor:
+
+```html
+<script>
+  if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'
+</script>
+```
+
+## The classes that have it
+
+Only the classes that take a colour of the palette.
+
+| Family | Example |
+|---|---|
+| The colour of the text | `f--color-a#dark` |
+| The background | `f--background-b#dark` |
+| The border, whole and one side | `u--border-a#dark`, `u--border-top-a#dark` |
+| The colour of the border | `u--border-color-a#dark` |
+| The focus outline | `u--outline-a:focus-visible#dark` |
+| The states and breakpoints the class already has | `f--background-c:hover#dark`, `f--color-a#dark@tablets` |
+
+## Good to know
+
+- **A `#dark` class beats a class with no theme**, a `:hover` included. In dark, a hover needs its own class: `f--background-c:hover#dark`.
+- **The components of the package do not follow the theme yet.** On a dark surface use the pair each one has for it (`c--link-c`, `c--header-b`, `c--sidebar-b`).
+- **A part of a dark page cannot be set back to light.** The attribute only turns the theme on.
+- **It adds weight**: about 45 kB before compression with a palette of nine letters, because every colour class gets its pair with its states and breakpoints. `utilities.color`, `utilities.background` and `utilities['border-color']` decide which states and breakpoints exist, for both themes.
+- **`terra-ds check` knows the grammar**: `f--color-a#dark:hover` is refused, the state goes first.
