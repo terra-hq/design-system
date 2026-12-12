@@ -1,47 +1,10 @@
 ---
-// The home of /system: a visual entrance, in the spirit of Material Design's home. A generated pattern of the palette,
+// The home of /system: a visual entrance, in the spirit of Material Design's home. A procedural grain texture in the palette (drawn by the script below),
 // the three layers as illustrations, the foundations and the components as a gallery. Every tile links to its page.
 // The pattern and the thumbnails are drawings (inline SVG and boxes with fixed sizes): they show the system, they are not examples to copy.
 import { DS_VERSION } from '../lib/design-system-version'
-import TerraformTrio from './TerraformTrio.astro'
-import { TRIOS } from '../lib/terraform'
 
 const P = { a: '#0f0f0f', b: '#ffffff', c: '#f7f8f4', d: '#7ce55e', e: '#189b5c', f: '#3d9dd8', g: '#ffb41d', h: '#f96e43', i: '#f78bd8', k: '#bae1ce', l: '#d8f7cf', m: '#ffe9bb', n: '#c5e2f3', o: '#fdd4c7', p: '#fddcf3' }
-const ACCENTS = [P.d, P.e, P.f, P.g, P.h, P.i]
-
-// A seeded random, so the pattern is the same on every build (and on the server and the client).
-function rng(seed: number) {
-  return () => {
-    seed |= 0; seed = (seed + 0x6d2b79f5) | 0
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-/** A grid of cells, each one a shape of the system: a ring, a dot, a quarter circle, a capsule, a square with radius. Accents only as outlines and dots. */
-function pattern(cols: number, rows: number, seed: number, cell = 64) {
-  const r = rng(seed)
-  const out: string[] = []
-  for (let y = 0; y < rows; y++)
-    for (let x = 0; x < cols; x++) {
-      const cx = x * cell, cy = y * cell, c = ACCENTS[Math.floor(r() * ACCENTS.length)], k = r()
-      const m = cell / 2, s = cell * 0.36
-      if (k < 0.22) out.push(`<circle cx="${cx + m}" cy="${cy + m}" r="${s}" fill="none" stroke="${c}" stroke-width="5"/>`)
-      else if (k < 0.36) out.push(`<circle cx="${cx + m}" cy="${cy + m}" r="${s * 0.32}" fill="${c}"/>`)
-      else if (k < 0.52) {
-        const R = cell * 0.8, q = Math.floor(r() * 4)
-        const arcs = [[cx + R, cy, cx, cy + R, 1], [cx + cell - R, cy, cx + cell, cy + R, 0], [cx + R, cy + cell, cx, cy + cell - R, 0], [cx + cell - R, cy + cell, cx + cell, cy + cell - R, 1]]
-        const [x0, y0, x1, y1, sw] = arcs[q]
-        out.push(`<path d="M${x0} ${y0} A${R} ${R} 0 0 ${sw} ${x1} ${y1}" fill="none" stroke="${c}" stroke-width="5"/>`)
-      } else if (k < 0.64) out.push(`<rect x="${cx + 8}" y="${cy + m - 9}" width="${cell - 16}" height="18" rx="9" fill="none" stroke="${c}" stroke-width="4"/>`)
-      else if (k < 0.72) out.push(`<rect x="${cx + 12}" y="${cy + 12}" width="${cell - 24}" height="${cell - 24}" rx="10" fill="none" stroke="#ffffff33" stroke-width="2"/>`)
-    }
-  return { w: cols * cell, h: rows * cell, svg: out.join('') }
-}
-const hero = pattern(9, 6, 11)
-const band = pattern(18, 2, 7, 48)
-
 const layers = [
   { l: 'f--', name: 'Foundation', d: 'The decisions: colour, type, grid, radius, shadow.', href: '/system/foundation/color', c: P.e, bg: P.k },
   { l: 'u--', name: 'Utilities', d: 'One CSS property each, with states and breakpoints in the name.', href: '/system/utilities/all', c: P.f, bg: P.n },
@@ -69,13 +32,28 @@ const components = [
   { t: 'Modal', href: '/system/modal', v: 'modal' },
   { t: 'Tooltip', href: '/system/tooltip', v: 'tooltip' },
 ]
+// one tile per page of utilities: a drawing of what the family does and one class of it
+const utilities = [
+  { t: 'Spacing', c: 'u--mt-3', href: '/system/utilities/spacing', v: 'spacing' },
+  { t: 'Layout', c: 'u--display-flex', href: '/system/utilities/layout', v: 'layout' },
+  { t: 'Size', c: 'u--width-100%', href: '/system/utilities/size', v: 'size' },
+  { t: 'Position', c: 'u--position-absolute', href: '/system/utilities/position', v: 'position' },
+  { t: 'Text', c: 'u--text-align-center', href: '/system/utilities/text', v: 'text' },
+  { t: 'Color', c: 'f--color-e', href: '/system/utilities/color', v: 'color' },
+  { t: 'Border', c: 'u--border-e', href: '/system/utilities/border', v: 'border' },
+  { t: 'Divide', c: 'u--divide-a', href: '/system/utilities/divide', v: 'divide' },
+  { t: 'Effects', c: 'u--opacity-50', href: '/system/utilities/effects', v: 'effects' },
+  { t: 'Motion', c: 'u--animation-fade-up', href: '/system/utilities/motion', v: 'motion' },
+  { t: 'States', c: ':hover  :focus', href: '/system/utilities/states', v: 'states' },
+  { t: 'Breakpoints', c: '@tablets  @desktop', href: '/system/utilities/all', v: 'bp' },
+]
 const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column u--text-decoration-none f--color-a'
 ---
 
 <div class="ds-home">
   {/* 1. The hero: Noche, a pattern of the palette, the promise in one line */}
   <section class="ds-home__hero f--background-a f--color-b f--radius-d u--position-relative u--overflow-hidden">
-    <svg class="ds-home__pattern" viewBox={`0 0 ${hero.w} ${hero.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={hero.svg}></svg>
+    <canvas class="ds-home__texture" width="960" height="640" data-ds-texture="#0f0f0f,#0f0f0f,#189b5c,#7ce55e,#d8f7cf" aria-hidden="true"></canvas>
     <div class="ds-home__hero-text u--position-relative u--display-flex u--flex-direction-column u--gap-3">
       <span class="f--font-f"><span class="ds-home__ver">{DS_VERSION}</span> experimental</span>
       <h1 class="f--font-a">Terra design system</h1>
@@ -135,10 +113,7 @@ const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column
 
   {/* 4. Foundations, as a gallery */}
   <section class="u--mt-8">
-    <div class="u--display-flex u--justify-content-space-between u--align-items-flex-end u--flex-wrap-wrap u--gap-2 u--mb-4">
-      <h2 class="f--font-c">Foundations</h2>
-      <TerraformTrio shapes={TRIOS.workflow} size={36} colors={['amber', 'forest', 'sky']} />
-    </div>
+    <h2 class="f--font-c u--mb-4">Foundations</h2>
     <div class="ds-home__grid ds-home__grid--3">
       {foundations.map((x) => (
         <a class={TILE} href={x.href}>
@@ -159,7 +134,38 @@ const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column
     </div>
   </section>
 
-  {/* 5. Components, as thumbnails */}
+  {/* 5. Utilities: one property each */}
+  <section class="u--mt-8">
+    <h2 class="f--font-c u--mb-1">Utilities</h2>
+    <p class="f--font-e u--opacity-70 u--mb-4">One CSS property per class. Add a state or a breakpoint to the name and it applies only then.</p>
+    <div class="ds-home__grid ds-home__grid--4">
+      {utilities.map((x) => (
+        <a class={TILE} href={x.href}>
+          <div class="ds-home__art ds-home__art--thumb" aria-hidden="true">
+            {x.v === 'spacing' && <div class="u-spacing"><i></i><b></b><i></i></div>}
+            {x.v === 'layout' && <div class="u-layout">{[1, 2, 3].map(() => <i></i>)}</div>}
+            {x.v === 'size' && <div class="u-size"><i style="width:30%"></i><i style="width:60%"></i><i style="width:100%"></i></div>}
+            {x.v === 'position' && <div class="u-position"><i></i></div>}
+            {x.v === 'text' && <div class="u-text"><b>Aa</b><span></span><span class="short"></span></div>}
+            {x.v === 'color' && <div class="u-color">{[P.e, P.f, P.g, P.h].map((c) => <i style={`background:${c}`}></i>)}</div>}
+            {x.v === 'border' && <div class="u-border">{[1, 2, 4].map((w) => <i style={`border-width:${w}px`}></i>)}</div>}
+            {x.v === 'divide' && <div class="u-divide"><i></i><i></i><i></i></div>}
+            {x.v === 'effects' && <div class="u-color">{[1, 0.7, 0.4, 0.15].map((o) => <i style={`background:${P.a};opacity:${o}`}></i>)}</div>}
+            {x.v === 'motion' && <div class="u-motion">{[0.15, 0.4, 1].map((o, j) => <i style={`opacity:${o};transform:translateY(${(2 - j) * 8}px)`}></i>)}</div>}
+            {x.v === 'states' && <div class="ds-home__row"><span class="t-btn t-btn--out">Rest</span><span class="t-btn">Hover</span></div>}
+            {x.v === 'bp' && <div class="u-bp"><i style="width:22px"></i><i style="width:44px"></i><i style="width:76px"></i></div>}
+          </div>
+          <div class="u--px-3 u--py-2 u--display-flex u--flex-direction-column">
+            <span class="f--font-e u--font-weight-500">{x.t}</span>
+            <code class="ds-home__mono f--font-f u--opacity-70">{x.c}</code>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="f--font-e u--mt-3"><a class="c--link-a" href="/system/utilities/all">Every class, with a search →</a></p>
+  </section>
+
+  {/* 6. Components, as thumbnails */}
   <section class="u--mt-8">
     <h2 class="f--font-c u--mb-1">Components</h2>
     <p class="f--font-e u--opacity-70 u--mb-4">Every piece with its states, its options in terra.config.js and live examples.</p>
@@ -187,9 +193,9 @@ const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column
     <p class="f--font-e u--mt-3"><a class="c--link-a" href="/system/links">All the components are in the menu, by category →</a></p>
   </section>
 
-  {/* 6. Make it yours: the band */}
+  {/* 7. Make it yours: the band */}
   <section class="ds-home__band f--background-a f--color-b f--radius-d u--mt-8 u--position-relative u--overflow-hidden">
-    <svg class="ds-home__band-pattern" viewBox={`0 0 ${band.w} ${band.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={band.svg}></svg>
+    <canvas class="ds-home__texture" width="960" height="280" data-ds-texture="#0f0f0f,#0f0f0f,#f96e43,#ffb41d,#ffe9bb" aria-hidden="true"></canvas>
     <div class="u--position-relative u--p-4 u--p-6@tablets u--display-flex u--flex-direction-column u--gap-2">
       <h2 class="f--font-c">Make it yours</h2>
       <p class="f--font-e" style="max-width:36rem">Another palette, scale, radius or font: describe it in terra.config.js and build your own stylesheet. The class names stay the same.</p>
@@ -203,15 +209,14 @@ const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column
 
 <style is:global>
   .ds-home { --line: #0f0f0f1f; }
-  .ds-home__hero { min-height: 30rem; display: flex; align-items: flex-end; }
-  .ds-home__pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.9; }
-  .ds-home__hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0f0f0f 0%, #0f0f0fe6 38%, #0f0f0f40 75%, #0f0f0f00 100%); }
-  .ds-home__hero-text { z-index: 1; padding: clamp(24px, 5vw, 64px); max-width: 40rem; }
-  .ds-home__hero h1 { letter-spacing: -0.03em; line-height: 0.95; }
+  /* the hero takes the whole width of the page and most of the screen: the words on Noche, the texture behind them, to the right */
+  .ds-home__hero { display: flex; align-items: flex-end; min-height: clamp(36rem, 82vh, 56rem); }
+  .ds-home__texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ds-home__hero-text { padding: clamp(28px, 6vw, 96px); }
+  .ds-home__hero h1 { font-size: clamp(56px, 8.5vw, 136px); letter-spacing: -0.04em; line-height: 0.9; }
+  .ds-home__hero p { max-width: 34rem; }
   .ds-home__ver { background: #ffb41d; color: #0f0f0f; border-radius: 999px; padding: 1px 9px; font-weight: 600; margin-right: 6px; }
-  .ds-home__band-pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; }
-  .ds-home__band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0f0f0f 0%, #0f0f0fd9 45%, #0f0f0f00 100%); }
-  .ds-home__band > div { z-index: 1; }
+  .ds-home__band { min-height: 18rem; display: flex; align-items: flex-end; }
   .ds-home__grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
   @media (min-width: 580px) { .ds-home__grid--3, .ds-home__grid--4 { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .ds-home__grid--3 { grid-template-columns: repeat(3, 1fr); } .ds-home__grid--4 { grid-template-columns: repeat(4, 1fr); } }
@@ -220,7 +225,7 @@ const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column
   .ds-home__art { height: 168px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
   .ds-home__art--light { background: #f7f8f4; }
   .ds-home__art--thumb { background: #f7f8f4; height: 132px; }
-  .ds-home__mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; }
+  .ds-home__mono { font-weight: 600; letter-spacing: -0.01em; }
   .ds-home__stack { position: relative; width: 190px; height: 120px; }
   .ds-home__stack i { position: absolute; left: 0; bottom: 0; width: 96px; height: 64px; border-radius: 16px; }
   .ds-home__ruler { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
@@ -242,9 +247,9 @@ const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column
   .ds-home__radii i { width: 40px; height: 40px; border: 2px solid #0f0f0f; display: block; }
   .ds-home__shadows { display: flex; gap: 22px; }
   .ds-home__shadows i { width: 56px; height: 56px; border-radius: 16px; background: #fff; display: block; }
-  .ds-home__grammar { display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(18px, 2.6vw, 30px); font-weight: 600; }
+  .ds-home__grammar { display: flex; flex-wrap: wrap; gap: 6px; font-size: clamp(18px, 2.6vw, 30px); font-weight: 600; }
   .ds-home__grammar span { display: inline-flex; flex-direction: column; padding: 10px 14px 8px; border-radius: 14px; }
-  .ds-home__grammar small { font-family: 'Uncut Sans', system-ui, sans-serif; font-size: 12px; font-weight: 500; opacity: 0.65; }
+  .ds-home__grammar small { font-size: 12px; font-weight: 500; opacity: 0.65; }
   /* the component thumbnails: drawings, not the components */
   .ds-home__row { display: flex; gap: 8px; align-items: center; }
   .t-btn { background: #0f0f0f; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; }
@@ -271,4 +276,44 @@ const TILE = 'ds-home__tile f--radius-c u--display-flex u--flex-direction-column
   .t-modal { width: 100%; height: 100%; background: #0f0f0f66; display: grid; place-items: center; } .t-modal div { background: #fff; border-radius: 14px; padding: 12px; width: 55%; display: flex; flex-direction: column; gap: 6px; }
   .t-modal span { height: 7px; border-radius: 4px; background: #0f0f0f2e; } .t-modal .short { width: 60%; } .t-modal b { align-self: flex-end; font-size: 10px; background: #0f0f0f; color: #fff; padding: 3px 10px; border-radius: 999px; }
   .t-tooltip { display: flex; flex-direction: column; align-items: center; } .t-tooltip span { background: #0f0f0f; color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 8px; } .t-tooltip i { width: 10px; height: 10px; background: #0f0f0f; transform: rotate(45deg); margin-top: -5px; }
+  /* the utility thumbnails */
+  .u-spacing { display: flex; gap: 0; align-items: center; } .u-spacing i { width: 22px; height: 56px; background: repeating-linear-gradient(135deg, #3d9dd855 0 4px, transparent 4px 8px); } .u-spacing b { width: 56px; height: 56px; border-radius: 10px; background: #3d9dd8; }
+  .u-layout { display: flex; gap: 8px; } .u-layout i { width: 36px; height: 48px; border-radius: 8px; background: #189b5c; }
+  .u-size { display: flex; flex-direction: column; gap: 8px; width: 70%; } .u-size i { height: 12px; border-radius: 4px; background: #f96e43; }
+  .u-position { width: 120px; height: 76px; border: 1.5px dashed #0f0f0f55; border-radius: 10px; position: relative; } .u-position i { position: absolute; right: -10px; top: -10px; width: 28px; height: 28px; border-radius: 50%; background: #f78bd8; }
+  .u-text { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 60%; } .u-text b { font-size: 40px; line-height: 1; } .u-text span { height: 6px; width: 100%; border-radius: 4px; background: #0f0f0f2e; } .u-text .short { width: 60%; }
+  .u-color { display: flex; gap: 8px; } .u-color i { width: 34px; height: 34px; border-radius: 50%; }
+  .u-border { display: flex; gap: 10px; } .u-border i { width: 40px; height: 40px; border-radius: 10px; border: solid #0f0f0f; }
+  .u-divide { width: 60%; background: #fff; border-radius: 10px; border: 1px solid var(--line); } .u-divide i { display: block; height: 22px; } .u-divide i + i { border-top: 1.5px solid #0f0f0f; }
+  .u-motion { display: flex; gap: 6px; align-items: flex-end; } .u-motion i { width: 40px; height: 40px; border-radius: 10px; background: #ffb41d; }
+  .u-bp { display: flex; gap: 8px; align-items: flex-end; } .u-bp i { height: 48px; border-radius: 6px; border: 1.5px solid #0f0f0f; }
 </style>
+
+<script is:inline>
+  // The texture: one number per pixel (how far inside a soft organic shape it is), plus grain that is strongest on the edge,
+  // read through a ramp of palette colours (data-ds-texture). Seeded by the pixel, so it is the same picture on every load.
+  (() => {
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+    const hash = (x, y) => { const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return s - Math.floor(s) }
+    const paint = () => document.querySelectorAll('canvas[data-ds-texture]:not([data-done])').forEach((cv) => {
+      cv.dataset.done = '1'
+      const ramp = cv.dataset.dsTexture.split(',').map(hex), w = cv.width, h = cv.height, asp = w / h
+      const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data
+      // a capsule that enters from the bottom right, in units of the height
+      const ax = asp * 0.62, ay = 0.98, bx = asp * 1.12, by = 0.42, r = 0.3
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const px = x / h, py = y / h
+        const k = Math.max(0, Math.min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
+        let dist = Math.hypot(px - ax - k * (bx - ax), py - ay - k * (by - ay)) - r
+        dist += 0.035 * Math.sin(px * 5.1 + py * 3.3) + 0.02 * Math.sin(px * 11.7 - py * 8.9)
+        let f = Math.max(0, Math.min(1, (0.16 - dist) / 0.34)); f = f * f * (3 - 2 * f)
+        const weave = 0.05 * Math.sin(x * 1.3 + y * 0.45) * Math.sin(y * 1.3 - x * 0.45)
+        const t = Math.max(0, Math.min(0.9999, f + (hash(x, y) - 0.5) * (0.08 + 1.5 * f * (1 - f)) + weave * f))
+        const i = Math.floor(t * (ramp.length - 1)), m = t * (ramp.length - 1) - i, a = ramp[i], b = ramp[i + 1], o = (y * w + x) * 4
+        d[o] = a[0] + (b[0] - a[0]) * m; d[o + 1] = a[1] + (b[1] - a[1]) * m; d[o + 2] = a[2] + (b[2] - a[2]) * m; d[o + 3] = 255
+      }
+      ctx.putImageData(img, 0, 0)
+    })
+    paint(); document.addEventListener('astro:page-load', paint)
+  })()
+</script>
