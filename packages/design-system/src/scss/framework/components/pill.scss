@@ -7,7 +7,7 @@
 @use "@scss/framework/foundation/font/make-font" as *;
 
 // the corners on hover: the `pills.hoverRadius` of the config, or radius-a
-$pill-hover-r: if($pill-hover-radius, $pill-hover-radius, radius(a, $measure));
+$pill-hover-r: if($pill-hover-radius, radius($pill-hover-radius, $pill-hover-radius), radius(a, $measure));
 
 // An outlined pill with a dot: the one splash of color the brand allows on a label.
 .c--pill-a {

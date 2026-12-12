@@ -191,15 +191,15 @@ The button reads the `buttons` block of `terra.config.js`. **Every key is option
 
 | Key | What it changes | Takes | Default |
 |---|---|---|---|
-| `hoverRadius` | The corners on hover: the capsule becomes this radius. Every `c--btn-a` except `--fourth`. | A CSS length | `radius.a`, 8px |
-| `primaryHover` | The fill of the primary on hover: `c--btn-a` with no look modifier. `--second`, `--third`, `--fourth` and `--fifth` keep their own hover. | A CSS colour | none: only the shape changes |
+| `hoverRadius` | The corners on hover: the capsule becomes this radius. Every `c--btn-a` except `--fourth`. | A key of `radius` (`'radius.c'`) or a CSS length | `radius.a`, 8px |
+| `primaryHover` | The fill of the primary on hover: `c--btn-a` with no look modifier. `--second`, `--third`, `--fourth` and `--fifth` keep their own hover. | A letter of the palette (`'colors.e'`) or a CSS colour | none: only the shape changes |
 | `secondRest` | The fill of `--second` at rest. | A CSS colour | `paper`, white |
 | `secondBorder` | The border of `--second`. | A CSS colour | `ink`, Noche |
 | `secondHover` | The fill of `--second` on hover. | A CSS colour | none |
 | `secondHoverText` | The label of `--second` on hover. | A CSS colour | none |
 | `ink` | The fill and the edge of the primary, the label of `--second`, `--third` and `--fourth`, and the focus ring. | A letter of `colors` | `'colors.a'`, Noche |
 | `paper` | The label of the primary, the fill of `--second` (unless `secondRest` is set) and `--fourth`, the label of `--fifth`, and the focus ring on Noche. | A letter of `colors` | `'colors.b'`, white |
-| `radius` | The corners at rest of every button. With `e` (the default) `c--btn-a` is a capsule of half its height, so it can morph to `hoverRadius`; any other key is the corners at rest of `c--btn-a` in every size, the icon button included, and of `c--btn-b` to `c--btn-e`. | A key of `radius` | `'radius.e'` |
+| `radius` | The corners at rest of every button. With `e` (the default, 999px) `c--btn-a` is a capsule of half its height, so it can morph to `hoverRadius`; any other key is the corners at rest of `c--btn-a` in every size, the icon button included, and of `c--btn-b` to `c--btn-e`. | A key of `radius` | `'radius.e'` |
 | `danger` | The icon of `--sixth` (`--danger`) on hover, and of the danger item of a [menu](/system/menu). | A letter of `colors` | `'colors.h'`, rojizo |
 | `warning` | The icon of `--seventh` (`--warning`), and the warning item of a menu. | A letter of `colors` | `'colors.g'`, sol |
 | `info` | The icon of `--eighth` (`--info`), and the info item of a menu. | A letter of `colors` | `'colors.f'`, cielo |

@@ -23,7 +23,13 @@ $btn-second-fill: if($btn-second-bg, $btn-second-bg, $btn-paper);
 $btn-second-edge: if($btn-second-border, $btn-second-border, $btn-ink);
 // On hover the primary and the secondary only change shape: the capsule becomes a rounded rectangle (radius-a). Their colors stay.
 // A project can still ask for a color change with the $btn-*-hover-* variables: null (the default) means no change.
-$btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
+// a key of radius ('c') gives its length; a CSS length is written as it is
+// a letter of the palette ('e') gives its colour; a CSS colour is written as it is
+$btn-primary-hover-fill: $btn-primary-hover-bg;
+@if $btn-primary-hover-bg and map.has-key($color-options, $btn-primary-hover-bg) {
+    $btn-primary-hover-fill: map.get($color-options, $btn-primary-hover-bg);
+}
+$btn-hover-r: if($btn-hover-radius, radius($btn-hover-radius, $btn-hover-radius), radius(a, $measure));
 
 // --small, --medium (the default, written out so it can be forced) and --large: the heights of `controls` (32, 40 and 48px)
 @mixin btn-size($name, $height, $font, $px) {
@@ -99,7 +105,8 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
 .c--btn-a {
     // half of its height: a capsule that can morph smoothly to radius-a on hover (999px could not be animated).
     // Another key of radius in `buttons.radius` is the corners at rest of every size and of the icon button.
-    @if $buttons-radius == e {
+    // the capsule when the radius is the capsule (999px), whatever its letter; any other value is the corners at rest
+    @if radius($buttons-radius, 999px) == 999px {
         border-radius: var(--c-btn-r);
     } @else {
         border-radius: radius($buttons-radius, 999px);
@@ -117,7 +124,7 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
         // `buttons.primaryHover`: the primary only (no look modifier), so it does not beat the hover of the others
         @if $btn-primary-hover-bg {
             &:not(.c--btn-a--second, .c--btn-a--third, .c--btn-a--fourth, .c--btn-a--fifth):hover {
-                background: $btn-primary-hover-bg;
+                background: $btn-primary-hover-fill;
             }
         }
     }

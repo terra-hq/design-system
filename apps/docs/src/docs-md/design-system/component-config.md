@@ -45,8 +45,8 @@ controls: { medium: 6 },   // the default button and field are 48px
 
 | Key | What it changes | Default |
 |---|---|---|
-| `hoverRadius` | The corners on hover, a CSS length. Every `c--btn-a` except `--fourth` | `radius.a`, 8px |
-| `primaryHover` | The fill of the primary on hover (`c--btn-a` with no look modifier), a CSS colour | none: only the shape changes |
+| `hoverRadius` | The corners on hover, a key of `radius` or a CSS length. Every `c--btn-a` except `--fourth` | `radius.a`, 8px |
+| `primaryHover` | The fill of the primary on hover (`c--btn-a` with no look modifier), a letter of the palette or a CSS colour | none: only the shape changes |
 | `secondRest` | The fill of `--second` at rest, a CSS colour | `paper` |
 | `secondBorder` | The border of `--second`, a CSS colour | `ink` |
 | `secondHover` | The fill of `--second` on hover, a CSS colour | none |
@@ -68,7 +68,7 @@ The **clickable** pill (`c--pill-a` on an `<a>` or a `<button>`; see [pills](/sy
 |---|---|---|
 | `restWash` | The fill at rest: the colour of the dot at this opacity, 0 to 1 | `0.1` |
 | `hoverWash` | The fill on hover and when selected (`aria-pressed` or `aria-current`), 0 to 1 | `0.2` |
-| `hoverRadius` | The corners on hover and when selected, a CSS length | `radius.a`, 8px |
+| `hoverRadius` | The corners on hover and when selected, a key of `radius` or a CSS length | `radius.a`, 8px |
 | `kinds` | The colours of the pills, 1 to 26 letters of your palette. The first is `c--pill-a`, the second `c--pill-b`… It replaces the list | `['f', 'e', 'g', 'h', 'd', 'i']` |
 | `radius` | The corners of a pill that does nothing, a key of `radius` | `e` |
 | `inkOnDark` | The label and the focus ring of `c--pill-a--second`, the pill on Noche | `b` |

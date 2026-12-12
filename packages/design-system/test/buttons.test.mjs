@@ -41,3 +41,21 @@ test('buttons.primaryHover changes the hover of the primary only, not --second, 
     for (const m of ['second', 'third', 'fourth', 'fifth']) assert.ok(sel.includes(`:not(`) && sel.includes(`.c--btn-a--${m}`), `the hover rule leaves out --${m}: ${sel}`)
   }
 })
+
+test('buttons.hoverRadius and pills.hoverRadius take a key of radius and write its length', () => {
+  const css = build('$btn-hover-radius: c, $pill-hover-radius: c')
+  assert.ok(!/border-radius:c[;}]/.test(css), 'a radius key is never written as text')
+  assert.ok(/:hover\{[^}]*border-radius:1rem/.test(css), 'the hover of the button gets radius c, 1rem')
+})
+
+test('buttons.primaryHover takes a letter of the palette and writes its colour', () => {
+  const css = build('$btn-primary-hover-bg: e')
+  assert.ok(!/background:e[;}]/.test(css), 'a palette key is never written as text')
+  assert.ok(css.includes('background:#189b5c'), 'the hover of the primary is colour e')
+})
+
+test('the capsule follows the value of the radius, not its name: a radius table whose e is 4px gives 4px', () => {
+  const css = build('$radius-options: (a: 8px, b: 12px, c: 16px, d: 20px, e: 4px, f: 50%)')
+  const last = decls(css, '.c--btn-a').join(';').match(/border-radius:([^;}]*)/g).pop()
+  assert.equal(last, 'border-radius:4px')
+})
