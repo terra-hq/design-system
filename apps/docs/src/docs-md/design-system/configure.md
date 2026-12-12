@@ -21,7 +21,7 @@ Pick the route that matches your project. A and C need no Node; B needs a bundle
 ### A. a link in the head
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.0.0/dist/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.1.0/dist/style.css">
 ```
 
 Pin the version (`@0.10.0`) so the page never changes by surprise. `@latest` always takes the newest. The font is not included: see [the font](#the-font).
@@ -93,7 +93,7 @@ If your bundler can't resolve a package that exports a CSS file, use [C](#c-down
 No import, no Node. Save the file and link it like any stylesheet.
 
 ```bash
-curl -o public/terra.css https://unpkg.com/@terrahq/design-system@1.0.0/dist/style.css
+curl -o public/terra.css https://unpkg.com/@terrahq/design-system@1.1.0/dist/style.css
 ```
 
 ```html

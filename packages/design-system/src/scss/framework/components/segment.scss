@@ -98,10 +98,15 @@
                 opacity: 0.6;
             }
 
-            // only an icon: a square option
+            // only an icon: a square option (--second since 1.1; --icon stays until 2.0)
             &--icon {
                 width: 2em;
                 padding: 0;
+            }
+            &--second {
+                // the same as --icon, in the other order so the build keeps the 1.0 rule of --icon as it was
+                padding: 0;
+                width: 2em;
             }
 
             @media (prefers-reduced-motion: reduce) {

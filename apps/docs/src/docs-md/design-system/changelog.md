@@ -7,6 +7,16 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. Within a major version every release is additive. 1.0.0 is the one that renames: read it first if you come from 0.x.
 
+## 1.1.0
+
+Additive: nothing of 1.0 changes.
+
+- **A border on one side**: `u--border-top-{color}`, `u--border-right-{color}`, `u--border-bottom-{color}`, `u--border-left-{color}`, `u--border-none` and `u--border-{side}-none`. They follow `colors`, like `u--border-{color}`, and `u--border-color-{color}:hover` still changes their colour. See [border](/system/utilities/border).
+- **Layout**: `u--overflow-x-*`, `u--overflow-y-*`, `u--inset-0`, `u--flex-shrink-0`, `u--justify-self-*`, `u--align-content-*`, `u--min-height-0`, `u--min-height-100%`, `u--max-height-none`, `u--max-height-100%`, `u--max-width-none`.
+- **Behaviour and media**: `u--pointer-events-*`, `u--visibility-*`, `u--user-select-*`, `u--object-fit-*`, `u--object-position-*`, `u--vertical-align-*`, `u--list-style-none`, `u--text-overflow-ellipsis`, more `u--cursor-*` (`default`, `not-allowed`, `grab`, `text`) and `u--text-transform-*` (`lowercase`, `capitalize`, `none`).
+- **The intents as ordinals**, from the closed list of reserved words: `c--btn-a--sixth` (danger), `--seventh` (warning), `--eighth` (info), `--ninth` (success), and `c--menu-a__item--second` … `--fifth` in the same order. The icon option of the segment is also `c--segment-a__item--second`. The old names (`--danger`, `__item--icon`…) stay until 2.0.
+- Every new family is an entry of the registry: change its values with `utilities` in `terra.config.js`, or remove it with `false`.
+
 ## 1.0.0
 
 **Not additive.** The class grammar. Every `u--` and `f--` class follows one rule:

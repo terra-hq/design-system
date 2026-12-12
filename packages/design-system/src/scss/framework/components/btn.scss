@@ -194,7 +194,8 @@ $btn-hover-r: if($btn-hover-radius, $btn-hover-radius, radius(a, $measure));
             transition: none;
         }
     }
-    @each $name, $letter in (danger: $buttons-danger, warning: $buttons-warning, info: $buttons-info, success: $buttons-success) {
+    // 1.1: each intent also as the next free ordinal (--sixth … --ninth); the names stay until 2.0
+    @each $name, $letter in (danger: $buttons-danger, warning: $buttons-warning, info: $buttons-info, success: $buttons-success, sixth: $buttons-danger, seventh: $buttons-warning, eighth: $buttons-info, ninth: $buttons-success) {
         &--icon.c--btn-a--#{$name} {
             @media (hover: hover) {
                 &:hover .c--icon-a {

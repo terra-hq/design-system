@@ -19,7 +19,7 @@ From a CDN, with nothing to install:
 <link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@latest/dist/style.css">
 ```
 
-Pin a version instead of `latest` if the page must never change, for example `@terrahq/design-system@1.0.0`. From npm:
+Pin a version instead of `latest` if the page must never change, for example `@terrahq/design-system@1.1.0`. From npm:
 
 ```bash
 npm i @terrahq/design-system
