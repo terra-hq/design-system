@@ -8,7 +8,11 @@ export default defineConfig({
   outDir: './dist/system',
   trailingSlash: 'ignore',
   // the texture's libraries are imported lazily: pre-bundle them, or the dev server finds them late and the first load fails (504)
-  vite: { optimizeDeps: { include: ['three/webgpu', 'three/tsl', 'mugitu', 'lil-gui'] } },
+  vite: {
+    optimizeDeps: { include: ['three/webgpu', 'three/tsl', 'mugitu', 'lil-gui'] },
+    // in production Netlify sends / to /system (netlify.toml); the dev server does the same
+    plugins: [{ name: 'root-to-system', configureServer: (s) => { s.httpServer?.once('listening', () => s.middlewares.stack.unshift({ route: '', handle: (req, res, next) => (req.url === '/' ? (res.writeHead(302, { Location: '/system' }), res.end()) : next()) })) } }],
+  },
   server: { port: 4455 }, // not 4444: that one is terra-docs, often running next to it
   markdown: {
     rehypePlugins: [rehypeTerra],
