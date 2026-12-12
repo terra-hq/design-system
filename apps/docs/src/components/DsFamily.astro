@@ -9,40 +9,32 @@ const rows = classesOf(styleCss).filter((c) => f.match.test(c.name)).map((c) => 
 const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-hover', ':group-hover'], [':focus-visible', ':focus-visible'], [':active', ':active'], [':disabled', ':disabled'], ['@breakpoint', '@']]
 ---
 
-<div class="ds-family u--mb-3" data-family={family} data-rows={JSON.stringify(rows)}>
-  <div class="u--display-flex u--gap-2 u--align-items-center">
-    <div class="c--input-a u--flex-1"><input class="c--input-a__item" type="search" placeholder="Search: border, :hover, @tablets, 50%…" aria-label={`Search the ${f.title} classes`} autocomplete="off" data-q /></div>
-    <span class="f--font-f u--opacity-70 u--white-space-nowrap" data-count aria-live="polite"></span>
+<div class="c--family-a js--family" data-family={family} data-rows={JSON.stringify(rows)}>
+  <div class="c--family-a__hd">
+    <div class="c--input-a"><input class="c--input-a__item" type="search" placeholder="Search: border, :hover, @tablets, 50%…" aria-label={`Search the ${f.title} classes`} autocomplete="off" data-q /></div>
+    <span class="c--family-a__content" data-count aria-live="polite"></span>
   </div>
-  <div class="u--display-flex u--gap-1 u--flex-wrap-wrap u--my-2" role="group" aria-label="Filter by state or breakpoint">
+  <div class="c--family-a__list-group" role="group" aria-label="Filter by state or breakpoint">
     {FILTERS.map(([label, v]) => <button type="button" class="c--pill-a" data-f={v} aria-pressed={v === '' ? 'true' : 'false'}>{label}</button>)}
   </div>
-  <div class="c--table-a__wrapper">
-    <table class="c--table-a">
-      <thead><tr><th scope="col">Class</th><th scope="col">CSS</th><th scope="col"><span class="u--visually-hidden">Configure</span></th></tr></thead>
-      <tbody data-body></tbody>
-    </table>
+  <div class="c--family-a__bd">
+    <div class="c--card-wrapper-b u--overflow-auto">
+      <table class="c--table-a">
+        <thead><tr><th scope="col">Class</th><th scope="col">CSS</th><th scope="col"><span class="u--visually-hidden">Configure</span></th></tr></thead>
+        <tbody data-body></tbody>
+      </table>
+    </div>
   </div>
-  <p class="f--font-f u--opacity-70 u--mt-1" data-more></p>
-  <div data-panel></div>
+  <p class="c--family-a__content c--family-a__content--second" data-more></p>
+  <div class="c--family-a__ft" data-panel></div>
 </div>
-
-<style is:global>
-  .ds-family td:nth-child(2), .ds-family td:nth-child(2) code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
-  .ds-family table { table-layout: fixed; }
-  .ds-family th:first-child { width: 34%; } .ds-family th:last-child { width: 8.5rem; }
-  .ds-family td:first-child code { overflow-wrap: anywhere; white-space: normal; }
-  .ds-family td:last-child { width: 1%; white-space: nowrap; }
-  .ds-family pre { margin: 0; white-space: pre; overflow-x: auto; font-size: 13px; line-height: 1.5; }
-  .ds-family [data-panel] .c--card-wrapper-a { border: 2px solid #189b5c; }
-</style>
 
 <script>
   import { configFor, createSnippet, registryKeyOf, turnOn } from '../lib/ds-options'
   import { UTILITIES } from '../../../../packages/design-system/src/registry.mjs'
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
   const MAX = 300
-  for (const root of document.querySelectorAll<HTMLElement>('.ds-family')) {
+  for (const root of document.querySelectorAll<HTMLElement>('.js--family')) {
     const rows: [string, string][] = JSON.parse(root.dataset.rows ?? '[]')
     const q = root.querySelector<HTMLInputElement>('[data-q]')!
     const body = root.querySelector<HTMLElement>('[data-body]')!
@@ -51,7 +43,7 @@ const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-h
     const panel = root.querySelector<HTMLElement>('[data-panel]')!
     let filter = ''
     const famKey = rows.map(([n]) => registryKeyOf(n, UTILITIES as never)).find(Boolean) ?? 'property-name'
-    const card = (title: string, html: string) => `<div class="c--card-wrapper-a u--mt-2 u--display-flex u--flex-direction-column u--gap-1"><b class="f--font-d">${title}</b>${html}</div>`
+    const card = (title: string, html: string) => `<div class="c--card-wrapper-a"><b class="f--font-d">${title}</b>${html}</div>`
     const run = () => {
       const s = q.value.trim().toLowerCase()
       const list = rows.filter(([n, d]) => (!s || n.includes(s) || d.toLowerCase().includes(s)) && (!filter || (filter === 'base' ? !/[:@]/.test(n) : n.includes(filter))))

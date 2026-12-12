@@ -1,0 +1,84 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The finder of the classes of a utility page: a search, filters by state, the table of rows and, below it,
+// the card that says which key of the config changes the class.
+.c--family-a {
+    margin-bottom: $measure * 3;
+
+    &__hd {
+        @extend .u--display-flex;
+        @extend .u--align-items-center;
+        gap: $measure * 2;
+
+        .c--input-a {
+            flex: 1;
+        }
+    }
+
+    &__content {
+        @extend .f--font-f;
+        opacity: 0.7;
+        white-space: nowrap;
+
+        &--second {
+            white-space: normal;
+            margin-top: $measure;
+        }
+    }
+
+    &__list-group {
+        @extend .u--display-flex;
+        @extend .u--flex-wrap-wrap;
+        gap: $measure;
+        margin: $measure * 2 0;
+    }
+
+    &__bd {
+        table {
+            table-layout: fixed;
+        }
+
+        th:first-child {
+            width: 34%;
+        }
+
+        th:last-child {
+            width: $measure * 17;
+        }
+
+        td:nth-child(2),
+        td:nth-child(2) code,
+        td:first-child code {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        td:last-child {
+            width: 1%;
+            white-space: nowrap;
+        }
+    }
+
+    // the answer to a row or to a search with no result
+    &__ft {
+        .c--card-wrapper-a {
+            @extend .u--display-flex;
+            @extend .u--flex-direction-column;
+            margin-top: $measure * 2;
+            gap: $measure;
+            border: 2px solid map.get($color-options, e);
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    }
+}

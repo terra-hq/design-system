@@ -15,6 +15,6 @@ if (!validTrio(shapes, colors)) throw new Error('TerraformTrio needs 3 different
 const LETTER: Record<TerraformColor, string> = { lime: 'd', forest: 'e', sky: 'f', amber: 'g', coral: 'h', pink: 'i' }
 ---
 
-<span class="c--terraform-trio-a" style={`gap:${Math.round(size / 3.5)}px`} aria-hidden="true">
-  {shapes.map((n, i) => <i class={`c--terraform-a c--terraform-a--${n} f--color-${LETTER[colors[i]]}`} style={`width:${size}px;height:${size}px`}></i>)}
+<span class="c--specimen-a c--specimen-a--eighth" style={`gap:${Math.round(size / 3.5)}px`} aria-hidden="true">
+  {shapes.map((n, i) => <i class={`c--terraform-a c--terraform-a--${n} f--color-${LETTER[colors[i]]} c--specimen-a__media`} style={`width:${size}px;height:${size}px`}></i>)}
 </span>

@@ -39,39 +39,44 @@ const next = [
   { href: '/system/buttons', t: 'See a component', d: 'Live, with its states and its anatomy.' },
 ]
 
-// Design system classes shared by the demos. Data-driven values of a specimen (a width, a radius, a hex) stay as inline styles:
-// they are the example, not the look of the page.
+// Classes shared by the demos. The look of the pieces lives in c--demo-a (the frame and its texts) and c--specimen-a (the drawings,
+// whose value, a width, a radius, a hex, is the example and goes inline).
 const tag = (c = '') => (c ? `c--pill-a c--pill-a--${c} u--flex-none` : 'c--pill-a u--flex-none')
-const CODE = 'f--font-f f--background-b f--radius-a u--px-1'
-const MUTE = 'f--font-e u--opacity-70'
-const CAP = 'f--font-f u--opacity-70'
-const T = 'f--font-e u--font-weight-500'
+const CODE = 'c--demo-a__badge'
+const MUTE = 'c--demo-a__subtitle'
+const CAP = 'c--demo-a__content'
+const T = 'c--demo-a__title'
 const BOX = 'c--card-wrapper-a u--height-100%'
-const WELL = 'u--p-2 f--background-c f--radius-b u--display-flex u--flex-direction-column u--gap-1'
-const CHIPS = 'u--display-flex u--flex-wrap-wrap u--gap-1'
+const WELL = 'c--demo-a__item'
+const YOURS = 'c--demo-a__item c--demo-a__item--second'
+const CHIPS = 'c--demo-a__list-group'
 const COL2 = 'f--col-12 f--col-6@tablets u--mb-2'
 // The article column is about half the page next to the sidebar and the contents: two columns at most.
 const COL3 = 'f--col-12 f--col-6@tablets u--mb-2'
 const COL4 = 'f--col-12 f--col-6@tablets u--mb-2'
-const SW = 'f--radius-f u--border-a u--display-inline-block'
-const BAR = 'u--display-block f--background-a f--radius-a'
+// the drawings
+const ROW = 'c--specimen-a c--specimen-a--fourth'
+const DOTS = 'c--specimen-a c--specimen-a--eighth'
+const SB = 'c--specimen-a__badge'
+const SC = 'c--specimen-a__content'
+const BARI = 'c--specimen-a__item c--specimen-a__item--second'
 ---
 
-<div class="u--display-flex u--flex-direction-column u--gap-2 u--my-3">
+<div class="c--demo-a">
   {name === 'Layers' && (
     <div class="f--row">
       {[
-        { l: 'f--', c: '#189b5c', t: 'Foundation.', d: 'The brand decisions: colour, type, grid, radius.' },
-        { l: 'u--', c: '#3d9dd8', t: 'Utility.', d: 'One CSS property, one value. Adjust without inventing.' },
-        { l: 'c--', c: '#f96e43', t: 'Component.', d: 'A whole piece, with its states.' },
+        { l: 'f--', k: 'e', t: 'Foundation.', d: 'The brand decisions: colour, type, grid, radius.' },
+        { l: 'u--', k: 'f', t: 'Utility.', d: 'One CSS property, one value. Adjust without inventing.' },
+        { l: 'c--', k: 'h', t: 'Component.', d: 'A whole piece, with its states.' },
       ].map((x, i) => (
         <div class="f--col-12 f--col-4@tabletl u--mb-2">
           <div class={`${BOX} u--gap-1`}>
-            <b class="f--font-c" style={`color:${x.c};font-family:'JetBrains Mono',ui-monospace,monospace`}>{x.l}</b>
+            <b class={`${T} ${T}--second f--color-${x.k}`}>{x.l}</b>
             <span class="f--font-e"><b class="u--font-weight-500">{x.t}</b> {x.d}</span>
             <div class="u--mt-1">
               {i === 0 && <div class="f--background-a f--color-b f--radius-c u--px-2 u--py-2 f--font-f">f--background-a f--radius-c</div>}
-              {i === 1 && <div class="u--border-a f--radius-b u--px-2 u--py-1 u--display-flex u--align-items-center" style="height:3rem"><i class="f--background-d f--radius-f u--display-inline-block" style="width:16px;height:16px"></i></div>}
+              {i === 1 && <div class="c--specimen-a c--specimen-a--sixth"><i class="c--specimen-a__item" style="width:16px;height:16px;background:#7ce55e"></i></div>}
               {i === 2 && <a class="c--btn-a" href="/system/guides/install">Get started</a>}
             </div>
           </div>
@@ -81,8 +86,8 @@ const BAR = 'u--display-block f--background-a f--radius-a'
   )}
 
   {name === 'CardExample' && (
-    <div class="f--background-c f--radius-c u--p-4 u--display-flex u--justify-content-center">
-      <div class="c--card-wrapper-a" style="width:100%;max-width:17.5rem">
+    <div class="c--demo-a__media-wrapper">
+      <div class="c--card-wrapper-a">
         <span class={tag('f')}>new</span>
         <span class="f--font-c">project atlas</span>
         <span class="f--font-e">Built only with Terra classes.</span>
@@ -107,24 +112,26 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       <div class="f--row">
         {[['f--background-a', 'a · Noche', '#0f0f0f'], ['f--background-b', 'b · White', '#ffffff'], ['f--background-c', 'c · Morning Haze', '#f7f8f4']].map(([cls, label, hex]) => (
           <div class="f--col-12 f--col-4@tablets u--mb-2">
-            <i class={`u--display-block f--radius-c u--border-a ${cls}`} style="height:6.5rem"></i>
-            <span class={`${T} u--display-block u--mt-1`}>{label}</span><code class={CODE}>{hex}</code>
+            <div class="c--specimen-a c--specimen-a--fifth">
+              <i class={`c--specimen-a__item c--specimen-a__item--third f--radius-c ${cls}`} style="height:6.5rem"></i>
+              <span class="c--specimen-a__title">{label}</span><code class={SB}>{hex}</code>
+            </div>
           </div>
         ))}
       </div>
-      <div class="u--display-flex u--flex-wrap-wrap u--gap-3">
+      <div class="c--demo-a__list-group c--demo-a__list-group--second">
         {accents.map((a) => (
-          <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:7rem">
-            <i class={SW} style={`width:84px;height:84px;background:${a.hex}`}></i>
-            <span class={T}>{a.l} · {a.name}</span><code class={CODE}>{a.hex}</code>
+          <div class="c--specimen-a c--specimen-a--fifth">
+            <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:84px;height:84px;background:${a.hex}`}></i>
+            <span class="c--specimen-a__title">{a.l} · {a.name}</span><code class={SB}>{a.hex}</code>
           </div>
         ))}
       </div>
-      <div class="u--display-flex u--flex-wrap-wrap u--gap-3 u--mt-3">
+      <div class="c--demo-a__list-group c--demo-a__list-group--second u--mt-3">
         {[['k', 'Emerald 70%', '#bae1ce'], ['l', 'Neon 70%', '#d8f7cf'], ['m', 'Sol 70%', '#ffe9bb'], ['n', 'Cielo 70%', '#c5e2f3'], ['o', 'Rojizo 70%', '#fdd4c7'], ['p', 'Blushed 70%', '#fddcf3']].map(([l, name, hex]) => (
-          <div class="u--display-flex u--flex-direction-column u--gap-1" style="width:7rem">
-            <i class={`${SW} u--border-a f--background-${l}`} style="width:84px;height:84px"></i>
-            <span class={T}>{l} · {name}</span><code class={CODE}>{hex}</code>
+          <div class="c--specimen-a c--specimen-a--fifth">
+            <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:84px;height:84px;background:${hex}`}></i>
+            <span class="c--specimen-a__title">{l} · {name}</span><code class={SB}>{hex}</code>
           </div>
         ))}
       </div>
@@ -137,10 +144,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       <div class={COL3}>
         <div class={BOX}>
           <span class={T}>Backgrounds</span><span class={MUTE}>Only a, b or c.</span>
-          <div class="u--display-flex u--gap-1">
-            <span class="f--background-a f--color-b f--radius-b u--flex-1 u--display-flex u--align-items-center u--justify-content-center f--font-f" style="height:4.5rem">Noche</span>
-            <span class="f--background-b f--color-a f--radius-b u--border-a u--flex-1 u--display-flex u--align-items-center u--justify-content-center f--font-f" style="height:4.5rem">White</span>
-            <span class="f--background-c f--color-a f--radius-b u--border-a u--flex-1 u--display-flex u--align-items-center u--justify-content-center f--font-f" style="height:4.5rem">Haze</span>
+          <div class="c--specimen-a c--specimen-a--seventh">
+            <span class="c--specimen-a__item c--specimen-a__item--sixth f--background-a f--color-b">Noche</span>
+            <span class="c--specimen-a__item c--specimen-a__item--sixth f--background-b f--color-a">White</span>
+            <span class="c--specimen-a__item c--specimen-a__item--sixth f--background-c f--color-a">Haze</span>
           </div>
         </div>
       </div>
@@ -156,9 +163,9 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           <span class={T}>Accents</span><span class={MUTE}>1px outline, 8px dot, Terraform trio.</span>
           <div class={CHIPS}><span class={tag('d')}>docs</span><span class={tag()}>blog</span><span class={tag('i')}>ai</span><span class={tag('g')}>new</span></div>
           <div class={CHIPS}>
-            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--background-d f--radius-f" style="width:8px;height:8px"></i>live</span>
-            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-f" style="width:8px;height:8px;background:#ffb41d"></i>in progress</span>
-            <span class="u--display-flex u--align-items-center u--gap-1 f--font-f"><i class="f--radius-f" style="width:8px;height:8px;background:#f96e43"></i>failed</span>
+            <span class={DOTS}><i class="c--specimen-a__item" style="width:8px;height:8px;background:#7ce55e"></i>live</span>
+            <span class={DOTS}><i class="c--specimen-a__item" style="width:8px;height:8px;background:#ffb41d"></i>in progress</span>
+            <span class={DOTS}><i class="c--specimen-a__item" style="width:8px;height:8px;background:#f96e43"></i>failed</span>
           </div>
         </div>
       </div>
@@ -173,8 +180,8 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           {diffs.map((d) => (
             <tr>
               <th scope="row">{d.l}</th>
-              <td><span class="u--display-inline-flex u--align-items-center u--gap-1"><i class={SW} style={`width:18px;height:18px;background:${d.old}`}></i><code class={CODE}>{d.old}</code></span></td>
-              <td><span class="u--display-inline-flex u--align-items-center u--gap-1"><i class={SW} style={`width:18px;height:18px;background:${d.now}`}></i><code class={CODE}>{d.now}</code></span></td>
+              <td><span class={DOTS}><i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:18px;height:18px;background:${d.old}`}></i><code class={SB}>{d.old}</code></span></td>
+              <td><span class={DOTS}><i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:18px;height:18px;background:${d.now}`}></i><code class={SB}>{d.now}</code></span></td>
             </tr>
           ))}
         </tbody>
@@ -185,9 +192,9 @@ const BAR = 'u--display-block f--background-a f--radius-a'
   {name === 'TypeSpecimens' && (
     <div class="c--card-wrapper-b u--divide-a">
       {styles.map((s) => (
-        <div class="u--p-3 u--display-flex u--flex-wrap-wrap u--gap-2 u--align-items-baseline">
-          <div class="u--display-flex u--flex-direction-column" style="flex:0 0 11rem"><code class={CODE}>{s.cls}</code><span class={CAP}>{s.size} · line {s.lh}</span></div>
-          <div class={`${s.cls} u--flex-1 u--min-width-0`} style={`letter-spacing:${s.track};overflow-wrap:anywhere`}>{s.sample}</div>
+        <div class="c--demo-a__list-item c--demo-a__list-item--second">
+          <div class="c--demo-a__hd"><code class={CODE}>{s.cls}</code><span class={CAP}>{s.size} · line {s.lh}</span></div>
+          <div class="c--specimen-a c--specimen-a--fifth"><div class={`c--specimen-a__item c--specimen-a__item--fifth ${s.cls}`} style={`letter-spacing:${s.track}`}>{s.sample}</div></div>
         </div>
       ))}
     </div>
@@ -200,10 +207,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           <div class={BOX}>
             <span class={tag()}>{col.k}</span>
             {steps.map((t) => (
-              <div class="u--display-flex u--align-items-baseline u--gap-2">
-                <code class={CODE} style="flex:0 0 5.5rem">{t.cls}</code>
-                <span class={t.cls} style={`font-size:${col.f === 'd' ? t.d : t.m}px;letter-spacing:-0.02em;line-height:1.1`}>Aa</span>
-                <span class={CAP}>{col.f === 'd' ? t.d : t.m}px</span>
+              <div class={ROW}>
+                <code class={`${SB} ${SB}--third`}>{t.cls}</code>
+                <span class={`c--specimen-a__item c--specimen-a__item--fifth ${t.cls}`} style={`font-size:${col.f === 'd' ? t.d : t.m}px;letter-spacing:-0.02em;line-height:1.1`}>Aa</span>
+                <span class={SC}>{col.f === 'd' ? t.d : t.m}px</span>
               </div>
             ))}
           </div>
@@ -214,7 +221,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {name === 'Weights' && (
     <div class="f--row">
-      <div class={COL2}><div class="c--card-wrapper-a u--height-100% u--border-a"><div class="u--display-flex u--align-items-center u--gap-1"><code class={CODE}>f--font-c</code><span class={tag('d')}>default</span></div><span class="f--font-c">Welcome Back</span><span class={CAP}>weight 700 (a, b and c)</span></div></div>
+      <div class={COL2}><div class="c--card-wrapper-a u--height-100% u--border-a"><div class="c--demo-a__list-group c--demo-a__list-group--fourth"><code class={CODE}>f--font-c</code><span class={tag('d')}>default</span></div><span class="f--font-c">Welcome Back</span><span class={CAP}>weight 700 (a, b and c)</span></div></div>
       <div class={COL2}><div class={BOX}><code class={CODE}>f--font-c u--font-weight-400</code><span class="f--font-c u--font-weight-400">Welcome Back</span><span class={CAP}>weight 400</span></div></div>
     </div>
   )}
@@ -231,15 +238,17 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     <div class="f--row">
       {radius.map((r) => (
         <div class="f--col-6 f--col-4@tablets f--col-2@laptop u--mb-2">
-          <div class={`${r.cls} f--background-b u--border-a`} style="height:6rem"></div>
-          <code class={`${CODE} u--display-block u--mt-1`}>{r.cls}</code><span class={CAP}>{r.v} · {r.use}</span>
+          <div class="c--specimen-a c--specimen-a--fifth">
+            <div class={`c--specimen-a__item c--specimen-a__item--third f--background-b ${r.cls}`}></div>
+            <code class={SB}>{r.cls}</code><span class={SC}>{r.v} · {r.use}</span>
+          </div>
         </div>
       ))}
     </div>
   )}
 
   {name === 'Shadow' && (
-    <div class="f--background-c f--radius-c u--p-4">
+    <div class="c--demo-a__media-wrapper c--demo-a__media-wrapper--second">
       <div class="f--row">
         <div class="f--col-12 f--col-4@tablets u--mb-2"><div class="f--shadow-a f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-a</code><span class={T}>float-sm</span><span class={CAP}>Toasts, tooltips</span></div></div>
         <div class="f--col-12 f--col-4@tablets u--mb-2"><div class="f--shadow-b f--background-b f--radius-c u--p-3 u--display-flex u--flex-direction-column u--gap-1"><code class={CODE}>f--shadow-b</code><span class={T}>float-md</span><span class={CAP}>Menus</span></div></div>
@@ -250,7 +259,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {name === 'Spacing' && (
     <div class="c--card-wrapper-a">
-      {spacing.map((s) => <div class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 5rem">u--p-{s.n}</code><i class={BAR} style={`width:${s.px}px;height:14px;max-width:60%`}></i><span class={CAP}>{s.px}px</span></div>)}
+      {spacing.map((s) => <div class={ROW}><code class={`${SB} ${SB}--third`}>u--p-{s.n}</code><i class={BARI} style={`width:${s.px}px;max-width:60%`}></i><span class={SC}>{s.px}px</span></div>)}
     </div>
   )}
 
@@ -260,7 +269,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
         { c: 'f--col-12', cells: ['f--col-12'] }, { c: 'f--col-6 + f--col-6', cells: ['f--col-6', 'f--col-6'] },
         { c: 'f--col-6 f--offset-3', cells: ['f--col-6 f--offset-3'] }, { c: 'f--col-4 × 3', cells: ['f--col-4', 'f--col-4', 'f--col-4'] },
       ].map((g) => (
-        <div><code class={CODE}>{g.c}</code><div class="f--row u--mt-1">{g.cells.map((cls) => <div class={cls}><i class={BAR} style="height:40px"></i></div>)}</div></div>
+        <div><code class={CODE}>{g.c}</code><div class="f--row u--mt-1">{g.cells.map((cls) => <div class={cls}><div class="c--specimen-a"><i class={BARI} style="height:40px"></i></div></div>)}</div></div>
       ))}
     </div>
   )}
@@ -272,15 +281,15 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     const values = (e) => (e.steps ? `{scale}: ${e.steps.join(' · ')}` : isUnion(e.type) ? e.type.map(typeName).join(' · ') : typeName(e.type)) + (e.percent ? ` (${e.percent.map((n) => `${n}%`).join(' · ')})` : '')
     const states = (s) => (Array.isArray(s) ? s : Object.keys(s ?? {}))
     return (
-      <div class="c--table-a__wrapper">
+      <div class="c--card-wrapper-b u--overflow-auto">
         <table class="c--table-a f--font-f">
           <thead><tr><th scope="col">Class</th><th scope="col">Values</th><th scope="col">Variants</th></tr></thead>
           <tbody>
             {Object.entries(UTILITIES).map(([k, e]) => (
               <tr>
                 <th scope="row"><code class={CODE}>{`${e.layer ?? 'u'}--${e.short ?? k}-`}</code></th>
-                <td><span class="u--display-block" style="max-width:15rem;white-space:normal">{values(e)}</span></td>
-                <td><span class="u--display-block" style="max-width:7rem;white-space:normal">{[...states(e.states).map((x) => `:${x}`), e.bp === false ? '' : '@bp'].filter(Boolean).join(' ') || '—'}</span></td>
+                <td><span class="c--demo-a__content c--demo-a__content--second">{values(e)}</span></td>
+                <td><span class="c--demo-a__content c--demo-a__content--third">{[...states(e.states).map((x) => `:${x}`), e.bp === false ? '' : '@bp'].filter(Boolean).join(' ') || '—'}</span></td>
               </tr>
             ))}
           </tbody>
@@ -292,9 +301,9 @@ const BAR = 'u--display-block f--background-a f--radius-a'
   {name === 'States' && (
     <div class="f--row">
       <div class={COL4}><div class={BOX}><code class={CODE}>f--background-a:hover</code><span class="u--display-inline-block u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--transition-colors f--background-a:hover f--color-b:hover" tabindex="0">hover me</span><span class={CAP}>Fill turns Noche on hover.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--outline-a:focus-visible</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--outline-a:focus-visible" type="button" style="align-self:flex-start">focus me (Tab)</button><span class={CAP}>2px ring for keyboard focus.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--scale-95:active</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--transition-transform u--scale-95:active" type="button" style="align-self:flex-start">press me</button><span class={CAP}>Scales to 95% while pressed.</span></div></div>
-      <div class={COL4}><div class={BOX}><code class={CODE}>u--opacity-50:disabled</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--opacity-50:disabled" type="button" disabled style="align-self:flex-start">disabled</button><span class={CAP}>Half opacity when disabled.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--outline-a:focus-visible</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--outline-a:focus-visible u--align-self-flex-start" type="button">focus me (Tab)</button><span class={CAP}>2px ring for keyboard focus.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--scale-95:active</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--cursor-pointer u--transition-transform u--scale-95:active u--align-self-flex-start" type="button">press me</button><span class={CAP}>Scales to 95% while pressed.</span></div></div>
+      <div class={COL4}><div class={BOX}><code class={CODE}>u--opacity-50:disabled</code><button class="u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a u--opacity-50:disabled u--align-self-flex-start" type="button" disabled>disabled</button><span class={CAP}>Half opacity when disabled.</span></div></div>
     </div>
   )}
 
@@ -304,10 +313,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
         <div class={BOX}>
           <span class={T}>Duration</span>
           {[['a', '0.1s'], ['b', '0.3s'], ['c', '0.6s']].map(([k, t]) => (
-            <div class="u--display-flex u--align-items-center u--gap-2">
-              <code class={CODE} style="flex:0 0 12rem">u--transition-duration-{k}</code>
+            <div class={ROW}>
+              <code class={`${SB} ${SB}--second`}>u--transition-duration-{k}</code>
               <span class={`u--flex-1 u--px-2 u--py-1 f--radius-e u--border-a f--background-b f--color-a f--font-f u--transition-colors u--transition-duration-${k} f--background-a:hover f--color-b:hover`} tabindex="0">hover</span>
-              <span class={CAP}>{t}</span>
+              <span class={SC}>{t}</span>
             </div>
           ))}
           <span class={CAP}>Hover a pill: the fill changes at that speed.</span>
@@ -316,10 +325,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       <div class={COL2}>
         <div class={BOX}>
           <span class={T}>Animation</span>
-          <div class="u--display-flex u--flex-wrap-wrap u--gap-3">
-            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="c--terraform-a c--terraform-a--small c--terraform-a--boba u--animation-spin"></i><code class={CODE}>u--animation-spin</code></span>
-            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-f u--animation-pulse" style="width:32px;height:32px"></i><code class={CODE}>u--animation-pulse</code></span>
-            <span class="u--display-flex u--flex-direction-column u--gap-1"><i class="f--background-a f--radius-f u--animation-fade-up" style="width:32px;height:32px"></i><code class={CODE}>u--animation-fade-up</code></span>
+          <div class="c--demo-a__list-group c--demo-a__list-group--second">
+            <span class="c--specimen-a c--specimen-a--fifth"><i class="c--terraform-a c--terraform-a--small c--terraform-a--boba u--animation-spin"></i><code class={SB}>u--animation-spin</code></span>
+            <span class="c--specimen-a c--specimen-a--fifth"><i class="c--specimen-a__item f--background-a f--radius-f u--animation-pulse" style="width:32px;height:32px"></i><code class={SB}>u--animation-pulse</code></span>
+            <span class="c--specimen-a c--specimen-a--fifth"><i class="c--specimen-a__item f--background-a f--radius-f u--animation-fade-up" style="width:32px;height:32px"></i><code class={SB}>u--animation-fade-up</code></span>
           </div>
           <span class={CAP}>All animations stop when the reader prefers reduced motion.</span>
         </div>
@@ -338,7 +347,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {name === 'Breakpoints' && (
     <div class="c--card-wrapper-a">
-      {bps.map(([n, w]) => <div class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 5rem">{n}</code><span class="u--flex-1 u--min-width-0"><i class={BAR} style={`height:14px;width:${(w / 1700) * 100}%`}></i></span><span class={CAP} style="flex:0 0 3.5rem">{w}px</span></div>)}
+      {bps.map(([n, w]) => <div class={ROW}><code class={`${SB} ${SB}--third`}>{n}</code><span class="c--specimen-a__list-item"><i class={BARI} style={`width:${(w / 1700) * 100}%`}></i></span><span class={`${SC} ${SC}--second`}>{w}px</span></div>)}
       <span class={CAP}>min-width, as in Punky: a class with a breakpoint applies from that width up, for example u--display-none@tablets hides from 580px.</span>
     </div>
   )}
@@ -352,10 +361,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       ].map(([k, t, d, c, n, w]) => (
         <div class={COL3}>
           <div class={BOX}>
-            <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1"><span class="u--display-flex u--align-items-center u--justify-content-center f--radius-f u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{k}</span><span class={tag('d')}>{n}</span></div>
+            <div class="u--display-flex u--align-items-center u--justify-content-space-between u--gap-1"><span class="c--specimen-a c--specimen-a--eighth"><span class="c--specimen-a__item c--specimen-a__item--fourth u--font-weight-500" style="width:28px;height:28px">{k}</span></span><span class={tag('d')}>{n}</span></div>
             <span class={T}>{t}</span>
             <span class={MUTE}>{d}</span>
-            <code class={CODE} style="overflow-wrap:anywhere">{c}</code>
+            <code class={CODE}>{c}</code>
             <span class={CAP}>{w}</span>
           </div>
         </div>
@@ -373,8 +382,8 @@ const BAR = 'u--display-block f--background-a f--radius-a'
       ].map(([c, d], i) => (
         <li class={COL4}>
           <div class={BOX}>
-            <span class="u--display-flex u--align-items-center u--justify-content-center f--radius-f u--border-a f--font-f u--font-weight-500" style="width:28px;height:28px">{i + 1}</span>
-            <code class={CODE} style="overflow-wrap:anywhere">{c}</code><span class={CAP}>{d}</span>
+            <span class="c--specimen-a c--specimen-a--eighth"><span class="c--specimen-a__item c--specimen-a__item--fourth u--font-weight-500" style="width:28px;height:28px">{i + 1}</span></span>
+            <code class={CODE}>{c}</code><span class={CAP}>{d}</span>
           </div>
         </li>
       ))}
@@ -391,10 +400,10 @@ const BAR = 'u--display-block f--background-a f--radius-a'
         [2, 'styles/terra.css', 'gen', 'Generated. Don\'t edit, rebuild.'],
         [2, 'layouts/Layout.astro', 'edit', "import '../styles/terra.css'"],
       ].map(([d, n, k, note]) => (
-        <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1" style={`padding-left:${Number(d) * 1.25}rem`}>
-          <code class={CODE}>{n}</code>
+        <div class={DOTS} style={`padding-left:${Number(d) * 1.25}rem`}>
+          <code class={SB}>{n}</code>
           {k && <span class={tag(k === 'new' ? 'd' : k === 'edit' ? '' : 'g')}>{k === 'gen' ? 'generated' : k}</span>}
-          {note && <span class={CAP}>{note}</span>}
+          {note && <span class={SC}>{note}</span>}
         </div>
       ))}
     </div>
@@ -403,7 +412,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
   {name === 'SizeBars' && (
     <div class="c--card-wrapper-a">
       {[['default CSS', 318, 'all classes'], ['three colors + 5 steps of scale', 223, 'same file, smaller config']].map(([l, kb]) => (
-        <div class="u--display-flex u--align-items-center u--gap-2"><span class="f--font-e" style="flex:0 0 11rem">{l}</span><i class={BAR} style={`height:14px;width:${(Number(kb) / 318) * 60}%`}></i><span class={CAP}>{kb} kB</span></div>
+        <div class={ROW}><span class="c--specimen-a__subtitle">{l}</span><i class={BARI} style={`width:${(Number(kb) / 318) * 60}%`}></i><span class={SC}>{kb} kB</span></div>
       ))}
       <span class={CAP}>Each step of the scale adds about 150 classes (spacing, width and height, × 7 with the breakpoints), so the scale is what changes the size most.</span>
     </div>
@@ -411,82 +420,68 @@ const BAR = 'u--display-block f--background-a f--radius-a'
 
   {(name === 'Options' || name.startsWith('Cfg') || name.startsWith('Cmp')) && (() => {
     // One place for the "default / yours" pair of every option that can be drawn. The Options grid and the sections of configure.md share it.
-    // "yours" is drawn with the compiled classes plus a few overrides (the <style> at the end), because a project's build changes the CSS, not the HTML.
-    const flex = 'u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-2'
-    const col = 'u--display-flex u--flex-direction-column u--align-items-center u--gap-1'
-    const bar = (w, h, st = '') => <i class={BAR} style={`width:${w}px;height:${h}px;${st}`}></i>
-    const sizes = (l) => <span class="u--display-flex u--flex-wrap-wrap u--align-items-end u--gap-2">{l.map((n) => <span class={col}>{bar(n * 8, n * 8)}<code class={CODE}>{n}</code></span>)}</span>
-    const shadow = (c, st = '') => <i class={`${c} f--background-b f--radius-b u--display-block`} style={`width:72px;height:72px;${st}`}></i>
-    const stack = (rows, off) => <span class="u--display-block" style={`position:relative;width:${off * (rows.length - 1) + 72}px;height:${12 * (rows.length - 1) + 56}px`}>{rows.map((z, i) => <i class="u--display-block f--background-b u--border-a f--radius-a f--font-f u--p-1" style={`position:absolute;left:${i * off}px;top:${i * 12}px;width:72px;height:56px;z-index:${i + 1}`}>{z}</i>)}</span>
-    const dots = (pos) => <span class="u--display-block u--border-a f--radius-b" style="position:relative;width:120px;height:80px">{pos.map(([t, l]) => <i class="f--background-a f--radius-f u--display-block" style={`position:absolute;top:${t};left:${l};width:12px;height:12px;transform:translate(-50%,-50%)`}></i>)}</span>
-    const times = (l) => <span class="u--display-flex u--flex-direction-column u--gap-1">{l.map(([k, t, w]) => <span class="u--display-flex u--align-items-center u--gap-2"><code class={CODE} style="flex:0 0 12rem">u--transition-duration-{k}</code><i class={BAR} style={`height:12px;width:${w}%`}></i><span class={CAP}>{t}</span></span>)}</span>
+    // "yours" is drawn with the compiled classes plus what a config key changes: c--config-a and c--config-b hold the overrides of the
+    // pieces of the package, and the values that are the example itself (a radius, a wash) go inline on the elements of c--specimen-a.
+    const flex = 'c--demo-a__list-group c--demo-a__list-group--fourth'
+    const col = 'c--specimen-a c--specimen-a--tenth'
+    const bar = (w, h, st = '') => <i class={BARI} style={`width:${w}px;height:${h}px;${st}`}></i>
+    const sizes = (l) => <span class="c--demo-a__list-group c--demo-a__list-group--third">{l.map((n) => <span class={col}>{bar(n * 8, n * 8)}<code class={SB}>{n}</code></span>)}</span>
+    const shadow = (c, st = '') => <i class={`c--specimen-a__item ${c} f--background-b f--radius-b`} style={`width:72px;height:72px;${st}`}></i>
+    const stack = (rows, off) => <span class="c--specimen-a c--specimen-a--ninth" style={`width:${off * (rows.length - 1) + 72}px;height:${12 * (rows.length - 1) + 56}px`}>{rows.map((z, i) => <i class="c--specimen-a__item c--specimen-a__item--seventh" style={`left:${i * off}px;top:${i * 12}px;z-index:${i + 1}`}>{z}</i>)}</span>
+    const dots = (pos) => <span class="c--specimen-a c--specimen-a--ninth u--border-a f--radius-b" style="width:120px;height:80px">{pos.map(([t, l]) => <i class="c--specimen-a__item c--specimen-a__item--eighth" style={`top:${t};left:${l}`}></i>)}</span>
+    const times = (l) => <span class={CHIPS}>{l.map(([k, t, w]) => <span class={ROW}><code class={`${SB} ${SB}--second`}>u--transition-duration-{k}</code><i class={BARI} style={`height:12px;width:${w}%`}></i><span class={SC}>{t}</span></span>)}</span>
     const tabs = <div class="c--tabs-a f--font-e"><div class="c--tabs-a__hd"><ul class="c--tabs-a__hd__list-group">{['Clients', 'Projects', 'Teammates'].map((t, i) => <li class="c--tabs-a__hd__list-group__list-item"><button class="c--tabs-a__hd__list-group__list-item__link" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{t}</button></li>)}</ul></div></div>
     const seg = <div class="c--segment-a f--font-e" role="group" aria-label="View">{['List', 'Grid', 'Board'].map((t, i) => <button class="c--segment-a__item" type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
-    const side = <nav class="c--sidebar-a f--font-e" aria-label="Pages" style="max-width:15rem"><a class="c--sidebar-a__link" href="#" aria-current="page">Overview</a><a class="c--sidebar-a__link" href="#">Components</a><a class="c--sidebar-a__link" href="#">Changelog</a></nav>
-    const head = <header class="c--header-a" style="position:static"><a class="c--header-a__logo" href="#">terra</a><div class="c--header-a__item-right"><a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Docs</a><span class="c--avatar-a c--avatar-a--small">AL</span></div></header>
-    const form = <div class="c--group-a" style="max-width:20rem"><label class="c--label-a" for="terra-cfg-email">Email</label><div class="c--input-a c--input-a--error"><input class="c--input-a__item" id="terra-cfg-email" type="email" value="andres@" /></div><span class="c--error-a">Add the part after the @.</span></div>
-    const table = <div class="c--table-a__wrapper"><table class="c--table-a"><thead><tr><th scope="col">Page</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">guides/deploy</th><td><span class="c--pill-e">published</span></td></tr><tr class="cfg-hov"><th scope="row">frontend/accessibility</th><td><span class="c--pill-c">waiting</span></td></tr></tbody></table></div>
-    const menu = <div class="c--menu-a" role="menu" style="position:static;display:flex;max-width:14rem"><button class="c--menu-a__item" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--pencil" aria-hidden="true"></i>Edit</button><button class="c--menu-a__item" role="menuitem" style="background:#0f0f0f0f"><i class="c--icon-a c--icon-a--small c--icon-a--duplicate" aria-hidden="true"></i>Duplicate</button><button class="c--menu-a__item c--menu-a__item--danger" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--trash" aria-hidden="true"></i>Delete</button></div>
-    const modal = (wash, r) => <div class="f--radius-b u--p-3 u--display-flex u--justify-content-center" style={`background:rgb(15 15 15 / ${wash})`}><div class="f--background-b u--p-3 u--display-flex u--flex-direction-column u--gap-2" style={`border-radius:${r};max-width:16rem`}><span class="f--font-d u--font-weight-500">Delete this page?</span><span class="f--font-e u--opacity-70">It leaves the site right away.</span><span class="u--display-flex u--gap-1"><button class="c--btn-a c--btn-a--small" type="button">Delete</button><button class="c--btn-a c--btn-a--second c--btn-a--small" type="button">Cancel</button></span></div></div>
-    const tip = (r, d) => <span class={flex}><span class="f--background-a f--color-b f--font-f u--p-1" style={`border-radius:${r};padding-inline:12px`}>Copy the link</span><span class={CAP}>shows after {d}</span></span>
+    const side = <nav class="c--sidebar-a f--font-e" aria-label="Pages"><a class="c--sidebar-a__link" href="#" aria-current="page">Overview</a><a class="c--sidebar-a__link" href="#">Components</a><a class="c--sidebar-a__link" href="#">Changelog</a></nav>
+    const head = <header class="c--header-a"><a class="c--header-a__logo" href="#">terra</a><div class="c--header-a__item-right"><a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Docs</a><span class="c--avatar-a c--avatar-a--small">AL</span></div></header>
+    const form = <div class="c--group-a"><label class="c--label-a" for="terra-cfg-email">Email</label><div class="c--input-a c--input-a--error"><input class="c--input-a__item" id="terra-cfg-email" type="email" value="andres@" /></div><span class="c--error-a">Add the part after the @.</span></div>
+    const table = <div class="c--card-wrapper-b u--overflow-auto"><table class="c--table-a"><thead><tr><th scope="col">Page</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">guides/deploy</th><td><span class="c--pill-e">published</span></td></tr><tr class="c--config-b__item"><th scope="row">frontend/accessibility</th><td><span class="c--pill-c">waiting</span></td></tr></tbody></table></div>
+    const menu = <div class="c--menu-a" role="menu"><button class="c--menu-a__item" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--pencil" aria-hidden="true"></i>Edit</button><button class="c--menu-a__item" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--duplicate" aria-hidden="true"></i>Duplicate</button><button class="c--menu-a__item c--menu-a__item--danger" role="menuitem"><i class="c--icon-a c--icon-a--small c--icon-a--trash" aria-hidden="true"></i>Delete</button></div>
+    const modal = (wash, r) => <div class="c--specimen-a f--radius-b u--p-3" style={`background:rgb(15 15 15 / ${wash})`}><div class="c--specimen-a__item c--specimen-a__item--ninth" style={`border-radius:${r}`}><span class="f--font-d u--font-weight-500">Delete this page?</span><span class="f--font-e u--opacity-70">It leaves the site right away.</span><span class="u--display-flex u--gap-1"><button class="c--btn-a c--btn-a--small" type="button">Delete</button><button class="c--btn-a c--btn-a--second c--btn-a--small" type="button">Cancel</button></span></div></div>
+    const tip = (r, d) => <span class={flex}><span class="c--specimen-a"><span class="c--specimen-a__item c--specimen-a__item--tenth" style={`border-radius:${r}`}>Copy the link</span></span><span class={CAP}>shows after {d}</span></span>
     const avatars = <span class={flex}><span class="c--avatar-a">AL</span><span class="c--avatar-a c--avatar-a--small">AL</span></span>
     const links = <span class="f--font-d"><a class="c--link-a" href="#">hello@terrahq.com</a></span>
     const code = <p class="f--font-e">Write the base <code class="c--code-a">c--btn-a</code> first, then one look.</p>
     const pills = <span class={flex}><button class="c--pill-a" type="button">at rest</button><button class="c--pill-a" type="button" aria-pressed="true">selected</button><span class="c--pill-a">does nothing</span></span>
-    const cards = <span class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--gap-2">{[['', 'c--card-wrapper-a'], ['--second', 'c--card-wrapper-a c--card-wrapper-a--second'], ['--third', 'c--card-wrapper-a c--card-wrapper-a--third']].map(([l, c]) => <a class={c} href="#" style="width:9rem"><span class="f--font-e u--font-weight-500">{l || 'card'}</span></a>)}</span>
+    const cards = <span class={flex}>{[['', 'c--card-wrapper-a'], ['--second', 'c--card-wrapper-a c--card-wrapper-a--second'], ['--third', 'c--card-wrapper-a c--card-wrapper-a--third']].map(([l, c]) => <a class={c} href="#"><span class="f--font-e u--font-weight-500">{l || 'card'}</span></a>)}</span>
     const W = (cls, el) => <div class={cls}>{el}</div>
+    // a package piece whose value is changed inline sits in a specimen, as its media
+    const M = 'c--specimen-a__media'
 
     const V = {
       sizes: { cfg: 'scale: [0, 2, 4, 6]', d: sizes([1, 2, 3, 4, 5, 6, 8, 10]), y: sizes([2, 4, 6]) },
-      shadows: { cfg: "shadows: { a: '0 2px 8px rgb(0 0 0 / .1)' }", d: <span class="u--display-flex u--flex-wrap-wrap u--gap-3 u--p-2">{['a', 'b', 'c'].map((l) => <span class={col}>{shadow(`f--shadow-${l}`)}<code class={CODE}>f--shadow-{l}</code></span>)}</span>, y: <span class="u--p-2">{shadow('', 'box-shadow:0 2px 8px rgb(0 0 0 / .1)')}</span> },
-      opacity: { cfg: 'utilities: { opacity: { type: { 90: 0.9, 40: 0.4 } } }', d: <span class={flex}>{[100, 85, 70, 50].map((n) => <span class={col}><i class={`${BAR} u--opacity-${n}`} style="width:56px;height:56px"></i><code class={CODE}>u--opacity-{n}</code></span>)}</span>, y: <span class={flex}>{[0.9, 0.4].map((n) => <i class={BAR} style={`width:56px;height:56px;opacity:${n}`}></i>)}</span> },
+      shadows: { cfg: "shadows: { a: '0 2px 8px rgb(0 0 0 / .1)' }", d: <span class="c--demo-a__list-group c--demo-a__list-group--second u--p-2">{['a', 'b', 'c'].map((l) => <span class={col}>{shadow(`f--shadow-${l}`)}<code class={SB}>f--shadow-{l}</code></span>)}</span>, y: <span class="c--specimen-a c--specimen-a--fifth u--p-2">{shadow('', 'box-shadow:0 2px 8px rgb(0 0 0 / .1)')}</span> },
+      opacity: { cfg: 'utilities: { opacity: { type: { 90: 0.9, 40: 0.4 } } }', d: <span class={flex}>{[100, 85, 70, 50].map((n) => <span class={col}><i class={`${BARI} u--opacity-${n}`} style="width:56px;height:56px"></i><code class={SB}>u--opacity-{n}</code></span>)}</span>, y: <span class="c--specimen-a c--specimen-a--fourth">{[0.9, 0.4].map((n) => <i class={BARI} style={`width:56px;height:56px;opacity:${n}`}></i>)}</span> },
       zindex: { cfg: "utilities: { 'z-index': { type: [5, 50] } }", d: <span class={flex}>{stack([0, 10, 20, 40], 32)}<span class={CAP}>a higher number sits on top</span></span>, y: stack([5, 50], 40) },
       offsets: { cfg: 'utilities: { top: { percent: [50] }, left: { percent: [50] } }', d: <span class={flex}>{dots([['0', '0'], ['100%', '100%']])}<span class={CAP}><code class={CODE}>u--top-0</code> <code class={CODE}>u--left-100%</code></span></span>, y: <span class={flex}>{dots([['0', '0'], ['50%', '50%']])}<span class={CAP}><code class={CODE}>u--top-50%</code> <code class={CODE}>u--left-50%</code></span></span> },
       time: { cfg: "time: { a: '150ms' }", d: times([['a', '0.1s', 10], ['b', '0.3s', 30], ['c', '0.6s', 60]]), y: times([['a', '0.15s', 15]]) },
-      buttons: { cfg: "buttons: { hoverRadius: '4px', primaryHover: '#333', radius: 'c' }", d: <span class={flex}><button class="c--btn-a" type="button">at rest</button><button class="c--btn-a" type="button" style="border-radius:8px">on hover</button><button class="c--btn-a c--btn-a--second" type="button">at rest</button><button class="c--btn-a c--btn-a--second" type="button" style="border-radius:8px">on hover</button></span>, y: <span class={flex}><button class="c--btn-a" type="button" style="border-radius:16px">at rest</button><button class="c--btn-a" type="button" style="border-radius:4px;background:#333">on hover</button></span> },
-      alerts: { cfg: 'alerts: { wash: 0.15 }', d: <span class="u--display-flex u--flex-direction-column u--gap-1">{['a', 'b', 'c', 'd'].map((l) => <div class={`c--alert-${l}`}>c--alert-{l}</div>)}</span>, y: <span class="u--display-flex u--flex-direction-column u--gap-1">{['#3d9dd8', '#189b5c', '#ffb41d', '#f96e43'].map((c, i) => <div class={`c--alert-${'abcd'[i]}`} style={`background:color-mix(in srgb, ${c} 15%, transparent)`}>c--alert-{'abcd'[i]}</div>)}</span> },
-      pills: { cfg: "pills: { restWash: 0.15, hoverWash: 0.35, hoverRadius: '4px', radius: 'a' }", d: pills, y: W('cfg-y-pills', pills) },
-      tabs: { cfg: "tabs: { accent: 'd' }", d: tabs, y: W('cfg-y-tabs', tabs) },
-      segment: { cfg: "segment: { chosen: 'n', track: 'c', radius: 'c' }", d: seg, y: W('cfg-y-seg', seg) },
-      sidebar: { cfg: "sidebar: { dot: 'g', radius: 'c' }", d: side, y: W('cfg-y-sb', side) },
-      header: { cfg: "header: { ink: 'e' }", d: head, y: W('cfg-y-hd', head) },
-      forms: { cfg: "forms: { error: 'i' }", d: form, y: W('cfg-y-fm', form) },
-      table: { cfg: "table: { hover: 'f', hoverWash: 0.12 }", d: W('cfg-d-tb', table), y: W('cfg-y-tb', table) },
-      menu: { cfg: "menu: { itemRadius: 'a' }", d: menu, y: W('cfg-y-menu', menu) },
+      buttons: { cfg: "buttons: { hoverRadius: '4px', primaryHover: '#333', radius: 'c' }", d: <span class="c--specimen-a c--specimen-a--fourth"><button class={`c--btn-a`} type="button">at rest</button><button class={`c--btn-a ${M}`} type="button" style="border-radius:8px">on hover</button><button class="c--btn-a c--btn-a--second" type="button">at rest</button><button class={`c--btn-a c--btn-a--second ${M}`} type="button" style="border-radius:8px">on hover</button></span>, y: <span class="c--specimen-a c--specimen-a--fourth"><button class={`c--btn-a ${M}`} type="button" style="border-radius:16px">at rest</button><button class={`c--btn-a ${M}`} type="button" style="border-radius:4px;background:#333">on hover</button></span> },
+      alerts: { cfg: 'alerts: { wash: 0.15 }', d: <span class="c--specimen-a c--specimen-a--fifth">{['a', 'b', 'c', 'd'].map((l) => <div class={`c--alert-${l}`}>c--alert-{l}</div>)}</span>, y: <span class="c--specimen-a c--specimen-a--fifth">{['#3d9dd8', '#189b5c', '#ffb41d', '#f96e43'].map((c, i) => <div class={`c--alert-${'abcd'[i]} ${M}`} style={`background:color-mix(in srgb, ${c} 15%, transparent)`}>c--alert-{'abcd'[i]}</div>)}</span> },
+      pills: { cfg: "pills: { restWash: 0.15, hoverWash: 0.35, hoverRadius: '4px', radius: 'a' }", d: pills, y: W('c--config-a c--config-a--second', pills) },
+      tabs: { cfg: "tabs: { accent: 'd' }", d: tabs, y: W('c--config-a c--config-a--third', tabs) },
+      segment: { cfg: "segment: { chosen: 'n', track: 'c', radius: 'c' }", d: seg, y: W('c--config-a c--config-a--fourth', seg) },
+      sidebar: { cfg: "sidebar: { dot: 'g', radius: 'c' }", d: W('c--config-a', side), y: W('c--config-a c--config-a--fifth', side) },
+      header: { cfg: "header: { ink: 'e' }", d: W('c--config-a', head), y: W('c--config-a c--config-a--sixth', head) },
+      forms: { cfg: "forms: { error: 'i' }", d: W('c--config-a', form), y: W('c--config-a c--config-a--eighth', form) },
+      table: { cfg: "table: { hover: 'f', hoverWash: 0.12 }", d: W('c--config-b', table), y: W('c--config-b c--config-b--second', table) },
+      menu: { cfg: "menu: { itemRadius: 'a' }", d: W('c--config-a', menu), y: W('c--config-a c--config-a--seventh', menu) },
       modal: { cfg: "modal: { scrimWash: 0.7, radius: 'c' }", d: modal(0.5, '20px'), y: modal(0.7, '16px') },
       tooltip: { cfg: "tooltip: { radius: 'c', delay: '500ms' }", d: tip('8px', '0.3s'), y: tip('16px', '500ms') },
-      avatar: { cfg: "avatar: { ink: 'e' }", d: avatars, y: W('cfg-y-av', avatars) },
-      links: { cfg: "links: { line: 0.08 }", d: links, y: <span class="f--font-d"><a class="c--link-a" href="#" style="text-decoration-thickness:0.08em">hello@terrahq.com</a></span> },
-      cards: { cfg: "card: { radius: 'a', radiusSecond: 'c', hoverEdge: 'f', paperOnDark: 'e' }", d: cards, y: W('cfg-y-card', cards) },
-      code: { cfg: "code: { tint: 'f', wash: 0.2 }", d: code, y: W('cfg-y-code', code) },
+      avatar: { cfg: "avatar: { ink: 'e' }", d: avatars, y: W('c--config-b c--config-b--third', avatars) },
+      links: { cfg: "links: { line: 0.08 }", d: links, y: <span class="f--font-d"><span class="c--specimen-a"><a class={`c--link-a ${M}`} href="#" style="text-decoration-thickness:0.08em">hello@terrahq.com</a></span></span> },
+      cards: { cfg: "card: { radius: 'a', radiusSecond: 'c', hoverEdge: 'f', paperOnDark: 'e' }", d: W('c--config-b', cards), y: W('c--config-b c--config-b--fourth', cards) },
+      code: { cfg: "code: { tint: 'f', wash: 0.2 }", d: code, y: W('c--config-b c--config-b--fifth', code) },
     }
-    const CSS = [
-      '.cfg-y-pills button.c--pill-a{background:color-mix(in srgb,#3d9dd8 15%,transparent)}',
-      '.cfg-y-pills button.c--pill-a[aria-pressed=true]{background:color-mix(in srgb,#3d9dd8 35%,transparent);border-radius:4px}',
-      '.cfg-y-pills span.c--pill-a{border-radius:8px}',
-      '.cfg-y-tabs .c--tabs-a__hd__list-group__list-item__link:after{background:#7ce55e}',
-      '.cfg-y-seg .c--segment-a{background:#f7f8f4;border-radius:16px}.cfg-y-seg .c--segment-a__item{border-radius:16px}.cfg-y-seg .c--segment-a__item[aria-pressed=true]{background:#c5e2f3}',
-      '.cfg-y-sb .c--sidebar-a__link{border-radius:16px}.cfg-y-sb .c--sidebar-a__link[aria-current=page]:before{background:#ffb41d}',
-      '.cfg-y-hd .c--header-a__logo{color:#189b5c}',
-      '.cfg-y-fm .c--input-a--error{border-color:#f78bd8;box-shadow:inset 0 0 0 1px #f78bd8}.cfg-y-fm .c--error-a{color:#f78bd8}',
-      '.cfg-d-tb .cfg-hov th,.cfg-d-tb .cfg-hov td{background:#ffb41d14}.cfg-y-tb .cfg-hov th,.cfg-y-tb .cfg-hov td{background:#3d9dd81f}',
-      '.cfg-y-menu .c--menu-a__item{border-radius:8px}',
-      '.cfg-y-av .c--avatar-a{background:#189b5c}',
-      '.cfg-y-card .c--card-wrapper-a{border-radius:8px}.cfg-y-card .c--card-wrapper-a--second{border-radius:16px}.cfg-y-card .c--card-wrapper-a--third{background:#189b5c}.cfg-y-card a.c--card-wrapper-a:hover{border-color:#3d9dd8}',
-      '.cfg-y-code .c--code-a{background:color-mix(in srgb,#3d9dd8 20%,transparent)}',
-    ].join('')
     const pair = (k) => (
       <>
         <div class={WELL}><span class={CAP}>default</span>{V[k].d}</div>
-        <div class="u--p-2 u--border-a f--background-b f--radius-b u--display-flex u--flex-direction-column u--gap-1"><span class={CAP}>yours · <code class={CODE}>{V[k].cfg}</code></span>{V[k].y}</div>
+        <div class={YOURS}><span class={CAP}>yours · <code class={CODE}>{V[k].cfg}</code></span>{V[k].y}</div>
       </>
     )
-    const style = <style is:inline set:html={CSS}></style>
 
     if (name === 'Options') {
       return (
         <div class="f--row">
-          {style}
           {[
             { k: 'colors', d: 'replaces the palette', cfg: "{ a, b, j: '#ff00aa' }", kind: 'sw' },
             { k: 'backgrounds', d: 'replaces which colors get a background class', cfg: "['a', 'b', 'j']", kind: 'bg' },
@@ -505,25 +500,25 @@ const BAR = 'u--display-block f--background-a f--radius-a'
           ].map((o) => (
             <div class="f--col-12 f--col-6@laptop u--mb-2">
               <div class={BOX}>
-                <div class="u--display-flex u--flex-wrap-wrap u--align-items-center u--gap-1"><code class={CODE}>{o.k}</code><span class={tag()}>{o.d}</span></div>
+                <div class={flex}><code class={CODE}>{o.k}</code><span class={tag()}>{o.d}</span></div>
                 {o.kind === 'v' ? pair(o.v) : (
                   <>
                     <div class={WELL}><span class={CAP}>default</span>
-                      {o.kind === 'sw' && <span class={CHIPS}>{['#0f0f0f', '#fefefe', '#f7f8f4', '#7ce55e', '#2d9f66', '#429ed6', '#fdb335', '#f76e4a', '#f58dd7'].map((c) => <i class={SW} style={`width:22px;height:22px;background:${c}`}></i>)}</span>}
+                      {o.kind === 'sw' && <span class={DOTS}>{['#0f0f0f', '#fefefe', '#f7f8f4', '#7ce55e', '#2d9f66', '#429ed6', '#fdb335', '#f76e4a', '#f58dd7'].map((c) => <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:22px;height:22px;background:${c}`}></i>)}</span>}
                       {o.kind === 'bg' && <span class={CHIPS}>{['a', 'b', 'c', 'd', 'e'].map((l) => <code class={CODE}>f--background-{l}</code>)}</span>}
                       {o.kind === 'sp' && <span class={CHIPS}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => <code class={CODE}>{n}</code>)}</span>}
                       {o.kind === 'ft' && <span class="f--font-d">Aa Welcome <span class={CAP}>Uncut Sans</span></span>}
-                      {o.kind === 'rd' && <span class={CHIPS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
+                      {o.kind === 'rd' && <span class={DOTS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
                       {o.kind === 'chips' && <span class={CHIPS}>{o.dflt.map((c) => <code class={CODE}>{c}</code>)}</span>}
                       {o.kind === 'out' && <code class={CODE}>terra.css</code>}
                       {o.kind === 'txt' && <code class={CODE}>{o.dflt}</code>}
                     </div>
-                    <div class="u--p-2 u--border-a f--background-b f--radius-b u--display-flex u--flex-direction-column u--gap-1"><span class={CAP}>yours · <code class={CODE}>{o.cfg}</code></span>
-                      {o.kind === 'sw' && <span class={CHIPS}>{['#0f0f0f', '#ffffff', '#ff00aa'].map((c) => <i class={SW} style={`width:22px;height:22px;background:${c}`}></i>)}</span>}
+                    <div class={YOURS}><span class={CAP}>yours · <code class={CODE}>{o.cfg}</code></span>
+                      {o.kind === 'sw' && <span class={DOTS}>{['#0f0f0f', '#ffffff', '#ff00aa'].map((c) => <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:22px;height:22px;background:${c}`}></i>)}</span>}
                       {o.kind === 'bg' && <span class={CHIPS}>{['a', 'b', 'j'].map((l) => <code class={CODE}>f--background-{l}</code>)}</span>}
                       {o.kind === 'sp' && <span class={CHIPS}>{[0, 1, 2, 4, 8].map((n) => <code class={CODE}>{n}</code>)}</span>}
-                      {o.kind === 'ft' && <span class="f--font-d" style="font-family:Georgia,serif">Aa Welcome <span class={CAP}>another family</span></span>}
-                      {o.kind === 'rd' && <span class={CHIPS}>{['4px', '999px'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
+                      {o.kind === 'ft' && <span class="c--specimen-a c--specimen-a--eighth"><span class="c--specimen-a__item c--specimen-a__item--fifth f--font-d" style="font-family:Georgia,serif">Aa Welcome <span class={CAP}>another family</span></span></span>}
+                      {o.kind === 'rd' && <span class={DOTS}>{['4px', '999px'].map((r) => <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
                       {o.kind === 'chips' && <span class={CHIPS}>{o.yours.map((c) => <code class={CODE}>{c}</code>)}</span>}
                       {o.kind === 'out' && <code class={CODE}>src/styles/terra.css</code>}
                       {o.kind === 'txt' && <code class={CODE}>{o.cfg}</code>}
@@ -540,17 +535,20 @@ const BAR = 'u--display-block f--background-a f--radius-a'
     if (!V[k]) return null
     return (
       <div class="f--row">
-        {style}
         <div class="f--col-12 u--mb-2"><div class={BOX}>{pair(k)}</div></div>
       </div>
     )
   })()}
 
   {name === 'ClassIndex' && (
-    <div class="u--display-flex u--flex-direction-column u--gap-2">
-      <div class="c--group-a" style="max-width:28rem">
-        <label class="c--label-a" for="terra-ds-filter">Find a class or a CSS property</label>
-        <div class="c--input-a"><input class="c--input-a__item" id="terra-ds-filter" type="search" placeholder="f--font, padding, flex, 16px…" autocomplete="off" /></div>
+    <>
+      <div class="f--row">
+        <div class="f--col-12 f--col-6@laptop">
+          <div class="c--group-a">
+            <label class="c--label-a" for="terra-ds-filter">Find a class or a CSS property</label>
+            <div class="c--input-a"><input class="c--input-a__item" id="terra-ds-filter" type="search" placeholder="f--font, padding, flex, 16px…" autocomplete="off" /></div>
+          </div>
+        </div>
       </div>
       {['Foundation', 'Utilities', 'Components'].map((sec) => (
         <>
@@ -561,11 +559,11 @@ const BAR = 'u--display-block f--background-a f--radius-a'
                 <div class="c--card-wrapper-a u--height-100%">
                   <div class="u--display-flex u--justify-content-space-between u--align-items-baseline u--gap-1"><span class={T}>{g.title}</span><span class={CAP}>{g.classes.length} classes</span></div>
                   {g.note && <span class={MUTE}>{g.note}</span>}
-                  {g.visual === 'cols' && <span class="u--display-flex u--gap-1 u--width-100%">{Array.from({ length: 12 }, (_, i) => <i class={`u--flex-1 f--background-a ${i < 6 ? '' : 'u--opacity-50'}`} style="height:20px"></i>)}</span>}
-                  {g.visual === 'type' && <span class={WELL}><span class="u--display-flex u--align-items-end u--gap-2">{[34, 26, 20, 16, 12].map((px) => <span style={`font-size:${px}px;line-height:1`}>Aa</span>)}</span></span>}
-                  {g.visual === 'radius' && <span class={CHIPS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="u--border-a" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
-                  {g.visual === 'ar' && <span class="u--display-flex u--align-items-end u--gap-1">{[[16, 9], [4, 3], [3, 2], [1, 1], [3, 4], [1, 3]].map(([w, h]) => <i class="u--border-a f--radius-a" style={`aspect-ratio:${w}/${h};height:${Math.min(40, 40 * (h / w) * 1.2)}px`}></i>)}</span>}
-                  {g.visual === 'weights' && <span class={WELL}><span class="u--display-flex u--align-items-end u--gap-2">{[300, 400, 500, 700].map((w) => <span style={`font-size:22px;font-weight:${w};line-height:1`}>Aa</span>)}</span></span>}
+                  {g.visual === 'cols' && <span class="c--specimen-a c--specimen-a--seventh">{Array.from({ length: 12 }, (_, i) => <i class={`${BARI} ${i < 6 ? '' : 'u--opacity-50'}`} style="height:20px;border-radius:0"></i>)}</span>}
+                  {g.visual === 'type' && <span class={WELL}><span class="c--specimen-a c--specimen-a--third">{[34, 26, 20, 16, 12].map((px) => <span class="c--specimen-a__item c--specimen-a__item--fifth" style={`font-size:${px}px;line-height:1`}>Aa</span>)}</span></span>}
+                  {g.visual === 'radius' && <span class={DOTS}>{['8px', '12px', '16px', '20px', '999px', '50%'].map((r) => <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`width:28px;height:28px;border-radius:${r}`}></i>)}</span>}
+                  {g.visual === 'ar' && <span class="c--specimen-a c--specimen-a--third">{[[16, 9], [4, 3], [3, 2], [1, 1], [3, 4], [1, 3]].map(([w, h]) => <i class="c--specimen-a__item c--specimen-a__item--fourth" style={`aspect-ratio:${w}/${h};width:auto;border-radius:8px;height:${Math.min(40, 40 * (h / w) * 1.2)}px`}></i>)}</span>}
+                  {g.visual === 'weights' && <span class={WELL}><span class="c--specimen-a c--specimen-a--third">{[300, 400, 500, 700].map((w) => <span class="c--specimen-a__item c--specimen-a__item--fifth" style={`font-size:22px;font-weight:${w};line-height:1`}>Aa</span>)}</span></span>}
                   <div class={CHIPS} data-chips>
                     {g.classes.map(([c, css], i) => <code class={CODE} data-name={c} data-css={css} title={css} data-more={i >= CAP_N ? '' : undefined} hidden={i >= CAP_N}>{c}</code>)}
                     {g.classes.length > CAP_N && <span class={CAP} data-morelabel>+{g.classes.length - CAP_N} more: search to see them</span>}
@@ -577,7 +575,7 @@ const BAR = 'u--display-block f--background-a f--radius-a'
         </>
       ))}
       <span class={CAP} data-empty hidden>No class matches.</span>
-    </div>
+    </>
   )}
 </div>
 
