@@ -1,0 +1,52 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// "How a class reads": a class name cut into its parts, one tinted chip per part.
+.c--card-b {
+    @extend .u--display-flex;
+    @extend .u--flex-direction-column;
+    @extend .f--background-b;
+    gap: $measure * 2;
+    width: 100%;
+    margin-top: $measure * 10;
+    padding: $measure * 3;
+    border: 1px solid rgba(map.get($color-options, a), 0.12);
+    border-radius: $measure * 2;
+
+    &__title {
+        @extend .f--font-c;
+    }
+
+    &__list-group {
+        @extend .u--display-flex;
+        @extend .u--flex-wrap-wrap;
+        gap: $measure;
+
+        &__item {
+            @extend .f--background-k;
+            padding: $measure $measure * 2;
+            border-radius: $measure;
+
+            &--second { @extend .f--background-n; }
+            &--third { @extend .f--background-m; }
+            &--fourth { @extend .f--background-o; }
+            &--fifth { @extend .f--background-p; }
+
+            &__title {
+                @extend .f--font-c;
+                font-weight: 500;
+            }
+
+            &__subtitle {
+                @extend .f--font-f;
+                opacity: 0.7;
+            }
+        }
+    }
+
+    &__content {
+        @extend .f--font-e;
+    }
+}

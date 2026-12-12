@@ -1,0 +1,76 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The hero: a texture behind (__bg-items) and the content in front (__ft-items).
+// --second is the low one that opens an internal page.
+.c--hero-a {
+    $hero: &;
+    @extend .u--position-relative;
+    @extend .u--display-flex;
+    @extend .u--align-items-flex-end;
+    @extend .u--overflow-hidden;
+    @extend .f--background-a;
+    @extend .f--color-b;
+    min-height: clamp(#{$measure * 72}, 82vh, #{$measure * 112});
+    border-radius: $measure * 2.5;
+
+    &__bg-items {
+        @extend .u--position-absolute;
+        @extend .u--inset-0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    &__ft-items {
+        @extend .u--position-relative;
+        @extend .u--display-flex;
+        @extend .u--flex-direction-column;
+        gap: $measure * 3;
+        max-width: $measure * 120;
+        padding: clamp(#{$measure * 3.5}, 6vw, #{$measure * 12});
+
+        &__subtitle {
+            @extend .f--font-f;
+            @extend .u--display-flex;
+            @extend .u--align-items-center;
+            gap: $measure;
+        }
+
+        &__title {
+            font-size: clamp(3.5rem, 8.5vw, 8.5rem);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+        }
+
+        &__content {
+            @extend .f--font-d;
+            max-width: $measure * 68;
+        }
+
+        &__wrapper {
+            @extend .u--display-flex;
+            @extend .u--flex-wrap-wrap;
+            gap: $measure;
+        }
+    }
+
+    &--second {
+        min-height: $measure * 30;
+
+        #{$hero}__ft-items {
+            gap: $measure * 1.5;
+            padding: clamp(#{$measure * 3}, 4vw, #{$measure * 7});
+
+            &__title {
+                font-size: clamp(3rem, 6vw, 6rem);
+            }
+
+            &__content {
+                @extend .f--font-e;
+            }
+        }
+    }
+}

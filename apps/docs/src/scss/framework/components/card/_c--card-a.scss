@@ -1,0 +1,75 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The tile of the home: a drawing on top (__artwork), its name and a line below.
+// --second is the small one, for the long grids.
+.c--card-a {
+    $card: &;
+    @extend .u--display-flex;
+    @extend .u--flex-direction-column;
+    @extend .u--overflow-hidden;
+    @extend .f--background-b;
+    width: 100%;
+    border: 1px solid rgba(map.get($color-options, a), 0.12);
+    border-radius: $measure * 2;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1);
+
+    @media (hover: hover) {
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(map.get($color-options, a), 0.1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    &__artwork {
+        @extend .u--display-flex;
+        @extend .u--align-items-center;
+        @extend .u--justify-content-center;
+        @extend .u--overflow-hidden;
+        @extend .f--background-c;
+        gap: $measure;
+        height: $measure * 21;
+        padding: $measure * 2;
+    }
+
+    &__bd {
+        padding: $measure * 3;
+
+        &__title {
+            @extend .f--font-d;
+            font-weight: 500;
+        }
+
+        &__content {
+            @extend .f--font-e;
+            margin-top: $measure * 0.5;
+            opacity: 0.7;
+        }
+    }
+
+    &--second {
+        #{$card}__artwork {
+            height: $measure * 16.5;
+        }
+
+        #{$card}__bd {
+            padding: $measure * 2 $measure * 3;
+
+            &__title {
+                @extend .f--font-e;
+            }
+
+            &__content {
+                @extend .f--font-f;
+            }
+        }
+    }
+}

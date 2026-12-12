@@ -1,0 +1,40 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// The shell of every page: the sidebar on the left and the page in the middle.
+// --second adds the column on the right, for "On this page".
+.c--layout-a {
+    $layout: &;
+    @extend .f--background-c;
+    @extend .f--color-a;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $measure * 3 $measure * 4;
+    max-width: $measure * 250;
+    margin: 0 auto;
+    padding: $measure * 3;
+
+    @media (min-width: $tabletm) {
+        grid-template-columns: $measure * 30 minmax(0, 1fr);
+    }
+
+    &__item-left,
+    &__bd {
+        min-width: 0;
+    }
+
+    &__item-right {
+        @extend .u--display-none;
+    }
+
+    &--second {
+        @media (min-width: $laptop) {
+            grid-template-columns: $measure * 30 minmax(0, 1fr) $measure * 28;
+
+            #{$layout}__item-right {
+                display: block;
+            }
+        }
+    }
+}

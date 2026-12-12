@@ -1,0 +1,14 @@
+/* The package: reset, foundation, utilities and its components (compiled here so the partials below can @extend its classes) */
+@use "@scss/index";
+
+/* The components of the docs site, one partial each */
+@use "framework/components/layout/_c--layout-a.scss";
+@use "framework/components/hero/_c--hero-a.scss";
+@use "framework/components/cta/_c--cta-a.scss";
+@use "framework/components/sample/_c--sample-a.scss";
+@use "framework/components/card/_c--card-a.scss";
+@use "framework/components/card/_c--card-b.scss";
+@use "framework/components/card/_c--card-c.scss";
+@use "framework/components/card/_c--card-d.scss";
+@use "framework/components/list-group/_c--list-group-a.scss";
+@use "framework/components/specimen/_c--specimen-a.scss";

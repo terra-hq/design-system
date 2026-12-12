@@ -1,0 +1,26 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// A section of a page: its heading, its summary, and whatever goes below.
+.c--sample-a {
+    margin-top: $measure * 10;
+
+    &:first-child {
+        margin-top: $measure * 4;
+    }
+
+    &__hd {
+        margin-bottom: $measure * 3;
+
+        &__title {
+            @extend .f--font-c;
+        }
+
+        &__subtitle {
+            @extend .f--font-e;
+            margin-top: $measure;
+            opacity: 0.7;
+        }
+    }
+}

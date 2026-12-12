@@ -1,0 +1,58 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// An example: its name, the piece on a stage, its code, and the copy button.
+// --second puts the stage on Noche.
+.c--card-c {
+    $card: &;
+    $line: 1px solid rgba(map.get($color-options, a), 0.12);
+    width: 100%;
+
+    &:not(:first-child) {
+        margin-top: $measure * 4;
+    }
+
+    &__title {
+        @extend .f--font-d;
+        margin-bottom: $measure;
+    }
+
+    &__wrapper {
+        @extend .u--overflow-hidden;
+        @extend .f--background-b;
+        border: $line;
+        border-radius: $measure * 2;
+
+        &__media-wrapper {
+            @extend .u--display-flex;
+            @extend .u--flex-wrap-wrap;
+            @extend .u--align-items-center;
+            @extend .u--justify-content-center;
+            @extend .f--background-c;
+            gap: $measure * 2;
+            padding: $measure * 6;
+        }
+
+        &__bd {
+            @extend .f--font-f;
+            @extend .u--overflow-auto;
+            padding: $measure * 2;
+            border-top: $line;
+        }
+
+        &__ft {
+            @extend .u--display-flex;
+            @extend .u--justify-content-flex-end;
+            padding: $measure * 2;
+            border-top: $line;
+        }
+    }
+
+    &--second {
+        #{$card}__wrapper__media-wrapper {
+            @extend .f--background-a;
+        }
+    }
+}

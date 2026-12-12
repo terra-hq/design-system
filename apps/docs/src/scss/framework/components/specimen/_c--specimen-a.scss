@@ -1,0 +1,53 @@
+@use "sass:map";
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities" as *;
+@use "@scss/framework/foundation/foundation" as *;
+
+// A drawing made of values: swatches, bars, corners. The one component whose
+// items take inline styles, because the colour or the size IS the data shown.
+// --second stacks the items as rows, --third stands them up as columns.
+.c--specimen-a {
+    $specimen: &;
+    @extend .u--display-flex;
+    @extend .u--flex-wrap-wrap;
+    @extend .u--align-items-center;
+    @extend .u--justify-content-center;
+    gap: $measure;
+
+    &__item {
+        flex: none;
+        width: $measure * 5;
+        height: $measure * 5;
+        border-radius: 999px;
+        background: map.get($color-options, e);
+    }
+
+    &__title {
+        @extend .f--font-b;
+        font-weight: 700;
+    }
+
+    &--second {
+        @extend .u--flex-direction-column;
+        align-items: flex-start;
+        width: 75%;
+
+        #{$specimen}__item {
+            height: $measure;
+            border-radius: $measure * 0.5;
+        }
+    }
+
+    &--third {
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        width: 100%;
+
+        #{$specimen}__item {
+            flex: 1;
+            width: auto;
+            max-width: $measure * 2;
+            border-radius: $measure * 0.5;
+        }
+    }
+}
