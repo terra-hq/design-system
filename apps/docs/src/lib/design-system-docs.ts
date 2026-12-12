@@ -42,7 +42,7 @@ export { DEMOS } from './demo-check.ts'
 import { DEMOS } from './demo-check.ts'
 export type DemoName = (typeof DEMOS)[number]
 
-export type Segment = { kind: 'md'; md: string } | { kind: 'demo'; name: string } | { kind: 'example'; code: string } | { kind: 'tiles'; items: { label: string; code: string }[] }
+export type Segment = { kind: 'md'; md: string } | { kind: 'demo'; name: string; arg?: string } | { kind: 'example'; code: string } | { kind: 'tiles'; items: { label: string; code: string }[] }
 
 /** A tiles block is one tile per line: `class names :: html`. The label is what a click copies; the html is drawn live. */
 export function parseTiles(src: string): { label: string; code: string }[] {
@@ -60,14 +60,14 @@ export function parseTiles(src: string): { label: string; code: string }[] {
  */
 export function splitDemos(md: string): Segment[] {
   const out: Segment[] = []
-  const re = /^\{\{ds:(\w+)\}\}[ \t]*$|^```html example[ \t]*\r?\n([\s\S]*?)^```[ \t]*$|^```html tiles[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/gm
+  const re = /^\{\{ds:(\w+)(?::([\w-]+))?\}\}[ \t]*$|^```html example[ \t]*\r?\n([\s\S]*?)^```[ \t]*$|^```html tiles[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/gm
   let last = 0
   for (const m of md.matchAll(re)) {
     const before = md.slice(last, m.index)
     if (before.trim()) out.push({ kind: 'md', md: before })
-    if (m[1]) out.push({ kind: 'demo', name: m[1] })
-    else if (m[3] !== undefined) out.push({ kind: 'tiles', items: parseTiles(m[3]) })
-    else out.push({ kind: 'example', code: m[2].trim() })
+    if (m[1]) out.push(m[2] ? { kind: 'demo', name: m[1], arg: m[2] } : { kind: 'demo', name: m[1] })
+    else if (m[4] !== undefined) out.push({ kind: 'tiles', items: parseTiles(m[4]) })
+    else out.push({ kind: 'example', code: m[3].trim() })
     last = m.index + m[0].length
   }
   const rest = md.slice(last)

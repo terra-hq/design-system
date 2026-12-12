@@ -1,0 +1,78 @@
+---
+// {{ds:Family:border}}: every class of the built CSS that belongs to a utility page, with a search, a filter per state or breakpoint and,
+// for each row, the key of terra.config.js that changes it. With no result it shows the entry that creates the class.
+import { FAMILIES, classesOf } from '../lib/ds-options'
+import styleCss from '../../../../packages/design-system/dist/style.css?raw'
+const { family } = Astro.props as { family: string }
+const f = FAMILIES[family] ?? FAMILIES.all
+const rows = classesOf(styleCss).filter((c) => f.match.test(c.name)).map((c) => [c.name, c.decl])
+const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-hover', ':group-hover'], [':focus-visible', ':focus-visible'], [':active', ':active'], [':disabled', ':disabled'], ['@breakpoint', '@']]
+---
+
+<div class="ds-family u--mb-3" data-family={family} data-rows={JSON.stringify(rows)}>
+  <div class="u--display-flex u--gap-2 u--align-items-center">
+    <div class="c--input-a u--flex-1"><input class="c--input-a__item" type="search" placeholder="Search: border, :hover, @tablets, 50%…" aria-label={`Search the ${f.title} classes`} autocomplete="off" data-q /></div>
+    <span class="f--font-f u--opacity-70 u--white-space-nowrap" data-count aria-live="polite"></span>
+  </div>
+  <div class="u--display-flex u--gap-1 u--flex-wrap-wrap u--my-2" role="group" aria-label="Filter by state or breakpoint">
+    {FILTERS.map(([label, v]) => <button type="button" class="c--pill-a" data-f={v} aria-pressed={v === '' ? 'true' : 'false'}>{label}</button>)}
+  </div>
+  <div class="c--table-a__wrapper">
+    <table class="c--table-a">
+      <thead><tr><th scope="col">Class</th><th scope="col">CSS</th><th scope="col"><span class="u--visually-hidden">Configure</span></th></tr></thead>
+      <tbody data-body></tbody>
+    </table>
+  </div>
+  <p class="f--font-f u--opacity-70 u--mt-1" data-more></p>
+  <div data-panel></div>
+</div>
+
+<style is:global>
+  .ds-family td code { white-space: nowrap; }
+  .ds-family pre { margin: 0; white-space: pre; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  .ds-family [data-panel] .c--card-wrapper-a { border: 2px solid #189b5c; }
+</style>
+
+<script>
+  import { configFor, createSnippet } from '../lib/ds-options'
+  import { UTILITIES } from '../../../../packages/design-system/src/registry.mjs'
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+  const MAX = 300
+  for (const root of document.querySelectorAll<HTMLElement>('.ds-family')) {
+    const rows: [string, string][] = JSON.parse(root.dataset.rows ?? '[]')
+    const q = root.querySelector<HTMLInputElement>('[data-q]')!
+    const body = root.querySelector<HTMLElement>('[data-body]')!
+    const count = root.querySelector<HTMLElement>('[data-count]')!
+    const more = root.querySelector<HTMLElement>('[data-more]')!
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!
+    let filter = ''
+    const card = (title: string, html: string) => `<div class="c--card-wrapper-a u--mt-2 u--display-flex u--flex-direction-column u--gap-1"><b class="f--font-d">${title}</b>${html}</div>`
+    const run = () => {
+      const s = q.value.trim().toLowerCase()
+      const list = rows.filter(([n, d]) => (!s || n.includes(s) || d.toLowerCase().includes(s)) && (!filter || (filter === 'base' ? !/[:@]/.test(n) : n.includes(filter))))
+      count.textContent = `${list.length} of ${rows.length} classes`
+      body.innerHTML = list.slice(0, MAX).map(([n, d]) => `<tr><td><code>${esc(n)}</code></td><td><code>${esc(d)}</code></td><td><button type="button" class="c--btn-a c--btn-a--second c--btn-a--small" data-cfg="${esc(n)}">Configure</button></td></tr>`).join('')
+      more.textContent = list.length > MAX ? `The first ${MAX} are shown: type more to narrow the list.` : ''
+      panel.innerHTML = list.length ? '' : s
+        ? card(`No class matches “${esc(s)}”. Create it in your project:`, `<span>Add an entry to <code>utilities</code> in <code>terra.config.mjs</code>: the key is the CSS property, the type a map of name → value (or <code>'scale'</code>, <code>'color'</code>, <code>'percent'</code>).</span><pre><code>${esc(createSnippet(s))}</code></pre><pre><code>npx terra-ds build terra.config.mjs</code></pre><a class="c--link-a" href="/system/guides/configure">terra.config.js → utilities</a>`)
+        : card(`No class of this page has ${esc(filter)} yet.`, `<span>A state is turned on per family. Press <b>Configure</b> on a row (clear the filter) to see its key, and add the state:</span><pre><code>${esc(`utilities: {\n  'border-color': { states: ['hover', '${filter.replace(/^[:@]/, '') || 'hover'}'] },\n}`)}</code></pre>`)
+    }
+    q.addEventListener('input', run)
+    root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      filter = b.dataset.f ?? ''
+      root.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+      run()
+    }))
+    body.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-cfg]')
+      if (!b) return
+      const n = b.dataset.cfg!
+      const c = configFor(n, UTILITIES as never)
+      panel.innerHTML = c
+        ? card(`<code>${esc(n)}</code> comes from <code>${esc(c.title)}</code>`, `<span>Change it in <code>terra.config.mjs</code>; only this family changes, and what you do not write stays as it is. Then run <code>npx terra-ds build terra.config.mjs</code>.</span><pre><code>${esc(c.snippet)}</code></pre>`)
+        : card(`<code>${esc(n)}</code> is written by hand in the package`, `<span>It has no key of its own. Write your own class in Sass on top of it: see <a class="c--link-a" href="/system/guides/sass">your own classes in Sass</a>.</span>`)
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    })
+    run()
+  }
+</script>

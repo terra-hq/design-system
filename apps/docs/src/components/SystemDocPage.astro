@@ -5,6 +5,8 @@ import { downloadHref } from '../lib/download'
 // The text is a .md file of src/docs-md/design-system, edited in this repo.
 import DocsLayout from '../layouts/DocsLayout.astro'
 import DsDemo from './DsDemo.astro'
+import DsFamily from './DsFamily.astro'
+import DsBuilder from './DsBuilder.astro'
 import DsExample from './DsExample.astro'
 import DsTiles from './DsTiles.astro'
 import TerraformTrio from './TerraformTrio.astro'
@@ -19,14 +21,14 @@ interface Props { row: SystemRow; path: string }
 const { row, path } = Astro.props
 const shown = row
 
-type Block = { html: string } | { demo: string } | { code: string; html: string } | { tiles: { label: string; code: string }[] }
+type Block = { html: string } | { demo: string; arg?: string } | { code: string; html: string } | { tiles: { label: string; code: string }[] }
 const headings: Heading[] = []
 async function toBlocks(segs: Segment[]): Promise<Block[]> {
   const blocks: Block[] = []
   for (const seg of segs) {
     if (seg.kind === 'tiles') blocks.push({ tiles: seg.items })
     else if (seg.kind === 'example') blocks.push({ code: seg.code, html: (await renderMarkdownBare('```html\n' + seg.code + '\n```')).html })
-    else if (seg.kind === 'demo') { if ((DEMOS as readonly string[]).includes(seg.name)) blocks.push({ demo: seg.name }) }
+    else if (seg.kind === 'demo') { if ((DEMOS as readonly string[]).includes(seg.name)) blocks.push({ demo: seg.name, arg: seg.arg }) }
     else {
       const r = await renderMarkdown(seg.md)
       blocks.push({ html: r.html })
@@ -66,7 +68,7 @@ const section = shown?.nav_group[0] ?? ''
           <span class="u--opacity-70">Documents @terrahq/design-system {DS_VERSION}</span>
         </div>
         <article>
-          {blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+          {blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
           {
             tabs.length > 0 && (
               <div class="c--tabs-a f--font-e u--mt-3" data-ds-tabs>
@@ -86,7 +88,7 @@ const section = shown?.nav_group[0] ?? ''
                 </div>
                 {tabs.map((t, i) => (
                   <div class="c--tabs-a__bd ds-tab-panel u--pt-3" role="tabpanel" id={t.id} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
-                    {t.blocks.map((b) => ('demo' in b ? <DsDemo name={b.demo} /> : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
+                    {t.blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <DsExample code={b.code} html={b.html} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <Fragment set:html={b.html} />))}
                   </div>
                 ))}
                 <noscript><style is:inline set:html=".ds-tab-panel[hidden]{display:block!important}"></style></noscript>
