@@ -5,7 +5,7 @@ group: Design System/Components/Content
 order: 52
 ---
 
-The slider is **[SliderKit](https://sliderkit.js.org/)** (`@andresclua/sliderkit` and `@andresclua/sliderkit-plugins`), dressed by the package. **The package only gives the look:** your project installs SliderKit and starts it with a few lines (below). Do not use another slider library in a Terra project. The rules are in [how Terra works](/system/guides/design#slider).
+The slider is **[SliderKit](https://sliderkit.js.org/)** (`@andresclua/sliderkit` and `@andresclua/sliderkit-plugins`), dressed by the package. **The package only gives the look:** your project installs SliderKit and starts it with a few lines (each example shows them under its HTML). Do not use another slider library in a Terra project. The rules are in [how Terra works](/system/guides/design#slider).
 
 **The letter places the arrows and the dots; the HTML is the same for the three.** The colours are the ones of the surface (`currentColor`), so on Noche the dots and the arrows are white.
 
@@ -41,6 +41,22 @@ The slider is **[SliderKit](https://sliderkit.js.org/)** (`@andresclua/sliderkit
 </div>
 ```
 
+```js example
+import { Slider } from '@andresclua/sliderkit'
+import { arrows, pagination } from '@andresclua/sliderkit-plugins'
+
+document.querySelectorAll('.c--slider-a').forEach((el) => {
+  new Slider(el.querySelector('.c--slider-a__wrapper'), {
+    items: 1,
+    gutter: 16,
+    plugins: [
+      pagination({ type: 'dots', container: el.querySelector('.c--slider-a__ft__list-group') }),
+      arrows({ container: el.querySelector('.c--slider-a__ft__wrapper') }),
+    ],
+  })
+})
+```
+
 ## Centred
 
 ```html example
@@ -58,6 +74,22 @@ The slider is **[SliderKit](https://sliderkit.js.org/)** (`@andresclua/sliderkit
 </div>
 ```
 
+```js example
+import { Slider } from '@andresclua/sliderkit'
+import { arrows, pagination } from '@andresclua/sliderkit-plugins'
+
+document.querySelectorAll('.c--slider-b').forEach((el) => {
+  new Slider(el.querySelector('.c--slider-b__wrapper'), {
+    items: 1,
+    gutter: 16,
+    plugins: [
+      pagination({ type: 'dots', container: el.querySelector('.c--slider-b__ft__list-group') }),
+      arrows({ container: el.querySelector('.c--slider-b__ft__wrapper') }),
+    ],
+  })
+})
+```
+
 ## Arrows on the sides
 
 ```html example
@@ -73,6 +105,22 @@ The slider is **[SliderKit](https://sliderkit.js.org/)** (`@andresclua/sliderkit
     <div class="c--slider-c__ft__wrapper"></div>
   </div>
 </div>
+```
+
+```js example
+import { Slider } from '@andresclua/sliderkit'
+import { arrows, pagination } from '@andresclua/sliderkit-plugins'
+
+document.querySelectorAll('.c--slider-c').forEach((el) => {
+  new Slider(el.querySelector('.c--slider-c__wrapper'), {
+    items: 1,
+    gutter: 16,
+    plugins: [
+      pagination({ type: 'dots', container: el.querySelector('.c--slider-c__ft__list-group') }),
+      arrows({ container: el.querySelector('.c--slider-c__ft__wrapper') }),
+    ],
+  })
+})
 ```
 
 ## Only arrows or only dots
@@ -93,6 +141,21 @@ Leave out the slot you do not use, and its plugin.
 </div>
 ```
 
+```js example
+import { Slider } from '@andresclua/sliderkit'
+import { arrows } from '@andresclua/sliderkit-plugins'
+
+document.querySelectorAll('.c--slider-c').forEach((el) => {
+  new Slider(el.querySelector('.c--slider-c__wrapper'), {
+    items: 1,
+    gutter: 16,
+    plugins: [
+      arrows({ container: el.querySelector('.c--slider-c__ft__wrapper') }),
+    ],
+  })
+})
+```
+
 ```html example
 <div class="c--slider-b">
   <div class="c--slider-b__wrapper">
@@ -107,6 +170,21 @@ Leave out the slot you do not use, and its plugin.
 </div>
 ```
 
+```js example
+import { Slider } from '@andresclua/sliderkit'
+import { pagination } from '@andresclua/sliderkit-plugins'
+
+document.querySelectorAll('.c--slider-b').forEach((el) => {
+  new Slider(el.querySelector('.c--slider-b__wrapper'), {
+    items: 1,
+    gutter: 16,
+    plugins: [
+      pagination({ type: 'dots', container: el.querySelector('.c--slider-b__ft__list-group') }),
+    ],
+  })
+})
+```
+
 ## Starting it
 
 Install SliderKit in the project:
@@ -115,25 +193,9 @@ Install SliderKit in the project:
 npm install @andresclua/sliderkit @andresclua/sliderkit-plugins
 ```
 
-Start each slider with its own slots. These lines are the same for the three letters; change the letter:
+**Every example above carries its script**, under the HTML: the HTML and those lines are all a project needs, and they are what runs on the page. The script is the same for the three letters; change the letter. Only arrows: take `pagination()` out (and its import). Only dots: take `arrows()` out.
 
-```js
-import { Slider } from '@andresclua/sliderkit'
-import { arrows, pagination } from '@andresclua/sliderkit-plugins'
-
-document.querySelectorAll('.c--slider-a').forEach((el) => {
-  new Slider(el.querySelector('.c--slider-a__wrapper'), {
-    items: 1,
-    gutter: 16,
-    plugins: [
-      pagination({ type: 'dots', container: el.querySelector('.c--slider-a__ft__list-group') }),
-      arrows({ container: el.querySelector('.c--slider-a__ft__wrapper') }),
-    ],
-  })
-})
-```
-
-Only arrows: take `pagination()` out. Only dots: take `arrows()` out. Everything else (`loop`, `autoplay`, `responsive` to show two slides from a breakpoint, `autoHeight`…) is an option of SliderKit; read [its docs](https://sliderkit.js.org/docs/options). The package already carries the few structural rules SliderKit needs: do not import its SCSS too.
+Everything else (`loop`, `autoplay`, `responsive` to show two slides from a breakpoint, `autoHeight`…) is an option of SliderKit; read [its docs](https://sliderkit.js.org/docs/options). The package already carries the few structural rules SliderKit needs: do not import its SCSS too.
 
 ## States
 
