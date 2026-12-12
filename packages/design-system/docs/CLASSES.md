@@ -292,7 +292,7 @@ With @breakpoint. States: `:hover` (with @breakpoint), `:group-hover`. The class
 
 Sets `background-color`. With @breakpoint. States: `:hover` (with @breakpoint), `:group-hover`. The class itself is a foundation (see above); here only its variants.
 
-`f--background-a` `f--background-b` `f--background-c` `f--background-d` `f--background-e` `f--background-j` `f--background-k` `f--background-l` `f--background-m` `f--background-n` `f--background-o` `f--background-p`
+`f--background-a` `f--background-b` `f--background-c` `f--background-d` `f--background-e` `f--background-f` `f--background-g` `f--background-h` `f--background-i` `f--background-j` `f--background-k` `f--background-l` `f--background-m` `f--background-n` `f--background-o` `f--background-p`
 
 ### border-color
 

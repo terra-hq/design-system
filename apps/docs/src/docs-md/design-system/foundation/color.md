@@ -35,7 +35,7 @@ Each letter of the palette gives these classes:
 | Class | What it sets | Which letters |
 |---|---|---|
 | `f--color-{letter}` | The text color | Every letter, `a` to `p` |
-| `f--background-{letter}` | The background | The letters in `backgrounds`: `a` to `e`, `j` and `k` to `p` by default |
+| `f--background-{letter}` | The background | The letters in `backgrounds`: every letter by default (`f` to `i` since 1.1) |
 | `u--border-{letter}` | A 1px solid border on the four sides | Every letter |
 | `u--border-top-{letter}`, `-right-`, `-bottom-`, `-left-` | A 1px solid border on one side. New in 1.1 | Every letter |
 | `u--border-color-{letter}` | Only the border color, with `:hover` and `:group-hover` | Every letter |
@@ -87,6 +87,10 @@ The palette is the `colors` option of `terra.config.js`. This is what the packag
   "c",   // Morning Haze
   "d",   // Neon
   "e",   // Emerald
+  "f",   // Cielo
+  "g",   // Sol yellow
+  "h",   // Rojizo
+  "i",   // Blushed
   "j",   // Transparent white
   "k",   // Emerald 70%
   "l",   // Neon 70%
