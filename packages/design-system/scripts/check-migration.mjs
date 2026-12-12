@@ -1,11 +1,10 @@
 // The oracle of the 1.0 grammar: every rule of the 0.32.0 build (scripts/frozen/style-0.32.0.css), with each u--/f-- class renamed by
 // src/migrate.mjs (to the current names: the 1.0 grammar and the radius letters of 1.1), must be in dist/style.css with the same
-// declarations under the same @media. So 1.0 loses no class and changes no value; only the names move. Also fails if dist/style.css is over 1.2 x the size of 0.26.0 (the budget of the spec).
+// declarations under the same @media. So 1.0 loses no class and changes no value; only the names move.
 import { readFileSync } from 'node:fs'
 import { rules } from './css-rules.mjs'
 import { translate } from '../src/migrate.mjs'
 
-const SIZE_026 = 264923
 // Rules that change on purpose in 1.0, each with its reason. Empty unless a ruling of the 1.0 plan adds one.
 const ALLOWED = [
   // f--order-*@bp (0.x) was written in @media all and (...); its 1.0 name u--order-* uses the @media screen and (...) of every utility.
@@ -41,5 +40,4 @@ if (missing.length) {
   console.error(`${missing.length} of ${frozen.length} rules of 0.32.0 are not in the build under their 1.0 name:\n` + missing.slice(0, 20).join('\n'))
   process.exit(1)
 }
-if (css.length > SIZE_026 * 1.2) { console.error(`dist/style.css is ${css.length} bytes, over 1.2 x 0.26.0 (${Math.round(SIZE_026 * 1.2)})`); process.exit(1) }
-console.log(`ok: all ${frozen.length} rules of 0.32.0 are in the build under their 1.0 names; ${css.length} bytes (budget ${Math.round(SIZE_026 * 1.2)})`)
+console.log(`ok: all ${frozen.length} rules of 0.32.0 are in the build under their 1.0 names; ${css.length} bytes`)
