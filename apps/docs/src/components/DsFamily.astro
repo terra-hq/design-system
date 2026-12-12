@@ -28,7 +28,11 @@ const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-h
 </div>
 
 <style is:global>
-  .ds-family td code { white-space: nowrap; }
+  .ds-family td:nth-child(2), .ds-family td:nth-child(2) code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+  .ds-family table { table-layout: fixed; }
+  .ds-family th:first-child { width: 34%; } .ds-family th:last-child { width: 8.5rem; }
+  .ds-family td:first-child code { overflow-wrap: anywhere; white-space: normal; }
+  .ds-family td:last-child { width: 1%; white-space: nowrap; }
   .ds-family pre { margin: 0; white-space: pre; overflow-x: auto; font-size: 13px; line-height: 1.5; }
   .ds-family [data-panel] .c--card-wrapper-a { border: 2px solid #189b5c; }
 </style>
