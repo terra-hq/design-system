@@ -54,7 +54,7 @@ const section = shown?.nav_group[0] ?? ''
 ---
 
 
-    <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={headings} current={path}>
+    <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={path === 'overview' ? [] : headings} current={path}>
       <div id="terra-doc-view">
         <p class="f--font-f u--opacity-70 u--mb-1">System · {section}</p>
         <div class="u--display-flex u--flex-wrap-wrap u--align-items-flex-start u--justify-content-between u--gap-2 u--mb-1">
