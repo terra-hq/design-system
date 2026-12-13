@@ -194,3 +194,51 @@ $theme: null;
         $theme: null !global;
     }
 }
+
+// apply (1.1): the declarations of one or more classes of the registry, written where it is included:
+//     .c--card-b { @media (min-width: 900px) { @include apply('f--background-c#dark', 'u--p-4'); } }
+// @extend is still the way to build a component; this is for where @extend cannot go (inside an @media of the component), since
+// it copies the declarations instead of joining the rule of the class. It writes the classes the registry builds (and
+// f--color-* and f--background-*); a class written by hand (f--font-a, u--border-a, u--truncate) is extended.
+@mixin apply($names...) {
+    @if not & { @error "apply writes declarations: include it inside a rule (.c--x { @include apply('u--p-4'); })"; }
+    @each $full in $names {
+        $rest: $full; $bp: null; $th: null; $state: null;
+        $i: string.index($rest, "@");
+        @if $i { $bp: string.slice($rest, $i + 1); $rest: string.slice($rest, 1, $i - 1); }
+        $i: string.index($rest, "#");
+        @if $i { $th: string.slice($rest, $i + 1); $rest: string.slice($rest, 1, $i - 1); }
+        $i: string.index($rest, ":");
+        @if $i { $state: string.slice($rest, $i + 1); $rest: string.slice($rest, 1, $i - 1); }
+        @if $bp and not map.has-key($breakpoints-grid, $bp) { @error "apply: `#{$full}`: \"#{$bp}\" is not a breakpoint (#{map.keys($breakpoints-grid)})"; }
+        @if $state and not list.index($states, string.unquote($state)) { @error "apply: `#{$full}`: \"#{$state}\" is not a state (#{$states})"; }
+        @if $th and $th != "dark" { @error "apply: `#{$full}`: \"#{$th}\" is not a theme (dark)"; }
+        @if $th and list.length(map.keys($color-dark)) == 0 { @error "apply: `#{$full}`: no colour has a dark value (colors: { c: { light, dark } } in terra.config.js), so there is no #dark class"; }
+
+        // the entry and the value of the class, in its theme
+        $props: null; $value: null; $colored: false;
+        $theme: if($th, dark, null) !global;
+        @each $key, $entry in $utilities {
+            $prefix: "#{map.get($entry, 'layer')}--#{map.get($entry, 'name')}-";
+            @if not $props and string.index($rest, $prefix) == 1 {
+                $values: entry-values($entry);
+                $v: string.slice($rest, string.length($prefix) + 1);
+                @if map.has-key($values, $v) { $props: map.get($entry, "props"); $value: map.get($values, $v); $colored: has-color($entry); }
+            }
+        }
+        $theme: null !global;
+        @if not $props { @error "apply: `#{$full}` is not a class of the registry (it is written by hand, or it does not exist). @extend it instead: @extend .#{esc($full)};"; }
+        @if $th and not $colored { @error "apply: `#{$full}`: only a class of colour has a theme"; }
+
+        $sel: if($th, "&:is([data-theme=\"dark\"], [data-theme=\"dark\"] *)", "&");
+        @include at-bp(if($bp, map.get($breakpoints-grid, $bp), 0)) {
+            @if $state == "hover" { @media (hover: hover) { #{$sel}:hover { @each $p in $props { #{$p}: $value; } } } }
+            @else if $state == "group-hover" { @media (hover: hover) { .u--group:hover #{$sel} { @each $p in $props { #{$p}: $value; } } } }
+            @else if $state == "disabled" { #{$sel}:disabled, #{$sel}[aria-disabled="true"] { @each $p in $props { #{$p}: $value; } } }
+            @else if $state { #{$sel}:#{$state} { @each $p in $props { #{$p}: $value; } } }
+            @else if $th { #{$sel} { @each $p in $props { #{$p}: $value; } } }
+            // in a rule of its own, so the declarations keep the order of the names (a declaration after a nested rule would move up)
+            @else { & { @each $p in $props { #{$p}: $value; } } }
+        }
+    }
+}
