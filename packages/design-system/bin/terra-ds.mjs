@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as sass from 'sass'
 import { ANIMATIONS, BREAKPOINTS, STATES, TYPES, UTILITIES, animationsToSass, mergeUtilities, toSass } from '../src/registry.mjs'
 import { CSS_PROPERTIES } from '../src/css-properties.mjs'
+import { darkLayer } from '../src/dark.mjs'
 
 // fs.globSync is Node 22+: loaded only by migrate and check, so build keeps working on the Node the package declares (18+)
 const glob = async (g) => {
@@ -79,6 +80,7 @@ for (const [name, opts] of Object.entries(cfg)) {
 const map = o => `(${Object.entries(o).map(([k, v]) => `${k}: ${v}`).join(', ')})`
 const list = a => `(${a.join(', ')})`
 const vars = []
+let darkPalette = null
 if (cfg.colors) {
   if (!cfg.colors.a || !cfg.colors.b) { console.error('colors must include "a" and "b" (the reset uses them)'); process.exit(1) }
   // a colour is a value, or { light, dark }: the dark value is what a class that ends in #dark applies (f--background-c#dark)
@@ -90,7 +92,11 @@ if (cfg.colors) {
     light[k] = v.light; dark[k] = v.dark
   }
   vars.push(`$color-options: ${map(light)}`)
-  if (Object.keys(dark).length) vars.push(`$color-dark: ${map(dark)}`)
+  if (Object.keys(dark).length) {
+    vars.push(`$color-dark: ${map(dark)}`)
+    // the same build with the palette in dark, to write the dark theme of the components from it (src/dark.mjs)
+    darkPalette = `$color-options: ${map({ ...light, ...dark })}`
+  }
 }
 if (cfg.backgrounds) vars.push(`$colorbg-keys: ${list(cfg.backgrounds)}`)
 if (cfg.font) vars.push(`$type-a: (${cfg.font})`)
@@ -358,11 +364,21 @@ if (cfg.content !== undefined && (!Array.isArray(cfg.content) || cfg.content.som
 
 // terra-ds check ["<glob>"]: the u--, f-- and c-- classes of those files (or of `content`) that this build does not have.
 // The CSS is compiled in memory with this config; the icons and the terraforms of the package count as known.
-const compile = () => sass.compileString(`@use "@scss/index"${vars.length ? ` with (${vars.join(', ')})` : ''};`, {
+const compileWith = (v) => sass.compileString(`@use "@scss/index"${v.length ? ` with (${v.join(', ')})` : ''};`, {
   style: 'compressed',
   silenceDeprecations: ['if-function'],
   importers: [{ findFileUrl: u => u.startsWith('@scss/') ? pathToFileURL(resolve(scssRoot, u.slice(6))) : null }],
 }).css
+// With a dark value in the palette, the components and the reset follow the theme: their declarations of colour, compiled with the
+// palette in dark, are written again inside [data-theme="dark"] after everything else.
+const layer = (css) => {
+  const inDark = compileWith(vars.filter(v => !v.startsWith('$color-options:') && !v.startsWith('$color-dark:')).concat(darkPalette))
+  return sass.compileString(darkLayer(css, inDark), { syntax: 'css', style: 'compressed' }).css
+}
+const compile = () => {
+  const css = compileWith(vars)
+  return darkPalette ? css + layer(css) : css
+}
 if (cmd === 'check') {
   const { knownFromCss, unknownClasses } = await import('../src/check.mjs')
   const globs = process.argv[3] ? [process.argv[3]] : cfg.content ?? []
@@ -391,6 +407,13 @@ if (cfg.scss) {
 // (a Vue or Astro <style>) that @uses it ships all of it again. @extend works only inside that one compilation.
 @forward "@scss/index"${vars.length ? ` with (${vars.join(', ')})` : ''};\n`)
   console.log(`terra-ds: ${target}`)
+  // The Sass of the project builds the #dark classes, but the dark theme of the components of the package is written here, not by
+  // Sass: it goes in a CSS next to the scss file, to load after the stylesheet of the project.
+  if (darkPalette) {
+    const dark = target.replace(/\.scss$/, '') + '.dark.css'
+    writeFileSync(dark, layer(compileWith(vars)))
+    console.log(`terra-ds: ${dark} (the dark theme of the components: load it after your stylesheet)`)
+  }
   if (!cfg.output) process.exit(0)
 }
 

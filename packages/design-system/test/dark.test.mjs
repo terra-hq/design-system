@@ -123,4 +123,42 @@ test('a project reaches apply through the scss file of terra-ds', () => {
   assert.equal(r.status, 0, r.stderr)
   const css = sass.compileString(`@use "terra" as *;\n.c--q { @media (min-width: 900px) { @include apply('f--background-c#dark'); } }`, { importers: [importer], loadPaths: [dir], style: 'compressed', logger: sass.Logger.silent }).css
   assert.ok(css.includes('@media(min-width: 900px){.c--q:is([data-theme=dark],[data-theme=dark] *){background-color:#1e1e1e}}'), css.slice(-200))
+  // and the dark theme of the components of the package, which Sass does not write, in a CSS next to it
+  assert.ok(readFileSync(join(dir, 'terra.dark.css'), 'utf8').includes(':where([data-theme=dark],[data-theme=dark] *).c--btn-a{'))
+})
+
+// The components follow the theme on their own (src/dark.mjs): the same Sass compiled with the palette in dark, and every
+// declaration of colour written again inside the theme.
+test('darkLayer: every declaration of colour again inside the theme, also the ones that did not change, in the same order', async () => {
+  const { darkLayer } = await import('../src/dark.mjs')
+  const light = `.f--background-b,.c--pill-a{background:#fff}.c--pill-a{color:#0f0f0f;padding:4px}.c--pill-a--second{background:#f78bd8}@media (min-width:810px){.c--pill-a:hover{color:#0f0f0f}}.c--x{mask:url(a.svg)}`
+  const dark = light.replaceAll('#0f0f0f', '#TMP').replaceAll('#fff', '#0f0f0f').replaceAll('#TMP', '#fff')
+  const W = ':where([data-theme="dark"], [data-theme="dark"] *)'
+  assert.equal(darkLayer(light, dark), [
+    `${W}.c--pill-a{background:#0f0f0f}`, // the f-- class of the list has no theme of its own
+    `${W}.c--pill-a{color:#fff}`, // padding is not a colour
+    `${W}.c--pill-a--second{background:#f78bd8}`, // did not change, and still has to win over .c--pill-a
+    `@media (min-width:810px){${W}.c--pill-a:hover{color:#fff}}`,
+    '',
+  ].join('\n'))
+  assert.equal(darkLayer(light, light), '')
+  assert.equal(darkLayer('body{color:#000}a::before{color:#000}', 'body{color:#fff}a::before{color:#fff}'), `body${W}{color:#fff}\na${W}::before{color:#fff}\n`)
+})
+
+test('terra-ds build: with a dark value the components follow the theme, without one the CSS has no theme', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'terra-layer-'))
+  const bin = new URL('../bin/terra-ds.mjs', import.meta.url).pathname
+  const build = (colors) => {
+    writeFileSync(join(dir, 'c.config.js'), `export default ${JSON.stringify({ output: join(dir, 'o.css'), colors })}`)
+    const r = spawnSync('node', [bin, 'build', join(dir, 'c.config.js')], { encoding: 'utf8' })
+    assert.equal(r.status, 0, r.stderr)
+    return readFileSync(join(dir, 'o.css'), 'utf8')
+  }
+  const W = ':where([data-theme=dark],[data-theme=dark] *)'
+  const css = build({ a: { light: '#0f0f0f', dark: '#ffffff' }, b: { light: '#ffffff', dark: '#0f0f0f' }, c: '#f7f8f4' })
+  assert.ok(css.includes(`${W}.c--btn-a{background:#fff;color:#0f0f0f}`), 'the button turns')
+  assert.ok(css.includes(`body${W}{background:#0f0f0f}`), 'the page turns')
+  assert.ok(!css.includes(`${W}.f--background-b`) && !css.includes(`${W}.u--`), 'a class of the HTML is fixed')
+  assert.ok(css.indexOf(W) > css.lastIndexOf('.f--background-b\\#dark'), 'after the #dark classes')
+  assert.ok(!build({ a: '#0f0f0f', b: '#ffffff', c: '#f7f8f4' }).includes('data-theme'))
 })
