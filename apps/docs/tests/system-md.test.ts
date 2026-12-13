@@ -8,14 +8,14 @@ const files = walk()
 
 describe('system-md', () => {
   it('maps every file of the mirror to a slug and back', () => {
-    expect(files).toHaveLength(61)
+    expect(files).toHaveLength(62)
     const slugs = new Set<string>()
     for (const f of files) {
       const slug = slugFromPath(f)
       expect(pathFromSlug(slug)).toBe(f)
       slugs.add(slug)
     }
-    expect(slugs.size).toBe(61)
+    expect(slugs.size).toBe(62)
     expect(slugFromPath('index.md')).toBe('system/overview')
     expect(slugFromPath('configure.md')).toBe('system/guides/configure')
     expect(slugFromPath('foundation/color.md')).toBe('system/foundation/color')

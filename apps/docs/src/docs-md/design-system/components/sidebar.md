@@ -73,6 +73,16 @@ A group's body is a sidebar, so a group can hold other groups. The pages of the 
 
 With `<details>` nothing else is needed: Tab moves between links and summaries, and Space or Enter open a group. The chevron turns in `time-b` and, where the browser supports `::details-content`, the body slides open; in an older browser it opens at once. With collapsify, make the summary a `<button class="c--sidebar-a__summary" aria-expanded="…">` and the chevron turns with `aria-expanded="true"` the same way; collapsify slides the list. For one group open at a time, use the accordion mode of collapsify.
 
+## Designer note
+
+One group open, one current page.
+
+- **Do:** open only the group of the current page when the page loads; opening another may close it.
+- **Do:** use a divider (`__dash`) between families of groups, not between every group.
+- **Don't:** nest a group inside a group more than one level deep.
+- **Don't:** mark two pages as current at once, or list more than seven links without grouping them.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The sidebar reads the `sidebar` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `sidebar` you get exactly this.** **A key changes the sidebar and nothing else.**

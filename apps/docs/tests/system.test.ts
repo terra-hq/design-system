@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
-import { CATEGORIES, systemComponent, systemNavRows, systemSlugs } from '@/lib/system'
+import { CATEGORIES, systemComponent, systemComponentFrom, systemNavRows, systemSlugs } from '@/lib/system'
+import { rowFromMd } from '@/lib/system-md'
 
 describe('/system', () => {
   it('has a page for each of the 30 components, and naming is not one of them', () => {
@@ -10,18 +11,16 @@ describe('/system', () => {
     for (const slug of s) expect(systemComponent(slug)).not.toBeNull()
     expect(systemComponent('naming')).toBeNull()
   })
-  it('reads the examples and the reference of Buttons (no Designer note) from its .md', () => {
+  it('reads the examples and the reference of Buttons from its .md', () => {
     const c = systemComponent('buttons')!
     expect(c.title).toBe('Buttons')
     expect(c.category).toBe('Actions')
     expect(c.scss).toMatch(/\/btn\.scss$/)
     expect(c.examples.length).toBeGreaterThan(1)
     expect(c.examples.every((e) => e.segments.every((s) => s.kind === 'example' || s.kind === 'tiles'))).toBe(true)
-    expect(c.note).toBeNull() // 1.1: Buttons has no Designer note; cards still has one
     expect(systemComponent('cards')!.note?.dos.length).toBeGreaterThan(0)
     expect(c.reference.some((s) => s.kind === 'example')).toBe(false)
     expect(c.reference.some((s) => s.kind === 'md' && s.md.includes('## Configure it'))).toBe(true)
-    expect(c.reference.some((s) => s.kind === 'md' && s.md.includes('Designer note'))).toBe(false)
   })
   it('the stepper (0.25.0) and the wizard that came back (0.27.0): the stepper page reads stepper.scss and has an example per letter', () => {
     const c = systemComponent('stepper')!
@@ -55,7 +54,11 @@ describe('/system', () => {
     for (const c of CATEGORIES) { const t = comps.filter((r) => r.nav_group[1] === c).map((r) => r.title); expect(t).toEqual([...t].sort((a, b) => a.localeCompare(b))) }
   })
   it('a component without a Designer note has none (the page shows Empty)', () => {
-    expect(systemComponent('alert')!.note).toBeNull()
+    const row = rowFromMd('components/fake.md', '---\ntitle: Fake\ngroup: Design System/Components/Actions\n---\n\n## Examples\n\n```html example\n<button class="c--btn-a">Go</button>\n```\n\n## Configure it\n\nNothing to configure.\n')
+    expect(systemComponentFrom(row).note).toBeNull()
+  })
+  it('every real component now has a Designer note, reviewed or not', () => {
+    for (const slug of systemSlugs()) expect(systemComponent(slug)!.note, slug).not.toBeNull()
   })
 
   it('modal has live examples', () => {

@@ -152,6 +152,17 @@ A `<button disabled>` or an `<a aria-disabled="true">` is at 50% with the not-al
 - **Selected** is `aria-pressed="true"` on a filter or `aria-current="true"` on a link.
 - One or two words, 20 characters at most, Title Case. A card shows three pills at most.
 
+## Designer note
+
+A span or a clickable element, never both looks at once.
+
+- **Do:** build it on a `<span>` when it only says something, and on an `<a href>` or `<button>` when it does something: the element is what decides, never a `<span>` styled to look clickable.
+- **Do:** keep the dot's accent on light and on Noche; only the label turns white on Noche (`--second`).
+- **Do:** mark a chosen filter pill with `aria-pressed="true"` or `aria-current="true"`, keeping its 8px corners and 20% fill.
+- **Don't:** fill a pill that does nothing, or add a hover to it.
+- **Don't:** show more than three pills in a card.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The pill reads `pills` and the global options. This is what the package ships. **Every key is optional, and without `pills` you get exactly this.**

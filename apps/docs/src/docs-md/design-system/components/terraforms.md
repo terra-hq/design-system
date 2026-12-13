@@ -126,3 +126,13 @@ Also keep them apart (never touching or overlapping) and at one scale inside a t
 :::caution[The brand guide allows more]
 The Terra Brand Guide (page 25) also allows groups of 2, 6 or 12. This package supports one or three, the two uses we have decided on. If a design needs another count, build it by hand with the same classes.
 :::
+
+## Designer note
+
+Alone, or a group of three — never in between.
+
+- **Do:** use one shape alone, or a trio of three different shapes in three different brand colours (or one colourway: all accent, all black or all white).
+- **Do:** place a trio top-right on a card, top-aligned beside a headline in a hero, or centred in a featured card's own panel.
+- **Don't:** use two shapes, or four or more; repeat a shape or a colour inside a group; or mix an accent Terraform with a Noche or white one.
+- **Don't:** use a small Terraform standing in for an icon, or put one on every card.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.

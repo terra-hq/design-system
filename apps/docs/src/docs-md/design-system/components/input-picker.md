@@ -59,6 +59,16 @@ Inside `c--group-a--second`, like every other field.
 <div class="f--background-a f--radius-c u--p-3" style="max-width:420px"><div class="c--group-a c--group-a--second"><span class="c--label-a" id="pk6-l">Brand colour</span><div class="c--input-picker-a" role="group" aria-labelledby="pk6-l"><button class="c--input-picker-a__item c--input-picker-a__item--d" type="button" aria-pressed="false" aria-label="Neon"></button><button class="c--input-picker-a__item c--input-picker-a__item--e" type="button" aria-pressed="false" aria-label="Emerald"></button><button class="c--input-picker-a__item c--input-picker-a__item--f" type="button" aria-pressed="false" aria-label="Cielo"></button><button class="c--input-picker-a__item c--input-picker-a__item--g" type="button" aria-pressed="true" aria-label="Sol"></button><button class="c--input-picker-a__item c--input-picker-a__item--h" type="button" aria-pressed="false" aria-label="Rojizo"></button><button class="c--input-picker-a__item c--input-picker-a__item--i" type="button" aria-pressed="false" aria-label="Blushed"></button><input class="c--input-picker-a__btn" type="color" value="#ffb41d" aria-label="Another colour"><input class="c--input-picker-a__content" type="text" value="#FFB41D" aria-label="Hex" maxlength="7"></div></div></div>
 ```
 
+## Designer note
+
+Which swatches, and ask first.
+
+- **Do:** ask before building one: which swatches and in what order, whether it also takes a free colour and a hex, the default colour, and the message for an invalid one.
+- **Do:** give every swatch an `aria-label` that names the colour.
+- **Don't:** use a swatch that isn't a letter of the project's own palette.
+- **Don't:** tell the chosen colour by the ring alone.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The picker has **no block of its own** in `terra.config.js`: it reads the form options and the palette. **The swatches are your markup**, so a project that wants another colour puts it in its palette and writes `c--input-picker-a__item--{letter}`; the CSS already has one class per letter of the palette.

@@ -190,6 +190,17 @@ It is one list of links, not two: above 810px the `<nav>` is a row, and below it
 - **Narrow** (under 810px): the burger shows; the links are a panel that opens under it and is closed until it is pressed.
 - **Reduced motion:** the colour of a link changes without the fade.
 
+## Designer note
+
+Buttons or links, and ask first.
+
+- **Do:** ask which option before building one: items as tertiary buttons (compact, the current page a filled button) or as links (`c--link-b`/`c--link-d`, the current page bold); `c--header-a` for a light surface, `c--header-b` for Noche.
+- **Do:** keep the burger (`c--header-a__btn`) for when the items don't fit, below `tabletm`.
+- **Don't:** mix the two options (some items as buttons, some as links) in one header.
+- **Don't:** use more than seven items at the top level, or a dropdown that opens on hover.
+- **Don't:** give an item a colour of its own.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The header reads the `header` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `header` you get exactly this.** The colours are letters of your palette. The ones that end in `OnDark` are the same decision on a Noche surface (`c--header-b`). **A key changes the header and nothing else.**

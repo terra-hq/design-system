@@ -90,3 +90,13 @@ Icons are decorative by default. If an icon is the only content of a control, na
 ```
 
 An icon with several colors does not fit this method, because a mask has one color. Use an inline SVG for that case.
+
+## Designer note
+
+Which icon, and when to add one.
+
+- **Do:** pick from the closed list for a system action (see [how Terra works](/system/guides/design#actions)); ask for a new one to be added to the system before using something close enough.
+- **Do:** give an icon-only button an accessible name and a tooltip.
+- **Don't:** use an icon as a small Terraform, or a Terraform as an icon.
+- **Don't:** tint an icon with an accent outside the four intents (danger, warning, info, success) of a system action.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.

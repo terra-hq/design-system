@@ -128,6 +128,17 @@ A menu does not have to be opened. **Without the `popover` attribute and without
 - **Keyboard focus:** a 2px ring inside the item (`colors.f` on light, white on Noche).
 - **Reduced motion:** the icon changes colour without the transition.
 
+## Designer note
+
+When a menu, not a row of buttons.
+
+- **Do:** use `c--menu-a--second` (`c--menu-b--second` on Noche) for a list that's always visible, with no button opening it.
+- **Do:** keep the destructive item last, with no divider before it.
+- **Do:** let only the icon take the intent colour (`--danger`, `--warning`, `--info`, `--success`) on hover or focus; the label stays ink.
+- **Don't:** open a menu on hover, or nest a submenu inside one.
+- **Don't:** add a divider or a group label: the menu is a plain list.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The menu reads the `menu` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `menu` you get exactly this.** Each value is a letter of your palette, except `radius` and `itemRadius` (keys of `radius`). **A key changes the menu and nothing else.**

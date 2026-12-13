@@ -52,6 +52,15 @@ Hover the second field and click inside the third to see the real ring: the othe
 </div>
 ```
 
+## Designer note
+
+When a select, not a radio group.
+
+- **Do:** use it when there are more options than a radio group should show.
+- **Do:** put it inside `c--group-a--second` on a Noche surface, where the chevron turns white.
+- **Don't:** use it for two to five options that fit as radios: a select hides the choices until it opens.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The select reads the `forms` option, shared by every form field. The keys that matter here are `ink, paper, valid, error, fieldRadius`: the text, the edge, the fill, the states and the corners. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.

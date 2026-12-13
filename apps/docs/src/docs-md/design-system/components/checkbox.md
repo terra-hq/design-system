@@ -42,6 +42,16 @@ Hover the second control and press Tab to see the real ring.
 </div>
 ```
 
+## Designer note
+
+When to use it instead of a radio or a toggle.
+
+- **Do:** use a checkbox for choices that are independent of each other, inside a `fieldset` with a `legend`.
+- **Do:** put it inside `c--group-a--second` on a Noche surface.
+- **Don't:** use a single checkbox for a plain yes/no (a toggle fits better), or a radio for one choice out of several unrelated options.
+- **Don't:** put the label to the left of the checkbox.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The checkbox reads the `forms` option, shared by every form field. The keys that matter here are `chosen, chosenOnDark`: the fill of the box when it is checked. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.
