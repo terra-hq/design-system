@@ -1,4 +1,4 @@
-> **Reemplazado por la gramática 1.0.** Los nombres de este documento son los de 0.x. Desde 1.0.0 los `u--` y `f--` siguen `capa--propiedad-valor[:estado][@breakpoint]`: ver el [spec](../../../docs/superpowers/specs/2026-12-11-gramatica-de-clases-design.md) y [CLASSES.md](./CLASSES.md). `npx terra-ds migrate "<glob>"` renombra un proyecto.
+> **Replaced by the 1.0 grammar.** The names in this document are the 0.x ones. Since 1.0.0, `u--` and `f--` follow `layer--property-value[:state][@breakpoint]`: see the [spec](../../../docs/superpowers/specs/2026-12-11-gramatica-de-clases-design.md) and [CLASSES.md](./CLASSES.md). `npx terra-ds migrate "<glob>"` renames a project.
 
 # Aligning the design system with Punky
 

@@ -29,7 +29,7 @@ The rule is one sentence: **`#dark` applies the dark value of its letter; a lett
 The grammar gains one part, between the state and the breakpoint:
 
 ```
-capa--propiedad-valor[:estado][#tema][@breakpoint]
+layer--property-value[:state][#theme][@breakpoint]
 
 f--background-c#dark
 f--background-c:hover#dark

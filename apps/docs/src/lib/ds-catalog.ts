@@ -3,7 +3,7 @@
 
 export type ClassGroup = { section: 'Foundation' | 'Utilities' | 'Components'; title: string; note: string; visual: string | null; classes: [string, string][] }
 
-// 1.0: capa--propiedad-valor[:estado][@breakpoint]. In the CSS the signs are escaped (u--p-0\.5, f--col-6\@tabletl).
+// 1.0: layer--property-value[:state][@breakpoint]. In the CSS the signs are escaped (u--p-0\.5, f--col-6\@tabletl).
 const BREAKPOINT = /@[a-z]+$/
 const NAME = String.raw`(?:f|u|c)--(?:\\.|[\w-])+`
 const unescape = (n: string) => n.replace(/\\(.)/g, '$1')

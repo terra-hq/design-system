@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { ANIMATIONS, UTILITIES, STATES, animationsToSass, className, mergeUtilities, toSass } from '../src/registry.mjs'
 
-test('class names follow capa--propiedad-valor[:estado][@breakpoint]', () => {
+test('class names follow layer--property-value[:state][@breakpoint]', () => {
   assert.equal(className('padding', 0.5, null, 'tablets'), 'u--p-0.5@tablets')
   assert.equal(className('background', 'c', 'hover', 'tablets'), 'f--background-c:hover@tablets')
   assert.equal(className('width', '50%'), 'u--width-50%')

@@ -11,12 +11,13 @@ Every class the package generates. For how to load it, configure it and what eac
 
 {{ds:Anatomy}}
 
-Every `u--` and `f--` class follows one grammar, `capa--propiedad-valor[:estado][@breakpoint]`:
+Every `u--` and `f--` class follows one grammar, `layer--property-value[:state][#theme][@breakpoint]`:
 
-- **capa**: `f--` a decision of Terra (several properties, or a token), `u--` one property, `c--` a component.
-- **propiedad**: the CSS name, `u--justify-content-center`, `u--font-weight-500`. Only the spacing is short: `p pt pr pb pl px py m mt mr mb ml mx my`.
-- **valor**: a keyword, a letter of a token (`f--background-c`), a number of the scale (`u--p-4`, `u--p-0.5`) or a percentage (`u--width-50%`).
-- **:estado**, optional: `:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled`. See [states](/system/utilities/states).
+- **layer**: `f--` a decision of Terra (several properties, or a token), `u--` one property, `c--` a component.
+- **property**: the CSS name, `u--justify-content-center`, `u--font-weight-500`. Only the spacing is short: `p pt pr pb pl px py m mt mr mb ml mx my`.
+- **value**: a keyword, a letter of a token (`f--background-c`), a number of the scale (`u--p-4`, `u--p-0.5`) or a percentage (`u--width-50%`).
+- **:state**, optional: `:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled`. See [states](/system/utilities/states).
+- **#theme**, optional: `#dark` applies the dark value of the letter, inside `data-theme="dark"`. See [dark theme](/system/guides/dark-theme).
 - **@breakpoint**, optional and always last: `f--background-c:hover@tablets`.
 
 In SCSS the signs are escaped: `@extend .u--p-0\.5;`. Coming from 0.x, `npx terra-ds migrate "src/**/*"` renames a project: see [what's new](/system/guides/changelog).

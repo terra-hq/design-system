@@ -1,6 +1,6 @@
 ---
 title: Naming
-description: How a class name reads. Components are c--{name}-{letter}, with elements and modifiers from the closed list of reserved words; utilities follow capa--propiedad-valor[:estado][#tema][@breakpoint].
+description: How a class name reads. Components are c--{name}-{letter}, with elements and modifiers from the closed list of reserved words; utilities follow layer--property-value[:state][#theme][@breakpoint].
 group: Design System
 order: 10
 ---
@@ -21,7 +21,7 @@ Pick the parts and see the class, its CSS and what it does.
 
 ## How a name reads
 
-A utility or a foundation class follows one grammar: `capa--propiedad-valor[:estado][#tema][@breakpoint]`. `u--p-4@tablets` is a padding of 4 steps from `tablets` up; `f--background-c:hover` is the background `c` on hover; `f--background-c#dark` is the dark value of `c`, inside `data-theme="dark"`. The three parts are optional and always in that order: `f--background-c:hover#dark@tablets`. See [dark theme](/system/guides/dark-theme).
+A utility or a foundation class follows one grammar: `layer--property-value[:state][#theme][@breakpoint]`. `u--p-4@tablets` is a padding of 4 steps from `tablets` up; `f--background-c:hover` is the background `c` on hover; `f--background-c#dark` is the dark value of `c`, inside `data-theme="dark"`. The three parts are optional and always in that order: `f--background-c:hover#dark@tablets`. See [dark theme](/system/guides/dark-theme).
 
 A component is `c--{name}-{letter}`, then its elements after `__` and its modifiers after `--`:
 

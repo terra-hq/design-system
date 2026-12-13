@@ -20,7 +20,7 @@ npm run build && npm run check
 
 If Terra would decide the value once for every project, it's `f--`. If it's a one-off tweak, it's `u--`. If an `f--` class already covers it, there is no `u--` twin.
 
-Every `u--` and `f--` name follows the 1.0 grammar, `capa--propiedad-valor[:estado][@breakpoint]`: the CSS name of the property (the only short ones are the spacing, `p pt … my`), the value, then a state (`:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled`) and a breakpoint (`@tablets` … `@wide`), in that order. `npm run check` (`scripts/check-names.mjs`) refuses a name that breaks it. See `docs/CLASSES.md`.
+Every `u--` and `f--` name follows the 1.0 grammar, `layer--property-value[:state][@breakpoint]`: the CSS name of the property (the only short ones are the spacing, `p pt … my`), the value, then a state (`:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled`) and a breakpoint (`@tablets` … `@wide`), in that order. `npm run check` (`scripts/check-names.mjs`) refuses a name that breaks it. See `docs/CLASSES.md`.
 
 ## Where things live
 

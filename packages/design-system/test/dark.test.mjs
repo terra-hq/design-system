@@ -1,4 +1,4 @@
-// The theme of the grammar (1.1): capa--propiedad-valor[:estado][#tema][@breakpoint]. A class that ends in #dark applies, inside
+// The theme of the grammar (1.1): layer--property-value[:state][#theme][@breakpoint]. A class that ends in #dark applies, inside
 // [data-theme="dark"], the dark value of its letter (colors: { c: { light, dark } }); a letter without one keeps its only value.
 // Without a dark value in the palette, no #dark class is built.
 import { test } from 'node:test'

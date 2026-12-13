@@ -18,7 +18,7 @@ Pin the version you use (for example `@1.0.0`) and read this list when you move 
 - **Fixed: a plain component's edge reaches 18% in automatic dark.** The card, header, sidebar, table, menu, avatar and form edge stayed at 14% in `data-theme="dark"` (only the colour flipped, not its strength); it now reaches the 18% its Noche variant (`c--header-b`, `c--card-wrapper-a--third`…) already uses. See [Dark theme](/system/guides/dark-theme#the-components-of-the-package).
 - **The font ships with the package.** `@terrahq/design-system/fonts.css` loads Uncut Sans (six files, SIL Open Font License 1.1, the license next to them). See [install](/system/guides/install#the-font).
 
-- **A dark theme, off by default.** A colour of `colors` can be `{ light, dark }`, and a class that ends in `#dark` applies the dark value inside `data-theme="dark"`: `f--background-c#dark`, `f--color-a:hover#dark@tablets`. The grammar is now `capa--propiedad-valor[:estado][#tema][@breakpoint]`. It reaches `f--color-*`, `f--background-*`, `u--border-*`, `u--border-color-*` and `u--outline-*:focus-visible`; a component of yours follows the theme by extending those classes. Without a dark value nothing is built and the CSS does not change. The components of the package do not follow the theme yet. See [dark theme](/system/guides/dark-theme).
+- **A dark theme, off by default.** A colour of `colors` can be `{ light, dark }`, and a class that ends in `#dark` applies the dark value inside `data-theme="dark"`: `f--background-c#dark`, `f--color-a:hover#dark@tablets`. The grammar is now `layer--property-value[:state][#theme][@breakpoint]`. It reaches `f--color-*`, `f--background-*`, `u--border-*`, `u--border-color-*` and `u--outline-*:focus-visible`; a component of yours follows the theme by extending those classes. Without a dark value nothing is built and the CSS does not change. The components of the package do not follow the theme yet. See [dark theme](/system/guides/dark-theme).
 - **The components follow the dark theme on their own.** With a dark value in `colors`, every component of the package and the page take the dark values of their letters inside `data-theme="dark"`, with no class to add. See [Dark theme](/system/guides/dark-theme#the-components-of-the-package).
 - **Two icons, `c--icon-a--sun` and `c--icon-a--moon`**, for a theme button. See [icons](/system/icons).
 - **A light part in a dark page.** `data-theme="light"` on an element sets it, and what is inside, back to light.
@@ -35,7 +35,7 @@ Pin the version you use (for example `@1.0.0`) and read this list when you move 
 **Not additive.** The class grammar. Every `u--` and `f--` class follows one rule:
 
 ```
-capa--propiedad-valor[:estado][@breakpoint]
+layer--property-value[:state][@breakpoint]
 ```
 
 The property is its CSS name (only the spacing keeps its short names, `p pt … my`), the state goes after the value with a colon, like in CSS, and the breakpoint goes last: `f--background-c:hover@tablets`. Every rule of 0.32.0 is still in 1.0, under its new name, with the same CSS (the package checks it on every build). The whole list is the [class reference](/system/guides/classes).
