@@ -76,6 +76,22 @@ Its HTML is the same in both themes. See [your own classes in Sass](/system/guid
 
 Sass does not let an `@extend` inside an `@media` reach a class outside it. For "in dark, from tablets up", extend the class that says so from outside the `@media`: `@extend .f--background-c\#dark\@tablets;`. Inside an `@media` of your own, [`apply`](/system/guides/sass#apply-where-extend-cannot-go) writes the declarations there: `@include apply('f--background-c#dark');`.
 
+## The components of the package
+
+The components of the package and the page itself (`body`) follow the theme on their own, with no class to add: a `c--btn-a` reads the letters of its config, and inside `data-theme="dark"` it takes their dark values. A colour a component mixes (the ink at 14%, a tint) is mixed again from the dark values.
+
+So the three letters every component reads are the ones to give a dark value first:
+
+```js
+colors: {
+  a: { light: '#0f0f0f', dark: '#ffffff' },   // ink
+  b: { light: '#ffffff', dark: '#0f0f0f' },   // paper
+  c: { light: '#f7f8f4', dark: '#0f0f0f' },   // surface
+}
+```
+
+`terra-ds build` writes this at the end of the CSS. If your project compiles the Sass itself (the `scss` key), the build also writes a `terra.dark.css` next to that file: load it after your stylesheet. A component of your own is yours to write, with the `#dark` classes above.
+
 ## Set the theme
 
 The theme is an attribute. On `<html>` it is the whole page; on any element, that element and what is inside it.
@@ -110,7 +126,7 @@ Only the classes that take a colour of the palette.
 ## Good to know
 
 - **A `#dark` class beats a class with no theme**, a `:hover` included. In dark, a hover needs its own class: `f--background-c:hover#dark`.
-- **The components of the package do not follow the theme yet.** On a dark surface use the pair each one has for it (`c--link-c`, `c--header-b`, `c--sidebar-b`).
+- **A place you leave fixed needs its text fixed too.** The page turns its text white in dark; a box that stays light (`f--background-c` alone) keeps readable text with `f--color-a` next to it.
 - **A part of a dark page cannot be set back to light.** The attribute only turns the theme on.
-- **It adds weight**: about 45 kB before compression with a palette of nine letters, because every colour class gets its pair with its states and breakpoints. `utilities.color`, `utilities.background` and `utilities['border-color']` decide which states and breakpoints exist, for both themes.
+- **It adds weight**: with a palette of nine letters, about 45 kB for the classes (every colour class gets its pair with its states and breakpoints) and about 80 kB for the components, before compression; about 8 kB in all once gzipped. `utilities.color`, `utilities.background` and `utilities['border-color']` decide which states and breakpoints exist, for both themes.
 - **`terra-ds check` knows the grammar**: `f--color-a#dark:hover` is refused, the state goes first.
