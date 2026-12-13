@@ -6,7 +6,7 @@
 @use "@scss/framework/_var/_registry.scss" as *;
 
 // The engine of the utilities. `@include utilities($utilities)` writes every class of the registry
-// (src/registry.mjs → _var/_registry.scss): capa--propiedad-valor[:estado][#tema][@breakpoint].
+// (src/registry.mjs → _var/_registry.scss): layer--property-value[:state][#theme][@breakpoint].
 // Order, so the cascade is predictable: breakpoint by breakpoint (the base, then tablets… wide); in each, the bases of every
 // property and then the states in the order hover, group-hover, focus-visible, active, disabled. A bigger breakpoint beats a
 // smaller one, and disabled beats hover.
@@ -167,7 +167,7 @@ $theme: null;
     }
 }
 
-// The classes of the dark theme (1.1): capa--propiedad-valor[:estado]#dark[@breakpoint], for every class that takes a colour of the
+// The classes of the dark theme (1.1): layer--property-value[:state]#dark[@breakpoint], for every class that takes a colour of the
 // palette. Included after utilities() so every #dark rule comes after every rule without a theme: they weigh the same as a
 // light :hover, and the later one wins. Nothing is written while $color-dark is empty.
 @mixin theme-utilities($utilities) {

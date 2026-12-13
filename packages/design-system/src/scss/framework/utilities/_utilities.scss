@@ -2,7 +2,7 @@
 @use "@scss/framework/_var/_registry.scss" as *;
 @use "./engine" as *;
 
-// Every utility of the registry (src/registry.mjs) comes from the engine: capa--propiedad-valor[:estado][#tema][@breakpoint].
+// Every utility of the registry (src/registry.mjs) comes from the engine: layer--property-value[:state][#theme][@breakpoint].
 // The files below are the classes written by hand, because they set more than one property or something the engine
 // does not write. Their place matters:
 // - before the engine: u--border-{letter} (the whole border), so u--border-color-*:hover wins over its colour;

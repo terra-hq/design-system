@@ -15,9 +15,9 @@ Classes and pages are still being added, and names can still change. Most releas
 
 ## How a class reads
 
-`capa--propiedad-valor[:estado][@breakpoint]`. For example `f--background-c:hover@tablets`: background `c`, on hover, from `tablets` up. Try it on [naming](/system/guides/naming).
+`layer--property-value[:state][#theme][@breakpoint]`. For example `f--background-c:hover@tablets`: background `c`, on hover, from `tablets` up. Try it on [naming](/system/guides/naming).
 
-Components have their own form, `c--nombre-letra__elemento--modificador`, with a [closed list of words](/system/guides/reserved-words).
+Components have their own form, `c--name-letter__element--modifier`, with a [closed list of words](/system/guides/reserved-words).
 
 ## Where next
 

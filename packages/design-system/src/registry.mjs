@@ -1,5 +1,5 @@
 // The registry of utilities: which properties have classes, with which values and which variants. Every class is
-// capa--propiedad-valor[:estado][@breakpoint]. The default below reproduces what 0.32.0 built, with the 1.0 names; a project
+// layer--property-value[:state][@breakpoint]. The default below reproduces what 0.32.0 built, with the 1.0 names; a project
 // changes it with `utilities` in terra.config.js (merged per entry, `false` removes one). scripts/build-registry.mjs writes it
 // as src/scss/framework/_var/_registry.scss, and the engine (utilities/_engine.scss) builds the classes from that map.
 

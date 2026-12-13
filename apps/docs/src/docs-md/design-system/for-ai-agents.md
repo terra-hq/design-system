@@ -9,14 +9,14 @@ This page is for an agent building or reviewing a **project that uses** `@terrah
 
 ## Start here
 
-- The grammar: [Naming](/system/guides/naming) — `capa--propiedad-valor[:estado][#tema][@breakpoint]` for a utility, `c--{name}-{letter}` for a component, elements after `__`, modifiers after `--`.
+- The grammar: [Naming](/system/guides/naming) — `layer--property-value[:state][#theme][@breakpoint]` for a utility, `c--{name}-{letter}` for a component, elements after `__`, modifiers after `--`.
 - The vocabulary is closed: [Reserved words](/system/guides/reserved-words) lists every element and modifier a component class can use. A word that isn't on it is a decision, not an accident — ask before inventing one.
 - How to build anything: [How Terra works](/system/guides/design#12-implementation) walks eight steps, in order, every time — find the piece, choose its form by the content, stay inside what a project may change, build it with the package's classes, check its "Never" list, check every state, check the words, and record a new decision as `proposed`.
 
 ## Look a class up before writing one
 
 - [Class reference](/system/guides/classes) — every class the package generates, searchable by name or by CSS property.
-- A component's own page — its class table, `## Configure it` (the `terra.config.js` keys it reads) and `## Designer note` (the Do and Don't design has signed off on, where there is one).
+- A component's own page — its class table, `## Configure it` (the `terra.config.js` keys it reads) and its [Designer note](/system/guides/designer-notes) (the Do and Don't design has signed off on).
 - [Configure](/system/guides/configure) and [What each component reads](/system/guides/component-config) — a project's own `terra.config.js`, if it has one, already says which letters and options it picked.
 
 ## Closed vocabularies — never improvise these

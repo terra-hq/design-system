@@ -30,7 +30,7 @@ for (const n of names) {
   }
   if (depth > MAX_DEPTH) problems.push(`${n}: ${depth} elements deep (the most is ${MAX_DEPTH})`)
 }
-// 1.0: every u-- and f-- name follows capa--propiedad-valor[:estado][@breakpoint]
+// 1.0: every u-- and f-- name follows layer--property-value[:state][@breakpoint]
 const utilityNames = [...knownFromCss(css)].filter(n => !n.startsWith('c--'))
 for (const n of utilityNames) { const p = grammarProblem(n); if (p) problems.push(p) }
 // docs/CLASSES.md lists only classes the build has

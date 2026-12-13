@@ -34,14 +34,14 @@ export function unknownClasses(text, known) {
 const STATES = ['hover', 'group-hover', 'focus-visible', 'active', 'disabled']
 const BPS = ['tablets', 'tabletm', 'tabletl', 'laptop', 'desktop', 'wide']
 const THEMES = ['dark']
-/** Why a u-- or f-- name breaks capa--propiedad-valor[:estado][#tema][@breakpoint], or null when it follows it. */
+/** Why a u-- or f-- name breaks layer--property-value[:state][#theme][@breakpoint], or null when it follows it. */
 export function grammarProblem(name) {
   const at = name.indexOf('@'), colon = name.indexOf(':'), hash = name.indexOf('#')
   if (at >= 0 && colon > at) return `${name}: the state goes before the breakpoint (x:hover@tablets)`
   if (hash >= 0 && colon > hash) return `${name}: the state goes before the theme (x:hover#dark)`
   if (at >= 0 && hash > at) return `${name}: the theme goes before the breakpoint (x#dark@tablets)`
   const m = /^([uf])--([a-z0-9.%-]+?)(?::([a-z-]+))?(?:#([a-z]+))?(?:@([a-z]+))?$/.exec(name)
-  if (!m) return `${name}: not capa--propiedad-valor[:estado][#tema][@breakpoint]`
+  if (!m) return `${name}: not layer--property-value[:state][#theme][@breakpoint]`
   const [, , body, state, theme, bp] = m
   if (state && !STATES.includes(state)) return `${name}: "${state}" is not a state (${STATES.join(', ')})`
   if (theme && !THEMES.includes(theme)) return `${name}: "${theme}" is not a theme (${THEMES.join(', ')})`

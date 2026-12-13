@@ -30,7 +30,7 @@ test('terra-ds check "<glob>" exits 1 and lists the classes that do not exist', 
   assert.match(bad.stdout + bad.stderr, /bad\.html: u--p-99, u--text-center/)
 })
 
-test('grammarProblem: a u-- or f-- name that breaks capa--propiedad-valor[:estado][@breakpoint]', () => {
+test('grammarProblem: a u-- or f-- name that breaks layer--property-value[:state][@breakpoint]', () => {
   for (const ok of ['u--p-4@tablets', 'f--background-c:hover@tablets', 'u--width-50%', 'u--p-0.5', 'f--col-6@tabletl', 'u--grid-cols-3', 'u--group', 'f--ar'])
     assert.equal(grammarProblem(ok), null, ok)
   assert.match(grammarProblem('u--display-flex@tablet'), /breakpoint/)

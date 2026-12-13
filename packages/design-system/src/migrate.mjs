@@ -1,4 +1,4 @@
-// The 0.x class names and their name in the 1.0 grammar: capa--propiedad-valor[:estado][@breakpoint]; and the renames of 1.1 (f--radius-full → e, round → f).
+// The 0.x class names and their name in the 1.0 grammar: layer--property-value[:state][@breakpoint]; and the renames of 1.1 (f--radius-full → e, round → f).
 // `terra-ds migrate "<glob>"` rewrites a project with it once; scripts/check-migration.mjs uses it to prove that every
 // 0.32.0 rule is still in the 1.0 build under its new name.
 
