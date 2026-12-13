@@ -20,7 +20,7 @@
     max-width: $measure * 35;
     margin: 0;
     padding: $measure * 0.75;
-    border: 1px solid rgba(pick($menu-ink), 0.14);
+    border: 1px solid rgba(pick($menu-ink), edge-alpha(pick($menu-ink)));
     border-radius: radius($menu-radius, $measure * 2);
     background: pick($menu-paper, a);
     color: pick($menu-ink);

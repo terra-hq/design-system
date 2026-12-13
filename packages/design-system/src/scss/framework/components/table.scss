@@ -16,7 +16,7 @@
     th,
     td {
         padding: $measure * 1.25 $measure * 2;
-        border-bottom: 1px solid rgba(pick($table-ink), 0.14);
+        border-bottom: 1px solid rgba(pick($table-ink), edge-alpha(pick($table-ink)));
         vertical-align: middle;
     }
     // Only the header row sits on Morning Haze. A <th scope="row"> in the body is the identifier of its row: Noche, 500, no fill.
@@ -50,7 +50,7 @@
         box-sizing: border-box;
         max-width: 100%;
         overflow-x: auto;
-        border: 1px solid rgba(pick($table-ink), 0.14);
+        border: 1px solid rgba(pick($table-ink), edge-alpha(pick($table-ink)));
         border-radius: radius($table-radius, $measure * 2);
         background: pick($table-paper, a);
 
@@ -116,7 +116,7 @@
     &--second {
         th,
         td {
-            border-right: 1px solid rgba(pick($table-ink), 0.14);
+            border-right: 1px solid rgba(pick($table-ink), edge-alpha(pick($table-ink)));
         }
         tr > :last-child {
             border-right: 0;

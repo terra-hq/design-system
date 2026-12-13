@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "sass:list";
 @use "sass:map";
 @use "sass:selector";
@@ -9,6 +10,16 @@
         @return map.get($color-options, $key);
     }
     @return map.get($color-options, $fallback);
+}
+// The opacity of an edge against its own ink: a light (white) ink needs a stronger edge than a dark one, +0.04 — the same
+// bump every Noche variant of a component already hard-codes over its light one (0.14 light, 0.18 Noche: c--header-b,
+// c--card-wrapper-a--third…). A component's plain edge calls this on its own ink, so it gets the same bump on its own
+// when the automatic dark theme turns that ink white. $alpha is the configured (or default) value at rest.
+@function edge-alpha($ink, $alpha: 0.14) {
+    @if color.lightness($ink) > 50% {
+        @return $alpha + 0.04;
+    }
+    @return $alpha;
 }
 // A radius from the config, or the Terra default when a custom radius map does not have that letter.
 @function radius($key, $fallback) {
