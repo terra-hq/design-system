@@ -72,7 +72,7 @@ A partial can `@use` the file again to read the variables: in one compilation Sa
 
 ## 4. Write the component
 
-`@extend` a class of the package and your component gets its rules, with the values of your build. The new signs of the 1.0 grammar are escaped in a selector: `\.`, `\%`, `\:` and `\@`.
+`@extend` a class of the package and your component gets its rules, with the values of your build. The new signs of the 1.0 grammar are escaped in a selector: `\.`, `\%`, `\:`, `\#` and `\@`.
 
 ```scss
 // src/scss/components/_quote.scss
@@ -92,7 +92,7 @@ A partial can `@use` the file again to read the variables: in one compilation Sa
 }
 ```
 
-More escapes: `@extend .u--width-100\%;`, `@extend .f--background-c\:hover;`.
+More escapes: `@extend .u--width-100\%;`, `@extend .f--background-c\:hover;`, `@extend .f--background-c\#dark;` (the [dark theme](/system/guides/dark-theme)).
 
 Name it with the rules of the package: `c--{name}-{letter}`, elements and modifiers from the [reserved words](/system/guides/reserved-words). Pick a name the package does not use, or the two clash.
 

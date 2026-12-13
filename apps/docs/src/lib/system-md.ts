@@ -16,7 +16,7 @@ export const SYSTEM_PREFIX = 'system/'
 export const SECTIONS = ['Get started', 'Foundation', 'Utilities', 'Configure', 'Reference'] as const
 /** The categories of the components (a filter of the /system index, and a download each). */
 export const CATEGORIES = ['Actions', 'Forms', 'Navigation', 'Feedback', 'Data', 'Content'] as const
-const GUIDES = ['configure', 'classes', 'naming', 'design', 'changelog', 'install', 'reserved-words', 'component-config', 'sass']
+const GUIDES = ['configure', 'classes', 'naming', 'design', 'changelog', 'install', 'reserved-words', 'component-config', 'sass', 'dark-theme']
 
 export type SystemRow = {
   slug: string

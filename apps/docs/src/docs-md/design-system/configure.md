@@ -92,7 +92,7 @@ Run the command again when the config changes. The full install, with the font a
 
 | Key | What it is | Explained on |
 |---|---|---|
-| `colors` | The palette: a key and a CSS colour each. `a` and `b` are required. Replaces the default | [color](/system/foundation/color) |
+| `colors` | The palette: a key and a CSS colour each, or `{ light, dark }` for a colour with a [dark value](/system/guides/dark-theme). `a` and `b` are required. Replaces the default | [color](/system/foundation/color) |
 | `backgrounds` | Which keys of `colors` also get `f--background-*` | [color](/system/foundation/color) |
 | `font` | The `font-family` of `f--font-*` and of the components | [typography](/system/foundation/font) |
 | `radius` | The corners, `f--radius-*`. Replaces the default | [radius](/system/foundation/radius) |
@@ -161,5 +161,5 @@ Six names, mobile-first (`min-width`): `tablets` 580px, `tabletm` 810px, `tablet
 - The names of the breakpoints (the widths are `breakpoints`).
 - The grid and the container: 12 columns, a 32px gutter, the container widths.
 - The spaces of `f--section-*`, `f--gap-*` and `f--sp-*`: fixed Terra decisions, not affected by `scale`.
-- The dark theme.
+- A dark value for what is not a letter of the palette: the shadows, and the tints a component mixes (a border at 14% of the ink). The [dark theme](/system/guides/dark-theme) changes the classes of colour.
 - The icon types and the Terraform shapes: `terra-ds build` does not make them. Load `icons.css` and `terraforms.css` from the package next to your own CSS.

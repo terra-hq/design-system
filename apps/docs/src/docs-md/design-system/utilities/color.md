@@ -92,7 +92,7 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 
 | Key of `terra.config.js` | What it changes | Default |
 |---|---|---|
-| `colors` | The palette. Each key gives `f--color-{key}` and `u--border-color-{key}` with their states. | the palette, `a` to `p` |
+| `colors` | The palette. Each key gives `f--color-{key}` and `u--border-color-{key}` with their states. A key with `{ light, dark }` turns on the `#dark` classes ([dark theme](/system/guides/dark-theme)). | the palette, `a` to `p` |
 | `backgrounds` | Which keys of `colors` also get `f--background-{key}`. | `['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p']` |
 | `utilities.color` | The states and breakpoints of `f--color-*`. | `states: { hover: { bp: true }, 'group-hover': {} }` |
 | `utilities.background` | The states and breakpoints of `f--background-*`. | `states: { hover: { bp: true }, 'group-hover': {} }` |

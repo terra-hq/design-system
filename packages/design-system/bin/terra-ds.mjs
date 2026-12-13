@@ -81,7 +81,16 @@ const list = a => `(${a.join(', ')})`
 const vars = []
 if (cfg.colors) {
   if (!cfg.colors.a || !cfg.colors.b) { console.error('colors must include "a" and "b" (the reset uses them)'); process.exit(1) }
-  vars.push(`$color-options: ${map(cfg.colors)}`)
+  // a colour is a value, or { light, dark }: the dark value is what a class that ends in #dark applies (f--background-c#dark)
+  const light = {}, dark = {}
+  for (const [k, v] of Object.entries(cfg.colors)) {
+    if (v === null || typeof v !== 'object') { light[k] = v; continue }
+    const extra = Object.keys(v).filter((x) => x !== 'light' && x !== 'dark')
+    if (typeof v.light !== 'string' || typeof v.dark !== 'string' || extra.length) { console.error(`colors.${k} is a colour ('#f7f8f4') or { light: '#f7f8f4', dark: '#1e1e1e' }. Got ${JSON.stringify(v)}`); process.exit(1) }
+    light[k] = v.light; dark[k] = v.dark
+  }
+  vars.push(`$color-options: ${map(light)}`)
+  if (Object.keys(dark).length) vars.push(`$color-dark: ${map(dark)}`)
 }
 if (cfg.backgrounds) vars.push(`$colorbg-keys: ${list(cfg.backgrounds)}`)
 if (cfg.font) vars.push(`$type-a: (${cfg.font})`)

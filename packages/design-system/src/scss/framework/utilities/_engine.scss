@@ -6,21 +6,38 @@
 @use "@scss/framework/_var/_registry.scss" as *;
 
 // The engine of the utilities. `@include utilities($utilities)` writes every class of the registry
-// (src/registry.mjs → _var/_registry.scss): capa--propiedad-valor[:estado][@breakpoint].
+// (src/registry.mjs → _var/_registry.scss): capa--propiedad-valor[:estado][#tema][@breakpoint].
 // Order, so the cascade is predictable: breakpoint by breakpoint (the base, then tablets… wide); in each, the bases of every
 // property and then the states in the order hover, group-hover, focus-visible, active, disabled. A bigger breakpoint beats a
 // smaller one, and disabled beats hover.
 
 $states: (hover, group-hover, focus-visible, active, disabled);
+// The theme being written: null (the classes without a theme) or dark. Set by theme-utilities, read by the values and the names.
+$theme: null;
 
-// `.`, `%`, `@` and `:` are part of the name (u--p-0.5, u--width-50%, f--col-6@tabletl, f--background-c:hover): escaped in the selector.
+// `.`, `%`, `@`, `:` and `#` are part of the name (u--p-0.5, u--width-50%, f--col-6@tabletl, f--background-c:hover, f--color-a#dark): escaped in the selector.
 @function esc($name) {
     $out: "";
     @for $i from 1 through string.length($name) {
         $c: string.slice($name, $i, $i);
-        $out: $out + if(list.index((".", "%", "@", ":"), $c), "\\" + $c, $c);
+        $out: $out + if(list.index((".", "%", "@", ":", "#"), $c), "\\" + $c, $c);
     }
     @return string.unquote($out);
+}
+
+// The colour of a letter in the theme being written: its dark value in dark if it has one, its only value otherwise.
+@function themed($k) {
+    @return if($theme == dark and map.has-key($color-dark, $k), map.get($color-dark, $k), map.get($color-options, $k));
+}
+// Has this entry a colour? Only those have a theme.
+@function has-color($entry) {
+    @each $src in map.get($entry, "sources") { @if list.index((color, background), map.get($src, "kind")) { @return true; } }
+    @return false;
+}
+// The selector of a class of a theme: the element is, or is inside, [data-theme="dark"]. One compound selector, so a state is
+// appended to it and a component can @extend it.
+@function in-theme($sel) {
+    @return if($theme, "#{$sel}:is([data-theme=\"#{$theme}\"], [data-theme=\"#{$theme}\"] *)", $sel);
 }
 
 // The values of one source of an entry, as a map class-name → CSS value. The types read the tokens, so changing a token
@@ -34,9 +51,9 @@ $states: (hover, group-hover, focus-visible, active, disabled);
     } @else if $kind == "percent" {
         @each $n in map.get($src, "list") { $out: map.set($out, "#{$n}%", string.unquote("#{$n}%")); }
     } @else if $kind == "color" {
-        @each $k, $v in $color-options { $out: map.set($out, "#{$k}", $v); }
+        @each $k, $v in $color-options { $out: map.set($out, "#{$k}", themed($k)); }
     } @else if $kind == "background" {
-        @each $k in $colorbg-keys { @if map.has-key($color-options, $k) { $out: map.set($out, "#{$k}", map.get($color-options, $k)); } }
+        @each $k in $colorbg-keys { @if map.has-key($color-options, $k) { $out: map.set($out, "#{$k}", themed($k)); } }
     } @else if $kind == "time" {
         @each $k, $v in $time-options { $out: map.set($out, "#{$k}", $v); }
     } @else if $kind == "ease" {
@@ -101,13 +118,14 @@ $states: (hover, group-hover, focus-visible, active, disabled);
 @function class-name($entry, $value-name, $state, $bp-name) {
     $name: "#{map.get($entry, 'layer')}--#{map.get($entry, 'name')}-#{$value-name}";
     @if $state { $name: "#{$name}:#{$state}"; }
+    @if $theme { $name: "#{$name}##{$theme}"; }
     @if $bp-name != all { $name: "#{$name}@#{$bp-name}"; }
     @return $name;
 }
 
 @mixin entry-rules($entry, $state, $bp-name) {
     @each $value-name, $value in entry-values($entry) {
-        @include at-state(".#{esc(class-name($entry, $value-name, $state, $bp-name))}", $state) {
+        @include at-state(in-theme(".#{esc(class-name($entry, $value-name, $state, $bp-name))}"), $state) {
             @each $prop in map.get($entry, "props") { #{$prop}: $value; }
         }
     }
@@ -124,7 +142,8 @@ $states: (hover, group-hover, focus-visible, active, disabled);
     @each $bp-name, $bp-value in $breakpoints-grid {
         @include at-bp($bp-value) {
             @each $key, $entry in $utilities {
-                @if ($bp-value == 0 and map.get($entry, "base") != false) or ($bp-value != 0 and map.get($entry, "bp")) { @include entry-rules($entry, null, $bp-name); }
+                // a theme writes the base of every class of colour, also of those whose base without a theme is written by hand (f--color-*)
+                @if ($bp-value == 0 and (map.get($entry, "base") != false or $theme)) or ($bp-value != 0 and map.get($entry, "bp")) { @include entry-rules($entry, null, $bp-name); }
             }
         }
         @each $state in $states {
@@ -144,5 +163,34 @@ $states: (hover, group-hover, focus-visible, active, disabled);
                 }
             }
         }
+    }
+}
+
+// The classes of the dark theme (1.1): capa--propiedad-valor[:estado]#dark[@breakpoint], for every class that takes a colour of the
+// palette. Included after utilities() so every #dark rule comes after every rule without a theme: they weigh the same as a
+// light :hover, and the later one wins. Nothing is written while $color-dark is empty.
+@mixin theme-utilities($utilities) {
+    @if list.length(map.keys($color-dark)) > 0 {
+        $theme: dark !global;
+        // the whole border and one side, written by hand as in utilities/_border.scss (before the engine, as there)
+        @each $name, $color in $color-options {
+            #{in-theme(".u--border-#{$name}\\#dark")} { border: 1px solid themed($name); }
+        }
+        @each $side in (top, right, bottom, left) {
+            @each $name, $color in $color-options {
+                #{in-theme(".u--border-#{$side}-#{$name}\\#dark")} { border-#{$side}: 1px solid themed($name); }
+            }
+        }
+        $colored: ();
+        @each $key, $entry in $utilities { @if has-color($entry) { $colored: map.set($colored, $key, $entry); } }
+        @include utilities($colored);
+        // the focus outline, as in utilities/_states.scss
+        @each $name, $color in $color-options {
+            #{in-theme(".u--outline-#{$name}\\:focus-visible\\#dark")}:focus-visible {
+                outline: 2px solid themed($name);
+                outline-offset: 2px;
+            }
+        }
+        $theme: null !global;
     }
 }
