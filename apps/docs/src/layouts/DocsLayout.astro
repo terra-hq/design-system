@@ -21,8 +21,10 @@ interface Props {
   headings?: Heading[]
   /** the path of the page under /system (`buttons`, `foundation/color`): its link in the sidebar is the current one */
   current?: string
+  /** false: the page has no sidebar (the home, /system); the top bar links to the docs instead */
+  sidebar?: boolean
 }
-const { title, description, headings = [], current = '' } = Astro.props
+const { title, description, headings = [], current = '', sidebar = true } = Astro.props
 const nav = buildNav(systemNavRowsFrom(repoRows()))
 const hasToc = headings.length > 0
 ---
@@ -46,14 +48,15 @@ const hasToc = headings.length > 0
     <header class="c--header-a">
       <a class="c--header-a__logo" href="/system">Terra Design System</a>
       <div class="c--header-a__item-right">
+        {!sidebar && <a class="c--link-b f--font-f" href="/system/overview">Docs</a>}
         <button class="js--theme-btn c--link-b f--font-f" type="button" aria-pressed="false">Dark</button>
         <a class="c--link-b f--font-f u--opacity-70" href="/system/guides/changelog">v{DS_VERSION}</a>
         <a class="c--link-b f--font-f" href="https://www.npmjs.com/package/@terrahq/design-system" rel="noopener">npm<span class="c--link-b__icon" aria-hidden="true">↗</span></a>
-        <button class="js--menu-btn c--btn-a c--btn-a--third c--btn-a--icon u--display-none@tabletm" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
+        {sidebar && <button class="js--menu-btn c--btn-a c--btn-a--third c--btn-a--icon u--display-none@tabletm" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>}
       </div>
     </header>
-    <div class:list={['c--layout-a', hasToc && 'c--layout-a--second']}>
-      <div class="c--layout-a__item-left js--menu" id="terra-docs-nav"><SidebarA nav={nav} current={current} /></div>
+    <div class:list={['c--layout-a', hasToc && 'c--layout-a--second', !sidebar && 'c--layout-a--third']}>
+      {sidebar && <div class="c--layout-a__item-left js--menu" id="terra-docs-nav"><SidebarA nav={nav} current={current} /></div>}
       <main class="c--layout-a__bd" id="terra-main"><slot /></main>
       {hasToc && <aside class="c--layout-a__item-right"><ListGroupA headings={headings} /></aside>}
     </div>
