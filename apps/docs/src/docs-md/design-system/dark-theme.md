@@ -127,6 +127,6 @@ Only the classes that take a colour of the palette.
 
 - **A `#dark` class beats a class with no theme**, a `:hover` included. In dark, a hover needs its own class: `f--background-c:hover#dark`.
 - **A place you leave fixed needs its text fixed too.** The page turns its text white in dark; a box that stays light (`f--background-c` alone) keeps readable text with `f--color-a` next to it.
-- **A part of a dark page cannot be set back to light.** The attribute only turns the theme on.
+- **A part of a dark page goes back to light with `data-theme="light"`.** Inside it no `#dark` class applies and the components keep their light look. Give that part its own text colour (`f--color-a`): the page's text is white in dark, and it would inherit it.
 - **It adds weight**: with a palette of nine letters, about 45 kB for the classes (every colour class gets its pair with its states and breakpoints) and about 80 kB for the components, before compression; about 8 kB in all once gzipped. `utilities.color`, `utilities.background` and `utilities['border-color']` decide which states and breakpoints exist, for both themes.
 - **`terra-ds check` knows the grammar**: `f--color-a#dark:hover` is refused, the state goes first.

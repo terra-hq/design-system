@@ -21,7 +21,7 @@ const SAMPLE = {
 }
 const compile = (dark, extra = '') =>
   sass.compileString(`@use "@scss/framework/_var/_vars.scss" with ($color-dark: ${dark});\n@use "@scss/framework/utilities/engine" as *;\n${toSass(SAMPLE).replace(' !default', '')}\n@include utilities($utilities);\n@include theme-utilities($utilities);\n${extra}`, { importers: [importer], style: 'expanded' }).css
-const IN = ':is([data-theme=dark], [data-theme=dark] *)'
+const IN = ':is([data-theme=dark], [data-theme=dark] *):where(:not([data-theme=light], [data-theme=light] *))'
 
 test('no dark value in the palette: no #dark class', () => {
   assert.ok(!compile('()').includes('dark'))
@@ -88,7 +88,7 @@ test('terra-ds build: a colour is a value, or { light, dark }', () => {
   const { css, ok, err } = build({ a: { light: '#0f0f0f', dark: '#ffffff' }, b: '#ffffff', c: { light: '#f7f8f4', dark: '#1e1e1e' } })
   assert.ok(ok, err)
   // the CLI writes compressed CSS
-  for (const t of ['.f--background-c{background:#f7f8f4}', '.f--background-c\\#dark:is([data-theme=dark],[data-theme=dark] *){background-color:#1e1e1e}', '.f--color-b\\#dark:is([data-theme=dark],[data-theme=dark] *){color:#fff}'])
+  for (const t of ['.f--background-c{background:#f7f8f4}', '.f--background-c\\#dark:is([data-theme=dark],[data-theme=dark] *):where(:not([data-theme=light],[data-theme=light] *)){background-color:#1e1e1e}', '.f--color-b\\#dark:is([data-theme=dark],[data-theme=dark] *):where(:not([data-theme=light],[data-theme=light] *)){color:#fff}'])
     assert.ok(css.includes(t), `missing: ${t}`)
   assert.ok(!build({ a: '#0f0f0f', b: '#ffffff' }).css.includes('#dark'), 'no dark value, no #dark class')
   const bad = build({ a: '#0f0f0f', b: { dark: '#000' } })
@@ -122,9 +122,9 @@ test('a project reaches apply through the scss file of terra-ds', () => {
   const r = spawnSync('node', [bin, 'build', join(dir, 'c.config.js')], { encoding: 'utf8' })
   assert.equal(r.status, 0, r.stderr)
   const css = sass.compileString(`@use "terra" as *;\n.c--q { @media (min-width: 900px) { @include apply('f--background-c#dark'); } }`, { importers: [importer], loadPaths: [dir], style: 'compressed', logger: sass.Logger.silent }).css
-  assert.ok(css.includes('@media(min-width: 900px){.c--q:is([data-theme=dark],[data-theme=dark] *){background-color:#1e1e1e}}'), css.slice(-200))
+  assert.ok(css.includes('@media(min-width: 900px){.c--q:is([data-theme=dark],[data-theme=dark] *):where(:not([data-theme=light],[data-theme=light] *)){background-color:#1e1e1e}}'), css.slice(-200))
   // and the dark theme of the components of the package, which Sass does not write, in a CSS next to it
-  assert.ok(readFileSync(join(dir, 'terra.dark.css'), 'utf8').includes(':where([data-theme=dark],[data-theme=dark] *).c--btn-a{'))
+  assert.ok(readFileSync(join(dir, 'terra.dark.css'), 'utf8').includes(':where([data-theme=dark],[data-theme=dark] *):where(:not([data-theme=light],[data-theme=light] *)).c--btn-a{'))
 })
 
 // The components follow the theme on their own (src/dark.mjs): the same Sass compiled with the palette in dark, and every
@@ -133,7 +133,7 @@ test('darkLayer: every declaration of colour again inside the theme, also the on
   const { darkLayer } = await import('../src/dark.mjs')
   const light = `.f--background-b,.c--pill-a{background:#fff}.c--pill-a{color:#0f0f0f;padding:4px}.c--pill-a--second{background:#f78bd8}@media (min-width:810px){.c--pill-a:hover{color:#0f0f0f}}.c--x{mask:url(a.svg)}`
   const dark = light.replaceAll('#0f0f0f', '#TMP').replaceAll('#fff', '#0f0f0f').replaceAll('#TMP', '#fff')
-  const W = ':where([data-theme="dark"], [data-theme="dark"] *)'
+  const W = ':where([data-theme="dark"], [data-theme="dark"] *):where(:not([data-theme="light"], [data-theme="light"] *))'
   assert.equal(darkLayer(light, dark), [
     `${W}.c--pill-a{background:#0f0f0f}`, // the f-- class of the list has no theme of its own
     `${W}.c--pill-a{color:#fff}`, // padding is not a colour
@@ -154,7 +154,7 @@ test('terra-ds build: with a dark value the components follow the theme, without
     assert.equal(r.status, 0, r.stderr)
     return readFileSync(join(dir, 'o.css'), 'utf8')
   }
-  const W = ':where([data-theme=dark],[data-theme=dark] *)'
+  const W = ':where([data-theme=dark],[data-theme=dark] *):where(:not([data-theme=light],[data-theme=light] *))'
   const css = build({ a: { light: '#0f0f0f', dark: '#ffffff' }, b: { light: '#ffffff', dark: '#0f0f0f' }, c: '#f7f8f4' })
   assert.ok(css.includes(`${W}.c--btn-a{background:#fff;color:#0f0f0f}`), 'the button turns')
   assert.ok(css.includes(`body${W}{background:#0f0f0f}`), 'the page turns')

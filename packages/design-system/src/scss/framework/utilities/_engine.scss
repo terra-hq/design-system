@@ -34,10 +34,11 @@ $theme: null;
     @each $src in map.get($entry, "sources") { @if list.index((color, background), map.get($src, "kind")) { @return true; } }
     @return false;
 }
+// A part of a dark page set back to light (data-theme="light") is left out, with :where so the weight stays (0,2,0).
 // The selector of a class of a theme: the element is, or is inside, [data-theme="dark"]. One compound selector, so a state is
 // appended to it and a component can @extend it.
 @function in-theme($sel) {
-    @return if($theme, "#{$sel}:is([data-theme=\"#{$theme}\"], [data-theme=\"#{$theme}\"] *)", $sel);
+    @return if($theme, "#{$sel}:is([data-theme=\"#{$theme}\"], [data-theme=\"#{$theme}\"] *):where(:not([data-theme=\"light\"], [data-theme=\"light\"] *))", $sel);
 }
 
 // The values of one source of an entry, as a map class-name → CSS value. The types read the tokens, so changing a token
@@ -230,7 +231,7 @@ $theme: null;
         @if not $props { @error "apply: `#{$full}` is not a class of the registry (it is written by hand, or it does not exist). @extend it instead: @extend .#{esc($full)};"; }
         @if $th and not $colored { @error "apply: `#{$full}`: only a class of colour has a theme"; }
 
-        $sel: if($th, "&:is([data-theme=\"dark\"], [data-theme=\"dark\"] *)", "&");
+        $sel: if($th, "&:is([data-theme=\"dark\"], [data-theme=\"dark\"] *):where(:not([data-theme=\"light\"], [data-theme=\"light\"] *))", "&");
         @include at-bp(if($bp, map.get($breakpoints-grid, $bp), 0)) {
             @if $state == "hover" { @media (hover: hover) { #{$sel}:hover { @each $p in $props { #{$p}: $value; } } } }
             @else if $state == "group-hover" { @media (hover: hover) { .u--group:hover #{$sel} { @each $p in $props { #{$p}: $value; } } } }

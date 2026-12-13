@@ -1,0 +1,6 @@
+// The dark theme of what is not a class. Code: Shiki writes the colour of both themes on every token (astro.config.mjs), and its
+// own is inline, so the dark one needs !important.
+[data-theme="dark"] :is(.astro-code, .shiki),
+[data-theme="dark"] :is(.astro-code, .shiki) span {
+    color: var(--shiki-dark) !important;
+}
