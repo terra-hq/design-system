@@ -26,6 +26,16 @@ Every field is a small stack: a label, the field, and a message if something is 
 
 The fields themselves are [Input](/system/input), [Textarea](/system/textarea), [Select](/system/select), [Checkbox](/system/checkbox) and [Radio](/system/radio).
 
+## Designer note
+
+What a group always carries, and what it leaves to the field.
+
+- **Do:** stack `c--label-a`, the field and `c--error-a` inside one `c--group-a`, in that order.
+- **Do:** let `c--label-a--required` (or `c--legend-a--required`) add the asterisk; never write it into the label text.
+- **Don't:** show `c--error-a` while it's empty, or before the person leaves the field.
+- **Don't:** build the label-field-message stack by hand with utilities: `c--group-a` already carries the gap.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The form fields read the `forms` option of `terra.config.js` and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `forms` you get exactly this.** Each value is a letter of your palette (the two radius keys are keys of `radius`).

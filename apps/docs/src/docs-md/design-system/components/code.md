@@ -59,6 +59,16 @@ Nothing to add: the text takes the colour of the surface, so on Noche with `f--c
 - **One literal, no more.** Several in a row is a list, or a block.
 - **Never a link.** A literal that goes somewhere is a link; put the `<code>` inside it if you need both.
 
+## Designer note
+
+A literal, not emphasis.
+
+- **Do:** reserve `c--code-a` for strings people copy or type: ids, slugs, keys, domains, file paths, class names.
+- **Do:** keep it inline, at 0.85em of the text around it, so it never looks bigger than the words.
+- **Don't:** use it for emphasis: that is bold.
+- **Don't:** use the mono face for captions or decoration.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The literal reads `code` and the global options. This is what the package ships, written as the config that produces it. **Every key is optional, and without `code` you get exactly this.**

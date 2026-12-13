@@ -143,6 +143,16 @@ The same, ready to copy:
 - **Tall content:** the panel scrolls inside itself (it never grows past the screen).
 - **Narrow screens:** the panel is the width of the screen minus 16px on each side.
 
+## Designer note
+
+Dialog, confirmation, or typed confirmation.
+
+- **Do:** use a confirmation modal, never a browser dialog, for every destructive action, naming the object and confirming with its specific verb.
+- **Do:** put the Secondary "Cancel" first and the main action last in the footer, with the initial focus on Cancel so an accidental Enter does not delete.
+- **Don't:** use "OK", "Yes" or "No", or a red button: a button with a label carries no colour.
+- **Don't:** open a modal on page load, or nest a modal inside another.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The modal reads the `modal` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `modal` you get exactly this.** Each value is a letter of your palette, except `radius` (a key of `radius`) and `scrimWash` (an opacity from 0 to 1). **A key changes the modal and nothing else.**

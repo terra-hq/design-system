@@ -231,6 +231,17 @@ On a dark surface the table is variant `b`: `c--table-b__wrapper` (a Noche card 
 - **Sortable header:** three states by `aria-sort`: `ascending` (arrow up), `descending` (arrow down) and `none` (arrow hidden, shown on hover). The button has a keyboard focus ring (`colors.f` on light, white on Noche).
 - **Reduced motion:** the arrow changes without the transition under `prefers-reduced-motion`.
 
+## Designer note
+
+Sorting is the table's; filtering never is.
+
+- **Do:** keep `c--table-a--second` (the full grid) for the one case it's for — dates marked in cells (time off, a rota, a roster) — never as the default look.
+- **Do:** build filters apart, with the field, the pills and the buttons of the system; the table itself only sorts a column, through its own button and `aria-sort`.
+- **Do:** give only a row that goes somewhere a hover (the sol tint); a row that goes nowhere has none.
+- **Don't:** use zebra stripes or vertical rules outside the dates case.
+- **Don't:** colour a whole row for anything but a calendar's soft tints.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The table reads the `table` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `table` you get exactly this.** Each value is a letter of your palette, except `radius` (a key of `radius`) and `hoverWash` (an opacity from 0 to 1). **A key changes the table and nothing else:** `hover: "f"` makes the rows tint cielo and the rest of the site keeps its colours.

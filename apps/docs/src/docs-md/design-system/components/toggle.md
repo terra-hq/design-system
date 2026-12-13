@@ -49,6 +49,16 @@ Hover the second control and press Tab to see the real ring.
 </div>
 ```
 
+## Designer note
+
+A setting that applies at once, not one with a Save button.
+
+- **Do:** use it for a setting that applies the moment it changes, with no Save button nearby.
+- **Do:** put the label on the left and the toggle on the right in a settings row.
+- **Don't:** put a toggle inside a form that has its own Save button: use a checkbox there instead.
+- **Don't:** use it for a single choice among several unrelated options.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The toggle reads the `forms` option, shared by every form field. The keys that matter here are `track, trackOnDark, paper`: the track when it is on, and the knob. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.

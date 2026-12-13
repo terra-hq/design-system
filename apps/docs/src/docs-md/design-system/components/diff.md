@@ -24,3 +24,13 @@ order: 40
 <span class="c--diff-a__item c--diff-a__item--fourth">… 12 unchanged lines</span>
 </pre>
 ```
+
+## Designer note
+
+What each line means, without relying on colour.
+
+- **Do:** put `c--diff-a` on a `<pre>`, one `__item` per line, and fold long unchanged runs with `--fourth`.
+- **Do:** let the `__badge` sign (`+`, `-`, a space) carry the meaning; the tint only helps.
+- **Don't:** colour a line without also keeping its sign.
+- **Don't:** use it for anything that isn't a line-by-line comparison of two texts.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.

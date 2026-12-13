@@ -166,6 +166,19 @@ A callout row is something that needs attention, and it is not an alert: no tint
 
 An alert that appears after the page loaded is announced: `role="alert"` for warning and danger, `role="status"` for info and success.
 
+## Designer note
+
+When to use it in the flow, when floating, and when not at all.
+
+- **Do:** use a floating alert (a toast) only for the result of something the person just did (saved, sent, failed); keep it in the flow for a state that stays true while they work (read-only, an old version).
+- **Do:** pick the kind by what happened, not by where it sits: `c--alert-a` info (cielo), `b` success (emerald), `c` warning (sol), `d` danger (rojizo).
+- **Do:** use the one-line layout for a short message with one action, and stack it when the message is long.
+- **Do:** give a floating alert a close button; in the flow, only an info alert can be dismissed.
+- **Don't:** use an alert for a field that's wrong: that is the field's own error text, never an alert.
+- **Don't:** put more than one action on a floating alert, or more than two alerts in the flow on a page.
+- **Don't:** give an alert in the flow a timer: only a floating one is timed.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 How strong the tint is, and which colours there are. In `terra.config.js`:

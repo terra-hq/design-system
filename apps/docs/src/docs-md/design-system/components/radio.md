@@ -46,6 +46,16 @@ Hover the second control and press Tab to see the real ring.
 </div>
 ```
 
+## Designer note
+
+One choice out of a few, not a single yes/no.
+
+- **Do:** use it for one choice out of two to five options, inside a `fieldset` with a `legend`.
+- **Do:** let the arrow keys move between radios of the same group.
+- **Don't:** use a radio for a single yes/no: use a checkbox or a toggle instead.
+- **Don't:** pre-select an option that isn't the project's real default.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The radio reads the `forms` option, shared by every form field. The keys that matter here are `chosen, chosenOnDark`: the ring and the dot when it is chosen. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.

@@ -134,6 +134,18 @@ On a Noche surface the same states use `--second` (and `c--avatar-b--second`), a
 
 On touch screens, where there is no hover, add a small `chevron-down` icon beside an avatar that opens a menu.
 
+## Designer note
+
+Photo or initials, and when it is clickable.
+
+- **Do:** use `c--avatar-a--d` to `--i` for an identity ring only as a marker in a list: it is never clickable, so put the link to the profile on the name next to it.
+- **Do:** use `c--avatar-a--second` (or `c--avatar-b`) on a Noche surface, and `c--avatar-stack-a` (`--b` on Noche) for a row of people, four at most then "+N".
+- **Do:** make the avatar itself clickable only when it does something: the account menu trigger, or a link to the profile.
+- **Don't:** use a coloured fill, an emoji, or a square avatar.
+- **Don't:** give it a ring that is a fill, or make the ring more than 1px.
+- **Don't:** make an avatar that carries an identity ring clickable.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The avatar reads the `avatar` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `avatar` you get exactly this.** Each value is a letter of your palette. The ones that end in `OnDark` are the same decision on a Noche surface. **A key changes the avatar and nothing else.**

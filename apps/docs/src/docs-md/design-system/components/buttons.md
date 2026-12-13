@@ -185,6 +185,18 @@ Hover the second button of each row, and press Tab to see the ring on a real one
 </div>
 ```
 
+## Designer note
+
+Which look, and when a button carries colour.
+
+- **Do:** give a button at most one ordinal (`--second` to `--fifth`): never two looks together, like `--third` and `--fifth`.
+- **Do:** reach for the intent modifiers (`--sixth` to `--ninth`, or the 1.0 names) only next to `--icon`, for a system action (delete, archive, approve…), and let only the icon take the colour, on hover.
+- **Do:** keep one Primary per section, the rightmost when a Secondary sits beside it.
+- **Don't:** give a Primary or Secondary a colour, fill or outline change on hover: the capsule turning into a rounded rectangle is the whole hover.
+- **Don't:** tint a button that has a label, even for a destructive action ("Delete Client" stays Primary, not red).
+- **Don't:** ship a button with no label and no accessible name.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The button reads the `buttons` block of `terra.config.js`. **Every key is optional, and without `buttons` you get exactly what this page shows.** The block has thirteen keys:

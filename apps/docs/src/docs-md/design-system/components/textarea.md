@@ -47,6 +47,15 @@ Hover the second field and click inside the third to see the real ring: the othe
 </div>
 ```
 
+## Designer note
+
+When a textarea, not an input.
+
+- **Do:** use it for text that may run to more than one line; it starts at 96px and takes `radius-lg`, not a capsule.
+- **Do:** put it inside `c--group-a--second` on a Noche surface.
+- **Don't:** use it for a single short value: that's an input.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The textarea reads the `forms` option, shared by every form field. The keys that matter here are `ink, paper, valid, error, areaRadius`: the text, the edge, the fill, the states and the corners. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.

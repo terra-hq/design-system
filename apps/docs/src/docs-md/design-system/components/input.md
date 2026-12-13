@@ -1037,6 +1037,17 @@ On a Noche surface put `c--group-a--second` on the group: the label, the field a
 </div>
 ```
 
+## Designer note
+
+Which state, and when.
+
+- **Do:** show `c--input-a--error` only after the person leaves the field, tied to the message with `aria-describedby`.
+- **Do:** use `c--input-a--valid` only after a check has passed, never on first load.
+- **Do:** put the field inside `c--group-a--second` on a Noche surface.
+- **Don't:** use the placeholder instead of a label.
+- **Don't:** use rojizo text for anything but the error message.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The input reads the `forms` option, shared by every form field. The keys that matter here are `ink, paper, valid, error, fieldRadius`: the text, the edge, the fill, the valid and error states and the corners. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.

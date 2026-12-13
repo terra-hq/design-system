@@ -70,6 +70,16 @@ The bubble is up to 240px wide by default. For a bit more, give that bubble an i
 - **Reduced motion:** the bubble appears without the fade.
 - **Escape:** hiding it with Esc is the page's script; a CSS-only tooltip cannot listen to a key.
 
+## Designer note
+
+Ask first, and never essential information.
+
+- **Do:** ask before building one: dark or white, text only or with a link, on an inline word, an icon button or another element, above or below.
+- **Do:** give every icon-only button a tooltip and an accessible name.
+- **Don't:** put essential information only in a tooltip: that's a page or a modal.
+- **Don't:** put a button inside the bubble, or a tooltip on something that can't take focus.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The tooltip reads the `tooltip` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `tooltip` you get exactly this.** The colours are letters of your palette, `radius` is a key of `radius` and `delay` is a time. **A key changes the tooltip and nothing else.**
