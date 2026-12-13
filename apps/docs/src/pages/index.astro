@@ -1,8 +1,8 @@
 ---
 import SystemDocPage from '../components/SystemDocPage.astro'
 import { repoRows } from '../lib/system'
-// /system: the home, the same page as /system/overview (index.md).
+// /system: the home: the page of /system/overview (index.md) without the sidebar. The top bar links to the docs.
 const row = repoRows().find((r) => r.slug === 'system/overview')!
 ---
 
-<SystemDocPage row={row} path="overview" />
+<SystemDocPage row={row} path="overview" bare />

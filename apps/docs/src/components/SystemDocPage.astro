@@ -21,8 +21,8 @@ import { DS_VERSION } from '../lib/design-system-version'
 import { TRIOS } from '../lib/terraform'
 import { isTabbed, withVersion, type SystemRow } from '../lib/system-md'
 
-interface Props { row: SystemRow; path: string }
-const { row, path } = Astro.props
+interface Props { row: SystemRow; path: string; /** no sidebar: the home */ bare?: boolean }
+const { row, path, bare = false } = Astro.props
 const shown = row
 
 type Block = { html: string } | { demo: string; arg?: string } | { code: string; html: string; js?: string } | { tiles: { label: string; code: string }[] }
@@ -59,7 +59,7 @@ const section = shown?.nav_group[0] ?? ''
 ---
 
 
-    <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={path === 'overview' ? [] : headings} current={path}>
+    <DocsLayout title={`${shown.title} · System`} description={shown.description} headings={path === 'overview' ? [] : headings} current={path} sidebar={!bare}>
       {path === 'overview' ? <SystemHome /> : <>
         <HeroA second title={shown.title} subtitle={`System · ${section}`} content={shown.description}>
           <Fragment slot="actions"><a class="c--btn-a c--btn-a--fourth c--btn-a--small" href={downloadHref({ page: path })} download>Download .md</a></Fragment>

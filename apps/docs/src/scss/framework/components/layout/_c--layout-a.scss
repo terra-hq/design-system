@@ -5,6 +5,7 @@
 
 // The shell of every page: the sidebar on the left and the page in the middle.
 // --second adds the column on the right, for "On this page".
+// --third has no sidebar: the page takes the whole width (the home).
 // Below 810px the sidebar is hidden until the Menu button of the top bar gives it --is-active.
 .c--layout-a {
     $layout: &;
@@ -47,6 +48,12 @@
             #{$layout}__item-right {
                 display: block;
             }
+        }
+    }
+
+    &--third {
+        @media (min-width: $tabletm) {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 }

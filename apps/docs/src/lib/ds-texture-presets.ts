@@ -1,4 +1,4 @@
-// The presets of the procedural texture (lib/ds-texture.ts). A preset is plain JSON, so it can be copied from the lab (/system/lab) and pasted here.
+// The presets of the procedural texture (lib/ds-texture.ts). A preset is plain JSON, so it can be copied from the lab (/system/backgrounds) and pasted here.
 // Colours are only the palette of the system: Noche #0f0f0f, greens #189b5c #7ce55e #d8f7cf, blue #3d9dd8 #c5e2f3, sol #ffb41d #ffe9bb, orange #f96e43, pink #f78bd8.
 
 export type GradientStop = { /** 0 to 1 along the ramp */ pos: number; /** #rrggbb */ color: string }
