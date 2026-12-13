@@ -127,7 +127,7 @@
     height: $measure * 4;
     margin: 0;
     padding: 0;
-    border: 1px solid rgba(pick($avatar-ink), 0.14);
+    border: 1px solid rgba(pick($avatar-ink), edge-alpha(pick($avatar-ink)));
     border-radius: 50%;
     background: rgba(pick($avatar-ink), 0.06);
     object-fit: cover;

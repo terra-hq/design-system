@@ -31,7 +31,7 @@
         } @else {
             --sidebar-ink: #{pick($sidebar-ink)};
             --sidebar-mute: #{rgba(pick($sidebar-ink), 0.6)};
-            --sidebar-line: #{rgba(pick($sidebar-ink), 0.14)};
+            --sidebar-line: #{rgba(pick($sidebar-ink), edge-alpha(pick($sidebar-ink)))};
             --sidebar-chip: #{pick($sidebar-ink)};
             --sidebar-chip-text: #{pick($sidebar-paper)};
         }

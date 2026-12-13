@@ -36,7 +36,7 @@
             --header-panel: #{pick($header-paper-on-dark)};
         } @else {
             --header-ink: #{pick($header-ink)};
-            --header-line: #{rgba(pick($header-ink), 0.14)};
+            --header-line: #{rgba(pick($header-ink), edge-alpha(pick($header-ink)))};
             --header-panel: #{pick($header-paper, a)};
         }
         gap: 1em;

@@ -71,7 +71,7 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
     @extend .u--min-width-0;
     @extend .u--position-relative;
     box-sizing: border-box;
-    border: 1px solid rgba(pick($card-edge-ink), $card-edge);
+    border: 1px solid rgba(pick($card-edge-ink), edge-alpha(pick($card-edge-ink), $card-edge));
     border-radius: radius($card-radius, $measure * 2);
     transition: border-color $time-b $ease-standard-a;
 
@@ -206,7 +206,7 @@ $card-hard: ':is(.c--btn-a, .c--link-a, .c--link-b, .c--link-c, .c--link-d)';
         @media (hover: hover) {
             // after the shared hover above: the edge keeps its colour, the circle moving is the only hover
             &:hover {
-                border-color: rgba(pick($card-edge-ink), $card-edge);
+                border-color: rgba(pick($card-edge-ink), edge-alpha(pick($card-edge-ink), $card-edge));
             }
             &:hover .c--card-wrapper-c__artwork::before {
                 transform: translate($measure * -$card-art-move, -50%);

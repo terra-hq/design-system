@@ -216,7 +216,7 @@ $chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
         box-sizing: border-box;
         margin: 0;
         padding: $measure * 2;
-        border: 1px solid rgba(pick($forms-ink), 0.14);
+        border: 1px solid rgba(pick($forms-ink), edge-alpha(pick($forms-ink)));
         border-radius: radius(d, $measure * 2.5);
         background: pick($forms-paper, a);
         color: pick($forms-ink);
@@ -508,7 +508,7 @@ $chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
         }
     }
     &__item {
-        border: 1px solid rgba(pick($forms-ink), 0.14); // so white is still seen on white
+        border: 1px solid rgba(pick($forms-ink), edge-alpha(pick($forms-ink))); // so white is still seen on white
         transition: box-shadow $time-a $ease-standard-a;
 
         &[aria-pressed="true"] {
