@@ -28,7 +28,7 @@ export const PACKAGE_MODIFIERS = new Set([
 ])
 
 // Modifiers that are data, not words: one per icon and one per Terraform shape.
-export const ICON_TYPES = new Set(['archive', 'arrow-left', 'arrow-right', 'calendar', 'check', 'chevron-down', 'chevron-left', 'chevron-right', 'close', 'copy', 'download', 'duplicate', 'external', 'info', 'mail', 'menu', 'more', 'pencil', 'plus', 'search', 'share', 'trash'])
+export const ICON_TYPES = new Set(['archive', 'arrow-left', 'arrow-right', 'calendar', 'check', 'chevron-down', 'chevron-left', 'chevron-right', 'close', 'copy', 'download', 'duplicate', 'external', 'info', 'mail', 'menu', 'moon', 'more', 'pencil', 'plus', 'search', 'share', 'sun', 'trash'])
 export const TERRAFORM_SHAPES = new Set(['boba', 'diana', 'ebb', 'forma', 'gollum', 'infinito', 'melos', 'mendia', 'mistyk', 'prismo', 'punky', 'stanley'])
 
 // Elements a library generates, accepted only in the component that dresses it (0.26.0): @andresclua/scrollbar draws

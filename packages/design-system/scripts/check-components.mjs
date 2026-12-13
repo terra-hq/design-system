@@ -16,7 +16,7 @@ const want = [
     // 1.1: the intents as ordinals (the names above stay until 2.0), and the icon option of the segment
     ...['sixth', 'seventh', 'eighth', 'ninth'].map(o => `c--btn-a--${o}`), ...['second', 'third', 'fourth', 'fifth'].map(o => `c--menu-a__item--${o}`), 'c--segment-a__item--second', 'c--segment-b__item--second',
     'u--border-top-a', 'u--border-none', 'u--inset-0', 'u--overflow-x-auto', 'u--pointer-events-none', 'u--object-fit-cover']],
-  [icons, ['arrow-right', 'arrow-left', 'check', 'close', 'plus', 'search', 'chevron-down', 'chevron-right', 'more', 'archive', 'share', 'duplicate', 'chevron-left', 'external', 'download', 'copy', 'mail', 'info', 'menu', 'trash', 'pencil', 'calendar'].map(n => `c--icon-a--${n}`)],
+  [icons, ['arrow-right', 'arrow-left', 'check', 'close', 'plus', 'search', 'chevron-down', 'chevron-right', 'more', 'archive', 'share', 'duplicate', 'chevron-left', 'external', 'download', 'copy', 'mail', 'info', 'menu', 'trash', 'pencil', 'calendar', 'sun', 'moon'].map(n => `c--icon-a--${n}`)],
   [forms, ['forma', 'diana', 'stanley', 'mistyk', 'melos', 'prismo', 'mendia', 'boba', 'ebb', 'gollum', 'punky', 'infinito'].map(n => `c--terraform-a--${n}`)],
 ]
 const missing = want.flatMap(([css, names]) => names.map(n => (/^[uf]--/.test(n) ? cssEscape(n) : n)).filter(n => !css.includes(`.${n}{`) && !css.includes(`.${n},`) && !css.includes(`.${n}:`) && !css.includes(`.${n}-`) && !css.includes(`.${n}>`) && !css.includes(`.${n} .`)))

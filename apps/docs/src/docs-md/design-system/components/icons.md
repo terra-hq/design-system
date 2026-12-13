@@ -46,6 +46,8 @@ c--icon-a--chevron-left :: <i class="c--icon-a c--icon-a--chevron-left"></i>
 c--icon-a--more :: <i class="c--icon-a c--icon-a--more"></i>
 c--icon-a--archive :: <i class="c--icon-a c--icon-a--archive"></i>
 c--icon-a--share :: <i class="c--icon-a c--icon-a--share"></i>
+c--icon-a--sun :: <i class="c--icon-a c--icon-a--sun"></i>
+c--icon-a--moon :: <i class="c--icon-a c--icon-a--moon"></i>
 c--icon-a--duplicate :: <i class="c--icon-a c--icon-a--duplicate"></i>
 c--icon-a--calendar :: <i class="c--icon-a c--icon-a--calendar"></i>
 ```
