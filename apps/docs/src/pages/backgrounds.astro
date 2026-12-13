@@ -59,7 +59,7 @@ import DocsLayout from '../layouts/DocsLayout.astro'
     }
 
     const aspects = { 'hero 16:10': '16 / 10', 'band 5:1': '5 / 1', 'header 3:1': '3 / 1', square: '1 / 1' }
-    const view = { preset: first as string, aspect: first === 'band' ? '5 / 1' : '16 / 10' }
+    const view = { preset: first as string, aspect: first === 'band' ? '5 / 1' : '16 / 10', width: 0 }
     stage.style.aspectRatio = view.aspect
     gui.add(view, 'preset', names).name('preset').onChange((n: keyof typeof PRESETS) => load(PRESETS[n]))
     gui.add(view, 'aspect', aspects).name('canvas').onChange((a: string) => (stage.style.aspectRatio = a))
@@ -67,11 +67,25 @@ import DocsLayout from '../layouts/DocsLayout.astro'
       const json = JSON.stringify(tex.get(), null, 2)
       try { await navigator.clipboard.writeText(json); say('Preset copied.') } catch { window.prompt('Copy the preset', json) }
     } }, 'copy').name('Copy preset')
-    // a WebGL canvas is only readable in the frame it was drawn in: ask for a frame, then read it right after
-    gui.add({ png: () => { tex.set({}); requestAnimationFrame(() => {
+    // Download PNG. A WebGL canvas is only readable in the frame it was drawn in, so the read is queued from a timeout: its frame callback
+    // then runs after the one of the loop. For a wider picture the canvas is made that big for a moment (it is clipped by the stage),
+    // and the strokes, which are measured in pixels, grow with it.
+    const drawn = (wait: number) => new Promise<void>((r) => setTimeout(() => { tex.set({}); requestAnimationFrame(() => r()) }, wait))
+    gui.add(view, 'width', { 'as shown': 0, '1920 px': 1920, '2560 px': 2560, '3840 px': 3840 }).name('PNG width')
+    gui.add({ png: async () => {
+      const k = view.width ? view.width / canvas.width : 1
+      const strokeWidth = state.strokeWidth
+      if (k !== 1) {
+        canvas.style.width = `${canvas.clientWidth * k}px`; canvas.style.height = `${canvas.clientHeight * k}px`
+        tex.set({ strokeWidth: strokeWidth * k })
+      }
+      await drawn(k !== 1 ? 200 : 0)
       const a = document.createElement('a')
-      a.href = canvas.toDataURL('image/png'); a.download = `background-${view.preset}.png`; a.click()
-    }) } }, 'png').name('Download PNG')
+      a.href = canvas.toDataURL('image/png'); a.download = `background-${view.preset}-${canvas.width}x${canvas.height}.png`
+      canvas.style.width = canvas.style.height = ''
+      tex.set({ strokeWidth })
+      a.click()
+    } }, 'png').name('Download PNG')
     gui.add({ paste: async () => {
       let text: string | null = null
       try { text = await navigator.clipboard.readText() } catch { text = window.prompt('Paste a preset (JSON)') }
