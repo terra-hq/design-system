@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dark": "node scripts/build-dark.mjs",
+    "dev": "npm run dark && astro dev",
+    "build": "npm run dark && astro build",
     "preview": "astro preview",
     "test": "vitest run"
   },

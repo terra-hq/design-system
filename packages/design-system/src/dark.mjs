@@ -7,7 +7,8 @@
 // Every declaration of colour is repeated, also the ones that did not change, and the scope adds no specificity (:where): the dark
 // rules keep the order and the weight they have in light, so the one that wins in light is the one that wins in dark.
 
-const SCOPE = ':where([data-theme="dark"], [data-theme="dark"] *)'
+// inside the dark theme, and not inside a part set back to light (data-theme="light": that part keeps its light rules)
+const SCOPE = ':where([data-theme="dark"], [data-theme="dark"] *):where(:not([data-theme="light"], [data-theme="light"] *))'
 /** A property that can carry a colour. */
 const COLOUR = /^(color|background(-color|-image)?|border(-(top|right|bottom|left))?(-color)?|outline(-color)?|box-shadow|text-shadow|fill|stroke|text-decoration(-color)?|caret-color|accent-color|-webkit-text-fill-color|-webkit-box-shadow|--[\w-]+)$/
 

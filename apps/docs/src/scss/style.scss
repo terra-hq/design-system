@@ -1,8 +1,12 @@
 /* The package: reset, foundation, utilities and its components (compiled here so the partials below can @extend its classes) */
+// The dark values of the site: Noche for the page and the cards, white ink (the design guide). They build the #dark classes, and
+// scripts/build-dark.mjs reads this line to write the dark theme of the components (dark.generated.css).
+@use "@scss/framework/_var/_vars.scss" with ($color-dark: (a: #ffffff, b: #0f0f0f, c: #0f0f0f));
 @use "@scss/index";
 
 /* What the site adds to the foundation */
 @use "framework/foundation/_scroll.scss";
+@use "framework/foundation/_theme.scss";
 
 /* The components of the docs site, one partial each */
 @use "framework/components/layout/_c--layout-a.scss";

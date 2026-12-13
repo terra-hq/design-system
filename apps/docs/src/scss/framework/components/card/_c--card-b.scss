@@ -24,8 +24,10 @@
         @extend .u--flex-wrap-wrap;
         gap: $measure;
 
+        // the chips are tints with ink on top in both themes: the list is a light part (data-theme="light" in CardB.astro)
         &__item {
             @extend .f--background-k;
+            @extend .f--color-a;
             padding: $measure $measure * 2;
             border-radius: $measure;
 

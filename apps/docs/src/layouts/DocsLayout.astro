@@ -3,6 +3,8 @@
 // the page, and "On this page" (c--list-group-a) when the page has headings. The stylesheet is src/scss/style.scss: the package and the
 // components of this site, compiled together.
 import '../scss/style.scss'
+// the dark theme of the components, written by scripts/build-dark.mjs: after style.scss, its rules have the same weight
+import '../scss/dark.generated.css'
 import '@terrahq/design-system/icons.css'
 import '../styles/fonts.css'
 import SkipA from '../components/skip/SkipA.astro'
@@ -34,12 +36,17 @@ const hasToc = headings.length > 0
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/system/favicon.png" />
     <link rel="preload" href="/system/fonts/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // the theme the reader chose, before the first paint
+      try { if (localStorage.getItem('terra-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
+    </script>
   </head>
-  <body class="f--background-c f--color-a">
+  <body class="f--background-c f--background-c#dark f--color-a f--color-a#dark">
     <SkipA />
     <header class="c--header-a">
       <a class="c--header-a__logo" href="/system">Terra Design System</a>
       <div class="c--header-a__item-right">
+        <button class="js--theme-btn c--link-b f--font-f" type="button" aria-pressed="false">Dark</button>
         <a class="c--link-b f--font-f u--opacity-70" href="/system/guides/changelog">v{DS_VERSION}</a>
         <a class="c--link-b f--font-f" href="https://www.npmjs.com/package/@terrahq/design-system" rel="noopener">npm<span class="c--link-b__icon" aria-hidden="true">↗</span></a>
         <button class="js--menu-btn c--btn-a c--btn-a--third c--btn-a--icon u--display-none@tabletm" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
@@ -51,6 +58,17 @@ const hasToc = headings.length > 0
       {hasToc && <aside class="c--layout-a__item-right"><ListGroupA headings={headings} /></aside>}
     </div>
     <script>
+      // Dark: data-theme="dark" on <html>, kept in localStorage. No attribute is the light theme.
+      const themeBtn = document.querySelector<HTMLButtonElement>('.js--theme-btn')
+      const root = document.documentElement
+      themeBtn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'))
+      themeBtn?.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark'
+        if (dark) root.dataset.theme = 'dark'
+        else delete root.dataset.theme
+        themeBtn.setAttribute('aria-pressed', String(dark))
+        try { localStorage.setItem('terra-theme', dark ? 'dark' : 'light') } catch {}
+      })
       // The sidebar is hidden below 810px; the Menu button of the top bar shows and hides it (c--layout-a__item-left--is-active).
       const btn = document.querySelector<HTMLButtonElement>('.js--menu-btn')
       const menu = document.querySelector<HTMLElement>('.js--menu')
