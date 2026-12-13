@@ -49,7 +49,7 @@ const hasToc = headings.length > 0
       <a class="c--header-a__logo" href="/system">Terra Design System</a>
       <div class="c--header-a__item-right">
         {!sidebar && <a class="c--link-b f--font-f" href="/system/overview">Docs</a>}
-        <button class="js--theme-btn c--btn-a c--btn-a--third c--btn-a--icon" type="button" aria-label="Dark theme" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg></button>
+        <button class="js--theme-btn c--btn-a c--btn-a--third c--btn-a--icon" type="button" aria-label="Dark theme" aria-pressed="false"><i class="c--icon-a c--icon-a--moon" aria-hidden="true"></i></button>
         <a class="c--link-b f--font-f u--opacity-70" href="/system/guides/changelog">v{DS_VERSION}</a>
         <a class="c--link-b f--font-f" href="https://www.npmjs.com/package/@terrahq/design-system" rel="noopener">npm<span class="c--link-b__icon" aria-hidden="true">↗</span></a>
         {sidebar && <button class="js--menu-btn c--btn-a c--btn-a--third c--btn-a--icon u--display-none@tabletm" type="button" aria-label="Menu" aria-controls="terra-docs-nav" aria-expanded="false"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>}
@@ -64,12 +64,17 @@ const hasToc = headings.length > 0
       // Dark: data-theme="dark" on <html>, kept in localStorage. No attribute is the light theme.
       const themeBtn = document.querySelector<HTMLButtonElement>('.js--theme-btn')
       const root = document.documentElement
-      themeBtn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'))
+      // the moon in the light theme, the sun in the dark one: the icon says where the button takes you
+      const showTheme = (dark: boolean) => {
+        themeBtn?.setAttribute('aria-pressed', String(dark))
+        themeBtn?.querySelector('i')?.classList.replace(dark ? 'c--icon-a--moon' : 'c--icon-a--sun', dark ? 'c--icon-a--sun' : 'c--icon-a--moon')
+      }
+      showTheme(root.dataset.theme === 'dark')
       themeBtn?.addEventListener('click', () => {
         const dark = root.dataset.theme !== 'dark'
         if (dark) root.dataset.theme = 'dark'
         else delete root.dataset.theme
-        themeBtn.setAttribute('aria-pressed', String(dark))
+        showTheme(dark)
         try { localStorage.setItem('terra-theme', dark ? 'dark' : 'light') } catch {}
       })
       // The sidebar is hidden below 810px; the Menu button of the top bar shows and hides it (c--layout-a__item-left--is-active).
