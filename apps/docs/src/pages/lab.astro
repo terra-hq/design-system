@@ -1,15 +1,16 @@
 ---
-// /system/lab: the workbench of the procedural texture (lib/ds-texture.ts). Every field of a preset has a control; "Copy preset" gives the
+// /system/lab: where backgrounds are made, with the procedural texture (lib/ds-texture.ts). Every field of a preset has a control; "Download PNG"
+// gives the picture and "Copy preset" the
 // JSON to paste into lib/ds-texture-presets.ts. It is a tool, not a page of the system: it is not in the menu, the home links to it.
 import DocsLayout from '../layouts/DocsLayout.astro'
 ---
 
-<DocsLayout title="Texture lab" description="Tune the procedural texture of the docs and export a preset.">
+<DocsLayout title="Background lab" description="Make a background with the procedural texture: download the picture or copy the preset.">
   <div class="c--lab-a">
     <div class="c--lab-a__hd">
       <p class="c--lab-a__subtitle">System · Lab</p>
-      <h1 class="c--lab-a__title">Texture lab</h1>
-      <p class="c--lab-a__content">The texture behind the home, live. Move the controls, then copy the preset: it is plain JSON for <code>lib/ds-texture-presets.ts</code>.</p>
+      <h1 class="c--lab-a__title">Background lab</h1>
+      <p class="c--lab-a__content">Make a background. Move the controls, then download the picture as a PNG, or copy the preset: it is plain JSON for <code>lib/ds-texture-presets.ts</code>.</p>
     </div>
     <div class="c--lab-a__bd">
       <div class="c--lab-a__bd__media" data-lab-stage>
@@ -66,6 +67,11 @@ import DocsLayout from '../layouts/DocsLayout.astro'
       const json = JSON.stringify(tex.get(), null, 2)
       try { await navigator.clipboard.writeText(json); say('Preset copied.') } catch { window.prompt('Copy the preset', json) }
     } }, 'copy').name('Copy preset')
+    // a WebGL canvas is only readable in the frame it was drawn in: ask for a frame, then read it right after
+    gui.add({ png: () => { tex.set({}); requestAnimationFrame(() => {
+      const a = document.createElement('a')
+      a.href = canvas.toDataURL('image/png'); a.download = `background-${view.preset}.png`; a.click()
+    }) } }, 'png').name('Download PNG')
     gui.add({ paste: async () => {
       let text: string | null = null
       try { text = await navigator.clipboard.readText() } catch { text = window.prompt('Paste a preset (JSON)') }

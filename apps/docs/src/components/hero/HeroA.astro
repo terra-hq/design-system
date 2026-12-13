@@ -1,7 +1,7 @@
 ---
 // data-theme="light": the hero is Noche with white words in both themes, so the dark theme leaves it alone.
 // The hero (c--hero-a): a texture behind and the words in front. The home uses it whole, with the live texture; `second` is the
-// low one that opens every other page, with a still picture of the texture (the small 2D painter, not three.js: those pages stay light).
+// low one that opens every other page, with the same live texture, there from the first frame (it does not grow in on every page).
 // Slots: `pill` (before the subtitle), `actions` (buttons), `meta` (<li> items of small print).
 import DsTexture from '../DsTexture.astro'
 import type { PresetName } from '../../lib/ds-texture-presets'
@@ -11,7 +11,7 @@ const Tag = second ? 'header' : 'section'
 ---
 
 <Tag class:list={['c--hero-a', second && 'c--hero-a--second']} data-theme="light">
-  {second ? <canvas class="c--hero-a__bg-items js--texture-still" data-preset={texture} aria-hidden="true"></canvas> : <DsTexture preset={texture} class="c--hero-a__bg-items" />}
+  <DsTexture preset={texture} class="c--hero-a__bg-items" intro={!second} />
   <div class="c--hero-a__ft-items">
     {(subtitle || Astro.slots.has('pill')) && <p class="c--hero-a__ft-items__subtitle"><slot name="pill" />{subtitle}</p>}
     <h1 class="c--hero-a__ft-items__title">{title}</h1>
@@ -21,10 +21,3 @@ const Tag = second ? 'header' : 'section'
   </div>
 </Tag>
 
-<script>
-  // a still texture: the 2D painter and one preset, loaded after the page
-  const stills = [...document.querySelectorAll<HTMLCanvasElement>('canvas.js--texture-still')]
-  if (stills.length) Promise.all([import('../../lib/ds-texture-2d'), import('../../lib/ds-texture-presets')]).then(([{ paintTexture2D }, { PRESETS }]) => {
-    for (const c of stills) paintTexture2D(c, PRESETS[c.dataset.preset as keyof typeof PRESETS] ?? PRESETS['page-blue'])
-  })
-</script>
