@@ -94,3 +94,33 @@ test('terra-ds build: a colour is a value, or { light, dark }', () => {
   const bad = build({ a: '#0f0f0f', b: { dark: '#000' } })
   assert.ok(!bad.ok && /colors\.b/.test(bad.err), bad.err)
 })
+
+// apply: the declarations of a class of the registry, copied where it is included. For what @extend cannot do (inside an @media).
+test('apply writes the declarations of a class, with its state, theme and breakpoint, also inside an @media', () => {
+  const css = compile('(c: #1e1e1e)', `.c--x { @media (min-width: 900px) { @include apply('f--background-c#dark', 'u--p-4'); } }
+.c--y { @include apply('f--background-c:hover#dark@tablets', 'u--p-2@tabletm', 'f--background-i'); }`)
+  const has = (t) => assert.ok(css.includes(t), `missing: ${t}\n${css.slice(css.indexOf('.c--x') - 60)}`)
+  has(`@media (min-width: 900px) {\n  .c--x${IN} {\n    background-color: #1e1e1e;\n  }\n  .c--x {\n    padding: calc(0.5rem * 4);`)
+  has(`@media screen and (min-width: 580px) and (hover: hover) {\n  .c--y${IN}:hover {\n    background-color: #1e1e1e;`)
+  has('@media screen and (min-width: 810px) {\n  .c--y {\n    padding: calc(0.5rem * 2);')
+  has('.c--y {\n  background-color: #f78bd8;')
+})
+
+test('apply refuses what it cannot write, and says what to do', () => {
+  const bad = (code, rx) => assert.throws(() => compile('(c: #1e1e1e)', code), rx)
+  bad(`.c--x { @include apply('u--truncate'); }`, /not a class of the registry.*@extend/s)
+  bad(`.c--x { @include apply('u--p-4#dark'); }`, /only a class of colour has a theme/)
+  bad(`.c--x { @include apply('f--background-c@phone'); }`, /"phone" is not a breakpoint/)
+  bad(`@include apply('u--p-4');`, /inside a rule/)
+  assert.throws(() => compile('()', `.c--x { @include apply('f--background-c#dark'); }`), /no colour has a dark value/)
+})
+
+test('a project reaches apply through the scss file of terra-ds', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'terra-apply-'))
+  const bin = new URL('../bin/terra-ds.mjs', import.meta.url).pathname
+  writeFileSync(join(dir, 'c.config.js'), `export default ${JSON.stringify({ scss: join(dir, 'terra.scss'), colors: { a: '#0f0f0f', b: '#ffffff', c: { light: '#f7f8f4', dark: '#1e1e1e' } } })}`)
+  const r = spawnSync('node', [bin, 'build', join(dir, 'c.config.js')], { encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stderr)
+  const css = sass.compileString(`@use "terra" as *;\n.c--q { @media (min-width: 900px) { @include apply('f--background-c#dark'); } }`, { importers: [importer], loadPaths: [dir], style: 'compressed', logger: sass.Logger.silent }).css
+  assert.ok(css.includes('@media(min-width: 900px){.c--q:is([data-theme=dark],[data-theme=dark] *){background-color:#1e1e1e}}'), css.slice(-200))
+})

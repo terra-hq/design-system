@@ -94,6 +94,22 @@ A partial can `@use` the file again to read the variables: in one compilation Sa
 
 More escapes: `@extend .u--width-100\%;`, `@extend .f--background-c\:hover;`, `@extend .f--background-c\#dark;` (the [dark theme](/system/guides/dark-theme)).
 
+### apply, where @extend cannot go
+
+Sass does not let an `@extend` inside an `@media` reach a class outside it. `apply` writes the declarations of the class right there instead:
+
+```scss
+.c--quote-a{
+  @extend .u--p-3;                               // the normal way
+
+  @media (min-width: 900px) {
+    @include apply('u--p-6', 'f--background-c:hover');   // what @extend refuses here
+  }
+}
+```
+
+It takes the names as you write them in the HTML, with no escapes, and as many as you want. It copies the declarations, so it adds a little CSS each time: **`@extend` stays the way to build a component, `apply` is for the case it cannot do.** It writes the classes of the registry (the ones `utilities` configures, plus `f--color-*` and `f--background-*`); for a class written by hand, such as `f--font-a` or `u--border-a`, the build stops and tells you to `@extend` it.
+
 Name it with the rules of the package: `c--{name}-{letter}`, elements and modifiers from the [reserved words](/system/guides/reserved-words). Pick a name the package does not use, or the two clash.
 
 **The class must exist in your build.** If you removed a step from `scale` or a letter from `backgrounds`, an `@extend` of it stops the build with `The target selector was not found`. Add `!optional` only when the class may be missing on purpose.

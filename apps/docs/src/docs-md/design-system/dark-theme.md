@@ -74,7 +74,7 @@ A component of yours follows the theme when its Sass extends the `#dark` classes
 
 Its HTML is the same in both themes. See [your own classes in Sass](/system/guides/sass) for the setup.
 
-Sass does not let an `@extend` inside an `@media` reach a class outside it. For "in dark, from tablets up", extend the class that says so from outside the `@media`: `@extend .f--background-c\#dark\@tablets;`.
+Sass does not let an `@extend` inside an `@media` reach a class outside it. For "in dark, from tablets up", extend the class that says so from outside the `@media`: `@extend .f--background-c\#dark\@tablets;`. Inside an `@media` of your own, [`apply`](/system/guides/sass#apply-where-extend-cannot-go) writes the declarations there: `@include apply('f--background-c#dark');`.
 
 ## Set the theme
 
