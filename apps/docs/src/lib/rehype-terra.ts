@@ -3,6 +3,8 @@
 //   - a code block becomes a c--snippet-a with its copy button, inline code a c--code-a,
 //   - a table gets c--table-a and a box that scrolls sideways (c--content-a__wrapper),
 //   - an aside (:::note, :::tip…) gets c--content-a__item, with an ordinal per kind, and a pill that names it.
+// A ::::grid already carries real utility classes from remark-asides.ts (u--display-grid u--grid-cols-3
+// u--gap-2), so it needs nothing here.
 // Runs AFTER the sanitizer, so it can only add class names from this file.
 // Used by the docs renderer (src/lib/markdown.ts) and by Astro's own Markdown pipeline (astro.config.mjs).
 import type { Element, ElementContent, Root, RootContent } from 'hast'

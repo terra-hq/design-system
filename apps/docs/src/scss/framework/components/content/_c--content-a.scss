@@ -5,7 +5,8 @@
 
 // Running text that comes from a .md file: the tags have no class of their own, so this component dresses them.
 // What a tag cannot say gets a class from src/lib/rehype-terra.ts: __wrapper (a table that scrolls sideways) and
-// __item (an aside: note, and --second tip, --third caution, --fourth danger).
+// __item (an aside: note, and --second tip, --third caution, --fourth danger). A ::::grid of cards carries its
+// own real utility classes instead (u--display-grid u--grid-cols-3 u--gap-2), set directly in remark-asides.ts.
 .c--content-a {
     $line: 1px solid rgba(map.get($color-options, a), 0.12);
 
