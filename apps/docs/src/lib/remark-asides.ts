@@ -6,6 +6,8 @@ import type { Data } from 'unist';
 // turned here into <aside class="aside aside-KIND" role="note">. Every directive attribute is
 // ignored (never copied), and text/leaf directives are put back as the literal text the author
 // typed, so prose such as `10:30` or `:smile:` is unchanged by enabling remark-directive.
+// A `::::grid` ... `::::` (one more colon than what it holds, so it can nest) becomes
+// <div class="content-grid">: a plain row of its own cards, usually `:::note[Title]` ones.
 const KINDS = { note: 'Note', tip: 'Tip', caution: 'Caution', danger: 'Danger' } as const;
 export const SHIELD = '\uE000';
 type Kind = keyof typeof KINDS;
@@ -33,6 +35,10 @@ function plain(n: Node | PhrasingContent): string {
 
 function el(type: string, hName: string, hProperties: Record<string, unknown>, children: unknown[]): RootContent {
   return { type, children, data: { hName, hProperties } } as unknown as RootContent;
+}
+
+function grid(node: DirectiveNode): RootContent {
+  return el('gridRoot', 'div', { className: ['content-grid'] }, node.children);
 }
 
 function aside(node: DirectiveNode, kind: Kind): RootContent {
@@ -85,7 +91,8 @@ function walk(parent: Parent, src: string): void {
       const d = child as unknown as DirectiveNode;
       walk(d as unknown as Parent, src);
       const kind = kindOf(d.name);
-      if (kind) next.push(aside(d, kind));
+      if (d.name.toLowerCase() === 'grid') next.push(grid(d));
+      else if (kind) next.push(aside(d, kind));
       else {
         // Unknown name: drop the wrapper, keep everything it held (the label becomes a paragraph).
         for (const k of d.children) {

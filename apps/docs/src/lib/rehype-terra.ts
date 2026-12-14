@@ -3,6 +3,7 @@
 //   - a code block becomes a c--snippet-a with its copy button, inline code a c--code-a,
 //   - a table gets c--table-a and a box that scrolls sideways (c--content-a__wrapper),
 //   - an aside (:::note, :::tip…) gets c--content-a__item, with an ordinal per kind, and a pill that names it.
+//   - a ::::grid becomes c--content-a__grid, a CSS grid row for the cards (usually asides) it holds.
 // Runs AFTER the sanitizer, so it can only add class names from this file.
 // Used by the docs renderer (src/lib/markdown.ts) and by Astro's own Markdown pipeline (astro.config.mjs).
 import type { Element, ElementContent, Root, RootContent } from 'hast'
@@ -42,6 +43,7 @@ function visit(node: Element | Root, inPre: boolean): void {
       continue
     }
     if (tag === 'code' && !pre) add(child, 'c--code-a')
+    else if (tag === 'div' && has(child, 'content-grid')) set(child, ['c--content-a__grid'])
     else if (tag === 'aside' && has(child, 'aside')) {
       const kind = (Object.keys(ASIDE) as (keyof typeof ASIDE)[]).find((k) => has(child, `aside-${k}`)) ?? 'note'
       set(child, ['c--content-a__item', ASIDE[kind][0]].filter(Boolean))

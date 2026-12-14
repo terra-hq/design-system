@@ -24,46 +24,140 @@ All 30 component pages have one; none is ticked yet — that tick is Meche's own
 
 ## The 30, one click away
 
-Grouped the way [How Terra works](/system/guides/design) groups them: [Actions and forms](/system/guides/design#7a-actions-and-forms), [Navigation and content](/system/guides/design#7b-navigation-and-content), [Feedback](/system/guides/design#7c-feedback), [Data and literals](/system/guides/design#7d-data-and-literals).
+Grouped the way [How Terra works](/system/guides/design) groups them, each on its own card.
 
-:::note[Actions and forms]
-- [Buttons](/system/buttons#designer-note)
-- [Pills](/system/pills#designer-note)
-- [Input](/system/input#designer-note)
-- [Select](/system/select#designer-note)
-- [Textarea](/system/textarea#designer-note)
-- [Checkbox](/system/checkbox#designer-note)
-- [Radio](/system/radio#designer-note)
-- [Toggle](/system/toggle#designer-note)
-- [Form group](/system/form-group#designer-note)
+### [Actions and forms](/system/guides/design#7a-actions-and-forms)
+
+::::grid
+:::note[Buttons]
+[Open its Designer note →](/system/buttons#designer-note)
 :::
 
-:::note[Navigation and content]
-- [Tabs](/system/tabs#designer-note)
-- [Segment](/system/segment#designer-note)
-- [Colour picker](/system/input-picker#designer-note)
-- [Stepper](/system/stepper#designer-note)
-- [Wizard](/system/wizard#designer-note)
-- [Links](/system/links#designer-note)
-- [Cards](/system/cards#designer-note)
-- [Menu](/system/menu#designer-note)
-- [Tooltip](/system/tooltip#designer-note)
-- [Header](/system/header#designer-note)
-- [Sidebar](/system/sidebar#designer-note)
-- [Slider](/system/slider#designer-note)
-- [Scrollbar](/system/scrollbar#designer-note)
+:::note[Pills]
+[Open its Designer note →](/system/pills#designer-note)
 :::
 
-:::note[Feedback]
-- [Alert](/system/alert#designer-note)
-- [Modal](/system/modal#designer-note)
+:::note[Input]
+[Open its Designer note →](/system/input#designer-note)
 :::
 
-:::note[Data and literals]
-- [Table](/system/table#designer-note)
-- [Code](/system/code#designer-note)
-- [Diff](/system/diff#designer-note)
-- [Avatar](/system/avatar#designer-note)
-- [Icons](/system/icons#designer-note)
-- [Terraforms](/system/terraforms#designer-note)
+:::note[Select]
+[Open its Designer note →](/system/select#designer-note)
 :::
+
+:::note[Textarea]
+[Open its Designer note →](/system/textarea#designer-note)
+:::
+
+:::note[Checkbox]
+[Open its Designer note →](/system/checkbox#designer-note)
+:::
+
+:::note[Radio]
+[Open its Designer note →](/system/radio#designer-note)
+:::
+
+:::note[Toggle]
+[Open its Designer note →](/system/toggle#designer-note)
+:::
+
+:::note[Form group]
+[Open its Designer note →](/system/form-group#designer-note)
+:::
+::::
+
+### [Navigation and content](/system/guides/design#7b-navigation-and-content)
+
+::::grid
+:::note[Tabs]
+[Open its Designer note →](/system/tabs#designer-note)
+:::
+
+:::note[Segment]
+[Open its Designer note →](/system/segment#designer-note)
+:::
+
+:::note[Colour picker]
+[Open its Designer note →](/system/input-picker#designer-note)
+:::
+
+:::note[Stepper]
+[Open its Designer note →](/system/stepper#designer-note)
+:::
+
+:::note[Wizard]
+[Open its Designer note →](/system/wizard#designer-note)
+:::
+
+:::note[Links]
+[Open its Designer note →](/system/links#designer-note)
+:::
+
+:::note[Cards]
+[Open its Designer note →](/system/cards#designer-note)
+:::
+
+:::note[Menu]
+[Open its Designer note →](/system/menu#designer-note)
+:::
+
+:::note[Tooltip]
+[Open its Designer note →](/system/tooltip#designer-note)
+:::
+
+:::note[Header]
+[Open its Designer note →](/system/header#designer-note)
+:::
+
+:::note[Sidebar]
+[Open its Designer note →](/system/sidebar#designer-note)
+:::
+
+:::note[Slider]
+[Open its Designer note →](/system/slider#designer-note)
+:::
+
+:::note[Scrollbar]
+[Open its Designer note →](/system/scrollbar#designer-note)
+:::
+::::
+
+### [Feedback](/system/guides/design#7c-feedback)
+
+::::grid
+:::note[Alert]
+[Open its Designer note →](/system/alert#designer-note)
+:::
+
+:::note[Modal]
+[Open its Designer note →](/system/modal#designer-note)
+:::
+::::
+
+### [Data and literals](/system/guides/design#7d-data-and-literals)
+
+::::grid
+:::note[Table]
+[Open its Designer note →](/system/table#designer-note)
+:::
+
+:::note[Code]
+[Open its Designer note →](/system/code#designer-note)
+:::
+
+:::note[Diff]
+[Open its Designer note →](/system/diff#designer-note)
+:::
+
+:::note[Avatar]
+[Open its Designer note →](/system/avatar#designer-note)
+:::
+
+:::note[Icons]
+[Open its Designer note →](/system/icons#designer-note)
+:::
+
+:::note[Terraforms]
+[Open its Designer note →](/system/terraforms#designer-note)
+:::
+::::

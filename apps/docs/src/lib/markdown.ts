@@ -57,7 +57,7 @@ const schema: Schema = {
     aside: [['className', 'aside', 'aside-note', 'aside-tip', 'aside-caution', 'aside-danger'], ['role', 'note']],
     p: [['className', 'aside-title']],
     span: [['className', 'aside-kind']],
-    div: [['className', 'aside-body']],
+    div: [['className', 'aside-body', 'content-grid']],
     h2: ['id'],
     h3: ['id'],
     code: [['className', /^language-[\w+#-]+$/]],
