@@ -21,3 +21,49 @@ A Designer note is about using **this package's own classes** correctly, not Ter
 ## Where it stands
 
 All 30 component pages have one; none is ticked yet — that tick is Meche's own review, not something a PR does. A page without the section shows an alert on its Designer note tab instead: "Empty. Add a `## Designer note` section with Do and Don't items."
+
+## The 30, one click away
+
+Grouped the way [How Terra works](/system/guides/design) groups them.
+
+### [Actions and forms](/system/guides/design#7a-actions-and-forms)
+
+- [Buttons](/system/buttons#designer-note)
+- [Pills](/system/pills#designer-note)
+- [Input](/system/input#designer-note)
+- [Select](/system/select#designer-note)
+- [Textarea](/system/textarea#designer-note)
+- [Checkbox](/system/checkbox#designer-note)
+- [Radio](/system/radio#designer-note)
+- [Toggle](/system/toggle#designer-note)
+- [Form group](/system/form-group#designer-note)
+
+### [Navigation and content](/system/guides/design#7b-navigation-and-content)
+
+- [Tabs](/system/tabs#designer-note)
+- [Segment](/system/segment#designer-note)
+- [Colour picker](/system/input-picker#designer-note)
+- [Stepper](/system/stepper#designer-note)
+- [Wizard](/system/wizard#designer-note)
+- [Links](/system/links#designer-note)
+- [Cards](/system/cards#designer-note)
+- [Menu](/system/menu#designer-note)
+- [Tooltip](/system/tooltip#designer-note)
+- [Header](/system/header#designer-note)
+- [Sidebar](/system/sidebar#designer-note)
+- [Slider](/system/slider#designer-note)
+- [Scrollbar](/system/scrollbar#designer-note)
+
+### [Feedback](/system/guides/design#7c-feedback)
+
+- [Alert](/system/alert#designer-note)
+- [Modal](/system/modal#designer-note)
+
+### [Data and literals](/system/guides/design#7d-data-and-literals)
+
+- [Table](/system/table#designer-note)
+- [Code](/system/code#designer-note)
+- [Diff](/system/diff#designer-note)
+- [Avatar](/system/avatar#designer-note)
+- [Icons](/system/icons#designer-note)
+- [Terraforms](/system/terraforms#designer-note)
