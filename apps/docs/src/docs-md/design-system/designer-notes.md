@@ -24,10 +24,9 @@ All 30 component pages have one; none is ticked yet — that tick is Meche's own
 
 ## The 30, one click away
 
-Grouped the way [How Terra works](/system/guides/design) groups them.
+Grouped the way [How Terra works](/system/guides/design) groups them: [Actions and forms](/system/guides/design#7a-actions-and-forms), [Navigation and content](/system/guides/design#7b-navigation-and-content), [Feedback](/system/guides/design#7c-feedback), [Data and literals](/system/guides/design#7d-data-and-literals).
 
-### [Actions and forms](/system/guides/design#7a-actions-and-forms)
-
+:::note[Actions and forms]
 - [Buttons](/system/buttons#designer-note)
 - [Pills](/system/pills#designer-note)
 - [Input](/system/input#designer-note)
@@ -37,9 +36,9 @@ Grouped the way [How Terra works](/system/guides/design) groups them.
 - [Radio](/system/radio#designer-note)
 - [Toggle](/system/toggle#designer-note)
 - [Form group](/system/form-group#designer-note)
+:::
 
-### [Navigation and content](/system/guides/design#7b-navigation-and-content)
-
+:::note[Navigation and content]
 - [Tabs](/system/tabs#designer-note)
 - [Segment](/system/segment#designer-note)
 - [Colour picker](/system/input-picker#designer-note)
@@ -53,17 +52,18 @@ Grouped the way [How Terra works](/system/guides/design) groups them.
 - [Sidebar](/system/sidebar#designer-note)
 - [Slider](/system/slider#designer-note)
 - [Scrollbar](/system/scrollbar#designer-note)
+:::
 
-### [Feedback](/system/guides/design#7c-feedback)
-
+:::note[Feedback]
 - [Alert](/system/alert#designer-note)
 - [Modal](/system/modal#designer-note)
+:::
 
-### [Data and literals](/system/guides/design#7d-data-and-literals)
-
+:::note[Data and literals]
 - [Table](/system/table#designer-note)
 - [Code](/system/code#designer-note)
 - [Diff](/system/diff#designer-note)
 - [Avatar](/system/avatar#designer-note)
 - [Icons](/system/icons#designer-note)
 - [Terraforms](/system/terraforms#designer-note)
+:::
