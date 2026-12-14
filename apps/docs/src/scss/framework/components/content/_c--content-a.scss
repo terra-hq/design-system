@@ -4,8 +4,9 @@
 @use "@scss/framework/foundation/foundation" as *;
 
 // Running text that comes from a .md file: the tags have no class of their own, so this component dresses them.
-// What a tag cannot say gets a class from src/lib/rehype-terra.ts: __wrapper (a table that scrolls sideways),
-// __item (an aside: note, and --second tip, --third caution, --fourth danger) and __grid (a ::::grid of cards).
+// What a tag cannot say gets a class from src/lib/rehype-terra.ts: __wrapper (a table that scrolls sideways) and
+// __item (an aside: note, and --second tip, --third caution, --fourth danger). A ::::grid of cards carries its
+// own real utility classes instead (u--display-grid u--grid-cols-3 u--gap-2), set directly in remark-asides.ts.
 .c--content-a {
     $line: 1px solid rgba(map.get($color-options, a), 0.12);
 
@@ -111,17 +112,6 @@
 
         table {
             min-width: 100%;
-        }
-    }
-
-    &__grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: $measure * 2;
-        margin-bottom: $measure * 2;
-
-        > .c--content-a__item {
-            margin-bottom: 0;
         }
     }
 

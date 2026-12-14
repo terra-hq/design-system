@@ -22,7 +22,7 @@ const known = new Set([...css.matchAll(/\.((?:f|u|c|g)--(?:[A-Za-z0-9_-]|\\.)+)/
 const knownList = [...known]
 // the components of the site are the ones with a partial; the rest come from the package
 const SITE = new Set(files(path.join(SRC, 'scss/framework/components'), '.scss').map((f) => path.basename(f, '.scss').replace(/^_/, '')))
-const WORDS = new Set('hd bd ft wrapper item grid list-item item-left item-right list-group title subtitle content date category author btn link icon badge pill logo media media-wrapper video artwork dash overlay loader ft-items bg-items'.split(' '))
+const WORDS = new Set('hd bd ft wrapper item list-item item-left item-right list-group title subtitle content date category author btn link icon badge pill logo media media-wrapper video artwork dash overlay loader ft-items bg-items'.split(' '))
 const MODS = new Set('is-hidden is-active is-scroll is-loading is-loaded fade fade-in fade-out slide-in slide-out second third fourth fifth sixth seventh eighth ninth tenth valid error disabled focused required'.split(' '))
 const INLINE_STYLE_OK = 'c--specimen-a' // the one component whose items take inline styles
 

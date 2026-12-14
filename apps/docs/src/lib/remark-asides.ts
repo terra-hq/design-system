@@ -6,8 +6,9 @@ import type { Data } from 'unist';
 // turned here into <aside class="aside aside-KIND" role="note">. Every directive attribute is
 // ignored (never copied), and text/leaf directives are put back as the literal text the author
 // typed, so prose such as `10:30` or `:smile:` is unchanged by enabling remark-directive.
-// A `::::grid` ... `::::` (one more colon than what it holds, so it can nest) becomes
-// <div class="content-grid">: a plain row of its own cards, usually `:::note[Title]` ones.
+// A `::::grid` ... `::::` (one more colon than what it holds, so it can nest) becomes a plain
+// `<div class="u--display-grid u--grid-cols-3 u--gap-2">`: 3 equal columns for its own cards,
+// usually `:::note[Title]` ones. Real utility classes, not a one-off: no rename step needed.
 const KINDS = { note: 'Note', tip: 'Tip', caution: 'Caution', danger: 'Danger' } as const;
 export const SHIELD = '\uE000';
 type Kind = keyof typeof KINDS;
@@ -38,7 +39,7 @@ function el(type: string, hName: string, hProperties: Record<string, unknown>, c
 }
 
 function grid(node: DirectiveNode): RootContent {
-  return el('gridRoot', 'div', { className: ['content-grid'] }, node.children);
+  return el('gridRoot', 'div', { className: ['u--display-grid', 'u--grid-cols-3', 'u--gap-2'] }, node.children);
 }
 
 function aside(node: DirectiveNode, kind: Kind): RootContent {
