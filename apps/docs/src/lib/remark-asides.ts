@@ -6,9 +6,12 @@ import type { Data } from 'unist';
 // turned here into <aside class="aside aside-KIND" role="note">. Every directive attribute is
 // ignored (never copied), and text/leaf directives are put back as the literal text the author
 // typed, so prose such as `10:30` or `:smile:` is unchanged by enabling remark-directive.
-// A `::::grid` ... `::::` (one more colon than what it holds, so it can nest) becomes a plain
-// `<div class="u--display-grid u--grid-cols-3 u--gap-2">`: 3 equal columns for its own cards,
-// usually `:::note[Title]` ones. Real utility classes, not a one-off: no rename step needed.
+// A `::::grid` ... `::::` (one more colon than what it holds, so it can nest) becomes the
+// package's own 12-column grid, 3 across: `<div class="f--row">` with each card (usually a
+// `:::note[Title]`) wrapped in `<div class="f--col-12 f--col-4@tabletm">`. The traditional grid,
+// not a CSS-grid utility: 3 divides 12 cleanly, so there is no reason to reach for the other one.
+// `f--row` assumes an `f--container` ancestor for its gutter (negative margin, compensated by the
+// container's own padding); nested in prose there is none, so `u--px-2` plays that one part of it.
 const KINDS = { note: 'Note', tip: 'Tip', caution: 'Caution', danger: 'Danger' } as const;
 export const SHIELD = '\uE000';
 type Kind = keyof typeof KINDS;
@@ -39,7 +42,9 @@ function el(type: string, hName: string, hProperties: Record<string, unknown>, c
 }
 
 function grid(node: DirectiveNode): RootContent {
-  return el('gridRoot', 'div', { className: ['u--display-grid', 'u--grid-cols-3', 'u--gap-2'] }, node.children);
+  const cols = node.children.map((card) => el('gridCol', 'div', { className: ['f--col-12', 'f--col-4@tabletm'] }, [card]));
+  const row = el('gridRoot', 'div', { className: ['f--row'] }, cols);
+  return el('gridWrap', 'div', { className: ['u--px-2'] }, [row]);
 }
 
 function aside(node: DirectiveNode, kind: Kind): RootContent {
