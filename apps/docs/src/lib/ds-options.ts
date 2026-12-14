@@ -1,5 +1,5 @@
 // The "All options" table of a utility page: every class of the built CSS that belongs to the page, and for each one the key of
-// terra.config.js that changes it. Pure: the page reads the CSS and the registry at build time, the browser filters (DsFamily.astro).
+// terra.config.js that changes it. Pure: the page reads the CSS and the registry at build time, the browser filters (DsExplorer.astro).
 
 export type Cls = { name: string; decl: string }
 type Entry = { short?: string; type?: unknown; [k: string]: unknown }

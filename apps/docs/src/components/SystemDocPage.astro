@@ -5,7 +5,7 @@ import { downloadHref } from '../lib/download'
 // The text is a .md file of src/docs-md/design-system, edited in this repo.
 import DocsLayout from '../layouts/DocsLayout.astro'
 import DsDemo from './DsDemo.astro'
-import DsFamily from './DsFamily.astro'
+import DsExplorer from './DsExplorer.astro'
 import DsBuilder from './DsBuilder.astro'
 import CardC from './card/CardC.astro'
 import DsTiles from './DsTiles.astro'
@@ -66,8 +66,8 @@ const section = shown?.nav_group[0] ?? ''
           <Fragment slot="meta"><li>Documents @terrahq/design-system {DS_VERSION}</li></Fragment>
         </HeroA>
         <article>
-          {blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}
-          {sections.map((t) => <SampleA id={t.id} title={t.title}>{t.blocks.map((b) => ('demo' in b ? (b.demo === 'Family' ? <DsFamily family={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}</SampleA>)}
+          {blocks.map((b) => ('demo' in b ? (b.demo === 'Explorer' ? <DsExplorer page={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}
+          {sections.map((t) => <SampleA id={t.id} title={t.title}>{t.blocks.map((b) => ('demo' in b ? (b.demo === 'Explorer' ? <DsExplorer page={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}</SampleA>)}
         </article>
         <NavA current={path} />
       </>}

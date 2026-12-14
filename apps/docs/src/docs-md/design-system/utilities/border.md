@@ -54,7 +54,7 @@ The element needs a border at rest; on hover only its colour changes. For a bord
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-{{ds:Family:border}}
+{{ds:Explorer:border}}
 
 ## How to customize
 

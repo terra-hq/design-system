@@ -86,7 +86,7 @@ The class without `@` applies everywhere; the one with `@` takes over from that 
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-{{ds:Family:color}}
+{{ds:Explorer:color}}
 
 ## How to customize
 

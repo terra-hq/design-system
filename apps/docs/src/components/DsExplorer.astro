@@ -1,23 +1,23 @@
 ---
-// {{ds:Family:border}}: every class of the built CSS that belongs to a utility page, with a search, a filter per state or breakpoint and,
+// {{ds:Explorer:border}}: every class of the built CSS that belongs to a utility page, with a search, a filter per state or breakpoint and,
 // for each row, the key of terra.config.js that changes it. With no result it shows the entry that creates the class.
 import { FAMILIES, classesOf } from '../lib/ds-options'
 import styleCss from '../../../../packages/design-system/dist/style.css?raw'
-const { family } = Astro.props as { family: string }
-const f = FAMILIES[family] ?? FAMILIES.all
+const { page } = Astro.props as { page: string }
+const f = FAMILIES[page] ?? FAMILIES.all
 const rows = classesOf(styleCss).filter((c) => f.match.test(c.name)).map((c) => [c.name, c.decl])
 const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-hover', ':group-hover'], [':focus-visible', ':focus-visible'], [':active', ':active'], [':disabled', ':disabled'], ['@breakpoint', '@']]
 ---
 
-<div class="c--family-a js--family" data-family={family} data-rows={JSON.stringify(rows)}>
-  <div class="c--family-a__hd">
+<div class="c--explorer-a js--explorer" data-page={page} data-rows={JSON.stringify(rows)}>
+  <div class="c--explorer-a__hd">
     <div class="c--input-a"><input class="c--input-a__item" type="search" placeholder="Search: border, :hover, @tablets, 50%…" aria-label={`Search the ${f.title} classes`} autocomplete="off" data-q /></div>
-    <span class="c--family-a__content" data-count aria-live="polite"></span>
+    <span class="c--explorer-a__content" data-count aria-live="polite"></span>
   </div>
-  <div class="c--family-a__list-group" role="group" aria-label="Filter by state or breakpoint">
+  <div class="c--explorer-a__list-group" role="group" aria-label="Filter by state or breakpoint">
     {FILTERS.map(([label, v]) => <button type="button" class="c--pill-a" data-f={v} aria-pressed={v === '' ? 'true' : 'false'}>{label}</button>)}
   </div>
-  <div class="c--family-a__bd">
+  <div class="c--explorer-a__bd">
     <div class="c--card-wrapper-b u--overflow-auto">
       <table class="c--table-a">
         <thead><tr><th scope="col">Class</th><th scope="col">CSS</th><th scope="col"><span class="u--visually-hidden">Configure</span></th></tr></thead>
@@ -25,8 +25,8 @@ const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-h
       </table>
     </div>
   </div>
-  <p class="c--family-a__content c--family-a__content--second" data-more></p>
-  <div class="c--family-a__ft" data-panel></div>
+  <p class="c--explorer-a__content c--explorer-a__content--second" data-more></p>
+  <div class="c--explorer-a__ft" data-panel></div>
 </div>
 
 <script>
@@ -34,7 +34,7 @@ const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-h
   import { UTILITIES } from '../../../../packages/design-system/src/registry.mjs'
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
   const MAX = 300
-  for (const root of document.querySelectorAll<HTMLElement>('.js--family')) {
+  for (const root of document.querySelectorAll<HTMLElement>('.js--explorer')) {
     const rows: [string, string][] = JSON.parse(root.dataset.rows ?? '[]')
     const q = root.querySelector<HTMLInputElement>('[data-q]')!
     const body = root.querySelector<HTMLElement>('[data-body]')!

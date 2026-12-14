@@ -101,10 +101,10 @@ describe('design system docs (markdown in the repo)', () => {
     for (const d of pages) {
       const h2 = [...d.body_md.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^## (.+)$/gm)].map((m) => m[1].trim())
       expect(h2.filter((h) => ['What it is for', 'Examples', 'All options', 'How to customize'].includes(h)), d.slug).toEqual(['What it is for', 'Examples', 'All options', 'How to customize'])
-      const fam = /\{\{ds:Family:([\w-]+)\}\}/.exec(d.body_md)?.[1]
-      expect(fam && fam in FAMILIES, `${d.slug}: {{ds:Family:…}}`).toBe(true)
+      const fam = /\{\{ds:Explorer:([\w-]+)\}\}/.exec(d.body_md)?.[1]
+      expect(fam && fam in FAMILIES, `${d.slug}: {{ds:Explorer:…}}`).toBe(true)
     }
-    expect(designSystemPage('utilities/all')!.body_md).toContain('{{ds:Family:all}}')
+    expect(designSystemPage('utilities/all')!.body_md).toContain('{{ds:Explorer:all}}')
   })
   it('the configure page pins the documented version and covers Astro and the no-bundler case', () => {
     const c = designSystemPage('configure')!.body_md

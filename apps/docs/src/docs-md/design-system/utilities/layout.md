@@ -133,7 +133,7 @@ To place a box over another, see [Position](/system/utilities/position).
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-{{ds:Family:layout}}
+{{ds:Explorer:layout}}
 
 ## How to customize
 

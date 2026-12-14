@@ -98,7 +98,7 @@ Mobile-first: write the small value, then the larger one with its breakpoint.
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-{{ds:Family:spacing}}
+{{ds:Explorer:spacing}}
 
 ## How to customize
 

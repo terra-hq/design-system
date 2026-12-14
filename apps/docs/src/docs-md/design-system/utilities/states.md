@@ -87,7 +87,7 @@ This comes from the registry of the package. Each row is a key of `utilities` in
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-{{ds:Family:states}}
+{{ds:Explorer:states}}
 
 ## How to customize
 

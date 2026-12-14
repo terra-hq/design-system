@@ -94,7 +94,7 @@ Text only for screen readers, `u--visually-hidden`, is on [Effects](/system/util
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-{{ds:Family:text}}
+{{ds:Explorer:text}}
 
 ## How to customize
 

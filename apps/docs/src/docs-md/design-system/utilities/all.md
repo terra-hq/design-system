@@ -14,4 +14,4 @@ Every utility and foundation class of the package, read from the CSS. A class is
 </div>
 ```
 
-{{ds:Family:all}}
+{{ds:Explorer:all}}

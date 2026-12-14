@@ -77,7 +77,7 @@ For `u--height-{percent}` the parent needs a height.
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
 
-{{ds:Family:size}}
+{{ds:Explorer:size}}
 
 ## How to customize
 

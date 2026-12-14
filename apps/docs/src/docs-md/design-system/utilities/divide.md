@@ -40,7 +40,7 @@ Every example is editable: change a class in the code and the preview follows.
 
 Every class of the package for this page, read from the CSS: if it is here, it exists.
 
-{{ds:Family:divide}}
+{{ds:Explorer:divide}}
 
 ## How to customize
 
