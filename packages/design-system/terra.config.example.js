@@ -11,7 +11,7 @@ export default {
 
   // Shape and depth
   radius: { a: '0.5rem', b: '0.75rem', c: '1rem', d: '1.25rem', e: '999px', f: '50%' }, // replaces f--radius-* (the default); every key another key names must be here
-  shadows: { a: '0 1px 2px rgb(15 15 15 / .06), 0 4px 16px rgb(15 15 15 / .08)' }, // f--shadow-* (default a, b, c)
+  shadows: { a: '0 1px 2px rgb(15 15 15 / .06), 0 4px 16px rgb(15 15 15 / .08)' }, // f--shadow-* (default a, b, c) — a key can be { light, dark } for f--shadow-{key}#dark
 
   // The scale: one step is `measure`, and every spacing, width and height class is a number of steps (u--p-4 is 4 x measure)
   measure: '0.5rem',                               // this is the default (8px)

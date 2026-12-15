@@ -44,4 +44,6 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 
 ## How to customize
 
-There is one divide, `u--divide-a`: 1px, solid, Noche at 14%. It is written in the package, so no key of `terra.config.js` changes it. For another colour or width, write your own class on top: see [your own classes in Sass](/system/guides/sass). For a border on the element itself, see [border](/system/utilities/border).
+**Has a `#dark` pair.** `u--divide-a#dark` applies inside `data-theme="dark"` whenever `colors.a` has a dark value — it follows `a`, not a key of its own. See [dark theme](/system/guides/dark-theme).
+
+There is one divide, `u--divide-a`: 1px, solid, Noche at 14%. No key of `terra.config.js` changes its colour directly; it always follows `colors.a` (light and dark). For another colour or width, write your own class on top: see [your own classes in Sass](/system/guides/sass). For a border on the element itself, see [border](/system/utilities/border).

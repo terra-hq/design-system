@@ -80,7 +80,8 @@ for (const [name, opts] of Object.entries(cfg)) {
 const map = o => `(${Object.entries(o).map(([k, v]) => `${k}: ${v}`).join(', ')})`
 const list = a => `(${a.join(', ')})`
 const vars = []
-let darkPalette = null
+const darkVars = []
+let hasDark = false
 if (cfg.colors) {
   if (!cfg.colors.a || !cfg.colors.b) { console.error('colors must include "a" and "b" (the reset uses them)'); process.exit(1) }
   // a colour is a value, or { light, dark }: the dark value is what a class that ends in #dark applies (f--background-c#dark)
@@ -95,14 +96,32 @@ if (cfg.colors) {
   if (Object.keys(dark).length) {
     vars.push(`$color-dark: ${map(dark)}`)
     // the same build with the palette in dark, to write the dark theme of the components from it (src/dark.mjs)
-    darkPalette = `$color-options: ${map({ ...light, ...dark })}`
+    darkVars.push(`$color-options: ${map({ ...light, ...dark })}`)
+    hasDark = true
   }
 }
 if (cfg.backgrounds) vars.push(`$colorbg-keys: ${list(cfg.backgrounds)}`)
 if (cfg.font) vars.push(`$type-a: (${cfg.font})`)
 if (cfg.radius) vars.push(`$radius-options: ${map(cfg.radius)}`)
 const fail = m => { console.error(m); process.exit(1) }
-if (cfg.shadows) vars.push(`$shadow-options: (${Object.entries(cfg.shadows).map(([k, v]) => `${k}: (${v})`).join(', ')})`)
+if (cfg.shadows) {
+  // a shadow is a value, or { light, dark }: the dark value is what the #dark class applies, and what a component reading
+  // $shadow-options follows once the dark layer recompiles with it (src/dark.mjs)
+  const light = {}, dark = {}
+  for (const [k, v] of Object.entries(cfg.shadows)) {
+    if (v === null || typeof v !== 'object') { light[k] = v; continue }
+    const extra = Object.keys(v).filter((x) => x !== 'light' && x !== 'dark')
+    if (typeof v.light !== 'string' || typeof v.dark !== 'string' || extra.length) fail(`shadows.${k} is a value ('0 1px 2px #000') or { light: '0 1px 2px #000', dark: '0 1px 2px #fff' }. Got ${JSON.stringify(v)}`)
+    light[k] = v.light; dark[k] = v.dark
+  }
+  const shadowMap = (o) => `(${Object.entries(o).map(([k, v]) => `${k}: (${v})`).join(', ')})`
+  vars.push(`$shadow-options: ${shadowMap(light)}`)
+  if (Object.keys(dark).length) {
+    vars.push(`$shadow-dark: ${shadowMap(dark)}`)
+    darkVars.push(`$shadow-options: ${shadowMap({ ...light, ...dark })}`)
+    hasDark = true
+  }
+}
 if (cfg.buttons) {
   // the colours of the hover are CSS values written out; the new ones are letters of the palette (and a key of radius)
   const keys = { hoverRadius: 'btn-hover-radius', primaryHover: 'btn-primary-hover-bg', secondRest: 'btn-second-bg', secondBorder: 'btn-second-border', secondHover: 'btn-second-hover-bg', secondHoverText: 'btn-second-hover-text', ink: 'buttons-ink', paper: 'buttons-paper', radius: 'buttons-radius', danger: 'buttons-danger', warning: 'buttons-warning', info: 'buttons-info', success: 'buttons-success' }
@@ -372,12 +391,12 @@ const compileWith = (v) => sass.compileString(`@use "@scss/index"${v.length ? ` 
 // With a dark value in the palette, the components and the reset follow the theme: their declarations of colour, compiled with the
 // palette in dark, are written again inside [data-theme="dark"] after everything else.
 const layer = (css) => {
-  const inDark = compileWith(vars.filter(v => !v.startsWith('$color-options:') && !v.startsWith('$color-dark:')).concat(darkPalette))
+  const inDark = compileWith(vars.filter(v => !darkVars.some(dv => dv.split(':')[0] === v.split(':')[0])).concat(darkVars))
   return sass.compileString(darkLayer(css, inDark), { syntax: 'css', style: 'compressed' }).css
 }
 const compile = () => {
   const css = compileWith(vars)
-  return darkPalette ? css + layer(css) : css
+  return hasDark ? css + layer(css) : css
 }
 if (cmd === 'check') {
   const { knownFromCss, unknownClasses } = await import('../src/check.mjs')
@@ -409,7 +428,7 @@ if (cfg.scss) {
   console.log(`terra-ds: ${target}`)
   // The Sass of the project builds the #dark classes, but the dark theme of the components of the package is written here, not by
   // Sass: it goes in a CSS next to the scss file, to load after the stylesheet of the project.
-  if (darkPalette) {
+  if (hasDark) {
     const dark = target.replace(/\.scss$/, '') + '.dark.css'
     writeFileSync(dark, layer(compileWith(vars)))
     console.log(`terra-ds: ${dark} (the dark theme of the components: load it after your stylesheet)`)

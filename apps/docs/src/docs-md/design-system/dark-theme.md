@@ -122,6 +122,8 @@ Only the classes that take a colour of the palette.
 | The colour of the border | `u--border-color-a#dark` |
 | The focus outline | `u--outline-a:focus-visible#dark` |
 | The states and breakpoints the class already has | `f--background-c:hover#dark`, `f--color-a#dark@tablets` |
+| The box shadow | `f--shadow-a#dark` |
+| The rule between a divide's children | `u--divide-a#dark` |
 
 ## Good to know
 

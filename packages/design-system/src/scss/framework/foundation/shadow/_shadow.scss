@@ -5,3 +5,8 @@
         box-shadow: $value;
     }
 }
+@each $name, $value in $shadow-dark {
+    #{dark-scope('f--shadow-#{$name}')} {
+        box-shadow: $value;
+    }
+}

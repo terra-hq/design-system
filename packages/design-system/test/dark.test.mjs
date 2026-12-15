@@ -95,6 +95,46 @@ test('terra-ds build: a colour is a value, or { light, dark }', () => {
   assert.ok(!bad.ok && /colors\.b/.test(bad.err), bad.err)
 })
 
+test('terra-ds build: a shadow is a value, or { light, dark } — and shadow alone (no colors.*.dark) still triggers the layer', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'terra-shadow-dark-'))
+  const bin = new URL('../bin/terra-ds.mjs', import.meta.url).pathname
+  const build = (cfg) => {
+    const file = join(dir, 'c.config.js'), out = join(dir, 'c.css')
+    writeFileSync(file, `export default ${JSON.stringify({ output: out, ...cfg })}`)
+    const r = spawnSync('node', [bin, 'build', file], { encoding: 'utf8' })
+    return { ok: r.status === 0, err: r.stderr, css: r.status === 0 ? readFileSync(out, 'utf8') : '' }
+  }
+  const W = ':where([data-theme=dark],[data-theme=dark] *):where(:not([data-theme=light],[data-theme=light] *))'
+  // colors has no dark value at all: segment's box-shadow is the only thing that can change, proving shadows alone triggers the layer
+  const { css, ok, err } = build({ colors: { a: '#0f0f0f', b: '#ffffff' }, shadows: { a: { light: '0 1px 2px black', dark: '0 1px 2px white' } } })
+  assert.ok(ok, err)
+  assert.ok(css.includes('.c--segment-a__item[aria-pressed=true],.c--segment-a__item[aria-checked=true],.c--segment-a__item[aria-current=true]{background:#fff;color:#0f0f0f;box-shadow:0 1px 2px #000}'), 'light: unchanged')
+  assert.ok(css.includes(`${W}.c--segment-a__item[aria-pressed=true],${W}.c--segment-a__item[aria-checked=true],${W}.c--segment-a__item[aria-current=true]{box-shadow:0 1px 2px #fff}`), 'dark: only box-shadow repeats, background/color did not change so darkLayer leaves them out')
+  const bad = build({ colors: { a: '#0f0f0f', b: '#ffffff' }, shadows: { a: { dark: '0 0 0 #000' } } })
+  assert.ok(!bad.ok && /shadows\.a/.test(bad.err), bad.err)
+  assert.ok(!build({ colors: { a: '#0f0f0f', b: '#ffffff' }, shadows: { a: '0 1px 2px #000' } }).css.includes('#dark'), 'a plain shadow value: no #dark class')
+})
+
+test('terra-ds build: f--shadow-*#dark and u--divide-a#dark', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'terra-utility-dark-'))
+  const bin = new URL('../bin/terra-ds.mjs', import.meta.url).pathname
+  const build = (cfg) => {
+    writeFileSync(join(dir, 'c.config.js'), `export default ${JSON.stringify({ output: join(dir, 'o.css'), ...cfg })}`)
+    const r = spawnSync('node', [bin, 'build', join(dir, 'c.config.js')], { encoding: 'utf8' })
+    assert.equal(r.status, 0, r.stderr)
+    return readFileSync(join(dir, 'o.css'), 'utf8')
+  }
+  const W = ':is([data-theme=dark],[data-theme=dark] *):where(:not([data-theme=light],[data-theme=light] *))'
+  const css = build({ colors: { a: { light: '#0f0f0f', dark: '#ffffff' }, b: '#ffffff' }, shadows: { a: { light: '0 1px 2px black', dark: '0 1px 2px white' } } })
+  assert.ok(css.includes(`.f--shadow-a\\#dark${W}{box-shadow:0 1px 2px #fff}`), 'shadow #dark')
+  assert.ok(css.includes(`.u--divide-a\\#dark${W}>*+*{border-top:1px solid hsla(0,0%,100%,.14)}`), 'divide #dark, derived from colors.a.dark (Sass compresses rgba(255,255,255,.14) to this hsla form)')
+  const noShadowDark = build({ colors: { a: { light: '#0f0f0f', dark: '#ffffff' }, b: '#ffffff' } })
+  assert.ok(!noShadowDark.includes('f--shadow-a\\#dark'), 'no shadows.*.dark configured: no shadow #dark class')
+  assert.ok(noShadowDark.includes('u--divide-a\\#dark'), 'colors.a.dark alone is enough for divide #dark')
+  const noColorDark = build({ colors: { a: '#0f0f0f', b: '#ffffff' }, shadows: { a: { light: '0 1px 2px black', dark: '0 1px 2px white' } } })
+  assert.ok(!noColorDark.includes('u--divide-a\\#dark'), 'no colors.a.dark: no divide #dark, even with shadows.*.dark set')
+})
+
 // apply: the declarations of a class of the registry, copied where it is included. For what @extend cannot do (inside an @media).
 test('apply writes the declarations of a class, with its state, theme and breakpoint, also inside an @media', () => {
   const css = compile('(c: #1e1e1e)', `.c--x { @media (min-width: 900px) { @include apply('f--background-c#dark', 'u--p-4'); } }

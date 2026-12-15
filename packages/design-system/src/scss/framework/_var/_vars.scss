@@ -1,5 +1,11 @@
 @use "sass:map";
 
+// The selector of a #dark class outside the engine (shadow, divide: too small to route through utilities/_engine.scss's
+// registry loop). $class is the class name without its leading dot or #dark, e.g. 'f--shadow-a'.
+@function dark-scope($class) {
+    @return ".#{$class}\\#dark:is([data-theme=\"dark\"], [data-theme=\"dark\"] *):where(:not([data-theme=\"light\"], [data-theme=\"light\"] *))";
+}
+
 /*
     Foundations
 */
@@ -50,6 +56,10 @@ $color-options: (
 // A class that ends in #dark (f--background-c#dark) applies it inside [data-theme="dark"]; a letter that is not here keeps its only
 // value there. Empty, as it is by default, no #dark class is built.
 $color-dark: () !default;
+
+// u--divide-a#dark: derived from $color-dark's letter a, not its own config key (divide has none) — null when colors.a has
+// no dark value, whatever shadows says.
+$divide-dark: if(map.has-key($color-dark, a), map.get($color-dark, a), null) !default;
 
 // Which of $color-options also get an f--background-* class (keys missing from $color-options are skipped).
 $colorbg-keys: (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p) !default;
@@ -220,6 +230,9 @@ $shadow-options: (
     b: (0 2px 4px rgb(15 15 15 / 0.06), 0 12px 32px rgb(15 15 15 / 0.12)),
     c: (0 24px 64px rgb(15 15 15 / 0.2)),
 ) !default;
+// The dark value of a key of $shadow-options, set with `shadows: { a: { light: '...', dark: '...' } }`. A key missing here
+// keeps its only value in dark. Empty by default: no #dark shadow class is built.
+$shadow-dark: () !default;
 
 // Opacity steps for u--opacity-* (the number is the class, the value is the opacity)
 $opacity-values: (100: 1, 85: 0.85, 70: 0.7, 50: 0.5, 25: 0.25) !default;

@@ -8,3 +8,8 @@ $divide-ink: if(map.has-key($color-options, a), map.get($color-options, a), #0f0
 .u--divide-a > * + * {
     border-top: 1px solid rgba($divide-ink, 0.14);
 }
+@if $divide-dark {
+    #{dark-scope('u--divide-a')} > * + * {
+        border-top: 1px solid rgba($divide-dark, 0.14);
+    }
+}
