@@ -6,4 +6,4 @@
 @font-face { font-family: 'Uncut Sans'; src: url('/system/fonts/UncutSans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Uncut Sans'; src: url('/system/fonts/UncutSans-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Uncut Sans'; src: url('/system/fonts/UncutSans-RegularItalic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-body { font-family: 'Uncut Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; };
+body { font-family: 'Uncut Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
