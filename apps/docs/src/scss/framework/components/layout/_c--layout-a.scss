@@ -47,6 +47,10 @@
 
             #{$layout}__item-right {
                 display: block;
+                position: sticky;
+                top: $measure * 3;
+                max-height: calc(100vh - #{$measure * 6});
+                overflow-y: auto;
             }
         }
     }
