@@ -165,6 +165,8 @@ A span or a clickable element, never both looks at once.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The pill reads `pills` and the global options. This is what the package ships. **Every key is optional, and without `pills` you get exactly this.**
 
 ```js

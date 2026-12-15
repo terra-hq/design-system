@@ -109,6 +109,8 @@ When to use it, and when not.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The scrollbar reads the `scrollbar` option (since 0.28.0; `thumb` since 0.29.0) and the global ones: `time.b` and `ease.standard-a` are the change on hover. Without a key the bar is sol (`g`), the default since 1.1 (before, it took the colour of the surface: `ink: false` gives that back).
 
 | Key | What it changes | Default |

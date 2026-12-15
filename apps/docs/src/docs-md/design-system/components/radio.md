@@ -58,6 +58,8 @@ One choice out of a few, not a single yes/no.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The radio reads the `forms` option, shared by every form field. The keys that matter here are `chosen, chosenOnDark`: the ring and the dot when it is chosen. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.
 
 ```js

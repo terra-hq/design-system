@@ -203,6 +203,8 @@ Buttons or links, and ask first.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The header reads the `header` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `header` you get exactly this.** The colours are letters of your palette. The ones that end in `OnDark` are the same decision on a Noche surface (`c--header-b`). **A key changes the header and nothing else.**
 
 ```js

@@ -7,6 +7,8 @@ order: 40
 
 `c--diff-a` goes on a `<pre>` and shows what changed between two texts. Each line is a `<span class="c--diff-a__item">` (unchanged), and an ordinal says its role: `--second` for an added line, `--third` for a deleted one and `--fourth` for a run of unchanged lines folded into "… 12 unchanged lines". The sign (`+` or `-`) is the `c--diff-a__item__badge` inside the line, and the changed words go in a `<mark>`. The sign carries the meaning and the tint only helps, so it reads without colour.
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 | Class | Use |
 |---|---|
 | `c--diff-a` | The block: put it on a `<pre>`. |

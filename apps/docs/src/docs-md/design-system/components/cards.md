@@ -312,6 +312,8 @@ When to use each card, and when not. The card with art (`c--card-wrapper-c`) is 
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The card reads the `card` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `card` you get exactly this.** Each colour is a letter of your palette; the corners are keys of your `radius`.
 
 ```js

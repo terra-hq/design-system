@@ -71,6 +71,8 @@ Which swatches, and ask first.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The picker has **no block of its own** in `terra.config.js`: it reads the form options and the palette. **The swatches are your markup**, so a project that wants another colour puts it in its palette and writes `c--input-picker-a__item--{letter}`; the CSS already has one class per letter of the palette.
 
 ### What it also reads

@@ -141,6 +141,8 @@ When a menu, not a row of buttons.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The menu reads the `menu` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `menu` you get exactly this.** Each value is a letter of your palette, except `radius` and `itemRadius` (keys of `radius`). **A key changes the menu and nothing else.**
 
 ```js

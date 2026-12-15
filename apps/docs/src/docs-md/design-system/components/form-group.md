@@ -38,6 +38,8 @@ What a group always carries, and what it leaves to the field.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The form fields read the `forms` option of `terra.config.js` and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `forms` you get exactly this.** Each value is a letter of your palette (the two radius keys are keys of `radius`).
 
 ```js

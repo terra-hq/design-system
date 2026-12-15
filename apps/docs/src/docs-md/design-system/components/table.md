@@ -244,6 +244,8 @@ Sorting is the table's; filtering never is.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The table reads the `table` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `table` you get exactly this.** Each value is a letter of your palette, except `radius` (a key of `radius`) and `hoverWash` (an opacity from 0 to 1). **A key changes the table and nothing else:** `hover: "f"` makes the rows tint cielo and the rest of the site keeps its colours.
 
 ```js

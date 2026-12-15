@@ -58,6 +58,14 @@ Every example is editable: change a letter in the code and the preview follows.
 
 ## Configure it
 
+**A colour can have a dark value.** Give any letter `{ light, dark }` instead of a single value, and a class ending in `#dark` (`f--background-c#dark`) applies the dark one inside `data-theme="dark"` — components follow it automatically too, with no class to add.
+
+```js
+"colors": { "a": { "light": "#0f0f0f", "dark": "#ffffff" }, "b": { "light": "#ffffff", "dark": "#0f0f0f" } },
+```
+
+Without a dark value nothing changes. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The palette is the `colors` option of `terra.config.js`. This is what the package ships, written as the config that produces it. You do not need to write it: **every key is optional, and without `colors` you get exactly this.**
 
 ```js
@@ -132,16 +140,6 @@ This creates `f--color-brand`, `u--border-brand` and `f--background-brand`. The 
 ```
 
 This creates `f--color-brand-dark`, `u--border-brand-dark` and `f--background-brand-dark`.
-
-### A dark value
-
-A colour can also be its two values. A class that ends in `#dark` then applies the dark one inside `data-theme="dark"`:
-
-```js
-"colors": { "a": { "light": "#0f0f0f", "dark": "#ffffff" }, "b": { "light": "#ffffff", "dark": "#0f0f0f" } },
-```
-
-Without a dark value nothing changes. See [dark theme](/system/guides/dark-theme).
 
 ### What cannot be renamed
 

@@ -85,6 +85,8 @@ One group open, one current page.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The sidebar reads the `sidebar` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `sidebar` you get exactly this.** **A key changes the sidebar and nothing else.**
 
 ```js

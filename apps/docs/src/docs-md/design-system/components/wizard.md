@@ -137,6 +137,8 @@ When to use it, and when not.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The wizard reads `wizard` and the global options. This is what the package ships. **Every key is optional, and without `wizard` you get exactly this.** The line that starts with `//` is off by default.
 
 ```js

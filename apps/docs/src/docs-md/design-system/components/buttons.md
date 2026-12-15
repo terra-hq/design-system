@@ -199,6 +199,8 @@ Which look, and when a button carries colour.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The button reads the `buttons` block of `terra.config.js`. **Every key is optional, and without `buttons` you get exactly what this page shows.** The block has thirteen keys:
 
 | Key | What it changes | Takes | Default |

@@ -54,6 +54,8 @@ When to use it instead of a radio or a toggle.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The checkbox reads the `forms` option, shared by every form field. The keys that matter here are `chosen, chosenOnDark`: the fill of the box when it is checked. **A key changes the form fields and nothing else**, so you can restyle the form without touching the other pieces that read `colors`.
 
 ```js

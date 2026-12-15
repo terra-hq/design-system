@@ -58,6 +58,8 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 
 ## How to customize
 
+**Has a `#dark` pair.** A class of this page that ends in `#dark` applies the dark value of its letter inside `data-theme="dark"`. See [dark theme](/system/guides/dark-theme).
+
 | Key of `terra.config.js` | What it changes | Default |
 |---|---|---|
 | `colors` | One `u--border-{key}`, four `u--border-{side}-{key}` and one `u--border-color-{key}` per colour. Change a value and every border of that colour follows; add a colour and it gets its borders. | the palette, `a` to `p` |

@@ -220,6 +220,8 @@ When to use it, and when not.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The slider reads the `slider` option (since 0.28.0) and the global ones: `time.b` and `ease.standard-a` (the dot growing, the edge of the arrow). Without a key nothing changes: the dots and the arrows take the colour of the surface, and the arrows of `c` are white with Noche ink.
 
 | Key | What it changes | Default |

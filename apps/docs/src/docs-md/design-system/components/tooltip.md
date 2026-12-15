@@ -82,6 +82,8 @@ Ask first, and never essential information.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 The tooltip reads the `tooltip` option and the global ones. This is what the package ships, written as the config that produces it. **Every key is optional, and without `tooltip` you get exactly this.** The colours are letters of your palette, `radius` is a key of `radius` and `delay` is a time. **A key changes the tooltip and nothing else.**
 
 ```js

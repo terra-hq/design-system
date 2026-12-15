@@ -181,6 +181,8 @@ When to use it in the flow, when floating, and when not at all.
 
 ## Configure it
 
+**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).
+
 How strong the tint is, and which colours there are. In `terra.config.js`:
 
 ```js

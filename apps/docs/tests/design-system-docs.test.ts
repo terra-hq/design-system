@@ -6,7 +6,45 @@ import { renderMarkdown } from '../src/lib/markdown'
 import { CLASS_GROUPS } from '../src/lib/design-system-classes'
 import { DS_VERSION } from '../src/lib/design-system-version'
 
+const COMPONENT_NOTE = '**Follows your dark theme automatically.** With a dark value in `colors`, this reads the dark value of every letter below, inside `data-theme="dark"` — no class to add. See [dark theme](/system/guides/dark-theme#the-components-of-the-package).'
+const UTILITY_NOTE = '**Has a `#dark` pair.** A class of this page that ends in `#dark` applies the dark value of its letter inside `data-theme="dark"`. See [dark theme](/system/guides/dark-theme).'
+const DIFF_NOTE = COMPONENT_NOTE // same wording, no heading to sit under
+
 describe('design system docs (markdown in the repo)', () => {
+  it('every page that follows dark theme says so at the top of its configuration section', () => {
+    const componentPages = ['buttons', 'pills', 'input', 'textarea', 'select', 'checkbox', 'radio', 'toggle', 'form-group', 'input-picker', 'tabs', 'segment', 'stepper', 'wizard', 'links', 'cards', 'menu', 'tooltip', 'header', 'sidebar', 'slider', 'scrollbar', 'alert', 'modal', 'table', 'code', 'avatar']
+    for (const slug of componentPages) {
+      const body = designSystemPage(`components/${slug}`)!.body_md
+      const h = body.indexOf('## Configure it')
+      expect(h, slug).toBeGreaterThan(-1)
+      const noteAt = body.indexOf(COMPONENT_NOTE)
+      expect(noteAt, slug).toBeGreaterThan(h)
+      const nextHeading = body.indexOf('\n## ', h + 1)
+      if (nextHeading > -1) expect(noteAt, slug).toBeLessThan(nextHeading)
+    }
+
+    const utilityPages = ['color', 'border']
+    for (const slug of utilityPages) {
+      const body = designSystemPage(`utilities/${slug}`)!.body_md
+      const h = body.indexOf('## How to customize')
+      expect(h, slug).toBeGreaterThan(-1)
+      expect(body.indexOf(UTILITY_NOTE), slug).toBeGreaterThan(h)
+    }
+
+    const diffBody = designSystemPage('components/diff')!.body_md
+    expect(diffBody.includes(DIFF_NOTE)).toBe(true)
+    expect(diffBody.indexOf(DIFF_NOTE)).toBeLessThan(diffBody.indexOf('## Designer note'))
+  })
+
+  it('foundation/color.md folds "A dark value" into the top of Configure it', () => {
+    const body = designSystemPage('foundation/color')!.body_md
+    expect(body).not.toContain('### A dark value')
+    const h = body.indexOf('## Configure it')
+    const exampleAt = body.indexOf('"light": "#0f0f0f", "dark": "#ffffff"')
+    expect(exampleAt).toBeGreaterThan(h)
+    expect(exampleAt).toBeLessThan(body.indexOf('"a": "#0f0f0f",                 // Noche')) // the default-palette dump still comes after
+  })
+
   it('has the migrated pages with unique, valid slugs', () => {
     expect(docs.length).toBeGreaterThanOrEqual(15)
     const slugs = docs.map((d) => d.slug)
