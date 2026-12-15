@@ -27,10 +27,14 @@ Cards don't get a shadow: they are separated with a 1px border. Shadows are only
 
 ## Configure it
 
-**Has a `#dark` pair.** A class of this page that ends in `#dark` applies the dark value of its letter inside `data-theme="dark"`. See [dark theme](/system/guides/dark-theme).
+**Has a `#dark` pair.** A class of this page that ends in `#dark` applies the dark value of its letter inside `data-theme="dark"`. See [dark theme](/system/guides/dark-theme). `c--segment-a` is the only component that reads `shadows` (its raised chosen option), so it is the only one that follows a dark value live; the rest of the package's shadows are fixed. `shadows` replaces the whole list like `colors` does: give a key `{ light, dark }` in the full list below, don't write it alone or you lose `b` and `c`.
 
 ```js
-"shadows": { "a": { "light": "0 1px 2px rgb(15 15 15 / 0.06)", "dark": "0 1px 2px rgb(255 255 255 / 0.06)" } },
+"shadows": {
+  "a": { "light": "0 1px 2px rgb(15 15 15 / 0.06), 0 4px 16px rgb(15 15 15 / 0.08)", "dark": "0 1px 2px rgb(255 255 255 / 0.06), 0 4px 16px rgb(255 255 255 / 0.08)" },
+  "b": "0 2px 4px rgb(15 15 15 / 0.06), 0 12px 32px rgb(15 15 15 / 0.12)",
+  "c": "0 24px 64px rgb(15 15 15 / 0.2)",
+},
 ```
 
 The shadows are the `shadows` option of `terra.config.js`. This is what the package ships, written as the config that produces it. **Every key is optional, and without `shadows` you get exactly this.**

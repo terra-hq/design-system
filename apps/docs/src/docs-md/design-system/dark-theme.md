@@ -112,7 +112,7 @@ The package does not set it: your page does. To follow the system of the visitor
 
 ## The classes that have it
 
-Only the classes that take a colour of the palette.
+The classes that take a colour of the palette, driven by `colors`, with states and breakpoints like the class already has:
 
 | Family | Example |
 |---|---|
@@ -122,8 +122,13 @@ Only the classes that take a colour of the palette.
 | The colour of the border | `u--border-color-a#dark` |
 | The focus outline | `u--outline-a:focus-visible#dark` |
 | The states and breakpoints the class already has | `f--background-c:hover#dark`, `f--color-a#dark@tablets` |
-| The box shadow | `f--shadow-a#dark` |
-| The rule between a divide's children | `u--divide-a#dark` |
+
+Two more, each a single fixed rule with no state or breakpoint of its own:
+
+| Family | Example | Turned on by |
+|---|---|---|
+| The box shadow | `f--shadow-a#dark` | a key of `shadows` with `{ light, dark }` |
+| The rule between a divide's children | `u--divide-a#dark` | `colors.a` having a dark value |
 
 ## Good to know
 

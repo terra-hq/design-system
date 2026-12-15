@@ -45,6 +45,24 @@ describe('design system docs (markdown in the repo)', () => {
     expect(exampleAt).toBeLessThan(body.indexOf('"a": "#0f0f0f",                 // Noche')) // the default-palette dump still comes after
   })
 
+  it('foundation/shadow.md: the dark example keeps b and c, and says which component follows it live', () => {
+    const body = designSystemPage('foundation/shadow')!.body_md
+    expect(body).toContain('"b": "0 2px 4px rgb(15 15 15 / 0.06), 0 12px 32px rgb(15 15 15 / 0.12)",') // the shipped b, not dropped
+    expect(body).toContain('"c": "0 24px 64px rgb(15 15 15 / 0.2)",') // the shipped c, not dropped
+    expect(body).toMatch(/c--segment-a.*only.*follows.*dark|only component that reads `shadows`/)
+  })
+
+  it('dark-theme.md: shadow/divide are not implied to be driven by colors or to have states/breakpoints', () => {
+    const body = designSystemPage('dark-theme')!.body_md
+    const statesRow = body.indexOf('The states and breakpoints the class already has')
+    const shadowRow = body.indexOf('| The box shadow |')
+    const divideRow = body.indexOf("| The rule between a divide's children |")
+    expect(shadowRow).toBeGreaterThan(statesRow) // in their own table now, not read as "also has states/breakpoints"
+    expect(divideRow).toBeGreaterThan(statesRow)
+    expect(body).toContain('shadows` with `{ light, dark }`')
+    expect(body).toContain('`colors.a` having a dark value')
+  })
+
   it('has the migrated pages with unique, valid slugs', () => {
     expect(docs.length).toBeGreaterThanOrEqual(15)
     const slugs = docs.map((d) => d.slug)
