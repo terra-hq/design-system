@@ -7,6 +7,10 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.2.0
+
+- **`shadow` and `divide` follow the dark theme too.** `shadows` in `terra.config.js` now also takes `{ light, dark }`, for `f--shadow-{key}#dark`; `u--divide-a#dark` follows `colors.a`'s dark value with no config of its own. See [Dark theme](/system/guides/dark-theme#the-classes-that-have-it).
+
 ## 1.1.0
 
 **Part of it is not additive.** Read the first two points before you move up from 1.0.
@@ -20,7 +24,6 @@ Pin the version you use (for example `@1.0.0`) and read this list when you move 
 
 - **A dark theme, off by default.** A colour of `colors` can be `{ light, dark }`, and a class that ends in `#dark` applies the dark value inside `data-theme="dark"`: `f--background-c#dark`, `f--color-a:hover#dark@tablets`. The grammar is now `layer--property-value[:state][#theme][@breakpoint]`. It reaches `f--color-*`, `f--background-*`, `u--border-*`, `u--border-color-*` and `u--outline-*:focus-visible`; a component of yours follows the theme by extending those classes. Without a dark value nothing is built and the CSS does not change. The components of the package do not follow the theme yet. See [dark theme](/system/guides/dark-theme).
 - **The components follow the dark theme on their own.** With a dark value in `colors`, every component of the package and the page take the dark values of their letters inside `data-theme="dark"`, with no class to add. See [Dark theme](/system/guides/dark-theme#the-components-of-the-package).
-- **`shadow` and `divide` follow the dark theme too.** `shadows` in `terra.config.js` now also takes `{ light, dark }`, for `f--shadow-{key}#dark`; `u--divide-a#dark` follows `colors.a`'s dark value with no config of its own. See [Dark theme](/system/guides/dark-theme#the-classes-that-have-it).
 - **Two icons, `c--icon-a--sun` and `c--icon-a--moon`**, for a theme button. See [icons](/system/icons).
 - **A light part in a dark page.** `data-theme="light"` on an element sets it, and what is inside, back to light.
 - **`apply`, for where `@extend` cannot go.** `@include apply('u--p-6', 'f--background-c#dark')` writes the declarations of those classes where it is included, also inside an `@media` of your component. `@extend` stays the way to build a component. See [your own classes in Sass](/system/guides/sass#apply-where-extend-cannot-go).
