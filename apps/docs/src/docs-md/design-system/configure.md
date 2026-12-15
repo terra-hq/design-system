@@ -10,7 +10,7 @@ order: 10
 **Every key is optional.** Without a config, or with an empty one, you get exactly the CSS the package ships:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.1.0/dist/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.2.0/dist/style.css">
 ```
 
 That file never changes with your config. Your build is a file of your own, and you load **it instead of** the package, never both.
@@ -96,7 +96,7 @@ Run the command again when the config changes. The full install, with the font a
 | `backgrounds` | Which keys of `colors` also get `f--background-*` | [color](/system/foundation/color) |
 | `font` | The `font-family` of `f--font-*` and of the components | [typography](/system/foundation/font) |
 | `radius` | The corners, `f--radius-*`. Replaces the default | [radius](/system/foundation/radius) |
-| `shadows` | The shadows, `f--shadow-*`. Replaces the default | [shadow](/system/foundation/shadow) |
+| `shadows` | The shadows, `f--shadow-*`: a key and a CSS `box-shadow` each, or `{ light, dark }` for a shadow with a [dark value](/system/guides/dark-theme#the-classes-that-have-it). Replaces the default | [shadow](/system/foundation/shadow) |
 | `measure` | One step of the scale, `'0.5rem'` | [scale](/system/foundation/scale) |
 | `scale` | The steps of every spacing, width and height class. Replaces the default | [scale](/system/foundation/scale) |
 | `breakpoints` | The widths of the six breakpoints | [below](#breakpoints) |
@@ -161,5 +161,5 @@ Six names, mobile-first (`min-width`): `tablets` 580px, `tabletm` 810px, `tablet
 - The names of the breakpoints (the widths are `breakpoints`).
 - The grid and the container: 12 columns, a 32px gutter, the container widths.
 - The spaces of `f--section-*`, `f--gap-*` and `f--sp-*`: fixed Terra decisions, not affected by `scale`.
-- A dark value for what is not a letter of the palette: the shadows, and the tints a component mixes (a border at 14% of the ink). The [dark theme](/system/guides/dark-theme) changes the classes of colour.
+- A dark value for the tints a component mixes (a border at 14% of the ink): they are not a letter of the palette. The [dark theme](/system/guides/dark-theme) changes the classes of colour, and the shadows given `{ light, dark }`.
 - The icon types and the Terraform shapes: `terra-ds build` does not make them. Load `icons.css` and `terraforms.css` from the package next to your own CSS.
