@@ -177,6 +177,7 @@ slider: { ink: 'colors.d', arrow: 6, dot: 10 },
 | `inkOnDark` | The same as `ink` on Noche | `b` |
 | `paperOnDark` | The same as `paper` on Noche | `a` |
 | `burgerBelow` | The breakpoint below which the links go into the burger | `tabletm`, 810px |
+| `accent` | The underline (or, below the burger breakpoint, the left bar) of the current item on the links pattern, and its hover preview, a letter | `g` |
 
 ```js
 header: { burgerBelow: 'tabletl', inkOnDark: 'colors.c' },

@@ -52,7 +52,7 @@ The items of the list are **not a piece of the header**: they are pieces of the 
 | Option | Items | Current page | The size is |
 |---|---|---|---|
 | **Buttons** (the examples above) | `c--btn-a c--btn-a--third` (`--fifth` on Noche), with the tertiary hover: a soft tint and the change of shape | The filled button, `c--btn-a` (`--fourth` on Noche) | The button's: `--small`, `--medium`, `--large` |
-| **Links** | `c--link-b` (`c--link-d` on Noche): the label in ink, no underline, it fades on hover | Bold (weight 700), by itself: `aria-current="page"` is all it needs, no class. No capsule, no dot and no underline. Add `u--px-2 u--py-1` to every item | The font of the header: put an `f--font-*` on it and the items, the gap and the padding grow together |
+| **Links** | `c--link-b` (`c--link-d` on Noche): the label at 60% opacity, full strength on hover | Bold (weight 700) and a `header.accent` underline (default `g`, sol) that grows from the left, same language as `c--tabs-a`, by itself: `aria-current="page"` is all it needs, no class. Still no capsule and no dot. Below the burger breakpoint the underline becomes a left bar. Add `u--px-2 u--py-1` to every item | The font of the header: put an `f--font-*` on it and the items, the gap and the padding grow together |
 
 Choose buttons when the bar should feel like actions and you want a fixed, compact size. Choose links when the header should scale with its text (a bigger `f--font-c` for an airier marketing header) or sit with the rest of the text of the page.
 
@@ -214,6 +214,7 @@ The header reads the `header` option and the global ones. This is what the packa
   "inkOnDark": "colors.b", // the same as ink, on a Noche surface
   "paperOnDark": "colors.a", // the same as paper, on a Noche surface
   "burgerBelow": "tabletm", // below this breakpoint the links go into the burger (810px)
+  "accent": "colors.g", // the underline (or, below the burger breakpoint, the left bar) of the current item on the links pattern, and its hover preview
 },
 ```
 

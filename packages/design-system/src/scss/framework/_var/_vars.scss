@@ -332,12 +332,13 @@ $avatar-ring-on-dark: b !default; // the same on a Noche surface
 $avatar-stack-edge: b !default; // the 2px edge between the avatars of a stack c--avatar-stack-a: the colour of the surface
 $avatar-stack-edge-on-dark: a !default; // the same for c--avatar-stack-b
 
-// What a design decision can change in the header (c--header-a, c--header-b). Set it from terra.config.js with `header`: { ink, paper, inkOnDark, paperOnDark, burgerBelow }.
+// What a design decision can change in the header (c--header-a, c--header-b). Set it from terra.config.js with `header`: { ink, paper, inkOnDark, paperOnDark, burgerBelow, accent }.
 $header-ink: a !default; // the text, the line and the capsule of the current item, on a light surface: a letter of the palette. Set it with `header.ink`
 $header-paper: b !default; // the bar, and the label inside the capsule. Set it with `header.paper`
 $header-ink-on-dark: b !default; // the same as `ink`, on a Noche surface (c--header-b). Set it with `header.inkOnDark`
 $header-paper-on-dark: a !default; // the same as `paper`, on a Noche surface. Set it with `header.paperOnDark`
 $header-burger-below: tabletm !default; // the breakpoint (a name of the breakpoints list) below which the links go into the burger. Set it with `header.burgerBelow`
+$header-accent: g !default; // the letter of the palette used for the underline (or, below the burger breakpoint, the left bar) of the current item on the links pattern, and its hover preview — same role as $tabs-accent (default g, sol). Set it with `header.accent`.
 
 // What a design decision can change in the tooltip (c--tooltip-a the dark one, c--tooltip-b the white one). Set it from terra.config.js with `tooltip`: { ink, paper, radius, delay }.
 $tooltip-ink: a !default; // the fill of the dark tooltip and the text of the white one: a letter of the palette. Set it with `tooltip.ink`

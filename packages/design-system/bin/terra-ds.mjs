@@ -209,7 +209,7 @@ if (cfg.sidebar) {
   }
 }
 if (cfg.header) {
-  const keys = { ink: 'header-ink', paper: 'header-paper', inkOnDark: 'header-ink-on-dark', paperOnDark: 'header-paper-on-dark', burgerBelow: 'header-burger-below' }
+  const keys = { ink: 'header-ink', paper: 'header-paper', inkOnDark: 'header-ink-on-dark', paperOnDark: 'header-paper-on-dark', burgerBelow: 'header-burger-below', accent: 'header-accent' }
   const bad = Object.keys(cfg.header).filter(k => !keys[k])
   if (bad.length) fail(`header takes the keys ${Object.keys(keys).join(', ')}. Check: ${bad.join(', ')}`)
   const bps = ['tablets', 'tabletm', 'tabletl', 'laptop', 'desktop', 'wide']

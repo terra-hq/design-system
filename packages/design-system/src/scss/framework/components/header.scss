@@ -18,8 +18,10 @@
 // The links are buttons of the system, as they were in the site: the tertiary (c--btn-a--third, c--btn-a--fifth on Noche) for the others, with its hover (a soft
 // tint and the change of shape), and the filled one (c--btn-a, c--btn-a--fourth on Noche) for the current page (aria-current="page"). The size is the button's
 // (--small, --medium, --large); the header grows around the tallest thing in it.
-// THE CURRENT LINK IS BOLD. When the items are links (c--link-b, c--link-d), the page you are on (aria-current="page") is weight 700: no capsule, no dot,
-// no underline (the underline of c--link-a goes away on hover, so it would read as a hover). Buttons keep their own: the filled one.
+// THE CURRENT LINK IS BOLD AND UNDERLINED. When the items are links (c--link-b, c--link-d), the page you are on (aria-current="page") is weight 700,
+// full opacity, with a 3px underline in the brand accent (sol by default, `header.accent`) that grows from the left — same language as c--tabs-a.
+// The other items sit at 60% opacity and preview the underline on hover (only where hover means something, @media (hover: hover)). Below the burger
+// breakpoint the underline becomes a left bar instead, since a vertical list cannot show one growing from the left legibly. Buttons keep their own: the filled one.
 // BURGER: when there is no room the items go into a menu. Below tabletm (810px) the list of links stops being a row and becomes a popover that the
 // burger button opens (the browser opens it, closes it on Esc or a click outside, and draws it above the page). It is the same markup: one list, no copy.
 // Above that width the burger is hidden and the list is a row.
@@ -76,10 +78,52 @@
             color: inherit;
         }
 
-        // links in the list: the current page is bold
-        &__list-group .c--link-b[aria-current="page"],
-        &__list-group .c--link-d[aria-current="page"] {
-            font-weight: 700;
+        // links in the list: muted by default, full strength and underlined when current or under the pointer — same language as tabs
+        &__list-group .c--link-b,
+        &__list-group .c--link-d {
+            position: relative;
+            opacity: 0.6;
+            transition: opacity $time-b $ease-standard-a;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -0.4em;
+                height: max(2px, 0.1875em);
+                background: pick($header-accent);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform $time-b $ease-standard-a;
+            }
+
+            &[aria-current="page"] {
+                font-weight: 700;
+                opacity: 1;
+
+                &::after {
+                    transform: scaleX(1);
+                }
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    opacity: 1;
+
+                    &::after {
+                        transform: scaleX(1);
+                    }
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+
+                &::after {
+                    transition: none;
+                }
+            }
         }
 
         // the right side: icon buttons, the account menu
@@ -131,6 +175,17 @@
 
             &__list-group .c--btn-a {
                 justify-content: flex-start;
+            }
+
+            // the panel is a vertical list: a left bar replaces the underline that grows from the left
+            &__list-group .c--link-b[aria-current="page"],
+            &__list-group .c--link-d[aria-current="page"] {
+                padding-left: 0.5em;
+                border-left: max(2px, 0.1875em) solid pick($header-accent);
+
+                &::after {
+                    content: none;
+                }
             }
 
             &__list-group:not(:popover-open) {
