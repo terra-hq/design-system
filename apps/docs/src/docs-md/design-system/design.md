@@ -557,7 +557,7 @@ A link goes somewhere; a button does something. A link is ink (white on Noche) a
 | `--external` | A trailing `↗` | A link that leaves the product |
 | `--icon` | Lines up an icon placed before or after the text. **A link with an icon is always `c--link-b` or `c--link-d`**: it has no underline and fades on hover | A trailing `chevron-right` for "continue" (Read The Post ›), a leading `chevron-left` for "back" (‹ Back To Blog), a leading `download`, `mail` or `copy` when the destination is a file or an address |
 
-**Links in navigation** (header, sidebar, breadcrumbs) have no underline: they use the forms without one, `c--link-b` on a light surface and `c--link-d` on a dark one. The surface decides, so the same navigation on a dark bar is `c--link-d`. See Header and navigation.
+**Links in navigation** (header, sidebar, breadcrumbs) have no underline of their own: they use the forms without one, `c--link-b` on a light surface and `c--link-d` on a dark one. The surface decides, so the same navigation on a dark bar is `c--link-d`. The one exception is the header's own current-item underline, added by the header, not by the link form — see Header and navigation.
 
 **Where it goes.** Inline links sit in the text they belong to, never alone at the end of a line to dodge a break. A standalone link comes after the description it continues, 12px below it, left-aligned. `c--link-b` and `c--link-d` have no underline, so they only go where their position already says "link" (a footer list, a contact block), never inside a sentence. A link is as wide as its text, also inside a card or any column: its underline never runs from edge to edge, the same as a button.
 
@@ -702,12 +702,12 @@ Status: **approved by design (Meche), 2026-11-20**.
 
 ### Header and navigation
 
-Status: **approved by design (Meche), 2026-11-20**.
+Status: **approved by design (Meche), 2026-11-20** — the links option's current-item rule below changed in 1.3.0 (bold + underline, where it used to be bold only); needs re-approval.
 
 **Anatomy of the header,** left to right: logo, navigation items, space, circular icon buttons, account menu; and, when there is no room, a burger button at the end. **Anatomy of the sidebar,** top to bottom: groups, each with a Title Case label in mute and its pages.
 
-- **The header items are pieces of the system, in one of two options.** As buttons: the tertiary button (with its hover: a soft tint and the change of shape) for each item, and the filled button for the page you are on (white on Noche). As links: `c--link-b` (`c--link-d` on Noche), with the page you are on in bold (700). The current link has no capsule, no dot and no underline: a capsule makes a link look like a button, and the underline of `c--link-a` goes away on hover, so it would read as a hover. In the sidebar the current page is a Noche capsule with white text and an 8px neon dot before the label. Sidebar groups are Title Case, in mute, and the open one in Noche.
-- **The height is not fixed.** It is the padding plus what is inside: the logo, the items and the font, so a taller logo or a bigger button makes a taller header. It is light (`c--header-a`) or Noche (`c--header-b`), with a 1px edge below. Title Case items, as tertiary buttons or as links, and the current one is the filled button or the capsule. On marketing sites the header is airier, with sticker-style icons next to the items.
+- **The header items are pieces of the system, in one of two options.** As buttons: the tertiary button (with its hover: a soft tint and the change of shape) for each item, and the filled button for the page you are on (white on Noche). As links: `c--link-b` (`c--link-d` on Noche), at 60% opacity, with the page you are on in bold (700) and a `header.accent` underline (default sol) that grows from the left, the same language as `c--tabs-a`; other items preview it on hover. The current link still has no capsule and no dot: a capsule makes a link look like a button. In the sidebar the current page is a Noche capsule with white text and an 8px neon dot before the label. Sidebar groups are Title Case, in mute, and the open one in Noche.
+- **The height is not fixed.** It is the padding plus what is inside: the logo, the items and the font, so a taller logo or a bigger button makes a taller header. It is light (`c--header-a`) or Noche (`c--header-b`), with a 1px edge below. Title Case items, as tertiary buttons or as links, and the current one is the filled button or the bold underlined link. On marketing sites the header is airier, with sticker-style icons next to the items.
 
 **Where it goes.**
 - The header sticks to the top and sits above the content. The sidebar sits to the left, below the header, sticks while the page scrolls and scrolls on its own when it is long.
@@ -716,9 +716,9 @@ Status: **approved by design (Meche), 2026-11-20**.
 
 **Size.** As buttons, the items take the size of the button (`--small`, `--medium`, `--large`); as links, the size of the font of the header (`f--font-c`, `f--font-a`…), and the padding and the gaps follow it. Either way the header grows around the tallest thing in it.
 
-**Behaviour.** The current page carries `aria-current="page"`. The items are links (`<a>`), drawn with the button classes or the link classes. The current item is the filled button, or the link in bold. The account menu follows the Menu rules. Opening the drawer moves focus into it; Esc closes it.
+**Behaviour.** The current page carries `aria-current="page"`. The items are links (`<a>`), drawn with the button classes or the link classes. The current item is the filled button, or the link in bold with the accent underline. The account menu follows the Menu rules. Opening the drawer moves focus into it; Esc closes it.
 
-**Ask before building it.** A header has choices that change how it looks and none of them has a right answer for every project, so when someone asks for a header (or for a project that has one), **ask first**, in one short round, and do not pick for them: (1) the items as **buttons** (compact, a fixed size, the current page a filled button) or as **links** (they scale with the font of the header, the current page a capsule); (2) **light** (`c--header-a`) or **Noche** (`c--header-b`); (3) whether it has a **search** field; (4) whether it has an **account menu**, and with a photo or initials; (5) the **logo**: a word or an image, and how tall. The burger below 810px comes with every header, and the height always follows what is inside.
+**Ask before building it.** A header has choices that change how it looks and none of them has a right answer for every project, so when someone asks for a header (or for a project that has one), **ask first**, in one short round, and do not pick for them: (1) the items as **buttons** (compact, a fixed size, the current page a filled button) or as **links** (they scale with the font of the header, the current page bold with an underline); (2) **light** (`c--header-a`) or **Noche** (`c--header-b`); (3) whether it has a **search** field; (4) whether it has an **account menu**, and with a photo or initials; (5) the **logo**: a word or an image, and how tall. The burger below 810px comes with every header, and the height always follows what is inside.
 
 **Content.** Title Case, one or two words, a noun ("Docs", "Blog", "Design System").
 

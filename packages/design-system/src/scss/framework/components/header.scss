@@ -107,6 +107,11 @@
                 }
             }
 
+            // c--link-b/d's own disabled state (50%, no hover) must stay visible against the 60% default
+            &[aria-disabled="true"] {
+                opacity: 0.5;
+            }
+
             @media (hover: hover) {
                 &:hover {
                     opacity: 1;
@@ -177,11 +182,10 @@
                 justify-content: flex-start;
             }
 
-            // the panel is a vertical list: a left bar replaces the underline that grows from the left
+            // the panel is a vertical list: a left bar replaces the underline that grows from the left, inset so it never shifts the label's own padding
             &__list-group .c--link-b[aria-current="page"],
             &__list-group .c--link-d[aria-current="page"] {
-                padding-left: 0.5em;
-                border-left: max(2px, 0.1875em) solid pick($header-accent);
+                box-shadow: inset max(2px, 0.1875em) 0 0 pick($header-accent);
 
                 &::after {
                     content: none;
