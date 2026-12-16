@@ -9,7 +9,7 @@ Pin the version you use (for example `@1.0.0`) and read this list when you move 
 
 ## 1.3.0
 
-- **The current item of the header's "links" pattern gets an underline.** `c--header-a`/`c--header-b` with `c--link-b`/`c--link-d` items: the page you are on now gets a 3px underline in `header.accent` (default `g`, sol) that grows from the left, the same language as `c--tabs-a`; the other items sit at 60% opacity and preview the underline on hover. Below the burger breakpoint the underline becomes a left bar. The "buttons" pattern is unchanged. See [header](/system/header#configure-it).
+- **The current item of the header gets a `header.accent` bar, in both options.** `c--header-a`/`c--header-b`: with `c--link-b`/`c--link-d` items the page you are on gets a 3px underline in `header.accent` (default `g`, sol) that grows from the left, the same language as `c--tabs-a`, and the other items sit at 60% opacity and preview the underline on hover; below the burger breakpoint the underline becomes a left bar. With the buttons option, the filled button for the page you are on gets the same bar under it. See [header](/system/header#configure-it).
 
 ## 1.2.0
 
