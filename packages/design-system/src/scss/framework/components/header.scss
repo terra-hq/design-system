@@ -15,13 +15,16 @@
 //   </header>
 // THE HEIGHT IS NOT FIXED. It is the padding (in em) plus what is inside: the logo, the items and the font. A taller logo makes a taller header,
 // and an f--font-* on the header (f--font-d, f--font-c…) makes the gaps and the padding grow with it, because they are in em.
-// The links are buttons of the system, as they were in the site: the tertiary (c--btn-a--third, c--btn-a--fifth on Noche) for the others, with its hover (a soft
-// tint and the change of shape), and the filled one (c--btn-a, c--btn-a--fourth on Noche) for the current page (aria-current="page"). The size is the button's
-// (--small, --medium, --large); the header grows around the tallest thing in it.
-// THE CURRENT LINK IS BOLD AND UNDERLINED. When the items are links (c--link-b, c--link-d), the page you are on (aria-current="page") is weight 700,
-// full opacity, with a 3px underline in the brand accent (sol by default, `header.accent`) that grows from the left — same language as c--tabs-a.
-// The other items sit at 60% opacity and preview the underline on hover (only where hover means something, @media (hover: hover)). Below the burger
-// breakpoint the underline becomes a left bar instead, since a vertical list cannot show one growing from the left legibly. Buttons keep their own: the filled one.
+// The links are buttons of the system, as they were in the site (c--btn-a--third, c--btn-a--fifth on Noche for the others; plain c--btn-a, c--btn-a--fourth
+// on Noche for the current page) — but inside the header their own capsule chrome (fill, border, pill padding) is stripped, so both options read the same:
+// bold + underline for the current one, muted + hover preview for the rest. The size is still the button's (--small, --medium, --large); the header
+// grows around the tallest thing in it.
+// THE CURRENT ITEM IS BOLD AND UNDERLINED, either way. When the items are links (c--link-b, c--link-d) the page you are on (aria-current="page") decides
+// it; with buttons it is whichever one is not --third/--fifth (the same class choice that used to mean "filled"), so a consumer that flips classes for its
+// own active-group state (a dropdown with no single aria-current page) keeps working unchanged. Either way: weight 700, full opacity, a 3px underline in
+// the brand accent (sol by default, `header.accent`) that grows from the left — same language as c--tabs-a. The other items sit at 60% opacity and
+// preview the underline on hover (only where hover means something, @media (hover: hover)). Below the burger breakpoint the underline becomes a left bar
+// instead, since a vertical list cannot show one growing from the left legibly.
 // BURGER: when there is no room the items go into a menu. Below tabletm (810px) the list of links stops being a row and becomes a popover that the
 // burger button opens (the browser opens it, closes it on Esc or a click outside, and draws it above the page). It is the same markup: one list, no copy.
 // Above that width the burger is hidden and the list is a row.
@@ -135,11 +138,23 @@
             }
         }
 
-        // the buttons pattern: the filled button already marks the current page; this bar matches tabs/links so both options read as one language.
-        // No hover preview needed (the other buttons already have the tertiary hover). It carries into the mobile list unchanged: the button
-        // stretches full width there, so the bar is still a flat line under it, not a side bar that would follow the capsule's round corner.
-        &__list-group .c--btn-a[aria-current="page"] {
+        // the buttons pattern, reskinned: no capsule inside the nav — same bold+underline/opacity+hover language as the
+        // links pattern above, just on button markup, so --small/--medium/--large still pick the font (not a fixed
+        // control height: outside the header a button still keeps its own). Which classes mean "current" follows
+        // btn.scss's own convention (plain c--btn-a is current, --third/--fifth on Noche is not), not aria-current,
+        // so a consumer that switches classes for its own active-group state — a dropdown with no single aria-current
+        // page to point to — keeps working unchanged. --second (a "standalone" action some projects put in this same
+        // list, not a page) keeps its own border/fill: it is not part of this language.
+        &__list-group .c--btn-a:not(.c--btn-a--second) {
             position: relative;
+            min-height: auto;
+            padding-inline: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: var(--header-ink);
+            font-weight: 700;
+            transition: opacity $time-b $ease-standard-a;
 
             &::after {
                 content: "";
@@ -149,7 +164,44 @@
                 bottom: -0.4em;
                 height: max(2px, 0.1875em);
                 background: pick($header-accent);
+                transform: scaleX(1);
+                transform-origin: left;
+                transition: transform $time-b $ease-standard-a;
             }
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+
+                &::after {
+                    transition: none;
+                }
+            }
+        }
+
+        // the others: muted, full strength and bar on hover. Only --third/--fifth get this — the rule above already
+        // made every item "current" by default, this dials back the ones that are not.
+        &__list-group .c--btn-a.c--btn-a--third,
+        &__list-group .c--btn-a.c--btn-a--fifth {
+            font-weight: 500;
+            opacity: 0.6;
+
+            &::after {
+                transform: scaleX(0);
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    opacity: 1;
+
+                    &::after {
+                        transform: scaleX(1);
+                    }
+                }
+            }
+        }
+
+        &__list-group .c--btn-a[aria-disabled="true"] {
+            opacity: 0.5;
         }
 
         // the right side: icon buttons, the account menu
@@ -205,7 +257,8 @@
 
             // the panel is a vertical list: a left bar replaces the underline that grows from the left, inset so it never shifts the label's own padding
             &__list-group .c--link-b[aria-current="page"],
-            &__list-group .c--link-d[aria-current="page"] {
+            &__list-group .c--link-d[aria-current="page"],
+            &__list-group .c--btn-a:not(.c--btn-a--second):not(.c--btn-a--third):not(.c--btn-a--fifth) {
                 box-shadow: inset max(2px, 0.1875em) 0 0 pick($header-accent);
 
                 &::after {

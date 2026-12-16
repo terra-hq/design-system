@@ -5,15 +5,15 @@ group: Design System/Components/Navigation
 order: 21
 ---
 
-`c--header-a` is the **bar at the top of a page**: the logo on the left, the links, and on the right the icon buttons and the account menu. **The links are pieces of the system, not a new piece:** by default the tertiary button (`c--btn-a c--btn-a--third`) for each link, with its hover (a soft tint and the change of shape), and the filled button (`c--btn-a`) for the page you are on, with a `header.accent` bar under it; or, as a second option, plain links (`c--link-b`) with the same bar as an underline for the current page. **Its height is not fixed:** it is the padding (in `em`) plus what is inside, so a taller logo or a bigger button (`--medium`, `--large`) makes a taller header. When there is no room (below 810px) the links go into a burger button that opens them as a menu.
+`c--header-a` is the **bar at the top of a page**: the logo on the left, the links, and on the right the icon buttons and the account menu. **The links are pieces of the system, not a new piece:** by default the tertiary button (`c--btn-a c--btn-a--third`), with its own capsule chrome stripped inside the header — at 60% opacity, full strength and a `header.accent` bar preview on hover — and the page you are on in bold, with the bar under it; or, as a second option, plain links (`c--link-b`) with the same language. **Its height is not fixed:** it is the padding (in `em`) plus what is inside, so a taller logo or a bigger button (`--medium`, `--large`) makes a taller header. When there is no room (below 810px) the links go into a burger button that opens them as a menu.
 
 | Class | Use |
 |---|---|
 | `c--header-a` | The bar (a `<header>`), on a light surface: white, with a 1px edge below. Put an `f--font-*` on it for the size. |
 | `c--header-a__logo` | The brand on the left: an `<a>` with the logo, a word, or both. |
 | `c--header-a__list-group` | The links: a `<nav>` with `popover` and an `id`. A row above 810px, a menu under the burger below it. |
-| `c--btn-a c--btn-a--third c--btn-a--small` | A link of the list, as a tertiary button. On Noche it is `c--btn-a--fifth`. |
-| `c--btn-a c--btn-a--small` with `aria-current="page"` | The page you are on: the filled button, with a `header.accent` bar under it. On Noche it is `c--btn-a--fourth` (white). |
+| `c--btn-a c--btn-a--third c--btn-a--small` | A link of the list, as a tertiary button — no capsule inside the header, just the label at 60% opacity with a hover preview. On Noche it is `c--btn-a--fifth`. |
+| `c--btn-a c--btn-a--small` with `aria-current="page"` | The page you are on: bold, full opacity, with a `header.accent` bar under it — no capsule. On Noche it is `c--btn-a--fourth` (white). |
 | `c--link-b` / `c--link-d` | The other option: a link at 60% opacity, with the current page in bold (700) and a `header.accent` underline. See below. |
 | `c--header-a__item-right` | The right side: icon buttons, the account menu. |
 | `c--header-a__btn` | The burger: put it on a button (`c--btn-a c--btn-a--third c--btn-a--icon`) with `popovertarget` pointing to the list. Hidden when the links fit. |
@@ -51,10 +51,10 @@ The items of the list are **not a piece of the header**: they are pieces of the 
 
 | Option | Items | Current page | The size is |
 |---|---|---|---|
-| **Buttons** (the examples above) | `c--btn-a c--btn-a--third` (`--fifth` on Noche), with the tertiary hover: a soft tint and the change of shape | The filled button, `c--btn-a` (`--fourth` on Noche), plus a `header.accent` bar under it (default `g`, sol), same language as `c--tabs-a`. `aria-current="page"` is all it needs, no class | The button's: `--small`, `--medium`, `--large` |
+| **Buttons** (the examples above) | `c--btn-a c--btn-a--third` (`--fifth` on Noche): no capsule inside the header, just the label at 60% opacity with a `header.accent` bar preview on hover | The page you are on (`aria-current="page"`, no `--third`/`--fifth`): bold (weight 700), full opacity, a `header.accent` bar under it (default `g`, sol), same language as `c--tabs-a`. Below the burger breakpoint the bar becomes a left bar | The button's: `--small`, `--medium`, `--large` pick the font (not a fixed height — inside the header a button's own control height is dropped) |
 | **Links** | `c--link-b` (`c--link-d` on Noche): the label at 60% opacity, full strength on hover | Bold (weight 700) and a `header.accent` underline (default `g`, sol) that grows from the left, same language as `c--tabs-a`, by itself: `aria-current="page"` is all it needs, no class. Still no capsule and no dot. Below the burger breakpoint the underline becomes a left bar. Add `u--px-2 u--py-1` to every item | The font of the header: put an `f--font-*` on it and the items, the gap and the padding grow together |
 
-Choose buttons when the bar should feel like actions and you want a fixed, compact size. Choose links when the header should scale with its text (a bigger `f--font-c` for an airier marketing header) or sit with the rest of the text of the page.
+Both read the same inside the header — bold + bar for the current item, 60% opacity + hover preview for the rest. Choose buttons when the items are `<button>`/`<a>` markup already wired to `c--btn-a` elsewhere (so `--small`/`--medium`/`--large` keep meaning something) or when a consumer needs to flip "current" by swapping classes, not just `aria-current` (a dropdown trigger with no single page to point to). Choose links when the header should scale with its text (a bigger `f--font-c` for an airier marketing header) or sit with the rest of the text of the page.
 
 ```html example
 <header class="c--header-a f--font-e">
@@ -182,9 +182,9 @@ It is one list of links, not two: above 810px the `<nav>` is a row, and below it
 
 ## States
 
-- **Link at rest:** a tertiary button: the label, with no fill.
-- **Link hover** (on a device that hovers): the tertiary's hover: a soft tint and the shape changes from the capsule to a rounded rectangle.
-- **Current link:** `aria-current="page"` on the filled button (`c--btn-a`, `c--btn-a--fourth` on Noche): the page you are on, with a `header.accent` bar under it. No dot.
+- **Link at rest:** the label at 60% opacity. No capsule, no fill — either option.
+- **Link hover** (on a device that hovers): full opacity, with a `header.accent` bar preview growing from the left — same language as `c--tabs-a`.
+- **Current link:** the page you are on (either `aria-current="page"`, or the button without `--third`/`--fifth`): bold (700), full opacity, with a `header.accent` bar under it. No dot.
 - **Keyboard focus:** the focus ring of the button, and a 2px ring around the logo.
 - **Wide** (810px and up): the burger is hidden and the links are a row.
 - **Narrow** (under 810px): the burger shows; the links are a panel that opens under it and is closed until it is pressed.
@@ -194,7 +194,7 @@ It is one list of links, not two: above 810px the `<nav>` is a row, and below it
 
 Buttons or links, and ask first.
 
-- **Do:** ask which option before building one: items as tertiary buttons (compact, the current page a filled button) or as links (`c--link-b`/`c--link-d`, the current page bold and underlined); `c--header-a` for a light surface, `c--header-b` for Noche.
+- **Do:** ask which option before building one: items as tertiary buttons or as links (`c--link-b`/`c--link-d`) — either way the current page is bold with a bar under it, no capsule; `c--header-a` for a light surface, `c--header-b` for Noche.
 - **Do:** keep the burger (`c--header-a__btn`) for when the items don't fit, below `tabletm`.
 - **Don't:** mix the two options (some items as buttons, some as links) in one header.
 - **Don't:** use more than seven items at the top level, or a dropdown that opens on hover.
@@ -214,7 +214,7 @@ The header reads the `header` option and the global ones. This is what the packa
   "inkOnDark": "colors.b", // the same as ink, on a Noche surface
   "paperOnDark": "colors.a", // the same as paper, on a Noche surface
   "burgerBelow": "tabletm", // below this breakpoint the links go into the burger (810px)
-  "accent": "colors.g", // the underline (or, below the burger breakpoint, the left bar) of the current item on the links pattern, and its hover preview
+  "accent": "colors.g", // the bar (or, below the burger breakpoint, the left bar) of the current item, either option, and its hover preview
 },
 ```
 
@@ -225,7 +225,7 @@ The header reads the `header` option and the global ones. This is what the packa
 | Option | What it changes in the header |
 |---|---|
 | `colors` | The letters above point to the palette |
-| `buttons` or `links` | The items: with buttons, their fill, label, corners and hover are the options of the buttons; as links, the options of the links |
+| `buttons` or `links` | The items: with buttons, nothing of `buttons` reaches the header (fill, color, corners and hover are the header's own, not the button's); as links, the options of the links |
 | `radius.c` | The corners of the burger panel |
 | `font` | The typeface; the size is the `f--font-*` you put on the header |
 
