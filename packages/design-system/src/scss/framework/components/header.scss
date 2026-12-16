@@ -7,21 +7,27 @@
 //   <header class="c--header-a">
 //     <a class="c--header-a__logo" href="/">terra</a>
 //     <nav class="c--header-a__list-group" id="menu" popover aria-label="Main">
-//       <a class="c--btn-a c--btn-a--small" href="/docs" aria-current="page">Docs</a>
-//       <a class="c--btn-a c--btn-a--third c--btn-a--small" href="/blog">Blog</a>
+//       <ul>
+//         <li class="c--header-a__list-group__list-item">
+//           <a class="c--header-a__list-group__link" href="/docs" aria-current="page">Docs</a>
+//         </li>
+//         <li class="c--header-a__list-group__list-item">
+//           <a class="c--header-a__list-group__link" href="/blog">Blog</a>
+//         </li>
+//       </ul>
 //     </nav>
 //     <div class="c--header-a__item-right"> icon buttons, the account menu… </div>
 //     <button class="c--header-a__btn c--btn-a c--btn-a--third c--btn-a--icon" popovertarget="menu" aria-label="Menu"><i class="c--icon-a c--icon-a--menu"></i></button>
 //   </header>
 // THE HEIGHT IS NOT FIXED. It is the padding (in em) plus what is inside: the logo, the items and the font. A taller logo makes a taller header,
 // and an f--font-* on the header (f--font-d, f--font-c…) makes the gaps and the padding grow with it, because they are in em.
-// The links are buttons of the system, as they were in the site: the tertiary (c--btn-a--third, c--btn-a--fifth on Noche) for the others, with its hover (a soft
-// tint and the change of shape), and the filled one (c--btn-a, c--btn-a--fourth on Noche) for the current page (aria-current="page"). The size is the button's
-// (--small, --medium, --large); the header grows around the tallest thing in it.
-// THE CURRENT LINK IS BOLD AND UNDERLINED. When the items are links (c--link-b, c--link-d), the page you are on (aria-current="page") is weight 700,
-// full opacity, with a 3px underline in the brand accent (sol by default, `header.accent`) that grows from the left — same language as c--tabs-a.
-// The other items sit at 60% opacity and preview the underline on hover (only where hover means something, @media (hover: hover)). Below the burger
-// breakpoint the underline becomes a left bar instead, since a vertical list cannot show one growing from the left legibly. Buttons keep their own: the filled one.
+// EACH ITEM IS ITS OWN PIECE, NOT A REUSED BUTTON OR LINK. `c--header-a__list-group__link` is the default: no capsule, no fill, nothing to override —
+// bold + a `header.accent` bar under it when it is the page you are on (`aria-current="page"`), muted (60% opacity) with the bar previewed on hover
+// otherwise, same language as `c--tabs-a`. It works on an `<a>` or a `<button>` (a disclosure trigger, like a submenu, can carry `aria-current="page"`
+// too, when it represents the section you are in, not a single page). If an item is not a page at all — a standalone action, an external link —
+// mark it `c--header-a__list-group__btn` instead and add `c--btn-a` (and a look modifier) to it: the header does not touch it, it keeps its own
+// capsule. (The older way, `c--link-b`/`c--link-d` directly on the list's own children with no `<ul>`/`<li>`, still works — it shipped in 1.0.0 — but
+// `__list-group__link` is the one to reach for now: it needs no other component's classes at all.)
 // BURGER: when there is no room the items go into a menu. Below tabletm (810px) the list of links stops being a row and becomes a popover that the
 // burger button opens (the browser opens it, closes it on Esc or a click outside, and draws it above the page). It is the same markup: one list, no copy.
 // Above that width the burger is hidden and the list is a row.
@@ -76,6 +82,67 @@
             border: 0;
             background: transparent;
             color: inherit;
+
+            // the <ul> disappears from the box model: its <li>s become the flex items directly, same gap/align as before
+            ul {
+                display: contents;
+            }
+        }
+
+        &__list-group__list-item {
+            list-style: none;
+        }
+
+        // the default item: no capsule, nothing to override — bold + bar when it's the page you're on, muted + hover preview otherwise.
+        // Works on <a> or <button> alike; see the file's own doc comment above for when a disclosure trigger carries aria-current too.
+        &__list-group__link {
+            position: relative;
+            opacity: 0.6;
+            transition: opacity $time-b $ease-standard-a;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -0.4em;
+                height: max(2px, 0.1875em);
+                background: pick($header-accent);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform $time-b $ease-standard-a;
+            }
+
+            &[aria-current="page"] {
+                font-weight: 700;
+                opacity: 1;
+
+                &::after {
+                    transform: scaleX(1);
+                }
+            }
+
+            &[aria-disabled="true"] {
+                opacity: 0.5;
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    opacity: 1;
+
+                    &::after {
+                        transform: scaleX(1);
+                    }
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+
+                &::after {
+                    transition: none;
+                }
+            }
         }
 
         // links in the list: muted by default, full strength and underlined when current or under the pointer — same language as tabs
@@ -135,23 +202,6 @@
             }
         }
 
-        // the buttons pattern: the filled button already marks the current page; this bar matches tabs/links so both options read as one language.
-        // No hover preview needed (the other buttons already have the tertiary hover). It carries into the mobile list unchanged: the button
-        // stretches full width there, so the bar is still a flat line under it, not a side bar that would follow the capsule's round corner.
-        &__list-group .c--btn-a[aria-current="page"] {
-            position: relative;
-
-            &::after {
-                content: "";
-                position: absolute;
-                left: 0;
-                right: 0;
-                bottom: -0.4em;
-                height: max(2px, 0.1875em);
-                background: pick($header-accent);
-            }
-        }
-
         // the right side: icon buttons, the account menu
         &__item-right {
             @extend .u--display-flex;
@@ -205,7 +255,8 @@
 
             // the panel is a vertical list: a left bar replaces the underline that grows from the left, inset so it never shifts the label's own padding
             &__list-group .c--link-b[aria-current="page"],
-            &__list-group .c--link-d[aria-current="page"] {
+            &__list-group .c--link-d[aria-current="page"],
+            &__list-group__link[aria-current="page"] {
                 box-shadow: inset max(2px, 0.1875em) 0 0 pick($header-accent);
 
                 &::after {

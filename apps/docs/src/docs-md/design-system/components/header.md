@@ -5,16 +5,16 @@ group: Design System/Components/Navigation
 order: 21
 ---
 
-`c--header-a` is the **bar at the top of a page**: the logo on the left, the links, and on the right the icon buttons and the account menu. **The links are pieces of the system, not a new piece:** by default the tertiary button (`c--btn-a c--btn-a--third`) for each link, with its hover (a soft tint and the change of shape), and the filled button (`c--btn-a`) for the page you are on, with a `header.accent` bar under it; or, as a second option, plain links (`c--link-b`) with the same bar as an underline for the current page. **Its height is not fixed:** it is the padding (in `em`) plus what is inside, so a taller logo or a bigger button (`--medium`, `--large`) makes a taller header. When there is no room (below 810px) the links go into a burger button that opens them as a menu.
+`c--header-a` is the **bar at the top of a page**: the logo on the left, the links, and on the right the icon buttons and the account menu. **Each item is its own piece, not a reused button or link:** `c--header-a__list-group__link` is the default — no capsule, nothing to override, bold with a `header.accent` bar under it on the page you are on, 60% opacity with a hover preview on the rest. An item that is not a page (an external action, a standalone CTA) opts out with `c--header-a__list-group__btn` plus `c--btn-a`, and keeps its own capsule — the header leaves it alone. **Its height is not fixed:** it is the padding (in `em`) plus what is inside, so a taller logo makes a taller header. When there is no room (below 810px) the links go into a burger button that opens them as a menu.
 
 | Class | Use |
 |---|---|
 | `c--header-a` | The bar (a `<header>`), on a light surface: white, with a 1px edge below. Put an `f--font-*` on it for the size. |
 | `c--header-a__logo` | The brand on the left: an `<a>` with the logo, a word, or both. |
-| `c--header-a__list-group` | The links: a `<nav>` with `popover` and an `id`. A row above 810px, a menu under the burger below it. |
-| `c--btn-a c--btn-a--third c--btn-a--small` | A link of the list, as a tertiary button. On Noche it is `c--btn-a--fifth`. |
-| `c--btn-a c--btn-a--small` with `aria-current="page"` | The page you are on: the filled button, with a `header.accent` bar under it. On Noche it is `c--btn-a--fourth` (white). |
-| `c--link-b` / `c--link-d` | The other option: a link at 60% opacity, with the current page in bold (700) and a `header.accent` underline. See below. |
+| `c--header-a__list-group` | The links: a `<nav>` with `popover` and an `id`, wrapping a plain `<ul>`. A row above 810px, a menu under the burger below it. |
+| `c--header-a__list-group__list-item` | Each `<li>` of the list. |
+| `c--header-a__list-group__link` | The default item (an `<a>` or a `<button>`): bold + a `header.accent` bar when it is the page you are on (`aria-current="page"`), 60% opacity with a hover preview otherwise. No other class needed. |
+| `c--header-a__list-group__btn` | Opt out: this item is not a page, so pair it with `c--btn-a` (and a look modifier) for its own capsule — the header does not touch it. |
 | `c--header-a__item-right` | The right side: icon buttons, the account menu. |
 | `c--header-a__btn` | The burger: put it on a button (`c--btn-a c--btn-a--third c--btn-a--icon`) with `popovertarget` pointing to the list. Hidden when the links fit. |
 | `c--header-b` (and its `__logo`, `__list-group`, `__item-right`, `__btn`) | The same bar for a Noche surface. `a` is for a light surface, `b` for a Noche one. |
@@ -29,9 +29,17 @@ Narrow the window below 810px and the links go into the burger.
 <header class="c--header-a">
   <a class="c--header-a__logo" href="#">terra</a>
   <nav class="c--header-a__list-group" id="header-nav-1" popover aria-label="Main">
-    <a class="c--btn-a c--btn-a--small" href="#" aria-current="page">Docs</a>
-    <a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Design System</a>
-    <a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Blog</a>
+    <ul>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#" aria-current="page">Docs</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#">Design System</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#">Blog</a>
+      </li>
+    </ul>
   </nav>
   <div class="c--header-a__item-right">
     <button class="c--btn-a c--btn-a--third c--btn-a--icon" type="button" aria-label="Search"><i class="c--icon-a c--icon-a--search" aria-hidden="true"></i></button>
@@ -45,24 +53,28 @@ Narrow the window below 810px and the links go into the burger.
 </header>
 ```
 
-### Two options for the items: buttons or links
+### An item that opts out: a real button, not a page
 
-The items of the list are **not a piece of the header**: they are pieces of the system, and you choose which. Both go in the same `__list-group`.
-
-| Option | Items | Current page | The size is |
-|---|---|---|---|
-| **Buttons** (the examples above) | `c--btn-a c--btn-a--third` (`--fifth` on Noche), with the tertiary hover: a soft tint and the change of shape | The filled button, `c--btn-a` (`--fourth` on Noche), plus a `header.accent` bar under it (default `g`, sol), same language as `c--tabs-a`. `aria-current="page"` is all it needs, no class | The button's: `--small`, `--medium`, `--large` |
-| **Links** | `c--link-b` (`c--link-d` on Noche): the label at 60% opacity, full strength on hover | Bold (weight 700) and a `header.accent` underline (default `g`, sol) that grows from the left, same language as `c--tabs-a`, by itself: `aria-current="page"` is all it needs, no class. Still no capsule and no dot. Below the burger breakpoint the underline becomes a left bar. Add `u--px-2 u--py-1` to every item | The font of the header: put an `f--font-*` on it and the items, the gap and the padding grow together |
-
-Choose buttons when the bar should feel like actions and you want a fixed, compact size. Choose links when the header should scale with its text (a bigger `f--font-c` for an airier marketing header) or sit with the rest of the text of the page.
+Everything in the list is a `c--header-a__list-group__link` by default — no choice to make. The one exception is an item that is not a page at all: a standalone action, an external CTA ("Pulse", "Upgrade"). Mark that one `c--header-a__list-group__btn` instead, and add `c--btn-a` (any look, any size) to it: the header does not touch it, so it keeps its own capsule, fill and hover.
 
 ```html example
 <header class="c--header-a f--font-e">
   <a class="c--header-a__logo" href="#">terra</a>
   <nav class="c--header-a__list-group" id="header-nav-6" popover aria-label="Main">
-    <a class="c--link-b u--px-2 u--py-1" href="#" aria-current="page">Docs</a>
-    <a class="c--link-b u--px-2 u--py-1" href="#">Design System</a>
-    <a class="c--link-b u--px-2 u--py-1" href="#">Blog</a>
+    <ul>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#" aria-current="page">Docs</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#">Design System</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#">Blog</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__btn c--btn-a c--btn-a--second c--btn-a--small" href="#" target="_blank" rel="noopener">Pulse ↗</a>
+      </li>
+    </ul>
   </nav>
   <div class="c--header-a__item-right">
     <button class="c--avatar-a" type="button" aria-label="Account menu">AL</button>
@@ -75,15 +87,42 @@ Choose buttons when the bar should feel like actions and you want a fixed, compa
 <header class="c--header-b f--font-e">
     <a class="c--header-b__logo" href="#">terra</a>
     <nav class="c--header-b__list-group" id="header-nav-7" popover aria-label="Main">
-      <a class="c--link-d u--px-2 u--py-1" href="#">Docs</a>
-      <a class="c--link-d u--px-2 u--py-1" href="#" aria-current="page">Design System</a>
-      <a class="c--link-d u--px-2 u--py-1" href="#">Blog</a>
+      <ul>
+        <li class="c--header-b__list-group__list-item">
+          <a class="c--header-b__list-group__link" href="#">Docs</a>
+        </li>
+        <li class="c--header-b__list-group__list-item">
+          <a class="c--header-b__list-group__link" href="#" aria-current="page">Design System</a>
+        </li>
+        <li class="c--header-b__list-group__list-item">
+          <a class="c--header-b__list-group__link" href="#">Blog</a>
+        </li>
+      </ul>
     </nav>
     <div class="c--header-b__item-right">
       <button class="c--avatar-a c--avatar-a--second" type="button" aria-label="Account menu">AL</button>
     </div>
     <button class="c--header-b__btn c--btn-a c--btn-a--fifth c--btn-a--icon" type="button" popovertarget="header-nav-7" aria-label="Menu"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
   </header>
+```
+
+### The older way: plain links, no wrapper
+
+Before 1.0.0 the list's children could be `c--link-b`/`c--link-d` directly on the `<nav>`, with no `<ul>`/`<li>` and no `__link` class. It still works (nothing was removed), and it is still how you would sit the header's items with the rest of the page's text rather than the fixed steps of a button or the header's own default — but `c--header-a__list-group__link` is the one to reach for in a new header: it needs no other component's classes at all.
+
+```html example
+<header class="c--header-a f--font-e">
+  <a class="c--header-a__logo" href="#">terra</a>
+  <nav class="c--header-a__list-group" id="header-nav-8" popover aria-label="Main">
+    <a class="c--link-b u--px-2 u--py-1" href="#" aria-current="page">Docs</a>
+    <a class="c--link-b u--px-2 u--py-1" href="#">Design System</a>
+    <a class="c--link-b u--px-2 u--py-1" href="#">Blog</a>
+  </nav>
+  <div class="c--header-a__item-right">
+    <button class="c--avatar-a" type="button" aria-label="Account menu">AL</button>
+  </div>
+  <button class="c--header-a__btn c--btn-a c--btn-a--third c--btn-a--icon" type="button" popovertarget="header-nav-8" aria-label="Menu"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
+</header>
 ```
 
 ### With search
@@ -94,9 +133,17 @@ A search field goes on the right, before the account. It is an input of the syst
 <header class="c--header-a">
   <a class="c--header-a__logo" href="#">terra</a>
   <nav class="c--header-a__list-group" id="header-nav-4" popover aria-label="Main">
-    <a class="c--btn-a c--btn-a--small" href="#" aria-current="page">Docs</a>
-    <a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Design System</a>
-    <a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Blog</a>
+    <ul>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#" aria-current="page">Docs</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#">Design System</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#">Blog</a>
+      </li>
+    </ul>
   </nav>
   <div class="c--header-a__item-right">
     <div class="u--display-none u--display-flex@tabletm">
@@ -116,9 +163,17 @@ A search field goes on the right, before the account. It is an input of the syst
   <header class="c--header-b">
     <a class="c--header-b__logo" href="#">terra</a>
     <nav class="c--header-b__list-group" id="header-nav-5" popover aria-label="Main">
-      <a class="c--btn-a c--btn-a--fifth c--btn-a--small" href="#">Docs</a>
-      <a class="c--btn-a c--btn-a--fourth c--btn-a--small" href="#" aria-current="page">Design System</a>
-      <a class="c--btn-a c--btn-a--fifth c--btn-a--small" href="#">Blog</a>
+      <ul>
+        <li class="c--header-b__list-group__list-item">
+          <a class="c--header-b__list-group__link" href="#">Docs</a>
+        </li>
+        <li class="c--header-b__list-group__list-item">
+          <a class="c--header-b__list-group__link" href="#" aria-current="page">Design System</a>
+        </li>
+        <li class="c--header-b__list-group__list-item">
+          <a class="c--header-b__list-group__link" href="#">Blog</a>
+        </li>
+      </ul>
     </nav>
     <div class="c--header-b__item-right">
       <div class="u--display-none u--display-flex@tabletm">
@@ -142,8 +197,14 @@ Nothing to set: a bigger logo, or bigger buttons (`--medium`, `--large`), make t
 <header class="c--header-a f--font-d">
   <a class="c--header-a__logo" href="#"><span class="f--background-d u--display-block f--radius-f" style="width:56px;height:56px"></span>terra</a>
   <nav class="c--header-a__list-group" id="header-nav-2" popover aria-label="Main">
-    <a class="c--btn-a c--btn-a--small" href="#" aria-current="page">Docs</a>
-    <a class="c--btn-a c--btn-a--third c--btn-a--small" href="#">Blog</a>
+    <ul>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#" aria-current="page">Docs</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="#">Blog</a>
+      </li>
+    </ul>
   </nav>
   <button class="c--header-a__btn c--btn-a c--btn-a--third c--btn-a--icon" type="button" popovertarget="header-nav-2" aria-label="Menu"><i class="c--icon-a c--icon-a--menu" aria-hidden="true"></i></button>
 </header>
@@ -155,8 +216,14 @@ Nothing to set: a bigger logo, or bigger buttons (`--medium`, `--large`), make t
 <header class="c--header-b">
   <a class="c--header-b__logo" href="#">terra</a>
   <nav class="c--header-b__list-group" id="header-nav-3" popover aria-label="Main">
-    <a class="c--btn-a c--btn-a--fifth c--btn-a--small" href="#">Docs</a>
-    <a class="c--btn-a c--btn-a--fourth c--btn-a--small" href="#" aria-current="page">Design System</a>
+    <ul>
+      <li class="c--header-b__list-group__list-item">
+        <a class="c--header-b__list-group__link" href="#">Docs</a>
+      </li>
+      <li class="c--header-b__list-group__list-item">
+        <a class="c--header-b__list-group__link" href="#" aria-current="page">Design System</a>
+      </li>
+    </ul>
   </nav>
   <div class="c--header-b__item-right">
     <button class="c--avatar-a c--avatar-a--second" type="button" aria-label="Account menu" aria-haspopup="menu">AL</button>
@@ -173,8 +240,14 @@ It is one list of links, not two: above 810px the `<nav>` is a row, and below it
 <header class="c--header-a">
   <a class="c--header-a__logo" href="/">terra</a>
   <nav class="c--header-a__list-group" id="menu" popover aria-label="Main">
-    <a class="c--btn-a c--btn-a--small" href="/docs" aria-current="page">Docs</a>
-    <a class="c--btn-a c--btn-a--third c--btn-a--small" href="/blog">Blog</a>
+    <ul>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="/docs" aria-current="page">Docs</a>
+      </li>
+      <li class="c--header-a__list-group__list-item">
+        <a class="c--header-a__list-group__link" href="/blog">Blog</a>
+      </li>
+    </ul>
   </nav>
   <button class="c--header-a__btn c--btn-a c--btn-a--third c--btn-a--icon" popovertarget="menu" aria-label="Menu"><i class="c--icon-a c--icon-a--menu"></i></button>
 </header>
@@ -182,21 +255,21 @@ It is one list of links, not two: above 810px the `<nav>` is a row, and below it
 
 ## States
 
-- **Link at rest:** a tertiary button: the label, with no fill.
-- **Link hover** (on a device that hovers): the tertiary's hover: a soft tint and the shape changes from the capsule to a rounded rectangle.
-- **Current link:** `aria-current="page"` on the filled button (`c--btn-a`, `c--btn-a--fourth` on Noche): the page you are on, with a `header.accent` bar under it. No dot.
-- **Keyboard focus:** the focus ring of the button, and a 2px ring around the logo.
+- **Item at rest:** the label at 60% opacity. No capsule, no fill.
+- **Item hover** (on a device that hovers): full opacity, with a `header.accent` bar preview growing from the left — same language as `c--tabs-a`.
+- **Current item:** the page you are on (`aria-current="page"`): bold (700), full opacity, with a `header.accent` bar under it. No dot.
+- **Disabled:** 50% opacity, no hover.
+- **An opt-in `__btn` item:** whatever its own look (`c--btn-a`) says — the header does not add or take away any state.
+- **Keyboard focus:** the focus ring of the item (or the button), and a 2px ring around the logo.
 - **Wide** (810px and up): the burger is hidden and the links are a row.
 - **Narrow** (under 810px): the burger shows; the links are a panel that opens under it and is closed until it is pressed.
-- **Reduced motion:** the colour of a link changes without the fade.
+- **Reduced motion:** the colour of an item changes without the fade.
 
 ## Designer note
 
-Buttons or links, and ask first.
-
-- **Do:** ask which option before building one: items as tertiary buttons (compact, the current page a filled button) or as links (`c--link-b`/`c--link-d`, the current page bold and underlined); `c--header-a` for a light surface, `c--header-b` for Noche.
+- **Do:** build the list as `<ul><li class="c--header-a__list-group__list-item">`, with `c--header-a__list-group__link` on every item that is a page — no other class, no capsule — and `aria-current="page"` on the one you are on; `c--header-a` for a light surface, `c--header-b` for Noche.
+- **Do:** mark an item `c--header-a__list-group__btn` (plus `c--btn-a`) only when it genuinely is not a page — a standalone action, an external link — and ask first before adding one.
 - **Do:** keep the burger (`c--header-a__btn`) for when the items don't fit, below `tabletm`.
-- **Don't:** mix the two options (some items as buttons, some as links) in one header.
 - **Don't:** use more than seven items at the top level, or a dropdown that opens on hover.
 - **Don't:** give an item a colour of its own.
 - [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
@@ -214,7 +287,7 @@ The header reads the `header` option and the global ones. This is what the packa
   "inkOnDark": "colors.b", // the same as ink, on a Noche surface
   "paperOnDark": "colors.a", // the same as paper, on a Noche surface
   "burgerBelow": "tabletm", // below this breakpoint the links go into the burger (810px)
-  "accent": "colors.g", // the underline (or, below the burger breakpoint, the left bar) of the current item on the links pattern, and its hover preview
+  "accent": "colors.g", // the bar (or, below the burger breakpoint, the left bar) of the current item, and its hover preview
 },
 ```
 
@@ -225,13 +298,13 @@ The header reads the `header` option and the global ones. This is what the packa
 | Option | What it changes in the header |
 |---|---|
 | `colors` | The letters above point to the palette |
-| `buttons` or `links` | The items: with buttons, their fill, label, corners and hover are the options of the buttons; as links, the options of the links |
+| `buttons` or `links` | Only reaches an item that opts in: `c--header-a__list-group__btn` reads `buttons`, the older `c--link-b`/`c--link-d` pattern reads `links`. The default `c--header-a__list-group__link` reads neither — its colour, weight and hover are the header's own. |
 | `radius.c` | The corners of the burger panel |
 | `font` | The typeface; the size is the `f--font-*` you put on the header |
 
 ### What is not an option yet
 
 - The padding (0.75em by 1.5em) and the gap between the items are fixed. The height comes from them and from what is inside.
-- The items are pieces of the system, so their colours, corners and hover are the options of the [buttons](/system/buttons#configure-it) (`buttons.ink`, `buttons.paper`, `buttons.hoverRadius`…) or of the [links](/system/links#configure-it) (`links.ink`, `links.inkOnDark`, `links.hoverFade`…), not of `header`.
+- `c--header-a__list-group__link`'s own look (60%/full opacity, the bar) is not an option: it is the header's, not a button's or a link's. An opt-in `__btn` item still follows the [buttons](/system/buttons#configure-it) config (`buttons.ink`, `buttons.paper`, `buttons.hoverRadius`…) for its own look.
 - The corners of the burger panel follow the global `radius`.
 - The sidebar as a drawer below 810px is not part of the header yet.
