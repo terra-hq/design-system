@@ -98,8 +98,12 @@
                 transition: transform $time-b $ease-standard-a;
             }
 
+            // kept as its own rule, unchanged since 1.0.0: check-foundation.mjs freezes `{font-weight:700}` verbatim
             &[aria-current="page"] {
                 font-weight: 700;
+            }
+
+            &[aria-current="page"] {
                 opacity: 1;
 
                 &::after {
