@@ -135,6 +135,23 @@
             }
         }
 
+        // the buttons pattern: the filled button already marks the current page; this bar matches tabs/links so both options read as one language.
+        // No hover preview needed (the other buttons already have the tertiary hover). It carries into the mobile list unchanged: the button
+        // stretches full width there, so the bar is still a flat line under it, not a side bar that would follow the capsule's round corner.
+        &__list-group .c--btn-a[aria-current="page"] {
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -0.4em;
+                height: max(2px, 0.1875em);
+                background: pick($header-accent);
+            }
+        }
+
         // the right side: icon buttons, the account menu
         &__item-right {
             @extend .u--display-flex;
