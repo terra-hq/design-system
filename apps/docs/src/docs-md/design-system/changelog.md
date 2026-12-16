@@ -9,7 +9,7 @@ Pin the version you use (for example `@1.0.0`) and read this list when you move 
 
 ## 1.3.0
 
-- **The header's items read the same language as `c--tabs-a`, in both options, and the buttons option drops its capsule.** `c--header-a`/`c--header-b`: the page you are on gets a 3px bar in `header.accent` (default `g`, sol) that grows from the left — an underline with `c--link-b`/`c--link-d` items, or straight under the label with the buttons option, which no longer fills `aria-current="page"` with the button's own colour — and the other items sit at 60% opacity, previewing the bar on hover. Below the burger breakpoint the bar becomes a left bar instead. See [header](/system/header#configure-it).
+- **The header's items are their own piece now, in a proper `<ul><li>` list, and read the same language as `c--tabs-a`.** `c--header-a`/`c--header-b`: each item is `<li class="c--header-a__list-group__list-item"><a class="c--header-a__list-group__link">` — no capsule, no dependency on `c--btn-a` or `c--link-b`/`c--link-d`. The page you are on (`aria-current="page"`) gets a 3px bar in `header.accent` (default `g`, sol) that grows from the left, bold and full opacity; the rest sit at 60% opacity, previewing the bar on hover. Below the burger breakpoint the bar becomes a left bar instead. An item that is not a page — a standalone action, an external link — opts out with `c--header-a__list-group__btn` plus `c--btn-a`, keeping its own capsule untouched. The older pattern (`c--link-b`/`c--link-d` directly on the `<nav>`, no `<ul>`/`<li>`) still works. See [header](/system/header#configure-it).
 
 ## 1.2.0
 
