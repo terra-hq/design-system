@@ -97,6 +97,9 @@
         // Works on <a> or <button> alike; see the file's own doc comment above for when a disclosure trigger carries aria-current too.
         &__list-group__link {
             position: relative;
+            padding-inline: $measure * 0.5;
+            color: inherit;
+            text-decoration: none;
             opacity: 0.6;
             transition: opacity $time-b $ease-standard-a;
 
