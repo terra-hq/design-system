@@ -7,6 +7,10 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.3.0
+
+- **The current item of the header's "links" pattern gets an underline.** `c--header-a`/`c--header-b` with `c--link-b`/`c--link-d` items: the page you are on now gets a 3px underline in `header.accent` (default `g`, sol) that grows from the left, the same language as `c--tabs-a`; the other items sit at 60% opacity and preview the underline on hover. Below the burger breakpoint the underline becomes a left bar. The "buttons" pattern is unchanged. See [header](/system/header#configure-it).
+
 ## 1.2.0
 
 - **`shadow` and `divide` follow the dark theme too.** `shadows` in `terra.config.js` now also takes `{ light, dark }`, for `f--shadow-{key}#dark`; `u--divide-a#dark` follows `colors.a`'s dark value with no config of its own. See [Dark theme](/system/guides/dark-theme#the-classes-that-have-it).
