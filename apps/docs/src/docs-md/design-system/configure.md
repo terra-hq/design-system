@@ -10,7 +10,7 @@ order: 10
 **Every key is optional.** Without a config, or with an empty one, you get exactly the CSS the package ships:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.2.0/dist/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@terrahq/design-system@1.3.0/dist/style.css">
 ```
 
 That file never changes with your config. Your build is a file of your own, and you load **it instead of** the package, never both.
