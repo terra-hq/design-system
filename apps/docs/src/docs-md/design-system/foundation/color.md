@@ -56,6 +56,17 @@ Every example is editable: change a letter in the code and the preview follows.
 </div>
 ```
 
+## Designer note
+
+Where colour goes, and where it never does.
+
+- **Do:** set text only in Noche, white or Morning Haze (`f--color-a`, `f--color-b`, `f--color-c`), never in a colour. Morning Haze is a text colour on Noche: on white or on Morning Haze it cannot be read.
+- **Do:** let colour live in icons, Terraforms, outlines (`u--border-{letter}`) and charts.
+- **Do:** fill a background with colour only on one component, such as a card or a toast.
+- **Don't:** fill a whole section with colour: a page or a section stays Noche, Morning Haze or white (`f--background-a`, `-b`, `-c`).
+- **Do:** reach for sol yellow (`g`) as the accent: it works on a light and on a Noche background.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 **A colour can have a dark value.** Give any letter `{ light, dark }` instead of a single value, and a class ending in `#dark` (`f--background-c#dark`) applies the dark one inside `data-theme="dark"` — components follow it automatically too, with no class to add.

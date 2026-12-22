@@ -117,7 +117,7 @@ When a table has to colour a section (a calendar, a roster, a timeline), **there
 - **A filled cell** (someone is away, a day is taken): a background on the `<td>`, one per day, always the same way: María Dieste has two days of holiday (`f--background-l`) and Nat Kelner one of training (`f--background-p`). **Yes, they can be different colours:** one colour per meaning, the same shape for all, and a legend under the table that says what each colour is (a list with a small swatch and a word, as in the example), because the colour is never the only signal. Take the colours from the soft tints `k` to `p`.
 - **A person:** `<th scope="row">` with an avatar and two lines (`u--display-flex u--align-items-center u--gap-2`).
 
-This is the only place where the system lets a colour fill something: the brand rule says accents are never a background, so the soft tints are for data that needs the colour to be read, and the word or the label has to say the same thing (colour is never the only signal). Put `u--text-align-center` on the day columns. The hover of a row tints every cell of it, the coloured ones too, while the pointer is on the row.
+Here the system lets a colour fill cells: the brand rule keeps accents off the background of a section, so the soft tints are for data that needs the colour to be read, and the word or the label has to say the same thing (colour is never the only signal). Put `u--text-align-center` on the day columns. The hover of a row tints every cell of it, the coloured ones too, while the pointer is on the row.
 
 ```html example
 <div class="c--table-a__wrapper">

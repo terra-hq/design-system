@@ -24,9 +24,9 @@ Terra is a digital marketing and creative agency: *work with an ally, not an age
 
 Four moves make something look like Terra:
 
-1. **Noche, Morning Haze and white.** Every background is Noche `#0f0f0f`, Morning Haze `#f7f8f4` or white `#ffffff`. Every text is Noche or white. Nothing else, ever.
+1. **Noche, Morning Haze and white.** Every page and every section is Noche `#0f0f0f`, Morning Haze `#f7f8f4` or white `#ffffff`; a colour fill only ever lives on one component, like a card or a toast. Every text is Noche, white or Morning Haze, never a colour.
 2. **One warm sans.** Uncut Sans does every job, from 80px headlines to 12px captions.
-3. **Bright accents as outlines, dots and Terraforms.** Lime, forest, sky, amber, coral and pink appear as 1px outlines on pills that do nothing, small dots and in the Terraform groups, and as the icon of a system action when you hover it (see Actions). Never as a background, never as text.
+3. **Bright accents as outlines, dots and Terraforms.** Lime, forest, sky, amber, coral and pink appear as 1px outlines on pills that do nothing, small dots and in the Terraform groups, and as the icon of a system action when you hover it (see Actions). And in charts. Never as text, never as the background of a whole section. Sol yellow is the accent, on light and on Noche.
 4. **Soft, rounded shapes.** Containers have generous corners, everything you can click or tag is a capsule (a Primary or Secondary button softens to a rounded rectangle on hover), and small artwork and icon buttons are circles.
 5. **Terraforms alone or in threes.** The 12 Terraform shapes are used alone, or as a group of three different shapes in three different brand colours, to highlight a section or a card (section 8). Never two, never four or more.
 
@@ -42,7 +42,7 @@ And a voice to match: Title Case headlines, plain verbs, short sentences with a 
 |---|---|---|---|
 | `color-a` | `#0f0f0f` | Noche | Text, dark backgrounds, primary actions |
 | `color-b` | `#ffffff` | White | Cards, menus, inputs, text on Noche |
-| `color-c` | `#f7f8f4` | Morning Haze | Page background, quiet sections (never a text colour) |
+| `color-c` | `#f7f8f4` | Morning Haze | Page background, quiet sections, text on Noche |
 | `color-d` | `#7ce55e` | Neon green | Outlines, dots, Terraforms |
 | `color-e` | `#189b5c` | Emerald green | Outlines, dots, Terraforms |
 | `color-f` | `#3d9dd8` | Blue cielo | Outlines, dots, Terraforms |
@@ -54,9 +54,9 @@ And a voice to match: Title Case headlines, plain verbs, short sentences with a 
 
 ### The rules
 
-**Backgrounds are only Noche, Morning Haze or white.** (The one exception is the crescent of a card with art, see Card.) Pages, sections, cards, buttons, pills, banners, tooltips, badges: none may be filled with neon, emerald, cielo, sol, blushed or rojizo. The six accents are never a background. The one translucent palette value is `color-j`, white at 8%: it only fills the hover of an item over Noche, never a page, card or section. The one other fill that uses an accent is the wash inside a clickable pill (the accent at 10% and 20%), and it lives in the component, not in the palette.
+**Pages and sections are only Noche, Morning Haze or white.** A whole section is never filled with neon, emerald, cielo, sol, blushed or rojizo. A colour fill is allowed only on one component, such as a card or a toast; buttons, pills, tooltips and badges keep the fills of their own sections. The one translucent palette value is `color-j`, white at 8%: it only fills the hover of an item over Noche, never a page, card or section. The one other fill that uses an accent is the wash inside a clickable pill (the accent at 10% and 20%), and it lives in the component, not in the palette.
 
-**Text is only Noche or white.** Never colour text, on any surface. Secondary text is Noche (or white) at lower opacity. Never use Morning Haze as a text colour.
+**Text is only Noche, white or Morning Haze.** Never colour text, on any surface. Secondary text is Noche (or white) at lower opacity. Morning Haze is a text colour on Noche, never on white or Morning Haze, where it cannot be read.
 
 **Where accents do live:** as the thin crescent of a card with art (`c--card-wrapper-c`), as a 1px outline on a pill that does nothing, as a small dot next to a label (and, in a clickable pill, as the 10% and 20% wash around it), in the Terraform groups, and in charts. That is the "splash of colour" the brand allows; the rest of the page stays Noche, Morning Haze and white.
 
@@ -94,6 +94,7 @@ Every state also has a visible word, so colour is never the only signal.
 
 ### Accent usage
 
+- **Sol yellow is the accent.** It reads on a light and on a Noche background, so it is the one to reach for when something needs a highlight (the bar under the current item of the header is sol).
 - **Neon green** is the signature outline: success, selected and "on" states.
 - **Rojizo** means danger. It is never decoration.
 - **System actions:** the icon of an action on an object (delete, archive, share, approve) takes the colour of its intent on hover. Only the icon, never the label, the outline or the fill, and only for the closed list in Actions.
@@ -1049,8 +1050,8 @@ Status: **proposed**.
 
 **Do**
 
-- Keep Noche, Morning Haze and white dominant; accents only as outlines, dots and Terraform trios.
-- Put Noche or white text on every background.
+- Keep Noche, Morning Haze and white dominant; accents as icons, outlines, dots, Terraform trios and charts, and as the fill of one card or toast at most.
+- Put Noche, white or Morning Haze text on every background (Morning Haze only on Noche).
 - Make every interactive element a capsule and round every container.
 - Set headlines big, tight and in Title Case.
 - Use role tokens in interfaces so dark mode comes for free.
@@ -1060,8 +1061,8 @@ Status: **proposed**.
 
 **Don't**
 
-- Use any background other than Noche, Morning Haze or white, or colors outside the palette (no stock grays, reds or greens).
-- Put colored text anywhere. Text is Noche or white; the only exception is the rojizo error message of a field.
+- Fill a page or a whole section with anything other than Noche, Morning Haze or white, or use colors outside the palette (no stock grays, reds or greens).
+- Put colored text anywhere. Text is Noche, white or Morning Haze; the only exception is the rojizo error message of a field.
 - Use rojizo (coral) for anything but danger.
 - Use two or four Terraforms, a small Terraform as an icon, black or white ones mixed with accents, or Terraforms on every surface.
 - Use square corners, all-caps labels or letter-spacing on labels.

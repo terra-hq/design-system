@@ -88,6 +88,17 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 
 {{ds:Explorer:color}}
 
+## Designer note
+
+Where colour goes, and where it never does.
+
+- **Do:** set text only in Noche, white or Morning Haze (`f--color-a`, `f--color-b`, `f--color-c`), never in a colour. Morning Haze is a text colour on Noche: on white or on Morning Haze it cannot be read.
+- **Do:** let colour live in icons, Terraforms, outlines (`u--border-{letter}`) and charts.
+- **Do:** fill a background with colour only on one component, such as a card or a toast.
+- **Don't:** fill a whole section with colour: a page or a section stays Noche, Morning Haze or white (`f--background-a`, `-b`, `-c`).
+- **Do:** reach for sol yellow (`g`) as the accent: it works on a light and on a Noche background.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## How to customize
 
 **Has a `#dark` pair.** A class of this page that ends in `#dark` applies the dark value of its letter inside `data-theme="dark"`. See [dark theme](/system/guides/dark-theme).

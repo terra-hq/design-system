@@ -1,11 +1,11 @@
 ---
 title: Layout
-description: Display, flex, grid columns, alignment, order, overflow and aspect ratio, each with a variant per breakpoint.
+description: Display, flex, grid columns, alignment, order, overflow and aspect ratio, most with a variant per breakpoint.
 group: Design System/Utilities
 order: 30
 ---
 
-`u--display-*` picks how a box lays out, `u--flex-*` and `u--grid-cols-*` shape a row or a grid, `u--align-*` and `u--justify-*` place what is inside, `u--order-*` changes the order without touching the HTML, and `u--overflow-*` decides what happens to what does not fit. `f--ar-a` to `f--ar-f` give a box an aspect ratio. Add a breakpoint at the end to apply a class from that width up: `u--display-none@tablets`.
+`u--display-*` picks how a box lays out, `u--flex-*` and `u--grid-cols-*` shape a row or a grid, `u--align-*` and `u--justify-*` place what is inside, `u--order-*` changes the order without touching the HTML, and `u--overflow-*` decides what happens to what does not fit. `f--ar-a` to `f--ar-f` give a box an aspect ratio. Add a breakpoint at the end to apply a class from that width up: `u--display-none@tablets`. `u--grid-cols-*`, `u--place-items-center`, `u--justify-items-center` and `u--group` have no breakpoint version.
 
 ## What it is for
 
@@ -151,7 +151,7 @@ Each family is an entry of `utilities` in `terra.config.js`. All of them have a 
 | `utilities.order` | The order values. | 1 to 12, `first` (-1), `last` (9999), `none` (0) |
 | `utilities.overflow`, `utilities['overflow-x']`, `utilities['overflow-y']` | Overflow on both axes or one. | `hidden`, `visible`, `auto`, `clip` |
 
-`u--grid-cols-*`, `u--place-items-center`, `u--justify-items-center`, `u--group` and the `f--ar-*` ratios are written in the package, not in the registry: for another one, write your own class (see [your own classes in Sass](/system/guides/sass)).
+`u--grid-cols-*`, `u--place-items-center`, `u--justify-items-center`, `u--group` and the `f--ar-*` ratios are written in the package, not in the registry, and only `f--ar-*` has a version per breakpoint: for another one, write your own class (see [your own classes in Sass](/system/guides/sass)).
 
 Remove the breakpoints of `order` and the table displays you never use:
 
