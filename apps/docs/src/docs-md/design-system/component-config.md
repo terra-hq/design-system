@@ -394,6 +394,8 @@ code: { tint: 'colors.f', wash: 0.2 },
 
 - **Colour picker** `c--input-picker-a`: reads `colors` (a swatch per letter), `forms` and `time.a`.
 - **Diff** `c--diff-a`: reads `colors.a`, `colors.c` and `radius.b`.
+- **Dropdown** `c--dropdown-a`: reads `colors.a`, `time.b`, `ease` and `radius.a`.
+- **Code block** `c--code-b`: reads `colors.a`, `colors.b`, `radius.b` and `code.font`.
 - **Icon** `c--icon-a` and **Terraform** `c--terraform-a`: nothing. They paint in the text colour you give them.
 
 ## What every component also reads

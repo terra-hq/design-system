@@ -79,7 +79,8 @@ Each component takes its colours, corners and timing from your config, and most 
 - [Modal](/system/modal): `c--modal-a` (and `c--modal-b` on Noche), on a native dialog, with a head and a footer.
 - [Tooltip](/system/tooltip): `c--tooltip-a` (dark) and `c--tooltip-b` (white), a short explanation above what it explains.
 - [Menu](/system/menu): `c--menu-a` (and `c--menu-b` on Noche), a list of actions that opens from a button, on the native popover.
-- [Code](/system/code): `c--code-a`, a literal inside a sentence, in a mono face on a soft tint.
+- [Code](/system/code): `c--code-a`, a literal inside a sentence, in a mono face on a soft tint; `c--code-b`, a block of code that scrolls.
+- [Dropdown](/system/dropdown): `c--dropdown-a`, a header that opens and closes its content in place.
 - [Diff](/system/diff): `c--diff-a`, for what changed between two texts.
 - [Icons](/system/icons): `c--icon-a` with a size and a type, painted in any text color.
 - [Terraforms](/system/terraforms): `c--terraform-a` with a size and a shape, alone or in a trio.

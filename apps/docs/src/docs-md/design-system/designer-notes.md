@@ -20,9 +20,9 @@ A Designer note is about using **this package's own classes** correctly, not Ter
 
 ## Where it stands
 
-All 30 component pages have one; none is ticked yet — that tick is Meche's own review, not something a PR does. A page without the section shows an alert on its Designer note tab instead: "Empty. Add a `## Designer note` section with Do and Don't items."
+All 31 component pages have one; none is ticked yet — that tick is Meche's own review, not something a PR does. A page without the section shows an alert on its Designer note tab instead: "Empty. Add a `## Designer note` section with Do and Don't items."
 
-## The 30, one click away
+## The 31, one click away
 
 Grouped the way [How Terra works](/system/guides/design) groups them, each on its own card.
 
@@ -147,6 +147,10 @@ Grouped the way [How Terra works](/system/guides/design) groups them, each on it
 
 :::note[Diff]
 [Open its Designer note →](/system/diff#designer-note)
+:::
+
+:::note[Dropdown]
+[Open its Designer note →](/system/dropdown#designer-note)
 :::
 
 :::note[Avatar]

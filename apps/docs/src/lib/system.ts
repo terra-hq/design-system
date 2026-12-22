@@ -14,7 +14,7 @@ const SCSS_URL = 'https://github.com/terra-hq/design-system/blob/main/packages/d
 const SCSS: Record<string, string> = {
   buttons: 'btn', links: 'link', menu: 'menu', input: 'form', textarea: 'form', select: 'form', checkbox: 'form', radio: 'form', toggle: 'form',
   'input-picker': 'form', 'form-group': 'form', tabs: 'tabs', segment: 'segment', stepper: 'stepper', wizard: 'wizard', slider: 'slider', scrollbar: 'scrollbar', header: 'header', sidebar: 'sidebar',
-  alert: 'alert', modal: 'modal', tooltip: 'tooltip', pills: 'pill', table: 'table', cards: 'card', avatar: 'avatar', code: 'code', diff: 'diff',
+  alert: 'alert', modal: 'modal', tooltip: 'tooltip', pills: 'pill', table: 'table', cards: 'card', avatar: 'avatar', code: 'code', diff: 'diff', dropdown: 'dropdown',
   icons: 'icon', terraforms: 'terraform',
 }
 

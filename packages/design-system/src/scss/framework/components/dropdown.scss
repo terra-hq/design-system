@@ -1,0 +1,104 @@
+@use "@scss/framework/_var/_vars.scss" as *;
+@use "@scss/framework/utilities/utilities";
+@use "@scss/framework/utilities/engine";
+@use "./helpers" as *;
+
+// c--dropdown-a: a header that opens and closes its content in place, with a chevron that turns. The content pushes what is below it:
+// records, the steps of a process, a history, an answer. It is not a menu of options (that is c--menu-a, which floats), nor the
+// dropdown the tabs turn into below a breakpoint (tabs.dropdownBelow).
+//   <details class="c--dropdown-a">
+//     <summary class="c--dropdown-a__hd">Run history <i class="c--dropdown-a__hd__icon c--icon-a c--icon-a--small c--icon-a--chevron-down" aria-hidden="true"></i></summary>
+//     <div class="c--dropdown-a__bd"> … </div>
+//   </details>
+// The language of a group of c--sidebar-a, which design approved: the same names (__hd, __hd__icon, __bd), the system's chevron-down
+// turning 180° in time-b, the label in ink while open and mute while closed, and the body sliding open where the browser can
+// (::details-content). It needs no script. The __hd can also be a <button aria-expanded> (collapsify): the chevron turns the same.
+// No box of its own: a 1px line under each one, so a list of them reads as one piece and fits inside a card. The size is the font
+// of the foundation (f--font-*), everything is in em. It follows the dark theme like every component: its colours are letters.
+// The layout is copied from utilities with apply(), not @extend: extending would change the rules frozen in 1.0.0.
+.c--dropdown-a {
+    --dropdown-ink: #{pick(a)};
+    --dropdown-mute: #{rgba(pick(a), 0.6)};
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(pick(a), edge-alpha(pick(a)));
+    // the whole width of its container, open or closed: in a flex or grid parent it would take the width of its label
+    @include engine.apply('u--display-block', 'u--width-100%');
+
+    &__hd {
+        gap: 0.5714em;
+        box-sizing: border-box;
+        min-height: 44px; // a target a finger can hit
+        margin: 0;
+        padding: 0.8571em 0;
+        border: 0;
+        background: none;
+        color: var(--dropdown-ink);
+        font: inherit;
+        font-weight: 500; // after `font: inherit`: not extended
+        list-style: none;
+        transition: color $time-b $ease-standard-a;
+        @include engine.apply('u--display-flex', 'u--align-items-center', 'u--width-100%', 'u--text-align-left', 'u--cursor-pointer');
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+        &:focus-visible {
+            outline: 2px solid var(--dropdown-ink);
+            outline-offset: 2px;
+            border-radius: radius(a, $measure);
+        }
+        @media (hover: hover) {
+            &:hover {
+                color: var(--dropdown-ink);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
+        &__icon {
+            margin-left: auto;
+            transition: transform $time-b $ease-standard-a;
+            @include engine.apply('u--flex-none');
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+        &[aria-expanded="true"] > &__icon {
+            transform: rotate(180deg);
+        }
+    }
+    // the label: ink while open, mute while closed
+    &:not([open]) > &__hd:not([aria-expanded="true"]) {
+        color: var(--dropdown-mute);
+    }
+    &[open] > &__hd > &__hd__icon {
+        transform: rotate(180deg);
+    }
+
+    &__bd {
+        padding: 0 0 1.1429em;
+    }
+
+    // the body slides open (height from 0 to its own), where ::details-content and interpolate-size exist
+    @supports (interpolate-size: allow-keywords) {
+        interpolate-size: allow-keywords;
+
+        &::details-content {
+            block-size: 0;
+            overflow: clip;
+            transition:
+                block-size $time-b $ease-standard-a,
+                content-visibility $time-b allow-discrete;
+        }
+        &[open]::details-content {
+            block-size: auto;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        &::details-content {
+            transition: none;
+        }
+    }
+}

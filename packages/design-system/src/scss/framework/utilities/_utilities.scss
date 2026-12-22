@@ -14,6 +14,7 @@
 @forward './text-decoration.scss';
 @forward './divide.scss';
 @forward './grid.scss';
+@forward './line-clamp.scss';
 @forward './states.scss';
 
 @include utilities($utilities);

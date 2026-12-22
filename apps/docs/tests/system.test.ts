@@ -4,9 +4,9 @@ import { CATEGORIES, systemComponent, systemComponentFrom, systemNavRows, system
 import { rowFromMd } from '@/lib/system-md'
 
 describe('/system', () => {
-  it('has a page for each of the 30 components, and naming is not one of them', () => {
+  it('has a page for each of the 31 components, and naming is not one of them', () => {
     const s = systemSlugs()
-    expect(s).toHaveLength(30)
+    expect(s).toHaveLength(31)
     expect(s).not.toContain('naming')
     for (const slug of s) expect(systemComponent(slug)).not.toBeNull()
     expect(systemComponent('naming')).toBeNull()

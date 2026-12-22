@@ -1,6 +1,6 @@
 ---
 title: Text
-description: Alignment, case, decoration, style and weight of the text, white space, one line with an ellipsis, long words, tabular figures, vertical align and lists without bullets.
+description: Alignment, case, decoration, style and weight of the text, white space, one line with an ellipsis, two or three lines with u--line-clamp, long words, tabular figures, vertical align and lists without bullets.
 group: Design System/Utilities
 order: 40
 ---
@@ -61,6 +61,17 @@ Every example is editable: change a class in the code and the preview follows.
 <p class="u--truncate u--max-width-40 u--border-a f--radius-a u--p-1">A title that is much longer than the box it sits in</p>
 ```
 
+### Two or three lines with an ellipsis
+
+`u--line-clamp` cuts a text at a number of lines and ends it with "…": `u--line-clamp--second` for 2 lines, `u--line-clamp--third` for 3. Put both classes on it. It cuts by lines, not by letters, so it holds at any width. Give the text no padding: the padding would show the start of the next line, so put it on a box around the text. New in 1.4.
+
+```html example
+<div class="u--display-flex u--flex-direction-column u--gap-2" style="max-width:320px">
+  <div class="u--border-a f--radius-a u--p-1"><p class="u--line-clamp u--line-clamp--second">A summary of the campaign for the client, with the results of every channel, the pieces that worked best and what to change next season.</p></div>
+  <div class="u--border-a f--radius-a u--p-1"><p class="u--line-clamp u--line-clamp--third">A summary of the campaign for the client, with the results of every channel, the pieces that worked best and what to change next season, week by week.</p></div>
+</div>
+```
+
 ### Long words
 
 ```html example
@@ -113,7 +124,7 @@ Each family is an entry of `utilities` in `terra.config.js`.
 | `utilities['vertical-align']` | Vertical align. | `middle`, `top`, `bottom`, `baseline`, `bp: false` |
 | `utilities['list-style']` | Bullets. | `none`, `bp: false` |
 
-`u--text-decoration-*` and `u--truncate` are written in the package, not in the registry: they have no option.
+`u--text-decoration-*`, `u--truncate` and `u--line-clamp` are written in the package, not in the registry: they have no option, and no version per breakpoint. `terra.config.js` does not take `-webkit-line-clamp`.
 
 Keep only the weights of your fonts, and drop the breakpoints of the case:
 

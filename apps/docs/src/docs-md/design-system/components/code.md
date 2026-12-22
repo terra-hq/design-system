@@ -1,6 +1,6 @@
 ---
 title: Code
-description: c--code-a is a literal inside a sentence: an id, a slug, a key, a path or a class, in a mono face smaller than the text, on a soft tint of sol yellow.
+description: c--code-a is a literal inside a sentence, in a mono face on a soft tint of sol yellow; c--code-b is a block of code of several lines, white with a 1px edge, that scrolls.
 group: Design System/Components/Content
 order: 39
 ---
@@ -10,8 +10,11 @@ order: 39
 | Class | Use |
 |---|---|
 | `c--code-a` | A literal inside a sentence. Put it on a `<code>`. |
+| `c--code-b` | A block of code of several lines: a record, an error, a fragment. Put it on a `<pre>`. New in 1.4. |
+| `c--code-b__content` | The code, when the block has a copy button: a `<pre>` inside a `<div class="c--code-b">`. |
+| `c--code-b__btn` | The copy button, in the top-right corner: a `c--btn-a c--btn-a--second c--btn-a--small`. |
 
-A block of code, with several lines, is a `<pre>`: this class is not for it.
+`c--code-b` is the block of [how Terra works](/system/guides/design#code-and-literals): white, a 1px edge, 12px corners and 16px padding, in the mono face, the whole width of its column. It grows up to 480px tall and then scrolls; long lines scroll sideways and do not wrap. `c--code-a` is not for a block: it follows the line of the text.
 
 ## Examples
 
@@ -53,10 +56,44 @@ Nothing to add: the text takes the colour of the surface, so on Noche with `f--c
 </div>
 ```
 
+### A block of code
+
+A `<pre class="c--code-b">`. Long lines scroll sideways:
+
+```html example
+<pre class="c--code-b">Error: timeout after 30s while waiting for the client API to answer
+  at fetchClient (clients.ts:42)
+  at runStep (flow.ts:118)</pre>
+```
+
+### A block with a copy button
+
+The guide asks for a copy button on every block. The block becomes a `<div class="c--code-b">` with the code in `__content` and the button in `__btn`: the button stays in the corner and the code starts below it. Copying is your script; the button only sits there:
+
+```html example
+<div class="c--code-b">
+  <pre class="c--code-b__content">npm install @terrahq/design-system
+npx terra-ds build</pre>
+  <button class="c--code-b__btn c--btn-a c--btn-a--second c--btn-a--small" type="button">copy</button>
+</div>
+```
+
+```js
+// copy the code of the block, and say "Copied" on the button for 1.5 seconds
+for (const b of document.querySelectorAll('.c--code-b__btn')) {
+  b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(b.parentElement.querySelector('.c--code-b__content').textContent)
+    b.textContent = 'Copied'
+    setTimeout(() => { b.textContent = 'copy' }, 1500)
+  })
+}
+```
+
 ## Rules
 
 - **Only literals.** Ids, slugs, keys, domains, file paths, classes. Never a word for emphasis: that is bold.
-- **One literal, no more.** Several in a row is a list, or a block.
+- **One literal, no more.** Several in a row is a list, or a block (`c--code-b`).
+- **A block scrolls, it does not wrap.** Long lines scroll sideways, and past 480px the block scrolls down.
 - **Never a link.** A literal that goes somewhere is a link; put the `<code>` inside it if you need both.
 
 ## Designer note
@@ -66,6 +103,7 @@ A literal, not emphasis.
 - **Do:** reserve `c--code-a` for strings people copy or type: ids, slugs, keys, domains, file paths, class names.
 - **Do:** keep it inline, at 0.85em of the text around it, so it never looks bigger than the words.
 - **Don't:** use it for emphasis: that is bold.
+- **Do:** put a block of several lines in `c--code-b`, with its copy button.
 - **Don't:** use the mono face for captions or decoration.
 - [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
 
@@ -97,8 +135,9 @@ The literal reads `code` and the global options. This is what the package ships,
 | Option | What it changes in the literal |
 |---|---|
 | `colors` | The key that `tint` points to |
-| `radius.a` | The corners |
+| `radius.a` | The corners of the literal |
+| `radius.b`, `colors.a`, `colors.b` | The block: its corners, its text and edge (at 14%), and its white |
 
 ### What is not an option yet
 
-The package does not ship the font file: load IBM Plex Mono yourself (a `<link>` or an `@font-face`), or the browser uses the next face in the list. The padding (0.1em and 0.4em) and the weight (400) are fixed.
+The package does not ship the font file: load IBM Plex Mono yourself (a `<link>` or an `@font-face`), or the browser uses the next face in the list. The padding (0.1em and 0.4em) and the weight (400) are fixed. In `c--code-b`, the 16px padding and the 480px height are fixed, and `code.tint` and `code.size` do not reach it: only `code.font`.

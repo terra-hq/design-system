@@ -2,6 +2,7 @@
 @use "sass:map";
 @use "@scss/framework/_var/_vars.scss" as *;
 @use "@scss/framework/utilities/utilities";
+@use "@scss/framework/utilities/engine";
 @use "./helpers" as *;
 
 // c--code-a: a literal inside a sentence (an id, a slug, a key, a path, a class): <code class="c--code-a">aria-disabled</code>.
@@ -29,4 +30,58 @@
     overflow-wrap: anywhere;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+}
+
+// c--code-b: a block of code of several lines (a record, an error, a fragment), as "How Terra works" describes it (Code and literals,
+// approved by design 2026-11-20): white, a 1px edge, 12px corners, 16px padding, the mono face, the whole width of its column, 480px
+// tall at most and then it scrolls. Long lines scroll sideways; they do not wrap.
+//   <pre class="c--code-b">…</pre>
+// With the copy button the guide asks for, the block is a box and the code its __content, so the button stays in the corner while
+// the code scrolls under the gap left for it. Copying is the project's script (the button only sits there):
+//   <div class="c--code-b">
+//     <pre class="c--code-b__content">…</pre>
+//     <button class="c--code-b__btn c--btn-a c--btn-a--second c--btn-a--small" type="button">copy</button>
+//   </div>
+// The layout is copied from utilities with apply() (not @extend: that would change the rules frozen in 1.0.0); the colours, the
+// corners and the space are written from the tokens, like every component, so a project that changes its palette, radius or scale
+// changes the block too.
+.c--code-b {
+    box-sizing: border-box;
+    max-height: 480px;
+    margin: 0;
+    padding: $measure * 2;
+    border: 1px solid rgba(pick(a), edge-alpha(pick(a)));
+    border-radius: radius(b, $measure * 1.5);
+    background: pick(b);
+    color: pick(a);
+    font-family: $type-code;
+    font-size: 0.875em;
+    line-height: 1.6;
+    white-space: pre;
+    @include engine.apply('u--display-block', 'u--position-relative', 'u--overflow-auto');
+
+    // a box with a __content: the content scrolls, not the box (so the button stays put)
+    &:has(> .c--code-b__content) {
+        padding: 0;
+        overflow: hidden;
+        white-space: normal; // the box is a <div>: its own indentation and line breaks are not code
+    }
+    &__content {
+        box-sizing: border-box;
+        max-height: 478px; // 480px less the two lines of the edge
+        margin: 0;
+        padding: $measure * 2;
+        color: inherit;
+        font: inherit;
+        white-space: pre;
+        @include engine.apply('u--display-block', 'u--overflow-auto');
+    }
+    &:has(> .c--code-b__btn) > .c--code-b__content {
+        padding-top: $measure * 6; // the code starts below the button
+    }
+    &__btn {
+        position: absolute;
+        top: $measure;
+        right: $measure;
+    }
 }

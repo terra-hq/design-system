@@ -7,6 +7,16 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.4.0
+
+Nothing that exists changes: three new pieces, and documentation.
+
+- **`c--dropdown-a`: a header that opens and closes its content in place**, on a native `<details>`, with no script. The language of a group of the sidebar: the system's `chevron-down` turns 180° in `time-b`, the label is ink while open and mute while closed, and the content slides open where the browser can. `__hd` can also be a `<button aria-expanded>` (collapsify). See [dropdown](/system/dropdown).
+- **`c--code-b`: a block of code of several lines**, as the guide approved it: white, a 1px edge, 12px corners, 16px padding, 480px tall at most, and long lines scroll sideways. With a copy button the block is a `<div>` with the code in `__content` and the button in `__btn`. See [code](/system/code).
+- **`u--line-clamp` with `--second` and `--third`**: cut a text at 2 or 3 lines with an ellipsis. Two classes, `u--line-clamp u--line-clamp--second`. No version per breakpoint. See [text](/system/utilities/text).
+- **Colour, documented.** Color and Color and background carry a Designer note, and [how Terra works](/system/guides/design) follows it: text in Noche, white or Morning Haze (on Noche), a colour fill only on one component such as a card or a toast, never a whole section, and sol yellow as the accent.
+- **Layout and Grid say which classes have no version per breakpoint**: `u--grid-cols-*`, `u--place-items-center`, `u--justify-items-center` and `u--group`.
+
 ## 1.3.0
 
 - **The header's items are their own piece now, in a proper `<ul><li>` list, and read the same language as `c--tabs-a`.** `c--header-a`/`c--header-b`: each item is `<li class="c--header-a__list-group__list-item"><a class="c--header-a__list-group__link">` — no capsule, no dependency on `c--btn-a` or `c--link-b`/`c--link-d`. The page you are on (`aria-current="page"`) gets a 3px bar in `header.accent` (default `g`, sol) that grows from the left, bold and full opacity; the rest sit at 60% opacity, previewing the bar on hover. Below the burger breakpoint the bar becomes a left bar instead. An item that is not a page — a standalone action, an external link — opts out with `c--header-a__list-group__btn` plus `c--btn-a`, keeping its own capsule untouched. The older pattern (`c--link-b`/`c--link-d` directly on the `<nav>`, no `<ul>`/`<li>`) still works, but **its look changes when you move up**: those links sit at 60% opacity too, and the current page gets the same bar. See [header](/system/header#configure-it).

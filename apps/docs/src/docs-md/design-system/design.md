@@ -934,7 +934,7 @@ Status: **approved by design (Meche), 2026-11-20**.
 
 Status: **approved by design (Meche), 2026-11-20**.
 
-**Anatomy.** Inline literals (`c--code-a`) in IBM Plex Mono, then the browser's monospace (the package ships no font file), at 0.85em of the text around it so they never look bigger than the words, on a soft tint of sol yellow (the colour at 12%) with 8px radius. Code blocks (a `<pre>`) are white with a 1px edge, 12px radius and 16px padding, in the browser's monospace, with a copy button in the top-right corner: a small secondary button that says "copy".
+**Anatomy.** Inline literals (`c--code-a`) in IBM Plex Mono, then the browser's monospace (the package ships no font file), at 0.85em of the text around it so they never look bigger than the words, on a soft tint of sol yellow (the colour at 12%) with 8px radius. Code blocks (`c--code-b`, on a `<pre>`) are white with a 1px edge, 12px radius and 16px padding, in the browser's monospace, with a copy button in the top-right corner: a small secondary button that says "copy".
 
 **Where it goes.** A block takes the full width of its column, up to 480px tall, then scrolls. Long lines scroll sideways; they do not wrap.
 
@@ -945,6 +945,16 @@ Status: **approved by design (Meche), 2026-11-20**.
 **A project may change.** The tint (its colour and strength), the size in em and the mono face (`code` in `terra.config.js`).
 
 **Never.** Plex Mono for captions or decoration, a block with no copy button, a literal used for emphasis (that is bold).
+
+### Dropdown
+
+**Anatomy.** A header and its content (`c--dropdown-a`, on a `<details>`): the label (500) and, at its end, the system's `chevron-down`. A 1px line at 14% of the ink under each one, so a list of them reads as one piece. No box of its own.
+
+**Behaviour.** The chevron turns 180° in `time-b` and the content slides open, in place, pushing what is below. The label is ink while open and mute (60%) while closed. Tab reaches the header; Space or Enter opens it.
+
+**Content.** What opens in place: a history, the steps of a process, a record, an answer. Never a list of actions or options: that is the menu, which floats.
+
+**Never.** A chevron that is not the system's, a dropdown inside a dropdown more than one level deep, a list of actions in it.
 
 ### Avatar
 

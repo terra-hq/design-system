@@ -1,0 +1,17 @@
+// u--line-clamp: cut a text at a number of lines and end it with "…". The base class sets the box, the modifier the lines:
+//   <p class="u--line-clamp u--line-clamp--second">…</p>   2 lines
+//   <p class="u--line-clamp u--line-clamp--third">…</p>    3 lines
+// One line is u--truncate. Written in the package, not in the registry: terra.config.js does not take -webkit-line-clamp. No
+// version per breakpoint. No padding on the clamped element: it would show the start of the next line; pad a box around it.
+.u--line-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    &--second {
+        -webkit-line-clamp: 2;
+    }
+    &--third {
+        -webkit-line-clamp: 3;
+    }
+}
