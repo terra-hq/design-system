@@ -20,6 +20,7 @@ import { DEMOS, groupByH2, splitDemos, type Segment } from '../lib/design-system
 import { DS_VERSION } from '../lib/design-system-version'
 import { TRIOS } from '../lib/terraform'
 import { isTabbed, withVersion, type SystemRow } from '../lib/system-md'
+import { splitNote } from '../lib/system'
 
 interface Props { row: SystemRow; path: string; /** no sidebar: the home */ bare?: boolean }
 const { row, path, bare = false } = Astro.props
@@ -42,7 +43,13 @@ async function toBlocks(segs: Segment[]): Promise<Block[]> {
   return blocks
 }
 
-const segments = shown ? splitDemos(withVersion(shown.body_md, DS_VERSION)) : []
+// A Foundation page has two tabs, like a component: Reference (its text) and Designer note (its `## Designer note`, cut out of the text).
+const foundation = path.startsWith('foundation/')
+const split = foundation ? splitNote(shown.body_md) : null
+const note = split?.note ?? null
+// the ids are the ones of a component page, so /system/foundation/color#designer-note opens the tab like /system/slider#designer-note
+const tabs = [{ id: 'reference', title: 'Reference' }, { id: 'designer-note', title: 'Designer note' }]
+const segments = shown ? splitDemos(withVersion(split ? split.body : shown.body_md, DS_VERSION)) : []
 let blocks: Block[] = []
 const sections: { id: string; title: string; blocks: Block[] }[] = []
 // a `tabs: true` page: its ## groups are sections one after another
@@ -63,12 +70,56 @@ const section = shown?.nav_group[0] ?? ''
       {path === 'overview' ? <SystemHome /> : <>
         <HeroA second title={shown.title} subtitle={`System · ${section}`} content={shown.description}>
           <Fragment slot="actions"><a class="c--btn-a c--btn-a--fourth c--btn-a--small" href={downloadHref({ page: path })} download>Download .md</a></Fragment>
-          <Fragment slot="meta"><li>Documents @terrahq/design-system {DS_VERSION}</li></Fragment>
+          <Fragment slot="meta">{foundation && <li>{note?.reviewed ? '✓ Seen by design' : '○ Not seen by design yet'}</li>}<li>Documents @terrahq/design-system {DS_VERSION}</li></Fragment>
         </HeroA>
+        {foundation ? (
+          <div class="js--tabs">
+            <div class="c--tabs-a f--font-e">
+              <div class="c--tabs-a__hd">
+                <ul class="c--tabs-a__hd__list-group" role="tablist">
+                  {tabs.map((t, i) => (
+                    <li class="c--tabs-a__hd__list-group__list-item">
+                      <button class="c--tabs-a__hd__list-group__list-item__link js--tab" type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-expanded={i === 0 ? 'true' : 'false'} data-tab-control={t.id}>{t.title}</button>
+                    </li>
+                  ))}
+                </ul>
+                <div class="c--tabs-a__hd__wrapper">
+                  <select class="c--tabs-a__hd__wrapper__item js--tab-select" aria-label="Section">
+                    {tabs.map((t) => <option value={t.id}>{t.title}</option>)}
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="js--tab-panel u--pt-3" role="tabpanel" id={tabs[0].id} aria-labelledby={`tab-${tabs[0].id}`}>
+            <article>
+              {blocks.map((b) => ('demo' in b ? (b.demo === 'Explorer' ? <DsExplorer page={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}
+              {sections.map((t) => <SampleA id={t.id} title={t.title}>{t.blocks.map((b) => ('demo' in b ? (b.demo === 'Explorer' ? <DsExplorer page={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}</SampleA>)}
+            </article>
+            </div>
+            <div class="js--tab-panel u--pt-3" role="tabpanel" id={tabs[1].id} aria-labelledby={`tab-${tabs[1].id}`} hidden>
+              {
+                note && (note.dos.length > 0 || note.donts.length > 0) ? (
+                  <>
+                    <ul class="c--list-group-b">{note.dos.map((d) => <li class="c--list-group-b__list-item">{d}</li>)}</ul>
+                    <ul class="c--list-group-b c--list-group-b--second">{note.donts.map((d) => <li class="c--list-group-b__list-item">{d}</li>)}</ul>
+                  </>
+                ) : (
+                  <div class="c--alert-a f--font-e" role="note"><p class="c--alert-a__content">Empty. Add a <code class="c--code-a">## Designer note</code> section with Do and Don't items.</p></div>
+                )
+              }
+            </div>
+            <noscript><style is:inline set:html=".js--tab-panel[hidden]{display:block!important}"></style></noscript>
+          </div>
+        ) : (
         <article>
           {blocks.map((b) => ('demo' in b ? (b.demo === 'Explorer' ? <DsExplorer page={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}
           {sections.map((t) => <SampleA id={t.id} title={t.title}>{t.blocks.map((b) => ('demo' in b ? (b.demo === 'Explorer' ? <DsExplorer page={b.arg ?? 'all'} /> : b.demo === 'Builder' ? <DsBuilder /> : <DsDemo name={b.demo} />) : 'code' in b ? <CardC code={b.code} html={b.html} js={b.js} /> : 'tiles' in b ? <DsTiles items={b.tiles} /> : <div class="c--content-a" set:html={b.html} />))}</SampleA>)}
         </article>
+        )}
         <NavA current={path} />
       </>}
     </DocsLayout>
+
+<script>
+  import '../scripts/tabs'
+</script>

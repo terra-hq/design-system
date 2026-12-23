@@ -1,9 +1,34 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
-import { CATEGORIES, systemComponent, systemComponentFrom, systemNavRows, systemSlugs } from '@/lib/system'
+import { CATEGORIES, pagePath, repoRows, splitNote, systemComponent, systemComponentFrom, systemNavRows, systemSlugs } from '@/lib/system'
 import { rowFromMd } from '@/lib/system-md'
 
 describe('/system', () => {
+  it('a Foundation page takes its ## Designer note out of the text, for its own tab', () => {
+    const foundation = repoRows().filter((r) => pagePath(r).startsWith('foundation/'))
+    expect(foundation).toHaveLength(8)
+    const color = splitNote(foundation.find((r) => pagePath(r) === 'foundation/color')!.body_md)
+    expect(color.note?.dos.length).toBeGreaterThan(0)
+    expect(color.note?.donts.length).toBeGreaterThan(0)
+    expect(color.note?.reviewed).toBe(false)
+    expect(color.body).not.toContain('## Designer note')
+    expect(color.body).not.toContain('Reviewed by design')
+    expect(color.body).toContain('## Classes')
+    expect(color.body).toContain('## Configure it')
+    // every Foundation page has a note with Do and Don't, not yet reviewed by design
+    for (const r of foundation) {
+      const n = splitNote(r.body_md).note
+      expect(n?.dos.length, pagePath(r)).toBeGreaterThan(0)
+      expect(n?.donts.length, pagePath(r)).toBeGreaterThan(0)
+      expect(n?.reviewed, pagePath(r)).toBe(false)
+    }
+    // a page with no note keeps its text whole
+    const plain = 'Intro\n\n## Classes\nText\n\n## Configure it\nMore'
+    expect(splitNote(plain)).toEqual({ body: plain, note: null })
+    // a "## Designer note" inside a code block is not the section
+    const fenced = 'Intro\n\n```md\n## Designer note\n- **Do:** x\n```\n\n## Next\nText'
+    expect(splitNote(fenced)).toEqual({ body: fenced, note: null })
+  })
   it('has a page for each of the 31 components, and naming is not one of them', () => {
     const s = systemSlugs()
     expect(s).toHaveLength(31)

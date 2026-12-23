@@ -45,6 +45,19 @@ Headlines, page and section titles, navigation, buttons, tabs, pills and caption
 
 Weight and style utilities are on the [text](/system/utilities/text) page.
 
+## Designer note
+
+How the type reads: one family, big headlines, quiet labels.
+
+- **Do:** set everything in Uncut Sans. IBM Plex Mono is only for literal strings people copy or type: ids, slugs, keys, paths, code (`c--code-a`, `c--code-b`).
+- **Do:** set headlines big and tight with `f--font-a` to `f--font-c`, body text with `f--font-e` and meta with `f--font-f`.
+- **Do:** use Title Case for headlines, page and section titles, navigation, buttons, tabs and pills; sentence case for body text, labels, help text, messages, table headers and card titles.
+- **Do:** set numbers in tables and stats with tabular figures (`u--font-variant-numeric-tabular-nums`).
+- **Don't:** use all-caps labels or letter-spacing on labels (`u--text-transform-uppercase` on a label).
+- **Don't:** add a second display typeface, or use Plex Mono for captions, metadata or decoration.
+- **Don't:** re-case a name: a client or a report keeps its own casing ("NY Bone & Joint", "Weekly SEO report").
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 Only the typeface is an option of `terra.config.js`: `font`. This is what the package ships. **It is optional, and without `font` you get exactly this.**

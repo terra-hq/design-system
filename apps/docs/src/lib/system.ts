@@ -66,6 +66,26 @@ export function parseNote(md: string): SystemNote {
   return { dos: pick('Do'), donts: pick("Don't"), reviewed }
 }
 
+/**
+ * The `## Designer note` section of a document page (Foundation), cut out of its text for a tab of its own: the text without it, and its
+ * Do and Don't. A page with no such section keeps its text whole (note null). A heading inside a code block is not a section.
+ */
+export function splitNote(md: string): { body: string; note: SystemNote | null } {
+  const lines = md.split('\n')
+  let fence = false
+  let start = -1
+  let end = lines.length
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\s*(```|~~~)/.test(lines[i])) fence = !fence
+    if (fence || !/^## /.test(lines[i])) continue
+    if (start < 0 && lines[i].trim() === '## Designer note') start = i
+    else if (start >= 0) { end = i; break }
+  }
+  if (start < 0) return { body: md, note: null }
+  const body = [...lines.slice(0, start), ...lines.slice(end)].join('\n')
+  return { body, note: parseNote(lines.slice(start + 1, end).join('\n')) }
+}
+
 /** A component read from the repo mirror (tests, DEV fallback). */
 export function systemComponent(slug: string): SystemComponent | null {
   const row = repoBySlug().get(slug)

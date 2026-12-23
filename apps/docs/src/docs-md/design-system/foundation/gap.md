@@ -23,6 +23,15 @@ order: 51
 
 For the space between stacked elements, a margin, see [spacing](/system/foundation/scale). To pick a space by hand, see the [spacing utilities](/system/utilities/spacing).
 
+## Designer note
+
+The space between groups of content.
+
+- **Do:** space big blocks with `f--gap-a`, groups with `f--gap-b` and related pieces with `f--gap-c`, so every page keeps the same rhythm.
+- **Do:** use `f--gap-d` when the gap must not grow on larger screens.
+- **Don't:** pick a space by hand between groups (`u--gap-*` or a margin): that is for the inside of a piece.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 **There is no option for it yet.** `f--gap-*` does not follow `scale` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.

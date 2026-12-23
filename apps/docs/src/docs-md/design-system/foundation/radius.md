@@ -28,6 +28,16 @@ Everything you can click, and every pill, is a capsule, and containers have roun
 </div>
 ```
 
+## Designer note
+
+Which corner goes where.
+
+- **Do:** make every interactive element a capsule (`f--radius-e`): buttons, pills, tabs, toggles, text fields and selects.
+- **Do:** round every container: cards and panels `f--radius-c`, modals `f--radius-d`, code blocks `f--radius-b`, menu items `f--radius-a`.
+- **Do:** make avatars, icon buttons and dots round (`f--radius-f`).
+- **Don't:** use square corners on anything interactive. Image tiles in a grid and table cells are the only flat corners.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 The corners are the `radius` option of `terra.config.js`. This is what the package ships, written as the config that produces it. You do not need to write it: **every key is optional, and without `radius` you get exactly this.**

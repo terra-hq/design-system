@@ -25,6 +25,16 @@ Cards don't get a shadow: they are separated with a 1px border. Shadows are only
 </div>
 ```
 
+## Designer note
+
+Flat by default: borders separate, shadows only lift what floats.
+
+- **Do:** separate cards and panels with a 1px border (`u--border-a`), not with a shadow.
+- **Do:** give a shadow only to what floats above the page: toasts and tooltips `f--shadow-a`, menus `f--shadow-b`, modals `f--shadow-c`.
+- **Don't:** put a shadow on a card.
+- **Don't:** add gradients or textures to give depth.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 **Has a `#dark` pair.** A class of this page that ends in `#dark` applies the dark value of its letter inside `data-theme="dark"`. See [dark theme](/system/guides/dark-theme). `c--segment-a` is the only component that reads `shadows` (its raised chosen option), so it is the only one that follows a dark value live; the rest of the package's shadows are fixed. `shadows` replaces the whole list like `colors` does: give a key `{ light, dark }` in the full list below, don't write it alone or you lose `b` and `c`.

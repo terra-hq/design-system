@@ -57,6 +57,16 @@ Some spaces are Terra decisions and do not follow the scale: `f--section-*`, `f-
 
 It is the same four steps as [gap](/system/foundation/gap), as a margin of the element instead of a `row-gap` of the container. See also [section](/system/foundation/section).
 
+## Designer note
+
+Every space is a step of 8px.
+
+- **Do:** take every space from the scale (`u--p-3`, `u--gap-2`): steps of 8px, with 4px (`0.5`) only for tight inner spaces.
+- **Do:** pad a card with 24px (`u--p-3`).
+- **Don't:** write a space in px in your own CSS or in a `style`: if the scale lacks it, add the step to `scale`.
+- **Don't:** confuse `u--p-0.5` (4px) with `u--p-5` (40px).
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 Two keys of `terra.config.js`. This is what the package ships. **Both are optional, and without them you get exactly this.**

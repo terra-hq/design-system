@@ -22,6 +22,17 @@ order: 50
 </section>
 ```
 
+## Designer note
+
+The vertical rhythm of a page.
+
+- **Do:** give every section of a page its vertical padding with `f--section-*`, not with `u--py-*`.
+- **Do:** close the last section before a footer with `f--section-e`.
+- **Do:** keep the background of a section Noche, Morning Haze or white (`f--background-a`, `-b`, `-c`).
+- **Don't:** add `u--pt-*` or `u--pb-*` on top of `f--section-*` to nudge one section: change the class in your CSS for the whole site.
+- **Don't:** fill a section with an accent colour.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 **There is no option for it yet.** `f--section-*` does not follow `scale` or any other key of `terra.config.js`: the values above are written in the package, as multiples of 8px.

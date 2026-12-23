@@ -41,6 +41,17 @@ These are the same names and widths as Punky, and they are mobile-first: a class
 </div>
 ```
 
+## Designer note
+
+How a page is laid out on the columns.
+
+- **Do:** start from the phone: the class without a breakpoint is the base, and a breakpoint applies from that width up (`f--col-12 f--col-6@tabletm`).
+- **Do:** put the content of a page in `f--container` and its columns in `f--row`.
+- **Do:** left-align text. Center only a short moment that stands alone, such as an empty state or a hero line (`u--text-align-center`).
+- **Don't:** write your own column widths, gutters or offsets: use `f--col-*` and `f--offset-*`.
+- **Don't:** center a paragraph or a long block of text.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## Configure it
 
 **The grid has no option yet**, except the breakpoints. Its numbers are written in the package:

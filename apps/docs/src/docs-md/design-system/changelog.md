@@ -11,14 +11,15 @@ Pin the version you use (for example `@1.0.0`) and read this list when you move 
 
 Nothing that exists changes: two utilities that projects were writing by hand.
 
-- **`u--height-100dvh`: exactly one screen tall**, never taller (100vh first, for the browsers without dvh). For an app whose sidebar and content scroll on their own: `u--min-height-100dvh` lets the root grow, and then the whole page scrolls. No version per breakpoint. See [size](/system/utilities/size).
+- **`u--height-100dvh`: exactly one screen tall**, never taller (100vh first). For an app whose sidebar and content scroll on their own. No version per breakpoint. See [size](/system/utilities/size).
 - **`u--white-space-pre-line`: keep the line breaks of a text** that comes from outside (notes, comments, a textarea). With a version per breakpoint, like `nowrap` and `normal`; `utilities['white-space']` takes it. See [text](/system/utilities/text).
+- **Foundation pages get a Designer note tab**, like the components: a first draft from [how Terra works](/system/guides/design), not seen by design yet.
 
 ## 1.4.0
 
 Nothing that exists changes: three new pieces, and documentation.
 
-- **`c--dropdown-a`: a header that opens and closes its content in place**, on a native `<details>`, with no script. The language of a group of the sidebar: the system's `chevron-down` turns 180° in `time-b`, the label is ink while open and mute while closed, and the content slides open where the browser can. `__hd` can also be a `<button aria-expanded>` (collapsify). See [dropdown](/system/dropdown).
+- **`c--dropdown-a`: a header that opens and closes its content in place**, on a native `<details>`, with no script. Like a group of the sidebar: the `chevron-down` turns 180° and the content slides open. `__hd` can also be a `<button aria-expanded>` (collapsify). See [dropdown](/system/dropdown).
 - **`c--code-b`: a block of code of several lines**, as the guide approved it: white, a 1px edge, 12px corners, 16px padding, 480px tall at most, and long lines scroll sideways. With a copy button the block is a `<div>` with the code in `__content` and the button in `__btn`. See [code](/system/code).
 - **`u--line-clamp` with `--second` and `--third`**: cut a text at 2 or 3 lines with an ellipsis. Two classes, `u--line-clamp u--line-clamp--second`. No version per breakpoint. See [text](/system/utilities/text).
 - **Colour, documented.** Color and Color and background carry a Designer note, and [how Terra works](/system/guides/design) follows it: text in Noche, white or Morning Haze (on Noche), a colour fill only on one component such as a card or a toast, never a whole section, and sol yellow as the accent.
