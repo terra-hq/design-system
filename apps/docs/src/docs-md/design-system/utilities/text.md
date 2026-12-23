@@ -14,6 +14,7 @@ These classes change one property of the text and leave the type style alone: th
 - **Weight and style**: one word in medium or bold (`u--font-weight-500`, `u--font-weight-700`), a quote in italic.
 - **Links**: an underline inside running text, none on a card link (`u--text-decoration-underline`, `u--text-decoration-none`).
 - **One line**: a title that ends with "…" when it does not fit (`u--truncate`), a label that never wraps (`u--white-space-nowrap`).
+- **The line breaks of a text that comes from outside**: notes, comments, a description written in a textarea, kept as they were typed (`u--white-space-pre-line`). New in 1.4.1.
 - **Long words**: a URL or an id that breaks instead of overflowing (`u--overflow-wrap-anywhere`).
 - **Figures that line up**: `u--font-variant-numeric-tabular-nums` in a column of prices.
 - **An icon next to text**: `u--vertical-align-middle`.
@@ -59,6 +60,16 @@ Every example is editable: change a class in the code and the preview follows.
 
 ```html example
 <p class="u--truncate u--max-width-40 u--border-a f--radius-a u--p-1">A title that is much longer than the box it sits in</p>
+```
+
+### Keep the line breaks
+
+A text written in a textarea, or a note that comes from another tool, keeps its line breaks with `u--white-space-pre-line`; without it, everything reads as one line. Spaces in a row still fold into one, and long lines still wrap.
+
+```html example
+<p class="u--white-space-pre-line u--border-a f--radius-a u--p-2" style="max-width:360px">Check the title on mobile.
+The button covers the second line.
+Ask design about the colour of the badge.</p>
 ```
 
 ### Two or three lines with an ellipsis
@@ -117,7 +128,7 @@ Each family is an entry of `utilities` in `terra.config.js`.
 | `utilities['text-transform']` | Case. | `uppercase`, `lowercase`, `capitalize`, `none`, with breakpoints |
 | `utilities['font-style']` | Style. | `italic`, `normal`, with breakpoints |
 | `utilities['font-weight']` | Weights. | 100 to 900, with breakpoints |
-| `utilities['white-space']` | White space. | `nowrap`, `normal`, with breakpoints |
+| `utilities['white-space']` | White space. | `nowrap`, `normal`, `pre-line`, with breakpoints |
 | `utilities['overflow-wrap']` | Long words. | `anywhere`, `normal`, with breakpoints |
 | `utilities['font-variant-numeric']` | Figures. | `tabular-nums`, `normal`, with breakpoints |
 | `utilities['text-overflow']` | The ellipsis. | `ellipsis`, `bp: false` |

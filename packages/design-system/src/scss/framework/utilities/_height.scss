@@ -1,0 +1,8 @@
+// Written by hand: 100vh first, for the browsers without dvh. No version per breakpoint.
+// u--height-100dvh: the element is exactly as tall as the viewport, never taller. For a screen whose parts scroll on their own,
+// such as a sidebar next to a content panel (an admin, a report): the root keeps one screen and each part takes u--overflow-y-auto.
+// With u--min-height-100dvh the root would grow with its content, the whole page would scroll and the sidebar would go with it.
+.u--height-100dvh {
+    height: 100vh;
+    height: 100dvh;
+}

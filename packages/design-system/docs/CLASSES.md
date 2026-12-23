@@ -401,7 +401,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--white-space-nowrap` `u--white-space-normal`
+`u--white-space-nowrap` `u--white-space-normal` `u--white-space-pre-line`
 
 ### font-variant-numeric
 
@@ -526,7 +526,7 @@ They set more than one property, or something the engine does not write. No vari
 - `u--text-decoration-underline` (with a 3px offset), `u--text-decoration-line-through`, `u--text-decoration-none`.
 - `u--transition-all`, `u--transition-colors`, `u--transition-opacity`, `u--transition-transform`: the property, duration `a` and curve `standard-a`; `u--transition-duration-*` and `u--transition-timing-function-*` change them.
 - `u--animation-shimmer` also paints its band (a loading placeholder). Every `u--animation-*` stops with prefers-reduced-motion.
-- `u--truncate`, `u--visually-hidden`, `u--min-height-100dvh` (100vh first, for browsers without dvh).
+- `u--truncate`, `u--visually-hidden`, `u--min-height-100dvh` and `u--height-100dvh` (100vh first, for browsers without dvh).
 - `u--group` (the parent of `:group-hover`), `u--background-hover-row` (the hover of a table row), `u--divide-a` (a rule between the children).
 - `f--ar`, `f--ar-{a…f}` and `f--ar-{a…f}@breakpoint`: the aspect ratio of a media element.
 - `u--grid-cols-{1…12}` and the grid helpers: the grid stays out of the engine in 1.0.

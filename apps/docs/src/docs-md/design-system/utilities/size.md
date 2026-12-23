@@ -14,7 +14,8 @@ order: 33
 - **A readable line**: a block of text that stops growing (`u--max-width-90`, 720px).
 - **A menu that never gets too thin**: `u--min-width-30` (240px).
 - **A flex child that may shrink**: `u--min-width-0` lets a long title wrap or truncate instead of pushing the row.
-- **A full screen**: `u--min-height-100dvh` on a login or a landing.
+- **A full screen**: `u--min-height-100dvh` on a login or a landing: at least one screen, it grows with its content.
+- **Exactly one screen**: `u--height-100dvh` on the root of an app with a sidebar and a content panel that scroll on their own. New in 1.4.1.
 - **A panel that scrolls**: `u--max-height-100%` with `u--overflow-y-auto`; `u--max-height-none` and `u--max-width-none` lift a limit.
 
 ## Examples
@@ -73,6 +74,17 @@ For `u--height-{percent}` the parent needs a height.
 </main>
 ```
 
+### Exactly one screen, each part scrolls on its own
+
+`u--height-100dvh` keeps the root at one screen, never taller. Each part takes `u--overflow-y-auto` and scrolls inside, so the sidebar stays in place while the content moves. With `u--min-height-100dvh` the root would grow with the content, the whole page would scroll and the sidebar would go with it.
+
+```html
+<div class="u--height-100dvh u--display-flex">
+  <nav class="u--overflow-y-auto">…</nav>
+  <main class="u--flex-1 u--min-width-0 u--overflow-y-auto">…</main>
+</div>
+```
+
 ## All options
 
 Every class of the package for this page, read from the CSS: if it is here, it exists. Search, filter by state or breakpoint, and press **Configure** on a row to see the key that changes it.
@@ -91,7 +103,7 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 | `utilities['min-height']` | `0` and the percents. | `{ type: [[0], 'percent'], percent: [100] }` |
 | `utilities['max-height']` | `none` and the percents. | `{ type: [['none'], 'percent'], percent: [100] }` |
 
-Every entry has a variant per breakpoint. `u--min-height-100dvh` is written by hand and is always there.
+Every entry has a variant per breakpoint. `u--min-height-100dvh` and `u--height-100dvh` are written by hand and are always there, with no version per breakpoint (100vh first, for the browsers without dvh).
 
 Use only part of the scale for the width, and add a ceiling of 420px (about 52 steps):
 

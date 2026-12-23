@@ -7,6 +7,13 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.4.1
+
+Nothing that exists changes: two utilities that projects were writing by hand.
+
+- **`u--height-100dvh`: exactly one screen tall**, never taller (100vh first, for the browsers without dvh). For an app whose sidebar and content scroll on their own: `u--min-height-100dvh` lets the root grow, and then the whole page scrolls. No version per breakpoint. See [size](/system/utilities/size).
+- **`u--white-space-pre-line`: keep the line breaks of a text** that comes from outside (notes, comments, a textarea). With a version per breakpoint, like `nowrap` and `normal`; `utilities['white-space']` takes it. See [text](/system/utilities/text).
+
 ## 1.4.0
 
 Nothing that exists changes: three new pieces, and documentation.

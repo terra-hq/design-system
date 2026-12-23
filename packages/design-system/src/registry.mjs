@@ -22,7 +22,7 @@ export const UTILITIES = {
   'flex-wrap': { type: ['wrap', 'nowrap'] },
   'font-style': { type: ['italic', 'normal'] },
   'font-weight': { type: [100, 200, 300, 400, 500, 600, 700, 800, 900] },
-  height: { type: ['scale', 'percent', ['auto']] },
+  height: { type: ['scale', 'percent', ['auto']] }, // u--height-100dvh is written by hand
   'justify-content': { type: ['center', 'flex-start', 'flex-end', 'space-between', 'space-around', 'space-evenly'] },
   'transition-duration': { type: 'time', bp: false },
   'transition-timing-function': { type: 'ease', bp: false },
@@ -67,7 +67,7 @@ export const UTILITIES = {
   'text-transform': { type: ['uppercase', 'lowercase', 'capitalize', 'none'] },
   'align-self': { type: ALIGN },
   'max-width': { type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] },
-  'white-space': { type: ['nowrap', 'normal'] },
+  'white-space': { type: ['nowrap', 'normal', 'pre-line'] }, // pre-line: 1.4.1
   'font-variant-numeric': { type: ['tabular-nums', 'normal'] },
   'overflow-wrap': { type: ['anywhere', 'normal'] },
   // 1.1: additive
