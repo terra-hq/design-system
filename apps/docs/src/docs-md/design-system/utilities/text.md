@@ -14,7 +14,7 @@ These classes change one property of the text and leave the type style alone: th
 - **Weight and style**: one word in medium or bold (`u--font-weight-500`, `u--font-weight-700`), a quote in italic.
 - **Links**: an underline inside running text, none on a card link (`u--text-decoration-underline`, `u--text-decoration-none`).
 - **One line**: a title that ends with "…" when it does not fit (`u--truncate`), a label that never wraps (`u--white-space-nowrap`).
-- **The line breaks of a text that comes from outside**: notes, comments, a description written in a textarea, kept as they were typed (`u--white-space-pre-line`). New in 1.4.1.
+- **The line breaks of a text that comes from outside**: notes, comments, a description written in a textarea, kept as they were typed (`u--white-space-pre-line`). A JSON, a log or a prompt that also needs its indentation takes `u--white-space-pre-wrap` (1.4.2).
 - **Long words**: a URL or an id that breaks instead of overflowing (`u--overflow-wrap-anywhere`).
 - **Figures that line up**: `u--font-variant-numeric-tabular-nums` in a column of prices.
 - **An icon next to text**: `u--vertical-align-middle`.
@@ -72,6 +72,25 @@ The button covers the second line.
 Ask design about the colour of the badge.</p>
 ```
 
+`u--white-space-pre-wrap` keeps the spaces in a row too: what a JSON, a log or a prompt needs for its indentation. Long lines still wrap at the edge. The same text in both, so the difference shows:
+
+```html example
+<div class="u--display-flex u--flex-direction-column u--gap-2" style="max-width:360px">
+  <p class="u--white-space-pre-line u--border-a f--radius-a u--p-2">pre-line:
+{
+  "client": "acme",
+  "steps": [1, 2]
+}</p>
+  <p class="u--white-space-pre-wrap u--border-a f--radius-a u--p-2">pre-wrap:
+{
+  "client": "acme",
+  "steps": [1, 2]
+}</p>
+</div>
+```
+
+Use `pre-line` for text people wrote, `pre-wrap` for text a machine wrote. A block of code people copy is [`c--code-b`](/system/code).
+
 ### Two or three lines with an ellipsis
 
 `u--line-clamp` cuts a text at a number of lines and ends it with "…": `u--line-clamp--second` for 2 lines, `u--line-clamp--third` for 3. Put both classes on it. It cuts by lines, not by letters, so it holds at any width. Give the text no padding: the padding would show the start of the next line, so put it on a box around the text. New in 1.4.
@@ -128,7 +147,7 @@ Each family is an entry of `utilities` in `terra.config.js`.
 | `utilities['text-transform']` | Case. | `uppercase`, `lowercase`, `capitalize`, `none`, with breakpoints |
 | `utilities['font-style']` | Style. | `italic`, `normal`, with breakpoints |
 | `utilities['font-weight']` | Weights. | 100 to 900, with breakpoints |
-| `utilities['white-space']` | White space. | `nowrap`, `normal`, `pre-line`, with breakpoints |
+| `utilities['white-space']` | White space. | `nowrap`, `normal`, `pre-line`, `pre-wrap`, with breakpoints |
 | `utilities['overflow-wrap']` | Long words. | `anywhere`, `normal`, with breakpoints |
 | `utilities['font-variant-numeric']` | Figures. | `tabular-nums`, `normal`, with breakpoints |
 | `utilities['text-overflow']` | The ellipsis. | `ellipsis`, `bp: false` |

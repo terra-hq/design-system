@@ -401,7 +401,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--white-space-nowrap` `u--white-space-normal` `u--white-space-pre-line`
+`u--white-space-nowrap` `u--white-space-normal` `u--white-space-pre-line` `u--white-space-pre-wrap`
 
 ### font-variant-numeric
 
@@ -425,7 +425,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--max-height-none` `u--max-height-100%`
+`u--max-height-none` `u--max-height-50vh` `u--max-height-60vh` `u--max-height-70vh` `u--max-height-80vh` `u--max-height-100%` `u--max-height-15` `u--max-height-24` `u--max-height-32` `u--max-height-40` `u--max-height-48` `u--max-height-60` `u--max-height-80`
 
 ### overflow-x
 

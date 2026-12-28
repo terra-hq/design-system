@@ -17,6 +17,7 @@ order: 33
 - **A full screen**: `u--min-height-100dvh` on a login or a landing: at least one screen, it grows with its content.
 - **Exactly one screen**: `u--height-100dvh` on the root of an app with a sidebar and a content panel that scroll on their own. New in 1.4.1.
 - **A panel that scrolls**: `u--max-height-100%` with `u--overflow-y-auto`; `u--max-height-none` and `u--max-width-none` lift a limit.
+- **A box that scrolls inside** (a JSON, a list of events, a long menu): a ceiling in steps, `u--max-height-40` (320px), or a share of the screen, `u--max-height-60vh`, with `u--overflow-y-auto`. New in 1.4.2.
 
 ## Examples
 
@@ -53,6 +54,14 @@ For `u--height-{percent}` the parent needs a height.
 <div class="u--display-flex u--flex-direction-column u--align-items-flex-start u--gap-2">
   <span class="u--min-width-30 u--border-a f--radius-a u--p-1">at least 15rem</span>
   <p class="u--max-width-60 u--border-a f--radius-a u--p-1">at most 30rem wide, however wide the page is</p>
+</div>
+```
+
+`u--max-height-{step}` is the same ceiling for the height, in the same steps of 8px: `u--max-height-15` (120px), `-24` (192px), `-32` (256px), `-40` (320px), `-48` (384px), `-60` (480px) and `-80` (640px). For a ceiling that follows the screen, `u--max-height-50vh`, `-60vh`, `-70vh` and `-80vh`. With `u--overflow-y-auto` the box scrolls inside:
+
+```html example
+<div class="u--max-height-15 u--overflow-y-auto u--border-a f--radius-a u--p-2" style="max-width:320px">
+  <p>Run started</p><p>Step 1 done</p><p>Step 2 done</p><p>Step 3 waiting for approval</p><p>Approved</p><p>Run finished</p>
 </div>
 ```
 
@@ -101,16 +110,17 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 | `utilities['min-width']` | The floors, in steps, and `0`. | `{ type: [[0], 'scale'], steps: [10, 20, 30, 40] }` |
 | `utilities['max-width']` | The ceilings, in steps, and `none`. | `{ type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] }` |
 | `utilities['min-height']` | `0` and the percents. | `{ type: [[0], 'percent'], percent: [100] }` |
-| `utilities['max-height']` | `none` and the percents. | `{ type: [['none'], 'percent'], percent: [100] }` |
+| `utilities['max-height']` | The ceilings, in steps, `none`, the percents and the heights of the screen. | `{ type: [['none', '50vh', '60vh', '70vh', '80vh'], 'percent', 'scale'], percent: [100], steps: [15, 24, 32, 40, 48, 60, 80] }` |
 
 Every entry has a variant per breakpoint. `u--min-height-100dvh` and `u--height-100dvh` are written by hand and are always there, with no version per breakpoint (100vh first, for the browsers without dvh).
 
-Use only part of the scale for the width, and add a ceiling of 420px (about 52 steps):
+Use only part of the scale for the width, add a ceiling of 420px (about 52 steps), and keep the heights the app uses (192px, 288px and 384px):
 
 ```js
 utilities: {
   width: { steps: [4, 5, 6] },
   'max-width': { steps: [40, 52, 60, 90] },
+  'max-height': { steps: [24, 36, 48] },
 },
 ```
 

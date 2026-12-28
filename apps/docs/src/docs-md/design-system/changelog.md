@@ -7,12 +7,19 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.4.2
+
+Additive.
+
+- **`u--white-space-pre-wrap`**: keeps line breaks and runs of spaces, so a JSON or a log keeps its indentation. With breakpoints. See [text](/system/utilities/text).
+- **`u--max-height-{step}`**, in the steps of `u--max-width`: 15, 24, 32, 40, 48, 60 and 80 (120 to 640px), set by `utilities['max-height'].steps`; and `u--max-height-50vh`, `-60vh`, `-70vh`, `-80vh`. See [size](/system/utilities/size).
+
 ## 1.4.1
 
 Nothing that exists changes: two utilities that projects were writing by hand.
 
 - **`u--height-100dvh`: exactly one screen tall**, never taller (100vh first). For an app whose sidebar and content scroll on their own. No version per breakpoint. See [size](/system/utilities/size).
-- **`u--white-space-pre-line`: keep the line breaks of a text** that comes from outside (notes, comments, a textarea). With a version per breakpoint, like `nowrap` and `normal`; `utilities['white-space']` takes it. See [text](/system/utilities/text).
+- **`u--white-space-pre-line`: keep the line breaks of a text** that comes from outside (notes, a textarea). With breakpoints. See [text](/system/utilities/text).
 - **Foundation pages get a Designer note tab**, like the components: a first draft from [how Terra works](/system/guides/design), not seen by design yet.
 
 ## 1.4.0
@@ -22,8 +29,8 @@ Nothing that exists changes: three new pieces, and documentation.
 - **`c--dropdown-a`: a header that opens and closes its content in place**, on a native `<details>`, with no script. Like a group of the sidebar: the `chevron-down` turns 180° and the content slides open. `__hd` can also be a `<button aria-expanded>` (collapsify). See [dropdown](/system/dropdown).
 - **`c--code-b`: a block of code of several lines**, as the guide approved it: white, a 1px edge, 12px corners, 16px padding, 480px tall at most, and long lines scroll sideways. With a copy button the block is a `<div>` with the code in `__content` and the button in `__btn`. See [code](/system/code).
 - **`u--line-clamp` with `--second` and `--third`**: cut a text at 2 or 3 lines with an ellipsis. Two classes, `u--line-clamp u--line-clamp--second`. No version per breakpoint. See [text](/system/utilities/text).
-- **Colour, documented.** Color and Color and background carry a Designer note, and [how Terra works](/system/guides/design) follows it: text in Noche, white or Morning Haze (on Noche), a colour fill only on one component such as a card or a toast, never a whole section, and sol yellow as the accent.
-- **Layout and Grid say which classes have no version per breakpoint**: `u--grid-cols-*`, `u--place-items-center`, `u--justify-items-center` and `u--group`.
+- **Colour, documented**: a Designer note on Color, and [how Terra works](/system/guides/design) follows it.
+- **Layout and Grid say which classes have no version per breakpoint.**
 
 ## 1.3.0
 

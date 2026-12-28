@@ -67,12 +67,14 @@ export const UTILITIES = {
   'text-transform': { type: ['uppercase', 'lowercase', 'capitalize', 'none'] },
   'align-self': { type: ALIGN },
   'max-width': { type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] },
-  'white-space': { type: ['nowrap', 'normal', 'pre-line'] }, // pre-line: 1.4.1
+  'white-space': { type: ['nowrap', 'normal', 'pre-line', 'pre-wrap'] }, // pre-line: 1.4.1, pre-wrap: 1.4.2
   'font-variant-numeric': { type: ['tabular-nums', 'normal'] },
   'overflow-wrap': { type: ['anywhere', 'normal'] },
   // 1.1: additive
   'min-height': { type: [[0], 'percent'], percent: [100] }, // u--min-height-100dvh is written by hand
-  'max-height': { type: [['none'], 'percent'], percent: [100] },
+  // 1.4.2: steps of the scale like max-width (a box that scrolls inside: a JSON, a list of events, a long menu), and a few heights of the
+  // viewport for a panel that must leave the rest of the screen visible
+  'max-height': { type: [['none', '50vh', '60vh', '70vh', '80vh'], 'percent', 'scale'], percent: [100], steps: [15, 24, 32, 40, 48, 60, 80] },
   'overflow-x': { type: ['hidden', 'visible', 'auto', 'clip'] },
   'overflow-y': { type: ['hidden', 'visible', 'auto', 'clip'] },
   inset: { type: [0] },
