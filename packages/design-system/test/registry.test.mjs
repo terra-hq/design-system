@@ -18,8 +18,8 @@ test('a project entry merges with the default one; false removes it; a new one g
   assert.equal(Object.keys(merged).at(-1), 'letter-spacing')
 })
 
-test('the five states, in the order they win', () => {
-  assert.deepEqual(STATES, ['hover', 'group-hover', 'focus-visible', 'active', 'disabled'])
+test('the six states, in the order they win (group-open: 1.4.3)', () => {
+  assert.deepEqual(STATES, ['hover', 'group-hover', 'group-open', 'focus-visible', 'active', 'disabled'])
 })
 
 test('toSass writes one normalized map: name, props, layer, bp, states and the sources of the values', () => {

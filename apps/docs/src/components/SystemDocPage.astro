@@ -43,9 +43,11 @@ async function toBlocks(segs: Segment[]): Promise<Block[]> {
   return blocks
 }
 
-// A Foundation page has two tabs, like a component: Reference (its text) and Designer note (its `## Designer note`, cut out of the text).
-const foundation = path.startsWith('foundation/')
-const split = foundation ? splitNote(shown.body_md) : null
+// A Foundation page, or any page with a `## Designer note` (Motion, 1.4.3), has two tabs like a component: Reference (its text) and
+// Designer note (that section, cut out of the text). A Foundation page without one shows the empty tab, as a component does.
+const found = shown ? splitNote(shown.body_md) : null
+const foundation = path.startsWith('foundation/') || found?.note != null
+const split = foundation ? found : null
 const note = split?.note ?? null
 // the ids are the ones of a component page, so /system/foundation/color#designer-note opens the tab like /system/slider#designer-note
 const tabs = [{ id: 'reference', title: 'Reference' }, { id: 'designer-note', title: 'Designer note' }]

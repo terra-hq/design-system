@@ -16,10 +16,10 @@ describe('h2 groups are sections, not tabs', () => {
     // every group is a section (SampleA) that keeps the old tab id, with its h2
     expect(page).toContain('<SampleA id={t.id}')
   })
-  it('a document page renders its ## groups as sections; only a Foundation page has tabs, Reference and Designer note', () => {
+  it('a document page renders its ## groups as sections; only a Foundation page or one with a Designer note has tabs, Reference and Designer note', () => {
     const doc = src('components/SystemDocPage.astro')
     expect(doc).toContain('<SampleA id={t.id}')
-    expect(doc).toContain("const foundation = path.startsWith('foundation/')")
+    expect(doc).toContain("const foundation = path.startsWith('foundation/') || found?.note != null")
     expect(doc).toContain("{foundation ? (")
     expect(doc.match(/c--tabs-a__hd__list-group__list-item__link/g)).toHaveLength(1)
   })

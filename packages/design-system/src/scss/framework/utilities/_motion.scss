@@ -24,6 +24,18 @@
     transition-duration: $time-a;
     transition-timing-function: $ease-standard-a;
 }
+// 1.4.3: rotate, scale and translate are properties of their own, not transform, so u--rotate-* and u--scale-*:active need them
+// listed to animate. A second rule, so the one above stays as 1.0 wrote it; this one comes later and wins.
+.u--transition-transform {
+    transition-property: transform, rotate, scale, translate;
+}
+// A turn or a press is movement: with reduced motion it happens at once. transition-property, so a u--transition-duration-* class
+// (written later by the engine) cannot bring it back.
+@media (prefers-reduced-motion: reduce) {
+    .u--transition-transform {
+        transition-property: none;
+    }
+}
 
 // u--transition-duration-{a|b|c} and u--transition-timing-function-{curve} come from the engine (registry.mjs).
 

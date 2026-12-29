@@ -36,7 +36,7 @@ layer--property-value[:state][#theme][@breakpoint]
 - **layer**: \`f--\` a decision of Terra, \`u--\` one property and one value, \`c--\` a component.
 - **property**: the CSS name. The only short names are the spacing: \`p pt pr pb pl px py m mt mr mb ml mx my\`.
 - **value**: a CSS keyword (\`flex-start\`), a letter of a token (\`e\`), a number (\`u--font-weight-700\`, or n x measure for the scale: \`u--p-4\` is 2rem), a percentage (\`u--width-50%\`), a half step (\`u--p-0.5\`).
-- **:state**: ${STATES.map((s) => `\`:${s}\``).join(', ')}. \`:disabled\` also covers \`[aria-disabled="true"]\`; \`:group-hover\` applies when an ancestor with \`u--group\` is hovered. Hover only on devices that can hover.
+- **:state**: ${STATES.map((s) => `\`:${s}\``).join(', ')}. \`:disabled\` also covers \`[aria-disabled="true"]\`; \`:group-hover\` applies when an ancestor with \`u--group\` is hovered; \`:group-open\` when that ancestor is an open \`<details>\` (only its own \`summary\`) or has \`aria-expanded="true"\`. Hover only on devices that can hover.
 - **#theme**: \`#dark\` applies the dark value of the letter, inside \`data-theme="dark"\`.
 - **@breakpoint**, at the end, mobile-first (min-width): ${BREAKPOINTS.map((b) => `\`@${b}\` ${px(b)}`).join(', ')}.
 - The state goes before the theme, and the theme before the breakpoint: \`f--background-c:hover#dark@tablets\`.
@@ -61,10 +61,10 @@ They set more than one property, or something the engine does not write. No vari
 - \`u--border-{letter}\`: a 1px solid border in that colour (the colour alone is \`u--border-color-{letter}\`).
 - \`u--outline-{letter}:focus-visible\`: a 2px outline at 2px, only for keyboard focus.
 - \`u--text-decoration-underline\` (with a 3px offset), \`u--text-decoration-line-through\`, \`u--text-decoration-none\`.
-- \`u--transition-all\`, \`u--transition-colors\`, \`u--transition-opacity\`, \`u--transition-transform\`: the property, duration \`a\` and curve \`standard-a\`; \`u--transition-duration-*\` and \`u--transition-timing-function-*\` change them.
+- \`u--transition-all\`, \`u--transition-colors\`, \`u--transition-opacity\`, \`u--transition-transform\` (also \`rotate\`, \`scale\` and \`translate\`, and none with prefers-reduced-motion): the property, duration \`a\` and curve \`standard-a\`; \`u--transition-duration-*\` and \`u--transition-timing-function-*\` change them.
 - \`u--animation-shimmer\` also paints its band (a loading placeholder). Every \`u--animation-*\` stops with prefers-reduced-motion.
 - \`u--truncate\`, \`u--visually-hidden\`, \`u--min-height-100dvh\` and \`u--height-100dvh\` (100vh first, for browsers without dvh).
-- \`u--group\` (the parent of \`:group-hover\`), \`u--background-hover-row\` (the hover of a table row), \`u--divide-a\` (a rule between the children).
+- \`u--group\` (the parent of \`:group-hover\` and \`:group-open\`), \`u--background-hover-row\` (the hover of a table row), \`u--divide-a\` (a rule between the children).
 - \`f--ar\`, \`f--ar-{a…f}\` and \`f--ar-{a…f}@breakpoint\`: the aspect ratio of a media element.
 - \`u--grid-cols-{1…12}\` and the grid helpers: the grid stays out of the engine in 1.0.
 `)

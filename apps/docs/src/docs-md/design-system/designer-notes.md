@@ -20,7 +20,7 @@ A Designer note is about using **this package's own classes** correctly, not Ter
 
 ## Where it stands
 
-All 31 component pages have one; none is ticked yet — that tick is Meche's own review, not something a PR does. A page without the section shows an alert on its Designer note tab instead: "Empty. Add a `## Designer note` section with Do and Don't items."
+Foundation pages, and any other page with the section (Motion, Color in Utilities), get the same tab. All 31 component pages have one; none is ticked yet — that tick is Meche's own review, not something a PR does. A page without the section shows an alert on its Designer note tab instead: "Empty. Add a `## Designer note` section with Do and Don't items."
 
 ## The 31, one click away
 

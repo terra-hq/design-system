@@ -11,6 +11,7 @@ Every class is `layer--property-value[:state][@breakpoint]`. The state goes afte
 |---|---|
 | `:hover` | The pointer is over the element. Only on devices that can hover. |
 | `:group-hover` | The pointer is over an ancestor with `u--group`. |
+| `:group-open` | The ancestor with `u--group` is an open `<details>` (only the classes inside its own `summary`) or has `aria-expanded="true"`. |
 | `:focus-visible` | The element has the keyboard focus. |
 | `:active` | The element is pressed. |
 | `:disabled` | The element is `disabled`, or has `aria-disabled="true"`. |
@@ -30,6 +31,7 @@ Breakpoints are mobile-first: a class with a breakpoint applies from that width 
 
 - **Feedback on hover**: a fill, a text colour or a border that changes (`f--background-c:hover`, `u--border-color-e:hover`).
 - **A card that reacts as a whole**: `u--group` on the card, `:group-hover` on its children.
+- **A chevron that turns when its block opens**: `u--group` on the `<details>`, `u--rotate-90:group-open` on the icon of its summary. See [Motion](/system/utilities/motion).
 - **A visible keyboard focus**: `u--outline-a:focus-visible`.
 - **A press**: `u--scale-98:active`.
 - **A disabled look**: `u--opacity-50:disabled`.
@@ -113,4 +115,4 @@ Move a breakpoint:
 breakpoints: { tablets: '600px', laptop: '1280px' },
 ```
 
-The states are `hover`, `group-hover`, `focus-visible`, `active` and `disabled`; any other name stops the build. Each state you add multiplies the classes of an entry: add only what your HTML uses.
+The states are `hover`, `group-hover`, `group-open`, `focus-visible`, `active` and `disabled`; any other name stops the build. Each state you add multiplies the classes of an entry: add only what your HTML uses.

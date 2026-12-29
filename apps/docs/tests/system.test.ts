@@ -22,6 +22,13 @@ describe('/system', () => {
       expect(n?.donts.length, pagePath(r)).toBeGreaterThan(0)
       expect(n?.reviewed, pagePath(r)).toBe(false)
     }
+    // Motion (1.4.3) has its own note, for the rotation of icons, cut out of its text
+    const motion = splitNote(repoRows().find((r) => pagePath(r) === 'utilities/motion')!.body_md)
+    expect(motion.note?.dos.length).toBe(3)
+    expect(motion.note?.donts.length).toBe(2)
+    expect(motion.note?.reviewed).toBe(false)
+    expect(motion.body).not.toContain('## Designer note')
+    expect(motion.body).toContain('## How to customize')
     // a page with no note keeps its text whole
     const plain = 'Intro\n\n## Classes\nText\n\n## Configure it\nMore'
     expect(splitNote(plain)).toEqual({ body: plain, note: null })

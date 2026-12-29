@@ -31,7 +31,7 @@ export function unknownClasses(text, known) {
   return out
 }
 
-const STATES = ['hover', 'group-hover', 'focus-visible', 'active', 'disabled']
+const STATES = ['hover', 'group-hover', 'group-open', 'focus-visible', 'active', 'disabled']
 const BPS = ['tablets', 'tabletm', 'tabletl', 'laptop', 'desktop', 'wide']
 const THEMES = ['dark']
 /** Why a u-- or f-- name breaks layer--property-value[:state][#theme][@breakpoint], or null when it follows it. */

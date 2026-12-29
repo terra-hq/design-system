@@ -1,16 +1,18 @@
 ---
 title: Motion
-description: Transitions with Terra's durations and curves, and eight animations that stop with reduced motion.
+description: Transitions with Terra's durations and curves, a rotation for icons, and eight animations that stop with reduced motion.
 group: Design System/Utilities
 order: 60
 ---
 
-`u--transition-*` says what animates when a class changes (on hover, for example), `u--transition-duration-*` how long it takes and `u--transition-timing-function-*` its curve. `u--animation-*` plays an animation once the element is on the page. Every animation stops with `prefers-reduced-motion`.
+`u--transition-*` says what animates when a class changes (on hover, for example), `u--transition-duration-*` how long it takes and `u--transition-timing-function-*` its curve. `u--rotate-*` turns an icon and leaves it there. `u--animation-*` plays an animation once the element is on the page. Every animation stops with `prefers-reduced-motion`, and so does `u--transition-transform`.
 
 ## What it is for
 
 - **A smooth hover**: `u--transition-colors` on a button whose colour changes with `:hover`.
 - **A press or a lift**: `u--transition-transform` with `u--scale-98:active`.
+- **A chevron that turns when its block opens**: `u--group` on the `<details>`, `u--rotate-90:group-open u--transition-transform` on the icon.
+- **An arrow up or down**: `c--icon-a--arrow-right` with `u--rotate-270` (up) or `u--rotate-90` (down).
 - **Something that appears**: `u--animation-fade-up`, `u--animation-scale-in`, `u--animation-slide-left`.
 - **Something that loads or waits**: `u--animation-spin`, `u--animation-pulse`, `u--animation-shimmer` on a placeholder.
 - **An error**: `u--animation-shake` once on a field or a button.
@@ -29,7 +31,7 @@ The `u--transition-*` classes set 0.1s (`time.a`) with the productive curve (`st
 | `u--transition-all` | everything |
 | `u--transition-colors` | `color`, `background-color`, `border-color`, `fill`, `stroke` |
 | `u--transition-opacity` | `opacity` |
-| `u--transition-transform` | `transform` |
+| `u--transition-transform` | `transform`, `rotate`, `scale`, `translate`. None with `prefers-reduced-motion`: the turn or the press happens at once. |
 
 ### A button that changes colour
 
@@ -41,6 +43,28 @@ The `u--transition-*` classes set 0.1s (`time.a`) with the productive curve (`st
 
 ```html example
 <a href="#" class="u--display-inline-block u--transition-colors u--transition-duration-c u--transition-timing-function-standard-b f--background-a:hover f--color-b:hover u--border-a f--radius-c u--p-3">hover me, slowly</a>
+```
+
+### A chevron that turns when it opens
+
+`u--rotate-0`, `u--rotate-90`, `u--rotate-180` and `u--rotate-270` set the `rotate` property, not `transform`: a rotation adds to `u--scale-*:active` instead of replacing it, and leaves alone the `transform` a component sets. Put `u--group` on the `<details>` and `u--rotate-90:group-open` on the icon of its summary: the icon turns while the block is open. Only the summary of that `<details>` counts, so an icon in a closed `<details>` inside an open one stays as it is.
+
+```html example
+<details class="u--group u--border-a f--radius-c u--p-3">
+  <summary class="u--display-flex u--justify-content-space-between u--align-items-center u--list-style-none u--cursor-pointer">Shipping details <i class="c--icon-a c--icon-a--chevron-right u--transition-transform u--rotate-90:group-open" aria-hidden="true"></i></summary>
+  <p class="u--mt-2">Orders leave the warehouse within two days.</p>
+</details>
+```
+
+A button that opens something says so with `aria-expanded`, and `:group-open` follows it too: `<button class="u--group" aria-expanded="true">`. In Vue or React, set the attribute and the class does the rest, or write the class yourself: `:class="open ? 'u--rotate-90' : ''"`.
+
+The package has `arrow-right` and `arrow-left`; turn the first one for up and down. The icon is `aria-hidden`: the button says what it does, with `aria-label` and `title`.
+
+```html example
+<div class="u--display-flex u--gap-1">
+  <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--small" type="button" aria-label="Move up" title="Move up"><i class="c--icon-a c--icon-a--arrow-right u--rotate-270" aria-hidden="true"></i></button>
+  <button class="c--btn-a c--btn-a--second c--btn-a--icon c--btn-a--small" type="button" aria-label="Move down" title="Move down"><i class="c--icon-a c--icon-a--arrow-right u--rotate-90" aria-hidden="true"></i></button>
+</div>
 ```
 
 ### Something that appears
@@ -75,6 +99,17 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 
 {{ds:Explorer:motion}}
 
+## Designer note
+
+When an icon turns, and how.
+
+- **Do:** turn only icons (a chevron, an arrow), to say that something opens or changes direction.
+- **Don't:** turn text or an image.
+- **Do:** a chevron to the right turns to 90° when a block opens (`u--rotate-90:group-open`); a chevron down turns to 180° when a menu or a dropdown opens; an arrow up or down is `arrow-right` at 270° or 90°.
+- **Do:** move it with `u--transition-transform` at the short duration (`a`, 0.1s), with no bounce. It stops with `prefers-reduced-motion` on its own.
+- **Don't:** add a turn to `c--dropdown-a`, `c--sidebar-a` or the sort icon of a table: they turn their icon already.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## How to customize
 
 | Key of `terra.config.js` | What it changes | Default |
@@ -84,6 +119,7 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 | `animations` | The animations: add one, change one, remove one with `false`. Each gives `u--animation-{name}` and its breakpoint versions. | `fade-in`, `fade-up`, `scale-in`, `slide-left`, `shake`, `shimmer`, `spin`, `pulse` |
 | `utilities['transition-duration']` | The states and breakpoints of the duration classes. | `{ type: 'time', bp: false }` |
 | `utilities['transition-timing-function']` | The same for the curves. | `{ type: 'ease', bp: false }` |
+| `utilities.rotate` | The turns, their states and breakpoints. | `{ type: { 0: '0deg', 90: '90deg', 180: '180deg', 270: '270deg' }, states: ['group-hover', 'group-open'] }` |
 
 The default curves:
 

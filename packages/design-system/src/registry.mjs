@@ -4,7 +4,7 @@
 // as src/scss/framework/_var/_registry.scss, and the engine (utilities/_engine.scss) builds the classes from that map.
 
 /** The states, in the order they are written in the CSS: a later one wins (disabled over hover). */
-export const STATES = ['hover', 'group-hover', 'focus-visible', 'active', 'disabled']
+export const STATES = ['hover', 'group-hover', 'group-open', 'focus-visible', 'active', 'disabled'] // group-open: 1.4.3
 export const BREAKPOINTS = ['tablets', 'tabletm', 'tabletl', 'laptop', 'desktop', 'wide']
 /** The types of value that read a token: the class takes the key of the token (u--p-4, f--color-e, u--transition-duration-b). */
 export const TYPES = ['scale', 'color', 'background', 'percent', 'time', 'ease', 'animations']
@@ -52,6 +52,9 @@ export const UTILITIES = {
   background: { layer: 'f', props: ['background-color'], type: 'background', states: COLOR_STATES, base: false },
   'border-color': { type: 'color', states: COLOR_STATES },
   scale: { type: { 90: 0.9, 95: 0.95, 98: 0.98 }, states: ['active'], bp: false },
+  // 1.4.3: the loose rotate property, not transform, so it adds to scale and translate and never fights the transform a component
+  // sets (the chevron of c--dropdown-a). For icons: a chevron that turns when its u--group opens (u--rotate-90:group-open), an arrow up.
+  rotate: { type: { 0: '0deg', 90: '90deg', 180: '180deg', 270: '270deg' }, states: ['group-hover', 'group-open'] },
   opacity: { type: { 100: 1, 85: 0.85, 75: 0.75, 70: 0.7, 50: 0.5, 25: 0.25 }, states: ['disabled'] }, // 75: 0.x had it only as :disabled
   'text-align': { type: ['left', 'center', 'right', 'justify'] },
   width: { type: ['scale', 'percent', ['auto']] },

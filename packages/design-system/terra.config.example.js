@@ -20,7 +20,7 @@ export default {
   controls: { small: 4, medium: 5, large: 6 },     // the height of button, field and segment, in steps of measure (the default: 32, 40, 48px)
 
   // Utilities: change one, add one with its CSS name, or remove one with false. Each entry: type (a list of keywords, a map
-  // name → value, or 'scale', 'percent', 'color'), and optionally states (hover, group-hover, focus-visible, active, disabled),
+  // name → value, or 'scale', 'percent', 'color'), and optionally states (hover, group-hover, group-open, focus-visible, active, disabled),
   // bp: false (no @breakpoint), steps (part of the scale), props (the CSS properties, when the name is not one).
   utilities: {
     'letter-spacing': { type: { tight: '-0.02em', wide: '0.04em' } }, // adds u--letter-spacing-tight and -wide, with @breakpoint

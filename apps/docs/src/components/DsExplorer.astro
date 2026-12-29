@@ -6,7 +6,7 @@ import styleCss from '../../../../packages/design-system/dist/style.css?raw'
 const { page } = Astro.props as { page: string }
 const f = FAMILIES[page] ?? FAMILIES.all
 const rows = classesOf(styleCss).filter((c) => f.match.test(c.name)).map((c) => [c.name, c.decl])
-const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-hover', ':group-hover'], [':focus-visible', ':focus-visible'], [':active', ':active'], [':disabled', ':disabled'], ['@breakpoint', '@']]
+const FILTERS = [['all', ''], ['base', 'base'], [':hover', ':hover'], [':group-hover', ':group-hover'], [':group-open', ':group-open'], [':focus-visible', ':focus-visible'], [':active', ':active'], [':disabled', ':disabled'], ['@breakpoint', '@']]
 ---
 
 <div class="c--explorer-a js--explorer" data-page={page} data-rows={JSON.stringify(rows)}>

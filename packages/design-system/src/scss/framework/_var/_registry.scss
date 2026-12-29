@@ -34,6 +34,7 @@ $utilities: (
   "background": ("name": "background", "props": ("background-color",), "layer": "f", "base": false, "bp": true, "states": ("hover": ("bp": true), "group-hover": ()), "sources": (("kind": "background"),)),
   "border-color": ("name": "border-color", "props": ("border-color",), "layer": "u", "bp": true, "states": ("hover": ("bp": true), "group-hover": ()), "sources": (("kind": "color"),)),
   "scale": ("name": "scale", "props": ("scale",), "layer": "u", "bp": false, "states": ("active": ()), "sources": (("kind": "map", "map": ("90": 0.9, "95": 0.95, "98": 0.98)),)),
+  "rotate": ("name": "rotate", "props": ("rotate",), "layer": "u", "bp": true, "states": ("group-hover": (), "group-open": ()), "sources": (("kind": "map", "map": ("0": "0deg", "90": "90deg", "180": "180deg", "270": "270deg")),)),
   "opacity": ("name": "opacity", "props": ("opacity",), "layer": "u", "bp": true, "states": ("disabled": ()), "sources": (("kind": "map", "map": ("25": 0.25, "50": 0.5, "70": 0.7, "75": 0.75, "85": 0.85, "100": 1)),)),
   "text-align": ("name": "text-align", "props": ("text-align",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "keywords", "list": ("left", "center", "right", "justify")),)),
   "width": ("name": "width", "props": ("width",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "scale", "steps": null), ("kind": "percent", "list": (25, 50, 75, 100)), ("kind": "keywords", "list": ("auto",)))),

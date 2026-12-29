@@ -8,10 +8,10 @@
 // The engine of the utilities. `@include utilities($utilities)` writes every class of the registry
 // (src/registry.mjs → _var/_registry.scss): layer--property-value[:state][#theme][@breakpoint].
 // Order, so the cascade is predictable: breakpoint by breakpoint (the base, then tablets… wide); in each, the bases of every
-// property and then the states in the order hover, group-hover, focus-visible, active, disabled. A bigger breakpoint beats a
+// property and then the states in the order hover, group-hover, group-open, focus-visible, active, disabled. A bigger breakpoint beats a
 // smaller one, and disabled beats hover.
 
-$states: (hover, group-hover, focus-visible, active, disabled);
+$states: (hover, group-hover, group-open, focus-visible, active, disabled);
 // The theme being written: null (the classes without a theme) or dark. Set by theme-utilities, read by the values and the names.
 $theme: null;
 
@@ -111,6 +111,9 @@ $theme: null;
     @if $state == null { #{$sel} { @content; } }
     @else if $state == hover { #{$sel}:hover { @content; } }
     @else if $state == group-hover { .u--group:hover #{$sel} { @content; } }
+    // group-open (1.4.3): the u--group is an open <details> or says aria-expanded="true". Only the summary of that <details>, so an
+    // icon in a closed <details> inside an open one stays as it is.
+    @else if $state == group-open { .u--group[open] > summary #{$sel}, .u--group[aria-expanded="true"] #{$sel} { @content; } }
     @else if $state == focus-visible { #{$sel}:focus-visible { @content; } }
     @else if $state == active { #{$sel}:active { @content; } }
     @else if $state == disabled { #{$sel}:disabled, #{$sel}[aria-disabled="true"] { @content; } }
@@ -235,6 +238,7 @@ $theme: null;
         @include at-bp(if($bp, map.get($breakpoints-grid, $bp), 0)) {
             @if $state == "hover" { @media (hover: hover) { #{$sel}:hover { @each $p in $props { #{$p}: $value; } } } }
             @else if $state == "group-hover" { @media (hover: hover) { .u--group:hover #{$sel} { @each $p in $props { #{$p}: $value; } } } }
+            @else if $state == "group-open" { .u--group[open] > summary #{$sel}, .u--group[aria-expanded="true"] #{$sel} { @each $p in $props { #{$p}: $value; } } }
             @else if $state == "disabled" { #{$sel}:disabled, #{$sel}[aria-disabled="true"] { @each $p in $props { #{$p}: $value; } } }
             @else if $state { #{$sel}:#{$state} { @each $p in $props { #{$p}: $value; } } }
             @else if $th { #{$sel} { @each $p in $props { #{$p}: $value; } } }

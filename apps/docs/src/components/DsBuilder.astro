@@ -64,7 +64,7 @@ const families = Object.keys(data).sort((a, b) => a.slice(3).localeCompare(b.sli
       const onRow = ON_ROW.test(p.value)
       row.className = BASE_ROW + (onRow ? ' ' + cls : '')
       c1.className = BASE_C + (onRow ? '' : ' ' + cls)
-      $('[data-where]').textContent = onRow ? 'The class is on the row (dashed).' : `The class is on the first card.${s.value === 'hover' ? ' Hover it.' : s.value === 'group-hover' ? ' Hover the row.' : ''}${b.value ? ' It applies from that width: resize the window.' : ''}`
+      $('[data-where]').textContent = onRow ? 'The class is on the row (dashed).' : `The class is on the first card.${s.value === 'hover' ? ' Hover it.' : s.value === 'group-hover' ? ' Hover the row.' : s.value === 'group-open' ? ' It applies while its u--group is an open <details> or has aria-expanded="true": see Motion.' : ''}${b.value ? ' It applies from that width: resize the window.' : ''}`
       root.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.v === v.value)))
     }
     p.addEventListener('change', fill); [v, s, b].forEach((x) => x.addEventListener('change', draw))

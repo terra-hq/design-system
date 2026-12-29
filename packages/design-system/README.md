@@ -156,7 +156,7 @@ colors: {
 
 ## States and motion
 
-A state is written after the value, with a colon, like in CSS: `:hover`, `:group-hover`, `:focus-visible`, `:active`, `:disabled` (which also covers `aria-disabled="true"`). Hover only applies on devices that can hover. The colour hovers also have breakpoints: `f--background-c:hover@tablets`.
+A state is written after the value, with a colon, like in CSS: `:hover`, `:group-hover`, `:group-open`, `:focus-visible`, `:active`, `:disabled` (which also covers `aria-disabled="true"`). Hover only applies on devices that can hover. The colour hovers also have breakpoints: `f--background-c:hover@tablets`.
 
 ```html
 <button class="u--transition-colors u--transition-duration-a f--background-a:hover f--color-b:hover u--outline-f:focus-visible u--scale-95:active u--opacity-50:disabled f--radius-e u--border-a u--px-3 u--py-1">
@@ -167,9 +167,10 @@ A state is written after the value, with a colon, like in CSS: `:hover`, `:group
 | What | Classes |
 |---|---|
 | Hover | `f--background-*:hover`, `f--color-*:hover`, `u--border-color-*:hover` |
-| Group | `u--group` on the parent, `f--color-*:group-hover` (and background, border) on its children |
+| Group | `u--group` on the parent, `f--color-*:group-hover` (and background, border) on its children; `:group-open` when the parent is an open `<details>` or has `aria-expanded="true"` |
 | Focus, press, disabled | `u--outline-*:focus-visible`, `u--scale-90\|95\|98:active`, `u--opacity-25\|50\|75:disabled` |
-| Transitions | `u--transition-all\|colors\|opacity\|transform`, `u--transition-duration-a\|b\|c` (0.1s, 0.3s, 0.6s), `u--transition-timing-function-standard-a\|…\|exit-b` |
+| Rotate | `u--rotate-0\|90\|180\|270`, `u--rotate-*:group-open` (the loose `rotate` property: it adds to `scale` and `translate`) |
+| Transitions | `u--transition-all\|colors\|opacity\|transform` (`transform` also animates `rotate`, `scale` and `translate`, and stops with `prefers-reduced-motion`), `u--transition-duration-a\|b\|c` (0.1s, 0.3s, 0.6s), `u--transition-timing-function-standard-a\|…\|exit-b` |
 | Animations | `u--animation-fade-in`, `fade-up`, `scale-in`, `slide-left`, `shake`, `shimmer`, `spin`, `pulse`, and the ones of your config (all stop with `prefers-reduced-motion`) |
 
 ## Configure your own build

@@ -7,6 +7,15 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.4.3
+
+Additive: every rule of 1.4.2 stays as it was.
+
+- **`u--rotate-0`, `-90`, `-180`, `-270`**: the `rotate` property, for icons; it adds to `scale` and leaves a component's `transform` alone. See [motion](/system/utilities/motion).
+- **`:group-open`**: `u--group` is an open `<details>` (its summary only) or has `aria-expanded="true"`. `u--rotate-90:group-open` turns a chevron.
+- **`u--transition-transform` also animates `rotate`, `scale` and `translate`**, and stops with `prefers-reduced-motion`. A second rule: the 1.0 one stays.
+- **Motion gets a Designer note tab**, as does any page with one (Utilities → Color).
+
 ## 1.4.2
 
 Additive.
@@ -26,7 +35,7 @@ Nothing that exists changes: two utilities that projects were writing by hand.
 
 Nothing that exists changes: three new pieces, and documentation.
 
-- **`c--dropdown-a`: a header that opens and closes its content in place**, on a native `<details>`, with no script. Like a group of the sidebar: the `chevron-down` turns 180° and the content slides open. `__hd` can also be a `<button aria-expanded>` (collapsify). See [dropdown](/system/dropdown).
+- **`c--dropdown-a`: a header that opens and closes its content in place**, on a native `<details>` with no script: the `chevron-down` turns 180° and the content slides open. `__hd` can also be a `<button aria-expanded>`. See [dropdown](/system/dropdown).
 - **`c--code-b`: a block of code of several lines**, as the guide approved it: white, a 1px edge, 12px corners, 16px padding, 480px tall at most, and long lines scroll sideways. With a copy button the block is a `<div>` with the code in `__content` and the button in `__btn`. See [code](/system/code).
 - **`u--line-clamp` with `--second` and `--third`**: cut a text at 2 or 3 lines with an ellipsis. Two classes, `u--line-clamp u--line-clamp--second`. No version per breakpoint. See [text](/system/utilities/text).
 - **Colour, documented**: a Designer note on Color, and [how Terra works](/system/guides/design) follows it.
@@ -34,7 +43,7 @@ Nothing that exists changes: three new pieces, and documentation.
 
 ## 1.3.0
 
-- **The header's items are their own piece now, in a proper `<ul><li>` list, and read the same language as `c--tabs-a`.** `c--header-a`/`c--header-b`: each item is `<li class="c--header-a__list-group__list-item"><a class="c--header-a__list-group__link">` — no capsule, no dependency on `c--btn-a` or `c--link-b`/`c--link-d`. The page you are on (`aria-current="page"`) gets a 3px bar in `header.accent` (default `g`, sol) that grows from the left, bold and full opacity; the rest sit at 60% opacity, previewing the bar on hover. Below the burger breakpoint the bar becomes a left bar instead. An item that is not a page — a standalone action, an external link — opts out with `c--header-a__list-group__btn` plus `c--btn-a`, keeping its own capsule untouched. The older pattern (`c--link-b`/`c--link-d` directly on the `<nav>`, no `<ul>`/`<li>`) still works, but **its look changes when you move up**: those links sit at 60% opacity too, and the current page gets the same bar. See [header](/system/header#configure-it).
+- **The header's items are their own piece, in a `<ul><li>` list, read like `c--tabs-a`**: `c--header-a__list-group__list-item` with a `__link`, no capsule. The current page (`aria-current="page"`) gets a 3px bar in `header.accent` (sol by default), the rest sit at 60% opacity; below the burger it is a left bar. An action that is not a page keeps its capsule with `__btn` and `c--btn-a`. The older pattern (links on the `<nav>`) still works, but **its look changes**: 60% opacity and the bar. See [header](/system/header#configure-it).
 
 ## 1.2.0
 

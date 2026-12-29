@@ -15,8 +15,8 @@ export const FAMILIES: Record<string, { title: string; match: RegExp }> = {
   text: { title: 'Text', match: /^u--(text-align|text-transform|text-decoration|text-overflow|font-style|font-weight|font-variant-numeric|white-space|overflow-wrap|vertical-align|list-style)-|^u--truncate$|^u--line-clamp/ },
   color: { title: 'Color and background', match: /^f--(color|background)-|^u--border-color-|^u--background-hover-row$/ },
   effects: { title: 'Effects', match: /^u--(opacity|scale|cursor|pointer-events|visibility|user-select|object-fit|object-position)-|^u--visually-hidden$/ },
-  motion: { title: 'Motion', match: /^u--(transition|animation)/ },
-  states: { title: 'States', match: /:(hover|group-hover|focus-visible|active|disabled)/ },
+  motion: { title: 'Motion', match: /^u--(transition|animation|rotate)/ },
+  states: { title: 'States', match: /:(hover|group-hover|group-open|focus-visible|active|disabled)/ },
   all: { title: 'All', match: /^[uf]--/ },
 }
 
