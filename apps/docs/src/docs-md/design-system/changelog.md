@@ -7,6 +7,13 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.4.5
+
+Additive.
+
+- **`u--max-width-25%`, `-50%`, `-75%`, `-100%`**, the percentages of the width: `u--width-30 u--max-width-100%` never overflows a narrow screen. See [size](/system/utilities/size).
+- **`u--min-height-50vh`, `-60vh`, `-70vh`, `-80vh`**: a box that starts at a share of the window and grows.
+
 ## 1.4.4
 
 Additive.
@@ -87,9 +94,9 @@ Nothing that exists changes: three new pieces, and documentation.
 layer--property-value[:state][@breakpoint]
 ```
 
-The property is its CSS name (only the spacing keeps its short names, `p pt … my`), the state goes after the value with a colon, like in CSS, and the breakpoint goes last: `f--background-c:hover@tablets`. Every rule of 0.32.0 is still in 1.0, under its new name, with the same CSS (the package checks it on every build). The whole list is the [class reference](/system/guides/classes).
+The property is its CSS name (only the spacing keeps short names), the state goes after the value with a colon, and the breakpoint last: `f--background-c:hover@tablets`. Every rule of 0.32.0 is still in 1.0, under its new name, with the same CSS. The whole list is the [class reference](/system/guides/classes).
 
-**Migrate a project in one command.** It renames every class in place, in HTML, templates, JS and SCSS (where it also escapes the new signs in a selector or an `@extend`, also inside a `<style>` block), and prints how many it changed per file. A selector inside a JS string (`querySelector('.u--p-05')`) gets the plain name and is listed under **Review by hand**: in a JS string the signs need a double escape, `'.u--p-0\\.5'`. Leave your own changelog out of the glob: it would rename history too.
+**Migrate a project in one command.** It renames every class in place, in HTML, templates, JS and SCSS (escaping the new signs in a selector or an `@extend`), and prints how many it changed per file. A selector inside a JS string is listed under **Review by hand**. Leave your own changelog out of the glob.
 
 ```bash
 npx terra-ds migrate "src/**/*.{html,astro,vue,php,js,ts,scss}"
@@ -125,7 +132,7 @@ In SCSS the new signs are escaped in a selector: `@extend .u--p-0\.5;`, `@extend
 
 - `scale` and `measure` replace `spacing` and `sizes`: one list of steps for spacing, width and height, and the size of one step.
 - `utilities` changes, adds or removes a utility by its CSS name, with its values, states and breakpoints. It replaces `minWidth`, `maxWidth`, `opacity`, `zIndex` and `offsets`.
-- `breakpoints` moves the six widths; `controls` sets the height of button, field and segment (they share it, and grow with a big font); `animations` adds, changes or removes `u--animation-*`; `content` is where `npx terra-ds check` looks; `scss` writes a Sass file your own SCSS can `@extend` from.
+- `breakpoints` moves the six widths; `controls` sets the height of button, field and segment; `animations` adds, changes or removes `u--animation-*`; `content` is where `npx terra-ds check` looks; `scss` writes a Sass file to `@extend` from.
 - The 0.x keys `spacing`, `sizes`, `minWidth`, `maxWidth`, `opacity`, `zIndex` and `offsets` stop the build with a message that says where each one moved.
 
 See [configure](/system/guides/configure).

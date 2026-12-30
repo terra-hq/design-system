@@ -72,12 +72,15 @@ export const UTILITIES = {
   cursor: { type: ['pointer', 'default', 'not-allowed', 'grab', 'text'], bp: false },
   'text-transform': { type: ['uppercase', 'lowercase', 'capitalize', 'none'] },
   'align-self': { type: ALIGN },
-  'max-width': { type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] },
+  // 1.4.5: the percentages of width (25, 50, 75, 100): u--max-width-100% keeps a fixed width (u--width-30) inside a narrow screen.
+  'max-width': { type: ['scale', 'percent', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] },
   'white-space': { type: ['nowrap', 'normal', 'pre-line', 'pre-wrap'] }, // pre-line: 1.4.1, pre-wrap: 1.4.2
   'font-variant-numeric': { type: ['tabular-nums', 'normal'] },
   'overflow-wrap': { type: ['anywhere', 'normal'] },
   // 1.1: additive
-  'min-height': { type: [[0], 'percent'], percent: [100] }, // u--min-height-100dvh is written by hand
+  // u--min-height-100dvh is written by hand. 1.4.5: the heights of the viewport of max-height, for an editor or a preview that starts
+  // at a share of the window and grows with its text.
+  'min-height': { type: [[0, '50vh', '60vh', '70vh', '80vh'], 'percent'], percent: [100] },
   // 1.4.2: steps of the scale like max-width (a box that scrolls inside: a JSON, a list of events, a long menu), and a few heights of the
   // viewport for a panel that must leave the rest of the screen visible
   'max-height': { type: [['none', '50vh', '60vh', '70vh', '80vh'], 'percent', 'scale'], percent: [100], steps: [15, 24, 32, 40, 48, 60, 80] },

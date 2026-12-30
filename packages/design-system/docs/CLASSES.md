@@ -401,7 +401,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--max-width-40` `u--max-width-50` `u--max-width-60` `u--max-width-70` `u--max-width-80` `u--max-width-90` `u--max-width-100` `u--max-width-120` `u--max-width-none`
+`u--max-width-40` `u--max-width-50` `u--max-width-60` `u--max-width-70` `u--max-width-80` `u--max-width-90` `u--max-width-100` `u--max-width-120` `u--max-width-25%` `u--max-width-50%` `u--max-width-75%` `u--max-width-100%` `u--max-width-none`
 
 ### white-space
 
@@ -425,7 +425,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--min-height-0` `u--min-height-100%`
+`u--min-height-0` `u--min-height-50vh` `u--min-height-60vh` `u--min-height-70vh` `u--min-height-80vh` `u--min-height-100%`
 
 ### max-height
 

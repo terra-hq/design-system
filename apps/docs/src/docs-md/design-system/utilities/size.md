@@ -5,7 +5,7 @@ group: Design System/Utilities
 order: 33
 ---
 
-`u--width-{step}` and `u--height-{step}` set a fixed size from the scale: `u--height-5` is 40px. The width also has `u--width-20`, `-30` and `-40` (160, 240 and 320px), which are not in the scale. `u--width-{percent}` and `u--height-{percent}` take a share of the parent and carry the sign: `u--width-50%`. `u--min-width-*`, `u--max-width-*`, `u--min-height-*` and `u--max-height-*` set a floor or a ceiling.
+`u--width-{step}` and `u--height-{step}` set a fixed size from the scale: `u--height-5` is 40px. The width also has `u--width-20`, `-30` and `-40` (160, 240 and 320px), which are not in the scale. `u--width-{percent}` and `u--height-{percent}` take a share of the parent and carry the sign: `u--width-50%`. `u--min-width-*`, `u--max-width-*`, `u--min-height-*` and `u--max-height-*` set a floor or a ceiling; `u--max-width-*` also takes the percentages of the width (`u--max-width-100%`), and `u--min-height-*` the heights of the screen of `u--max-height-*` (`u--min-height-60vh`).
 
 ## What it is for
 
@@ -16,6 +16,8 @@ order: 33
 - **A control that must not grow**: a filter, a select or a field in a floating panel or a fixed column of controls, `u--width-20`, `-30` or `-40` (160, 240, 320px). New in 1.4.4.
 - **A flex child that may shrink**: `u--min-width-0` lets a long title wrap or truncate instead of pushing the row.
 - **A full screen**: `u--min-height-100dvh` on a login or a landing: at least one screen, it grows with its content.
+- **A fixed width that never overflows a narrow screen**: `u--width-30 u--max-width-100%`. `u--max-width-50%` keeps a side note to half its row. New in 1.4.5.
+- **An editor or a preview that starts at a share of the window and grows with its text**: `u--min-height-60vh`. New in 1.4.5.
 - **Exactly one screen**: `u--height-100dvh` on the root of an app with a sidebar and a content panel that scroll on their own. New in 1.4.1.
 - **A panel that scrolls**: `u--max-height-100%` with `u--overflow-y-auto`; `u--max-height-none` and `u--max-width-none` lift a limit.
 - **A box that scrolls inside** (a JSON, a list of events, a long menu): a ceiling in steps, `u--max-height-40` (320px), or a share of the screen, `u--max-height-60vh`, with `u--overflow-y-auto`. New in 1.4.2.
@@ -62,13 +64,13 @@ For `u--height-{percent}` the parent needs a height.
 
 `u--width-20`, `u--width-30` and `u--width-40` are 160, 240 and 320px: the values of `u--min-width-20`, `-30` and `-40`. Use `min-width` for a control that may grow with its text, and these for one that must not.
 
-A field of the package (`c--input-a`, `c--select-a`, `c--textarea-a`) fills its container, so the width goes on a `<div>` around it, not on the field.
+A field of the package (`c--input-a`, `c--select-a`, `c--textarea-a`) fills its container, so the width goes on a `<div>` around it, not on the field. `u--max-width-100%` next to it keeps the field inside a screen narrower than its width (the third one below on a phone).
 
 ```html example
 <div class="u--display-flex u--flex-wrap-wrap u--gap-2">
-  <div class="u--width-20"><div class="c--select-a"><select class="c--select-a__item" aria-label="Status"><option>Status</option></select></div></div>
-  <div class="u--width-30"><div class="c--select-a"><select class="c--select-a__item" aria-label="Client"><option>Client</option></select></div></div>
-  <div class="u--width-40"><div class="c--select-a"><select class="c--select-a__item" aria-label="A long filter"><option>A filter with a long name that does not grow</option></select></div></div>
+  <div class="u--width-20 u--max-width-100%"><div class="c--select-a"><select class="c--select-a__item" aria-label="Status"><option>Status</option></select></div></div>
+  <div class="u--width-30 u--max-width-100%"><div class="c--select-a"><select class="c--select-a__item" aria-label="Client"><option>Client</option></select></div></div>
+  <div class="u--width-40 u--max-width-100%"><div class="c--select-a"><select class="c--select-a__item" aria-label="A long filter"><option>A filter with a long name that does not grow</option></select></div></div>
 </div>
 ```
 
@@ -78,6 +80,14 @@ A field of the package (`c--input-a`, `c--select-a`, `c--textarea-a`) fills its 
 <div class="u--max-height-15 u--overflow-y-auto u--border-a f--radius-a u--p-2" style="max-width:320px">
   <p>Run started</p><p>Step 1 done</p><p>Step 2 done</p><p>Step 3 waiting for approval</p><p>Approved</p><p>Run finished</p>
 </div>
+```
+
+### At least a share of the window
+
+`u--min-height-50vh`, `-60vh`, `-70vh` and `-80vh` start a box at that share of the window and let it grow with its content: `u--height-*` would cut it, `u--max-height-*` would make it scroll.
+
+```html example
+<div class="u--min-height-50vh u--border-a f--radius-c u--p-3" contenteditable="true">An editor: half the window when it is empty. Type, and it grows with the text.</div>
 ```
 
 ### A panel that scrolls
@@ -117,10 +127,12 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 
 ## Designer note
 
-Choosing between a floor and a fixed width.
+Choosing between a floor, a fixed width and a ceiling.
 
 - **Do:** use `u--min-width-*` when the control may grow with its text.
 - **Do:** use `u--width-20`, `-30` or `-40` when it must not (a floating panel, a fixed column of controls). On a field of the package, put it on a `<div>` around the field.
+- **Do:** give a fixed width that must not overflow a narrow screen `u--max-width-100%` with it: `u--width-30 u--max-width-100%`. On a field, both go on a `<div>` around `c--select-a` or `c--input-a`.
+- **Do:** use `u--min-height-*vh` when a box must start at a share of the window but may grow with its content. `u--height-*` cuts it and `u--max-height-*` scrolls it.
 - **Don't:** write a width in px for a filter or a field: every filter of an app fits in these three sizes.
 - [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
 
@@ -132,8 +144,8 @@ Choosing between a floor and a fixed width.
 | `measure` | The length of one step. | `'0.5rem'` |
 | `utilities.width`, `utilities.height` | Their values: steps, percents and `auto`; `addSteps` adds steps to the scale for that entry only. | `{ type: ['scale', 'percent', ['auto']] }`, percents 25, 50, 75, 100; the width also `addSteps: [20, 30, 40]` |
 | `utilities['min-width']` | The floors, in steps, and `0`. | `{ type: [[0], 'scale'], steps: [10, 20, 30, 40] }` |
-| `utilities['max-width']` | The ceilings, in steps, and `none`. | `{ type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] }` |
-| `utilities['min-height']` | `0` and the percents. | `{ type: [[0], 'percent'], percent: [100] }` |
+| `utilities['max-width']` | The ceilings, in steps, the percents and `none`. | `{ type: ['scale', 'percent', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] }`, percents 25, 50, 75, 100 |
+| `utilities['min-height']` | `0`, the heights of the screen and the percents. | `{ type: [[0, '50vh', '60vh', '70vh', '80vh'], 'percent'], percent: [100] }` |
 | `utilities['max-height']` | The ceilings, in steps, `none`, the percents and the heights of the screen. | `{ type: [['none', '50vh', '60vh', '70vh', '80vh'], 'percent', 'scale'], percent: [100], steps: [15, 24, 32, 40, 48, 60, 80] }` |
 
 Every entry has a variant per breakpoint. `u--min-height-100dvh` and `u--height-100dvh` are written by hand and are always there, with no version per breakpoint (100vh first, for the browsers without dvh).
