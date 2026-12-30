@@ -259,7 +259,7 @@ $time-options: (a: $time-a, b: $time-b, c: $time-c);
 $ease-options: (standard-a: $ease-standard-a, standard-b: $ease-standard-b, entrance-a: $ease-entrance-a, entrance-b: $ease-entrance-b, exit-a: $ease-exit-a, exit-b: $ease-exit-b);
 
 // The steps of the scale, x $measure: u--p-0.5 is 4px, u--p-4 is 32px. Set them with `scale`.
-$scale: (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15) !default;
+$scale: (0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15) !default; // 0.25 (2px): 1.4.4
 
 // The height of the controls (button, field, segment), x $measure: one height for all, so a button and a field side by side line
 // up. A control measures max(var(--control-h), 2em): with a big font it grows, and the text is never cut. Set it with `controls`.

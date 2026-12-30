@@ -143,7 +143,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--height-0` `u--height-0.5` `u--height-1` `u--height-1.5` `u--height-2` `u--height-3` `u--height-4` `u--height-5` `u--height-6` `u--height-7` `u--height-8` `u--height-9` `u--height-10` `u--height-12` `u--height-15` `u--height-25%` `u--height-50%` `u--height-75%` `u--height-100%` `u--height-auto`
+`u--height-0` `u--height-0.25` `u--height-0.5` `u--height-1` `u--height-1.5` `u--height-2` `u--height-3` `u--height-4` `u--height-5` `u--height-6` `u--height-7` `u--height-8` `u--height-9` `u--height-10` `u--height-12` `u--height-15` `u--height-25%` `u--height-50%` `u--height-75%` `u--height-100%` `u--height-auto`
 
 ### justify-content
 
@@ -185,103 +185,103 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--p-0` `u--p-0.5` `u--p-1` `u--p-1.5` `u--p-2` `u--p-3` `u--p-4` `u--p-5` `u--p-6` `u--p-7` `u--p-8` `u--p-9` `u--p-10` `u--p-12` `u--p-15`
+`u--p-0` `u--p-0.25` `u--p-0.5` `u--p-1` `u--p-1.5` `u--p-2` `u--p-3` `u--p-4` `u--p-5` `u--p-6` `u--p-7` `u--p-8` `u--p-9` `u--p-10` `u--p-12` `u--p-15`
 
 ### padding-top
 
 With @breakpoint.
 
-`u--pt-0` `u--pt-0.5` `u--pt-1` `u--pt-1.5` `u--pt-2` `u--pt-3` `u--pt-4` `u--pt-5` `u--pt-6` `u--pt-7` `u--pt-8` `u--pt-9` `u--pt-10` `u--pt-12` `u--pt-15`
+`u--pt-0` `u--pt-0.25` `u--pt-0.5` `u--pt-1` `u--pt-1.5` `u--pt-2` `u--pt-3` `u--pt-4` `u--pt-5` `u--pt-6` `u--pt-7` `u--pt-8` `u--pt-9` `u--pt-10` `u--pt-12` `u--pt-15`
 
 ### padding-right
 
 With @breakpoint.
 
-`u--pr-0` `u--pr-0.5` `u--pr-1` `u--pr-1.5` `u--pr-2` `u--pr-3` `u--pr-4` `u--pr-5` `u--pr-6` `u--pr-7` `u--pr-8` `u--pr-9` `u--pr-10` `u--pr-12` `u--pr-15`
+`u--pr-0` `u--pr-0.25` `u--pr-0.5` `u--pr-1` `u--pr-1.5` `u--pr-2` `u--pr-3` `u--pr-4` `u--pr-5` `u--pr-6` `u--pr-7` `u--pr-8` `u--pr-9` `u--pr-10` `u--pr-12` `u--pr-15`
 
 ### padding-bottom
 
 With @breakpoint.
 
-`u--pb-0` `u--pb-0.5` `u--pb-1` `u--pb-1.5` `u--pb-2` `u--pb-3` `u--pb-4` `u--pb-5` `u--pb-6` `u--pb-7` `u--pb-8` `u--pb-9` `u--pb-10` `u--pb-12` `u--pb-15`
+`u--pb-0` `u--pb-0.25` `u--pb-0.5` `u--pb-1` `u--pb-1.5` `u--pb-2` `u--pb-3` `u--pb-4` `u--pb-5` `u--pb-6` `u--pb-7` `u--pb-8` `u--pb-9` `u--pb-10` `u--pb-12` `u--pb-15`
 
 ### padding-left
 
 With @breakpoint.
 
-`u--pl-0` `u--pl-0.5` `u--pl-1` `u--pl-1.5` `u--pl-2` `u--pl-3` `u--pl-4` `u--pl-5` `u--pl-6` `u--pl-7` `u--pl-8` `u--pl-9` `u--pl-10` `u--pl-12` `u--pl-15`
+`u--pl-0` `u--pl-0.25` `u--pl-0.5` `u--pl-1` `u--pl-1.5` `u--pl-2` `u--pl-3` `u--pl-4` `u--pl-5` `u--pl-6` `u--pl-7` `u--pl-8` `u--pl-9` `u--pl-10` `u--pl-12` `u--pl-15`
 
 ### px
 
 Sets `padding-left`, `padding-right`. With @breakpoint.
 
-`u--px-0` `u--px-0.5` `u--px-1` `u--px-1.5` `u--px-2` `u--px-3` `u--px-4` `u--px-5` `u--px-6` `u--px-7` `u--px-8` `u--px-9` `u--px-10` `u--px-12` `u--px-15`
+`u--px-0` `u--px-0.25` `u--px-0.5` `u--px-1` `u--px-1.5` `u--px-2` `u--px-3` `u--px-4` `u--px-5` `u--px-6` `u--px-7` `u--px-8` `u--px-9` `u--px-10` `u--px-12` `u--px-15`
 
 ### py
 
 Sets `padding-top`, `padding-bottom`. With @breakpoint.
 
-`u--py-0` `u--py-0.5` `u--py-1` `u--py-1.5` `u--py-2` `u--py-3` `u--py-4` `u--py-5` `u--py-6` `u--py-7` `u--py-8` `u--py-9` `u--py-10` `u--py-12` `u--py-15`
+`u--py-0` `u--py-0.25` `u--py-0.5` `u--py-1` `u--py-1.5` `u--py-2` `u--py-3` `u--py-4` `u--py-5` `u--py-6` `u--py-7` `u--py-8` `u--py-9` `u--py-10` `u--py-12` `u--py-15`
 
 ### margin
 
 With @breakpoint.
 
-`u--m-0` `u--m-0.5` `u--m-1` `u--m-1.5` `u--m-2` `u--m-3` `u--m-4` `u--m-5` `u--m-6` `u--m-7` `u--m-8` `u--m-9` `u--m-10` `u--m-12` `u--m-15` `u--m-auto`
+`u--m-0` `u--m-0.25` `u--m-0.5` `u--m-1` `u--m-1.5` `u--m-2` `u--m-3` `u--m-4` `u--m-5` `u--m-6` `u--m-7` `u--m-8` `u--m-9` `u--m-10` `u--m-12` `u--m-15` `u--m-auto`
 
 ### margin-top
 
 With @breakpoint.
 
-`u--mt-0` `u--mt-0.5` `u--mt-1` `u--mt-1.5` `u--mt-2` `u--mt-3` `u--mt-4` `u--mt-5` `u--mt-6` `u--mt-7` `u--mt-8` `u--mt-9` `u--mt-10` `u--mt-12` `u--mt-15` `u--mt-auto`
+`u--mt-0` `u--mt-0.25` `u--mt-0.5` `u--mt-1` `u--mt-1.5` `u--mt-2` `u--mt-3` `u--mt-4` `u--mt-5` `u--mt-6` `u--mt-7` `u--mt-8` `u--mt-9` `u--mt-10` `u--mt-12` `u--mt-15` `u--mt-auto`
 
 ### margin-right
 
 With @breakpoint.
 
-`u--mr-0` `u--mr-0.5` `u--mr-1` `u--mr-1.5` `u--mr-2` `u--mr-3` `u--mr-4` `u--mr-5` `u--mr-6` `u--mr-7` `u--mr-8` `u--mr-9` `u--mr-10` `u--mr-12` `u--mr-15` `u--mr-auto`
+`u--mr-0` `u--mr-0.25` `u--mr-0.5` `u--mr-1` `u--mr-1.5` `u--mr-2` `u--mr-3` `u--mr-4` `u--mr-5` `u--mr-6` `u--mr-7` `u--mr-8` `u--mr-9` `u--mr-10` `u--mr-12` `u--mr-15` `u--mr-auto`
 
 ### margin-bottom
 
 With @breakpoint.
 
-`u--mb-0` `u--mb-0.5` `u--mb-1` `u--mb-1.5` `u--mb-2` `u--mb-3` `u--mb-4` `u--mb-5` `u--mb-6` `u--mb-7` `u--mb-8` `u--mb-9` `u--mb-10` `u--mb-12` `u--mb-15` `u--mb-auto`
+`u--mb-0` `u--mb-0.25` `u--mb-0.5` `u--mb-1` `u--mb-1.5` `u--mb-2` `u--mb-3` `u--mb-4` `u--mb-5` `u--mb-6` `u--mb-7` `u--mb-8` `u--mb-9` `u--mb-10` `u--mb-12` `u--mb-15` `u--mb-auto`
 
 ### margin-left
 
 With @breakpoint.
 
-`u--ml-0` `u--ml-0.5` `u--ml-1` `u--ml-1.5` `u--ml-2` `u--ml-3` `u--ml-4` `u--ml-5` `u--ml-6` `u--ml-7` `u--ml-8` `u--ml-9` `u--ml-10` `u--ml-12` `u--ml-15` `u--ml-auto`
+`u--ml-0` `u--ml-0.25` `u--ml-0.5` `u--ml-1` `u--ml-1.5` `u--ml-2` `u--ml-3` `u--ml-4` `u--ml-5` `u--ml-6` `u--ml-7` `u--ml-8` `u--ml-9` `u--ml-10` `u--ml-12` `u--ml-15` `u--ml-auto`
 
 ### mx
 
 Sets `margin-left`, `margin-right`. With @breakpoint.
 
-`u--mx-0` `u--mx-0.5` `u--mx-1` `u--mx-1.5` `u--mx-2` `u--mx-3` `u--mx-4` `u--mx-5` `u--mx-6` `u--mx-7` `u--mx-8` `u--mx-9` `u--mx-10` `u--mx-12` `u--mx-15` `u--mx-auto`
+`u--mx-0` `u--mx-0.25` `u--mx-0.5` `u--mx-1` `u--mx-1.5` `u--mx-2` `u--mx-3` `u--mx-4` `u--mx-5` `u--mx-6` `u--mx-7` `u--mx-8` `u--mx-9` `u--mx-10` `u--mx-12` `u--mx-15` `u--mx-auto`
 
 ### my
 
 Sets `margin-top`, `margin-bottom`. With @breakpoint.
 
-`u--my-0` `u--my-0.5` `u--my-1` `u--my-1.5` `u--my-2` `u--my-3` `u--my-4` `u--my-5` `u--my-6` `u--my-7` `u--my-8` `u--my-9` `u--my-10` `u--my-12` `u--my-15` `u--my-auto`
+`u--my-0` `u--my-0.25` `u--my-0.5` `u--my-1` `u--my-1.5` `u--my-2` `u--my-3` `u--my-4` `u--my-5` `u--my-6` `u--my-7` `u--my-8` `u--my-9` `u--my-10` `u--my-12` `u--my-15` `u--my-auto`
 
 ### gap
 
 With @breakpoint.
 
-`u--gap-0` `u--gap-0.5` `u--gap-1` `u--gap-1.5` `u--gap-2` `u--gap-3` `u--gap-4` `u--gap-5` `u--gap-6` `u--gap-7` `u--gap-8` `u--gap-9` `u--gap-10` `u--gap-12` `u--gap-15`
+`u--gap-0` `u--gap-0.25` `u--gap-0.5` `u--gap-1` `u--gap-1.5` `u--gap-2` `u--gap-3` `u--gap-4` `u--gap-5` `u--gap-6` `u--gap-7` `u--gap-8` `u--gap-9` `u--gap-10` `u--gap-12` `u--gap-15`
 
 ### row-gap
 
 With @breakpoint.
 
-`u--row-gap-0` `u--row-gap-0.5` `u--row-gap-1` `u--row-gap-1.5` `u--row-gap-2` `u--row-gap-3` `u--row-gap-4` `u--row-gap-5` `u--row-gap-6` `u--row-gap-7` `u--row-gap-8` `u--row-gap-9` `u--row-gap-10` `u--row-gap-12` `u--row-gap-15`
+`u--row-gap-0` `u--row-gap-0.25` `u--row-gap-0.5` `u--row-gap-1` `u--row-gap-1.5` `u--row-gap-2` `u--row-gap-3` `u--row-gap-4` `u--row-gap-5` `u--row-gap-6` `u--row-gap-7` `u--row-gap-8` `u--row-gap-9` `u--row-gap-10` `u--row-gap-12` `u--row-gap-15`
 
 ### column-gap
 
 With @breakpoint.
 
-`u--column-gap-0` `u--column-gap-0.5` `u--column-gap-1` `u--column-gap-1.5` `u--column-gap-2` `u--column-gap-3` `u--column-gap-4` `u--column-gap-5` `u--column-gap-6` `u--column-gap-7` `u--column-gap-8` `u--column-gap-9` `u--column-gap-10` `u--column-gap-12` `u--column-gap-15`
+`u--column-gap-0` `u--column-gap-0.25` `u--column-gap-0.5` `u--column-gap-1` `u--column-gap-1.5` `u--column-gap-2` `u--column-gap-3` `u--column-gap-4` `u--column-gap-5` `u--column-gap-6` `u--column-gap-7` `u--column-gap-8` `u--column-gap-9` `u--column-gap-10` `u--column-gap-12` `u--column-gap-15`
 
 ### color
 
@@ -329,7 +329,7 @@ With @breakpoint.
 
 With @breakpoint.
 
-`u--width-0` `u--width-0.5` `u--width-1` `u--width-1.5` `u--width-2` `u--width-3` `u--width-4` `u--width-5` `u--width-6` `u--width-7` `u--width-8` `u--width-9` `u--width-10` `u--width-12` `u--width-15` `u--width-25%` `u--width-50%` `u--width-75%` `u--width-100%` `u--width-auto`
+`u--width-0` `u--width-0.25` `u--width-0.5` `u--width-1` `u--width-1.5` `u--width-2` `u--width-3` `u--width-4` `u--width-5` `u--width-6` `u--width-7` `u--width-8` `u--width-9` `u--width-10` `u--width-12` `u--width-15` `u--width-20` `u--width-30` `u--width-40` `u--width-25%` `u--width-50%` `u--width-75%` `u--width-100%` `u--width-auto`
 
 ### flex
 

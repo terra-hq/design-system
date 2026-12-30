@@ -48,7 +48,7 @@ describe('the review of 1.1', () => {
     expect(createSnippet('u--opacity-30', UTILITIES)).toMatch(/opacity: \{ type: \[\{ '25': 0.25, .*'100': 1 \}, \{ '30': /)
     expect(createSnippet('u--p-13', UTILITIES)).toMatch(/scale: \[/)
     expect(createSnippet('u--p-13', UTILITIES)).not.toMatch(/'p':/)
-    expect(createSnippet('u--p-13', UTILITIES)).toMatch(/scale: \[0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15\]/)
+    expect(createSnippet('u--p-13', UTILITIES)).toMatch(/scale: \[0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15\]/)
     const vars = readFileSync(new URL('../../../packages/design-system/src/scss/framework/_var/_vars.scss', import.meta.url), 'utf8')
     expect(/\$scale: \(([^)]*)\)/.exec(vars)![1].split(',').map(Number)).toEqual(SCALE)
   })

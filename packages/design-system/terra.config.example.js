@@ -15,7 +15,7 @@ export default {
 
   // The scale: one step is `measure`, and every spacing, width and height class is a number of steps (u--p-4 is 4 x measure)
   measure: '0.5rem',                               // this is the default (8px)
-  scale: [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15], // the steps of u--p-*, u--m-*, u--gap-*, u--width-*, u--height-* (the default)
+  scale: [0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15], // the steps of u--p-*, u--m-*, u--gap-*, u--width-*, u--height-* (the default)
   breakpoints: { tablets: '580px', tabletm: '810px', tabletl: '1024px', laptop: '1300px', desktop: '1570px', wide: '1700px' }, // @tablets… (the default)
   controls: { small: 4, medium: 5, large: 6 },     // the height of button, field and segment, in steps of measure (the default: 32, 40, 48px)
 

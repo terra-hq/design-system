@@ -49,6 +49,8 @@ $theme: null;
     @if $kind == "scale" {
         $steps: map.get($src, "steps");
         @each $n in if($steps, $steps, $scale) { $out: map.set($out, "#{$n}", calc(#{$measure} * #{$n})); }
+        // addSteps (1.4.4): more steps on top of the scale or of steps, for this entry only (u--width-20, 30, 40)
+        @each $n in map.get($src, "add") or () { $out: map.set($out, "#{$n}", calc(#{$measure} * #{$n})); }
     } @else if $kind == "percent" {
         @each $n in map.get($src, "list") { $out: map.set($out, "#{$n}%", string.unquote("#{$n}%")); }
     } @else if $kind == "color" {

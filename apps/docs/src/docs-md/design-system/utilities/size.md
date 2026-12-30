@@ -5,7 +5,7 @@ group: Design System/Utilities
 order: 33
 ---
 
-`u--width-{step}` and `u--height-{step}` set a fixed size from the scale: `u--height-5` is 40px. `u--width-{percent}` and `u--height-{percent}` take a share of the parent and carry the sign: `u--width-50%`. `u--min-width-*`, `u--max-width-*`, `u--min-height-*` and `u--max-height-*` set a floor or a ceiling.
+`u--width-{step}` and `u--height-{step}` set a fixed size from the scale: `u--height-5` is 40px. The width also has `u--width-20`, `-30` and `-40` (160, 240 and 320px), which are not in the scale. `u--width-{percent}` and `u--height-{percent}` take a share of the parent and carry the sign: `u--width-50%`. `u--min-width-*`, `u--max-width-*`, `u--min-height-*` and `u--max-height-*` set a floor or a ceiling.
 
 ## What it is for
 
@@ -13,6 +13,7 @@ order: 33
 - **A share of the parent**: a column at half (`u--width-50%`), a child that fills (`u--width-100%`, `u--height-100%`).
 - **A readable line**: a block of text that stops growing (`u--max-width-90`, 720px).
 - **A menu that never gets too thin**: `u--min-width-30` (240px).
+- **A control that must not grow**: a filter, a select or a field in a floating panel or a fixed column of controls, `u--width-20`, `-30` or `-40` (160, 240, 320px). New in 1.4.4.
 - **A flex child that may shrink**: `u--min-width-0` lets a long title wrap or truncate instead of pushing the row.
 - **A full screen**: `u--min-height-100dvh` on a login or a landing: at least one screen, it grows with its content.
 - **Exactly one screen**: `u--height-100dvh` on the root of an app with a sidebar and a content panel that scroll on their own. New in 1.4.1.
@@ -54,6 +55,20 @@ For `u--height-{percent}` the parent needs a height.
 <div class="u--display-flex u--flex-direction-column u--align-items-flex-start u--gap-2">
   <span class="u--min-width-30 u--border-a f--radius-a u--p-1">at least 15rem</span>
   <p class="u--max-width-60 u--border-a f--radius-a u--p-1">at most 30rem wide, however wide the page is</p>
+</div>
+```
+
+### Three fixed widths for controls
+
+`u--width-20`, `u--width-30` and `u--width-40` are 160, 240 and 320px: the values of `u--min-width-20`, `-30` and `-40`. Use `min-width` for a control that may grow with its text, and these for one that must not.
+
+A field of the package (`c--input-a`, `c--select-a`, `c--textarea-a`) fills its container, so the width goes on a `<div>` around it, not on the field.
+
+```html example
+<div class="u--display-flex u--flex-wrap-wrap u--gap-2">
+  <div class="u--width-20"><div class="c--select-a"><select class="c--select-a__item" aria-label="Status"><option>Status</option></select></div></div>
+  <div class="u--width-30"><div class="c--select-a"><select class="c--select-a__item" aria-label="Client"><option>Client</option></select></div></div>
+  <div class="u--width-40"><div class="c--select-a"><select class="c--select-a__item" aria-label="A long filter"><option>A filter with a long name that does not grow</option></select></div></div>
 </div>
 ```
 
@@ -100,13 +115,22 @@ Every class of the package for this page, read from the CSS: if it is here, it e
 
 {{ds:Explorer:size}}
 
+## Designer note
+
+Choosing between a floor and a fixed width.
+
+- **Do:** use `u--min-width-*` when the control may grow with its text.
+- **Do:** use `u--width-20`, `-30` or `-40` when it must not (a floating panel, a fixed column of controls). On a field of the package, put it on a `<div>` around the field.
+- **Don't:** write a width in px for a filter or a field: every filter of an app fits in these three sizes.
+- [ ] Reviewed by design: Meche ticks this when the Do and Don't are right.
+
 ## How to customize
 
 | Key of `terra.config.js` | What it changes | Default |
 |---|---|---|
-| `scale` | The steps of `u--width-{step}` and `u--height-{step}` (the same as the spacing). | `[0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]` |
+| `scale` | The steps of `u--width-{step}` and `u--height-{step}` (the same as the spacing). | `[0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]` |
 | `measure` | The length of one step. | `'0.5rem'` |
-| `utilities.width`, `utilities.height` | Their values: steps, percents and `auto`. | `{ type: ['scale', 'percent', ['auto']] }`, percents 25, 50, 75, 100 |
+| `utilities.width`, `utilities.height` | Their values: steps, percents and `auto`; `addSteps` adds steps to the scale for that entry only. | `{ type: ['scale', 'percent', ['auto']] }`, percents 25, 50, 75, 100; the width also `addSteps: [20, 30, 40]` |
 | `utilities['min-width']` | The floors, in steps, and `0`. | `{ type: [[0], 'scale'], steps: [10, 20, 30, 40] }` |
 | `utilities['max-width']` | The ceilings, in steps, and `none`. | `{ type: ['scale', ['none']], steps: [40, 50, 60, 70, 80, 90, 100, 120] }` |
 | `utilities['min-height']` | `0` and the percents. | `{ type: [[0], 'percent'], percent: [100] }` |
@@ -124,4 +148,4 @@ utilities: {
 },
 ```
 
-`steps` replaces the list: with `'min-width': { steps: [5] }` there are only `u--min-width-0` and `u--min-width-5`. The 0.x keys `sizes`, `minWidth` and `maxWidth` stop the build with where each one moved.
+`steps` replaces the list: with `'min-width': { steps: [5] }` there are only `u--min-width-0` and `u--min-width-5`. `addSteps` adds to the scale (or to `steps`) without replacing it: the width keeps `u--width-20`, `-30` and `-40` with any `scale`; `width: { addSteps: [] }` removes them. The 0.x keys `sizes`, `minWidth` and `maxWidth` stop the build with where each one moved.

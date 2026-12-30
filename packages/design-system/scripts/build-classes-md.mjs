@@ -14,7 +14,7 @@ const FOUNDATION = read('./classes-foundation.md').replace(/^<!--.*-->\n/, '')
 const NAMED = { time: ['a', 'b', 'c'], ease: ['standard-a', 'standard-b', 'entrance-a', 'entrance-b', 'exit-a', 'exit-b'], color: COLORS, background: BG, animations: Object.keys(ANIMATIONS) }
 function values(e) {
   const one = (t) =>
-    t === 'scale' ? e.steps ?? SCALE
+    t === 'scale' ? [...(e.steps ?? SCALE), ...(e.addSteps ?? [])]
     : t === 'percent' ? (e.percent ?? [25, 50, 75, 100]).map((n) => `${n}%`)
     : NAMED[t] ?? (Array.isArray(t) ? t : Object.keys(t))
   const t = e.type

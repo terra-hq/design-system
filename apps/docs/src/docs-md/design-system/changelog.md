@@ -7,6 +7,13 @@ order: 49
 
 Pin the version you use (for example `@1.0.0`) and read this list when you move up. 1.x is still experimental: most releases are additive, and a change that is not additive is marked **Not additive** here. 1.0.0 is the one that renames the grammar: read it first if you come from 0.x.
 
+## 1.4.4
+
+Additive.
+
+- **A 2px step, `0.25`**, in the scale: `u--gap-0.25`, `u--p-0.25`, `u--m-0.25` and every side, with breakpoints. For a title and its sub-line in a dense list. See [spacing](/system/utilities/spacing).
+- **`u--width-20`, `-30`, `-40`** (160, 240, 320px), for a control that must not grow; steps of width only (`addSteps`), not of the scale. See [size](/system/utilities/size).
+
 ## 1.4.3
 
 Additive: every rule of 1.4.2 stays as it was.
@@ -57,7 +64,7 @@ Nothing that exists changes: three new pieces, and documentation.
 - **Not additive: the scrollbar is sol by default.** `c--scrollbar-a` paints its bar and track in sol (`g`) instead of the colour of the surface. `scrollbar: { ink: false }` gives back the colour of the surface. See [scrollbar](/system/scrollbar).
 - **Fixed: `buttons.radius` reaches `c--btn-a`.** With a key other than `e` it is the corners at rest of `c--btn-a` in every size, the icon button included (before, `c--btn-a` stayed a capsule whatever the key said). The default is the same capsule. See [buttons](/system/buttons#configure-it).
 - **Fixed: `buttons.primaryHover` changes only the primary.** It was beating the hover of `--second`, `--third` and `--fifth`; now it is `c--btn-a` with no look modifier only.
-- **Fixed: a plain component's edge reaches 18% in automatic dark.** The card, header, sidebar, table, menu, avatar and form edge stayed at 14% in `data-theme="dark"` (only the colour flipped, not its strength); it now reaches the 18% its Noche variant (`c--header-b`, `c--card-wrapper-a--third`…) already uses. See [Dark theme](/system/guides/dark-theme#the-components-of-the-package).
+- **Fixed: a plain component's edge reaches 18% in automatic dark.** It stayed at 14% in `data-theme="dark"`; it now reaches the 18% of its Noche variant (`c--header-b`…). See [Dark theme](/system/guides/dark-theme#the-components-of-the-package).
 - **The font ships with the package.** `@terrahq/design-system/fonts.css` loads Uncut Sans (six files, SIL Open Font License 1.1, the license next to them). See [install](/system/guides/install#the-font).
 
 - **A dark theme, off by default.** A colour of `colors` can be `{ light, dark }`, and a class that ends in `#dark` applies the dark value inside `data-theme="dark"`: `f--background-c#dark`, `f--color-a:hover#dark@tablets`. The grammar is now `layer--property-value[:state][#theme][@breakpoint]`. It reaches `f--color-*`, `f--background-*`, `u--border-*`, `u--border-color-*` and `u--outline-*:focus-visible`; a component of yours follows the theme by extending those classes. Without a dark value nothing is built and the CSS does not change. The components of the package do not follow the theme yet. See [dark theme](/system/guides/dark-theme).
@@ -65,10 +72,10 @@ Nothing that exists changes: three new pieces, and documentation.
 - **Two icons, `c--icon-a--sun` and `c--icon-a--moon`**, for a theme button. See [icons](/system/icons).
 - **A light part in a dark page.** `data-theme="light"` on an element sets it, and what is inside, back to light.
 - **`apply`, for where `@extend` cannot go.** `@include apply('u--p-6', 'f--background-c#dark')` writes the declarations of those classes where it is included, also inside an `@media` of your component. `@extend` stays the way to build a component. See [your own classes in Sass](/system/guides/sass#apply-where-extend-cannot-go).
-- **A background for every letter**: `f--background-f`, `-g`, `-h` and `-i` (cielo, sol, rojizo and blushed), with their `:hover`, `:group-hover` and breakpoint versions like the rest. They were the four letters of the palette with no background class. `backgrounds` in `terra.config.js` still chooses which letters get one. See [color](/system/foundation/color).
-- **A border on one side**: `u--border-top-{color}`, `u--border-right-{color}`, `u--border-bottom-{color}`, `u--border-left-{color}`, `u--border-none` and `u--border-{side}-none`. They follow `colors`, like `u--border-{color}`, and `u--border-color-{color}:hover` still changes their colour. See [border](/system/utilities/border).
+- **A background for every letter**: `f--background-f`, `-g`, `-h` and `-i` (cielo, sol, rojizo and blushed), with their states and breakpoints. `backgrounds` in `terra.config.js` still chooses which letters get one. See [color](/system/foundation/color).
+- **A border on one side**: `u--border-top-{color}`, `u--border-right-{color}`, `u--border-bottom-{color}`, `u--border-left-{color}`, `u--border-none` and `u--border-{side}-none`. They follow `colors`, like `u--border-{color}`. See [border](/system/utilities/border).
 - **Layout**: `u--overflow-x-*`, `u--overflow-y-*`, `u--inset-0`, `u--flex-shrink-0`, `u--justify-self-*`, `u--align-content-*`, `u--min-height-0`, `u--min-height-100%`, `u--max-height-none`, `u--max-height-100%`, `u--max-width-none`.
-- **Behaviour and media**: `u--pointer-events-*`, `u--visibility-*`, `u--user-select-*`, `u--object-fit-*`, `u--object-position-*`, `u--vertical-align-*`, `u--list-style-none`, `u--text-overflow-ellipsis`, more `u--cursor-*` (`default`, `not-allowed`, `grab`, `text`) and `u--text-transform-*` (`lowercase`, `capitalize`, `none`).
+- **Behaviour and media**: `u--pointer-events-*`, `u--visibility-*`, `u--user-select-*`, `u--object-fit-*`, `u--object-position-*`, `u--vertical-align-*`, `u--list-style-none`, `u--text-overflow-ellipsis`, more `u--cursor-*` and `u--text-transform-*`.
 - **The intents as ordinals**, from the closed list of reserved words: `c--btn-a--sixth` (danger), `--seventh` (warning), `--eighth` (info), `--ninth` (success), and `c--menu-a__item--second` … `--fifth` in the same order. The icon option of the segment is also `c--segment-a__item--second`. The old names (`--danger`, `__item--icon`…) stay until 2.0.
 - Every new family is an entry of the registry: change its values with `utilities` in `terra.config.js`, or remove it with `false`.
 

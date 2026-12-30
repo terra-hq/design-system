@@ -13,7 +13,8 @@ const COLOR_STATES = { hover: { bp: true }, 'group-hover': {} } // the hover of 
 const ALIGN = ['baseline', 'stretch', 'center', 'flex-start', 'flex-end']
 const side = (short, props, type = 'scale') => ({ short, props, type })
 
-/** Entry: { type, short?, props?, layer?, bp?, states?, percent?, steps?, base? } (base: false = no class without a variant). `type` is one of TYPES, a list of keywords,
+/** Entry: { type, short?, props?, layer?, bp?, states?, percent?, steps?, addSteps?, base? } (base: false = no class without a variant;
+ * steps replace the scale for this entry, addSteps add to it or to steps). `type` is one of TYPES, a list of keywords,
  * a map name → value, or a list of those (a union). */
 export const UTILITIES = {
   'align-items': { type: ALIGN },
@@ -57,7 +58,9 @@ export const UTILITIES = {
   rotate: { type: { 0: '0deg', 90: '90deg', 180: '180deg', 270: '270deg' }, states: ['group-hover', 'group-open'] },
   opacity: { type: { 100: 1, 85: 0.85, 75: 0.75, 70: 0.7, 50: 0.5, 25: 0.25 }, states: ['disabled'] }, // 75: 0.x had it only as :disabled
   'text-align': { type: ['left', 'center', 'right', 'justify'] },
-  width: { type: ['scale', 'percent', ['auto']] },
+  // 1.4.4: 20, 30 and 40 (160, 240, 320px), the values of u--min-width, for a control that must not grow. Added to the scale of width
+  // only: in the scale they would also make u--p-40 and the like.
+  width: { type: ['scale', 'percent', ['auto']], addSteps: [20, 30, 40] },
   flex: { type: { 1: '1 1 0%', none: 'none' } },
   'flex-grow': { type: [1] },
   top: { type: [[0], 'percent'], percent: [100] },
@@ -131,7 +134,7 @@ const isType = (t) => typeof t === 'string' && TYPES.includes(t)
 /** The sources of the values of an entry: a union is a list whose items are types, lists or maps. */
 function sources(e) {
   const one = (t) => {
-    if (isType(t)) return t === 'scale' ? { kind: 'scale', steps: e.steps ?? null } : t === 'percent' ? { kind: 'percent', list: e.percent ?? [25, 50, 75, 100] } : { kind: t }
+    if (isType(t)) return t === 'scale' ? { kind: 'scale', steps: e.steps ?? null, ...(e.addSteps?.length && { add: e.addSteps }) } : t === 'percent' ? { kind: 'percent', list: e.percent ?? [25, 50, 75, 100] } : { kind: t }
     if (Array.isArray(t)) return { kind: 'keywords', list: t }
     return { kind: 'map', map: t }
   }

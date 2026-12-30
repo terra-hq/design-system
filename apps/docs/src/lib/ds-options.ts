@@ -83,7 +83,7 @@ const OWN: [RegExp, string, string][] = [
 export type Config = { key: string; title: string; snippet: string }
 
 /** The default steps of the scale (`$scale` in _vars.scss; a test keeps them equal). */
-export const SCALE = [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]
+export const SCALE = [0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]
 const OPEN = ['scale', 'color', 'background', 'time', 'ease', 'animations']
 /** The values an entry gives, or null when they come from another table (scale, colors…). */
 function valuesOf(e: Entry): string[] | null {

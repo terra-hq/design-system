@@ -37,7 +37,7 @@ $utilities: (
   "rotate": ("name": "rotate", "props": ("rotate",), "layer": "u", "bp": true, "states": ("group-hover": (), "group-open": ()), "sources": (("kind": "map", "map": ("0": "0deg", "90": "90deg", "180": "180deg", "270": "270deg")),)),
   "opacity": ("name": "opacity", "props": ("opacity",), "layer": "u", "bp": true, "states": ("disabled": ()), "sources": (("kind": "map", "map": ("25": 0.25, "50": 0.5, "70": 0.7, "75": 0.75, "85": 0.85, "100": 1)),)),
   "text-align": ("name": "text-align", "props": ("text-align",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "keywords", "list": ("left", "center", "right", "justify")),)),
-  "width": ("name": "width", "props": ("width",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "scale", "steps": null), ("kind": "percent", "list": (25, 50, 75, 100)), ("kind": "keywords", "list": ("auto",)))),
+  "width": ("name": "width", "props": ("width",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "scale", "steps": null, "add": (20, 30, 40)), ("kind": "percent", "list": (25, 50, 75, 100)), ("kind": "keywords", "list": ("auto",)))),
   "flex": ("name": "flex", "props": ("flex",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "map", "map": ("1": "1 1 0%", "none": "none")),)),
   "flex-grow": ("name": "flex-grow", "props": ("flex-grow",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "keywords", "list": (1,)),)),
   "top": ("name": "top", "props": ("top",), "layer": "u", "bp": true, "states": (), "sources": (("kind": "keywords", "list": (0,)), ("kind": "percent", "list": (100,)))),

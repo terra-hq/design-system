@@ -338,7 +338,7 @@ if (cfg.utilities !== undefined) {
   const { defaults = {}, ...entries } = cfg.utilities
   for (const k of Object.keys(defaults)) if (!['bp', 'states'].includes(k)) fail(`utilities.defaults takes bp and states. Got ${k}`)
   for (const s of defaults.states ?? []) if (!STATES.includes(s)) fail(`utilities.defaults.states: "${s}" is not a state. The states are ${STATES.join(', ')}`)
-  const KEYS = ['type', 'states', 'bp', 'steps', 'percent', 'props', 'short', 'layer', 'base']
+  const KEYS = ['type', 'states', 'bp', 'steps', 'addSteps', 'percent', 'props', 'short', 'layer', 'base']
   const NAME = /^[a-z0-9][a-z0-9.%-]*$/i
   const typeOk = (t) => (typeof t === 'string' ? TYPES.includes(t) : Array.isArray(t) || (t && typeof t === 'object'))
   for (const [k, e] of Object.entries(entries)) {
@@ -359,6 +359,7 @@ if (cfg.utilities !== undefined) {
     const st = Array.isArray(e.states) ? e.states : Object.keys(e.states ?? {})
     for (const s of st) if (!STATES.includes(s)) fail(`utilities.${k}.states: "${s}" is not a state. The states are ${STATES.join(', ')}`)
     for (const n of e.steps ?? []) if (typeof n !== 'number') fail(`utilities.${k}.steps are numbers of the scale. Got ${JSON.stringify(n)}`)
+    for (const n of e.addSteps ?? []) if (typeof n !== 'number') fail(`utilities.${k}.addSteps are numbers of the scale. Got ${JSON.stringify(n)}`)
   }
   vars.push(`$utilities: ${sassValue(toSass(mergeUtilities(UTILITIES, entries), { bp: true, ...defaults }))}`)
 }
